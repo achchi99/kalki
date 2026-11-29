@@ -1,15 +1,15 @@
-# Tahlil grafiklari va haftalik byudjet (v112, `?yangi=1` bayrog'i ostida)
+# Tahlil grafiklari va haftalik byudjet (v112)
 
 Kod: `assets/kalkifit-grafik.js` (sof funksiyalar + yengil SVG, kutubxonasiz), ilovaga ulanishi — `kalkifit-app.js` dagi «v112» bloki,
 uslub — `assets/css/kalkifit.css` oxiri. Testlar: `tools/test-grafik.js` (hisob), `tools/dizayn/test-yangi-grafik.mjs` (brauzer),
 `sigmaslik` (`yangi-*` senariylari), `til-aralash`, `gun-almash` (6-bo'lim). Namuna ma'lumot: `tools/dizayn/yangi-namuna.mjs`.
 
-## Bayroq
+## Holat (v112, hammaga yoqilgan)
 
-- `?yangi=1` — yoqadi va qurilmada eslab qoladi (`localStorage.kalki_yangi`), `?yangi=0` — o'chiradi. Bulutga yozilmaydi.
-- `?demo=1&yangi=1` — taqdimot rejimi 5 haftalik namuna bilan (haqiqiy ma'lumotga tegmaydi).
+- Tahlil grafiklari, haftalik byudjet, yutuqlar, maktub va halqa «+N» — barcha foydalanuvchiga ko'rinadi (bayroq olib tashlangan; `?yangi=0/1` endi hech narsani o'zgartirmaydi).
+- `ygOn()` faqat `kalkifit-grafik.js` yuklanganini tekshiradi (tarmoq xatosida eski ko'rinish).
+- `?demo=1` — taqdimot rejimi (3 ovqat); `?demo=1&yangi=1` — shu rejim + 5 haftalik boy namuna (faqat taqdimot, haqiqiy ma'lumotga tegmaydi).
 - `?maktub=1` — haftalik maktub kartasini istalgan kuni ko'rsatadi (sinov uchun). Odatda: yakshanba 18:00 dan dushanba oxirigacha.
-- Bayroqsiz ko'rinishga relizda o'tiladi (bayroq tekshiruvi `ygOn()`), shu relizda yangiliklar yozuvi qo'shiladi.
 
 ## Haftalik byudjet formulasi
 

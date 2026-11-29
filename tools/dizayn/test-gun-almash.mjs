@@ -82,10 +82,10 @@ try {
   for (const [en, br] of ENG) for (const lang of ['uz', 'ru']) { const p = await open(br, BASE, { w: 390, h: 844, lang, st: seed({ food: MID }), hour: 14, reduced: false, settle: 2200 });
     const bad = await p.evaluate(() => { const out = []; for (let e = document.querySelector('#todayHd'); e && e.id !== 'rzApp'; e = e.parentElement) { const c = getComputedStyle(e); const f = (c.filter || 'none'), bf = (c.backdropFilter || c.webkitBackdropFilter || 'none'); if (f !== 'none' || bf !== 'none' || c.transform !== 'none' || (c.willChange !== 'auto' && c.willChange !== '') || e.getAnimations().length) out.push((e.id || e.className) + ' ' + f + ' ' + bf + ' ' + c.transform + ' ' + c.willChange + ' anim=' + e.getAnimations().length); } return out; }); assert.deepEqual(bad, [], en + ' ' + lang + ': sarlavha zanjirida filter/transform/will-change/animatsiya qolgan: ' + bad.join(' ; ')); await p.context().close(); }
   log('Sarlavha tiniq: «Bugun/sana» zanjirida filter, backdrop-filter, doimiy transform, will-change va ishlayotgan animatsiya yo\'q');
-  /* 6. v112 (?yangi=1): yangi grafiklar/byudjet bayrog'i yoqilganda ham kun almashganda layout siljimaydi; o'tgan kunda byudjet kartasi va halqa «toshishi» yo'q; bugunga qaytilganda toshish takrorlanmaydi */
+  /* 6. v112: yangi grafiklar/byudjet bilan kun almashganda layout siljimaydi; o'tgan kunda byudjet kartasi va halqa «toshishi» yo'q; bugunga qaytilganda toshish takrorlanmaydi */
   if (RUN(6)) for (const [en, br] of ENG) for (const lang of ['uz', 'ru']) {
     const tag = [en, lang, 'yangi'].join(' '); const OV = MID.concat(row(0, [['somsa', 'd', 1400, 30, 80, 120]]));
-    const p = await open(br, BASE, { w: 390, h: 844, lang, st: seed({ food: OV }), hour: 14, reduced: true, settle: 600, yangi: true, ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) } });
+    const p = await open(br, BASE, { w: 390, h: 844, lang, st: seed({ food: OV }), hour: 14, reduced: true, settle: 600, ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) } });
     if (await p.locator('[data-act=wklegx]').count()) { await p.click('[data-act=wklegx]'); await settled(p); }
     assert.ok(await p.locator('.sl-big.ovr').count(), tag + ': bugun maqsaddan oshgan'); assert.match(await p.locator('#kLeft').innerText(), /^\+/, tag + ': «+N»');
     const t0 = await tops(p); await p.locator('.sl-week7 .wd').nth(5).click(); await settled(p); same(t0, await tops(p), tag + ' kecha');
@@ -93,5 +93,5 @@ try {
     await p.click('.wk-back'); await settled(p); same(t0, await tops(p), tag + ' bugunga qaytish'); assert.equal(await p.locator('.kv-spill').count(), 0, tag + ': toshish takrorlanmaydi'); assert.match(await p.locator('#kLeft').innerText(), /^\+/);
     assert.deepEqual(p.errs, []); await p.context().close();
   }
-  if (RUN(6)) log('?yangi=1: kun almashganda layout siljimaydi, o\'tgan kunda byudjet/toshish yo\'q, bugunga qaytganda takrorlanmaydi');
+  if (RUN(6)) log('yangi grafiklar: kun almashganda layout siljimaydi, o\'tgan kunda byudjet/toshish yo\'q, bugunga qaytganda takrorlanmaydi');
 } finally { await B.chromium.close(); if (B.webkit) await B.webkit.close(); srv.close(); }

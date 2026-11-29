@@ -1,5 +1,5 @@
-// v112 (?yangi=1): Tahlil grafiklari, haftalik byudjet, yutuqlar, maktub, halqa «toshishi» — brauzerda.
-//  1. bayroqsiz — hech narsa ko'rinmaydi (oddiy foydalanuvchi); ?yangi=1 — qurilmada eslab qolinadi, ?yangi=0 — o'chadi
+// v112: Tahlil grafiklari, haftalik byudjet, yutuqlar, maktub, halqa «toshishi» — brauzerda.
+//  1. bayroq yo'q — yangi ko'rinish hammaga; eski ?yangi=0/1 hech narsani o'zgartirmaydi
 //  2. grafik ma'lumoti: ustunlar soni (7/30), har kun holati va balandligi, maqsad chizig'i — node'da xuddi shu ma'lumotdan hisoblangani bilan bir xil
 //  3. haftalik byudjet kartasi raqamlari = KalkiGrafik.byudjet (node), kesish ≤ 15 % va minimumdan past emas; ustun bosilsa kun xulosasi
 //  4. rejadan chiqish: ovqat qo'shilganda halqa bir marta «toshadi», raqam «+N» (qizil emas), qayta chizishda takrorlanmaydi
@@ -17,19 +17,18 @@ const { srv, BASE } = await server(); const B = await brauzerlar(); const ENG = 
 if (!B.webkit) console.log('OGOHLANTIRISH: WebKit yo\'q — faqat Chromium');
 const settle = (p, ms = 600) => p.waitForTimeout(ms);
 try {
-  /* 1. bayroq */
-  { const p = await open(B.chromium, BASE, { w: 390, lang: 'uz', st: boyNamuna(), settle: 900, reduced: true });
-    assert.equal(await p.locator('#bdCard, .kv-spill').count(), 0, 'bayroqsiz Bugun\'da yangi karta yo\'q'); await p.click('[data-act=tab][data-v=history]'); await settle(p);
-    assert.equal(await p.locator('#ygKc, #ygMk, #ygCal, #ygW, #snCard, #bdCard, .yt-row').count(), 0, 'bayroqsiz Tahlil o\'zgarmagan'); assert.equal(await p.evaluate(() => document.querySelector('#rzApp, .rz').classList.contains('yn')), false);
-    await p.goto(BASE + '/kalkifit?yangi=1', { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); assert.equal(await p.evaluate(() => localStorage.getItem('kalki_yangi')), '1');
-    await p.goto(BASE + '/kalkifit', { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await settle(p); assert.ok(await p.locator('#bdCard').count(), '?yangi=1 qurilmada eslab qolinadi');
-    await p.goto(BASE + '/kalkifit?yangi=0', { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await settle(p); assert.equal(await p.locator('#bdCard').count(), 0, '?yangi=0 — o\'chadi');
-    assert.deepEqual(p.errs, []); await p.context().close(); ok('bayroqsiz — hech narsa ko\'rinmaydi; ?yangi=1 eslab qolinadi, ?yangi=0 o\'chiradi'); }
+  /* 1. bayroq yo'q: yangi ko'rinish hammaga; eski ?yangi=0 / ?yangi=1 hech narsani o'zgartirmaydi */
+  { const p = await open(B.chromium, BASE, { w: 390, lang: 'uz', st: boyNamuna(), ls: SEEN, settle: 900, reduced: true });
+    assert.ok(await p.locator('#bdCard').count(), 'Bugun: haftalik byudjet kartasi bayroqsiz ham ko\'rinadi'); await p.click('[data-act=tab][data-v=history]'); await settle(p);
+    assert.ok(await p.locator('#ygKc').count() && await p.locator('#ygMk').count() && await p.locator('#ygCal').count() && await p.locator('#ygW').count() && await p.locator('#snCard').count() && await p.locator('.yt-row').count(), 'Tahlil: yangi bo\'limlar bayroqsiz');
+    await p.goto(BASE + '/kalkifit?yangi=0', { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await settle(p); assert.ok(await p.locator('#bdCard').count(), '?yangi=0 endi hech narsani o\'chirmaydi');
+    assert.equal(await p.evaluate(() => localStorage.getItem('kalki_yangi')), null, 'qurilmada bayroq belgisi yozilmaydi');
+    assert.deepEqual(p.errs, []); await p.context().close(); ok('bayroqsiz hammaga ko\'rinadi; ?yangi=0/1 ta\'sir qilmaydi'); }
 
   for (const [en, br] of ENG) {
     const st = boyNamuna(), tag = en;
     /* 2–3. Tahlil: grafik ma'lumoti va byudjet */
-    { const p = await open(br, BASE, { w: 390, lang: 'uz', st, yangi: true, ls: SEEN, settle: 900, reduced: true });
+    { const p = await open(br, BASE, { w: 390, lang: 'uz', st, ls: SEEN, settle: 900, reduced: true });
       /* Bugun: byudjet kartasi (ortiqcha bor) */
       assert.ok(await p.locator('#bdCard.bd-over').count(), tag + ': Bugun\'da byudjet kartasi (ortiqcha)');
       await p.click('[data-act=tab][data-v=history]'); await settle(p, 900);
@@ -66,7 +65,7 @@ try {
       assert.deepEqual(p.errs, [], tag + ': JS xato'); await p.context().close(); ok(tag + ': grafik ma\'lumoti (7/30 kun, holat, balandlik), kun xulosasi, makro, kalendar, byudjet raqamlari node hisobi bilan bir xil'); }
 
     /* 4. rejadan chiqish: halqa toshadi (bir marta), raqam «+N», rang qizil emas */
-    { const s0 = boyNamuna({ todayOver: -150 }); const p = await open(br, BASE, { w: 390, lang: 'uz', st: s0, yangi: true, ls: SEEN, settle: 900 });
+    { const s0 = boyNamuna({ todayOver: -150 }); const p = await open(br, BASE, { w: 390, lang: 'uz', st: s0, ls: SEEN, settle: 900 });
       assert.equal(await p.locator('.kv-spill').count(), 0); assert.ok(!(await p.locator('#kLeft').innerText()).startsWith('+'));
       await p.click('#mainAdd'); await p.waitForSelector('#fdQ'); await p.fill('#fdQ', 'osh'); await settle(p, 700); await p.click('#fdRes .sl-rw .sl-rr >> nth=0'); await settle(p, 500); await p.click('#fsave'); await settle(p, 1600);
       assert.equal(await p.locator('.sl-big.ovr .kv-spill').count(), 1, tag + ': toshish animatsiyasi'); const t = await p.locator('#kLeft').innerText(); assert.match(t, /^\+\d/, tag + ': raqam «+N»: ' + t);
@@ -76,12 +75,12 @@ try {
       assert.deepEqual(p.errs, []); await p.context().close(); ok(tag + ': rejadan chiqish — halqa bir marta toshadi, «+N», iliq rang, byudjet kartasi'); }
   }
   /* 5. yutuq bayrami — bir marta */
-  { const st = boyNamuna(); const p = await open(B.chromium, BASE, { w: 390, lang: 'ru', st, yangi: true, settle: 2600 });
+  { const st = boyNamuna(); const p = await open(B.chromium, BASE, { w: 390, lang: 'ru', st, settle: 2600 });
     assert.equal(await p.locator('.yt-cel').count(), 1, 'yangi yutuq bayrami'); const seen = await p.evaluate(() => JSON.parse(localStorage.getItem('kalki_yutuq') || '{}')); assert.ok(Object.keys(seen).length >= 3);
     await p.reload({ waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await settle(p, 2600); assert.equal(await p.locator('.yt-cel').count(), 0, 'bayram takrorlanmaydi');
     assert.deepEqual(p.errs, []); await p.context().close(); ok('yutuq bayrami bir marta (keyin — jim)'); }
   /* 6. maktub: ?maktub=1 — karta, oyna (ism, grafik, eng yaxshi kun, bitta maqsad), ulashish */
-  { const p = await open(B.chromium, BASE, { w: 390, lang: 'uz', st: boyNamuna(), yangi: true, ls: SEEN, q: 'maktub=1', settle: 900 });
+  { const p = await open(B.chromium, BASE, { w: 390, lang: 'uz', st: boyNamuna(), ls: SEEN, q: 'maktub=1', settle: 900 });
     await p.evaluate(() => { window.__sh = null; navigator.share = (o) => { window.__sh = o; return Promise.resolve(); }; });
     await p.click('[data-act=tab][data-v=history]'); await settle(p); assert.ok(await p.locator('#mkCard.new').count(), 'maktub kartasi (yangi)');
     await p.click('#mkCard'); await settle(p, 500); const t = await p.locator('#rzSheet .mk-letter').innerText(); assert.match(t, /Eng yaxshi kun/); assert.match(t, /bitta maqsad/); assert.ok(await p.locator('#rzSheet .yg-kc .yg-b').count() === 7);

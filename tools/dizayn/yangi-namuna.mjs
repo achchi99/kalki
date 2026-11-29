@@ -1,4 +1,4 @@
-// v112 (?yangi=1): Tahlil grafiklari / haftalik byudjet uchun BOY namuna — 35 kun ovqat (me'yorda, ko'p, kam, qisman, yozilmagan), vazn trendi, maqsad vazn.
+// v112: Tahlil grafiklari / haftalik byudjet uchun BOY namuna — 35 kun ovqat (me'yorda, ko'p, kam, qisman, yozilmagan), vazn trendi, maqsad vazn.
 // Bugun rejadan ~+320 kkal (haftalik byudjet kartasi). Deterministik (tasodifiy son yo'q). Testlar va skrinshotlar uchun.
 import { S, D, T0 as TT, seed } from './sigmaslik-yadro.mjs';
 export function boyNamuna(o = {}) {

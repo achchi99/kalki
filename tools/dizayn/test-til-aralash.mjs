@@ -49,7 +49,7 @@ const st0 = () => { const food = []; for (let i = 0; i < 14; i++) {          // 
 const { srv, BASE } = await server(); const B = await brauzerlar(); const br = B.chromium; const found = {};
 async function page(mode) {
   const c = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', deviceScaleFactor: 1 });
-  await c.addInitScript((a) => { try { if (!sessionStorage.getItem('__t0')) { sessionStorage.setItem('__t0', '1'); localStorage.setItem('kalki_fit', a.st); localStorage.setItem('kalki_lang', a.lang); localStorage.setItem('kalki_intro_v2', '1'); localStorage.setItem('kalki_no_fc', '1'); localStorage.setItem('kalki_yangi', '1'); localStorage.setItem('kalki_news_kalkifit', '{"shown":999,"read":999}'); } } catch (e) {}
+  await c.addInitScript((a) => { try { if (!sessionStorage.getItem('__t0')) { sessionStorage.setItem('__t0', '1'); localStorage.setItem('kalki_fit', a.st); localStorage.setItem('kalki_lang', a.lang); localStorage.setItem('kalki_intro_v2', '1'); localStorage.setItem('kalki_no_fc', '1'); localStorage.setItem('kalki_news_kalkifit', '{"shown":999,"read":999}'); } } catch (e) {}
     window.__allow = a.allow; window.__cv = []; const P = CanvasRenderingContext2D.prototype; ['fillText', 'strokeText'].forEach((k) => { const o = P[k]; P[k] = function (s) { try { window.__cv.push(String(s)); } catch (e) {} return o.apply(this, arguments); }; });
     navigator.share = () => Promise.resolve(); navigator.canShare = () => true; },
   { st: JSON.stringify(st0()), lang: mode, allow: [...ALLOW] });
@@ -69,7 +69,7 @@ try {
       await p.locator('#fdRes .sl-rw [data-act=pickfood]').first().click(); await p.waitForSelector('#fdUsul'); await p.click('#fdUsul [data-o=aerogril]'); await settle(); await scan('Porsiya oynasi (usul chiplari)'); await close(); await close(); }
     if (await p.locator('.sl-week7 .wd').count()) { await p.locator('.sl-week7 .wd').nth(5).click(); await settle(); await scan('Kecha (kun xulosasi)'); await p.click('.wk-back').catch(() => {}); await settle(); }
     await p.click('[data-act=tab][data-v=history]'); await settle(700); await scan('Tahlil');
-    /* v112 (?yangi=1): grafik kartalari, kun tanlash, 30 kun, byudjet izohi, yutuqlar, maktub */
+    /* v112: grafik kartalari, kun tanlash, 30 kun, byudjet izohi, yutuqlar, maktub */
     for (const [sel, w, sh] of [['#ygKc .yg-b .hit >> nth=3', 'Grafik: kun tanlandi', 0], ['[data-act=ygrange][data-n="30"]', 'Grafik: 30 kun', 0], ['[data-act=bdinfo]', 'Byudjet izohi', 1], ['[data-act=ytopen]', 'Yutuqlarim', 1], ['#mkCard', 'Haftalik maktub', 1]]) {
       if (!(await p.locator(sel).count())) { F[w] = ['element yo\'q: ' + sel]; continue; } await p.locator(sel).first().click(); await settle(); await scan(w); if (sh) await close(); }
     if (await p.locator('#hkCard').count()) { await p.click('#hkCard'); await p.waitForSelector('#hkStory .hk-sl.on'); await settle(600); const k = await p.locator('#hkStory .hk-prog span').count();

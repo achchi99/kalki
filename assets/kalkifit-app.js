@@ -210,7 +210,7 @@
     hwWhy_javobsiz: "телефон не ответил (возможно, изображения слишком большие)", hwWhy_xotira: "не удалось записать в память телефона", hwWhy_ruxsat: "нет разрешения на галерею", hwWhy_canvas: "не удалось подготовить изображение (мало памяти)", hwWhy_yozish: "не удалось записать временный файл", hwWhy_yoq: "в этой версии нельзя отправить несколько фото", hwWhy_xato: "неизвестная ошибка" });
   Object.assign(D.uz, { wrMbK: "Makrolar: me'yorga nisbatan", wrMbOf: "{v} / {g} g", wrMbDays_p: "Oqsil me'yori — {t} kundan {n} tasida", wrMbDays_f: "Yog' me'yorda — {t} kundan {n} tasida", wrMbDays_c: "Uglevod me'yorda — {t} kundan {n} tasida", tlMbT: "Haftalik makrolar", tlMbH: "Oxirgi 7 kun o'rtachasi kunlik me'yorga nisbatan" });
   Object.assign(D.ru, { wrMbK: "Макросы относительно нормы", wrMbOf: "{v} из {g} г", wrMbDays_p: "Норма по белку — {n} из {t} дней", wrMbDays_f: "Жиры в норме — {n} из {t} дней", wrMbDays_c: "Углеводы в норме — {n} из {t} дней", tlMbT: "Макросы за неделю", tlMbH: "Среднее за 7 дней относительно дневной нормы" });
-  /* v112 (?yangi=1): Tahlil grafiklari, haftalik byudjet, yutuqlar, maktub */
+  /* v112: Tahlil grafiklari, haftalik byudjet, yutuqlar, maktub */
   Object.assign(D.uz, { yg_kcT: 'Kunlik kaloriya', yg_kcH: "Ustun — yeyilgan, chiziq — kunlik maqsad. Kunni bosing.", yg_range: 'Davr', yg_r7: '7 kun', yg_r30: '30 kun', yg_goal: 'maqsad', yg_tap: "Ustunni bosing — o'sha kun xulosasi shu yerda chiqadi.",
     yg_st_ok: "me'yorda", yg_st_lo: 'kam', yg_st_hi: "ko'p", yg_st_kam: 'minimumdan kam', yg_st_part: "to'liq yozilmagan", yg_st_none: 'yozilmagan', yg_st_fut: '',
     yg_qT: 'Ovqatlanish sifati', yg_qH: "0–100 bal: oqsil, yog', kletchatka, reja va muntazamlik", yg_q80: '80+ — doira', yg_q50: '50–79 — kvadrat', yg_q0: '50 dan past — uchburchak',
@@ -450,8 +450,6 @@
   kit.closeSheet = function () { try { if (typeof VO !== 'undefined' && VO && typeof fd !== 'undefined' && fd && fd.mode === 'voice') voiceCancel(); } catch (e) {} var k = kit.sheetKind(), past = k === 'add' && typeof fd !== 'undefined' && fd && fd.date && fd.date !== todayStr(); _cs0(); if (FUNC_KINDS.indexOf(k) > -1 && !past && view !== 'today') { view = 'today'; enterNext = true; var m0 = $('#rzMain'); if (m0) m0.scrollTop = 0; render(); } };
   var inst = KalkiInstall.create({ app: 'kalkifit', name: 'KalkiFit', nameAcc: "KalkiFit'ni", nameRu: 'KalkiFit', mark: 'KF', color: '#F5683A', kit: kit, lang: langNow, root: root, hasData: function () { return !!(st && st.setup); }, exportText: function () { return S.exportState(st); }, importText: function (t) { return S.importState(t); }, applyState: function (ns) { ns = safeApply(ns); ns.prefs = ns.prefs || {}; ns.setup = true; st = ns; try { S.stamp(st); } catch (e) {} seenFood = null; heroPrev = null; save(); }, onGate: function () { render(); }, rowIcon: 'sl-ci', setup: function () { return !!(st && st.setup); }, ready: function () { return !!(st && st.setup && Object.keys(st.days).some(function (d) { return st.days[d].food.length; })); }, onChange: function () { if (st && st.setup && !kit.tipsOn() && (view === 'today' || view === 'me') && (!kit.sheetKind() || kit.sheetKind() === 'install')) { if (!kit.sheetKind()) render(); } } });
   reduce = kit.reduce;
-  var YN = (function () { var q = location.search; try { if (/[?&]yangi=1\b/.test(q)) localStorage.setItem('kalki_yangi', '1'); else if (/[?&]yangi=0\b/.test(q)) localStorage.removeItem('kalki_yangi'); return localStorage.getItem('kalki_yangi') === '1'; } catch (e) { return /[?&]yangi=1\b/.test(q); } })();          // v112: yangi grafiklar/byudjet — faqat ?yangi=1 bilan (qurilmada eslab qolinadi; ?yangi=0 — o'chirish)
-  root.classList.toggle('yn', YN);
   var esc = kit.esc, fmt = kit.fmt, digits = kit.digits, ico = kit.ico, toast = kit.toast, shHead = kit.shHead, flashEl = kit.flashEl, vib = kit.vib, wait = kit.wait;
   function $(s, r) { return (r || root).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || root).querySelectorAll(s)); }
@@ -2917,9 +2915,9 @@
     var v = veg ? (lang === 'ru' ? '150 г огурцов' : '150 g bodring') : ''; if (!pr) return v; return id === 'c' || !v ? pr : pr + T('fxAnd') + v;
   }
   function sayK(k, d, seed) { return MS && MS.say ? (mslMode() !== 'off' ? say(k, d, seed) : MS.say(k, d, { lang: lang, mode: 'jiddiy', i: 0 })) : ''; }
-  /* ---- v112 (?yangi=1 bayrog'i ostida): TAHLIL GRAFIKLARI, HAFTALIK BYUDJET, YUTUQLAR, MAKTUB — assets/kalkifit-grafik.js (formulalar o'sha faylning boshida) ---- */
+  /* ---- v112: TAHLIL GRAFIKLARI, HAFTALIK BYUDJET, YUTUQLAR, MAKTUB — assets/kalkifit-grafik.js (formulalar o'sha faylning boshida) ---- */
   var GR = window.KalkiGrafik || null, ygRange = 7, ygSel = null, ygDone = {};
-  function ygOn() { return !!(GR && YN); }
+  function ygOn() { return !!GR; }          // kutubxona yuklanmagan bo'lsa (tarmoq xatosi) — eski ko'rinish
   function ygLs(k, v) { try { if (v !== undefined) { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } return localStorage.getItem(k); } catch (e) { return null; } }          // qurilma belgilari (bulutga yozilmaydi)
   var YG_WD = { uz: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'], ru: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'] };
   function ygWd(d) { return (YG_WD[lang === 'ru' ? 'ru' : 'uz'])[S.weekdayIdx(d)]; }
