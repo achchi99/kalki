@@ -329,6 +329,7 @@ function cleanup() { git('checkout', '--', 'docs/dizayn-skrinshot'); }
 (async () => {
   const t0 = Date.now(); let items = [];
   const stray = (() => { try { return execFileSync('sh', ['-c', 'pgrep -fa "[c]hromium|[c]hrome-headless|[w]orkerd|[w]rangler" | grep -v "pgrep" | wc -l']).toString().trim(); } catch (e) { return '?'; } })();
+  try { const tot = Number(execFileSync('sh', ['-c', "ps -eo pcpu --no-headers | awk '{s+=$1} END{print s+0}'"]).toString()); if (tot > 150) { const top = execFileSync('sh', ['-c', "ps -eo pcpu,args --sort=-pcpu --no-headers | head -3 | cut -c1-90"]).toString().trim().split('\n').join(' | '); console.log('! Tashqi yuk: hozir ~' + (tot / 100).toFixed(1) + ' yadro band (boshqa sessiya/servis: ' + top + ') — to\'liq yurish odatdagidan (~25 daqiqa) sekinroq chiqishi mumkin; natija jadvalidagi «Mashina CPU» qatoriga qarang.'); } } catch (e) { /* ps yo'q */ }
   if (stray !== '0') console.log('! Ogohlantirish: osilib qolgan brauzer/wrangler jarayonlari: ' + stray + '  (tozalash: ps -eo pid,etimes,args | grep -E "[c]hrom|[w]orkerd" ; kill <pid>)');
   if (MODE === 'toliq') items = ALL.map((job) => ({ job, slugs: null }));
   else {
