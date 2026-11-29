@@ -46,7 +46,7 @@ if [ $RC -eq 0 ]; then
 ${COMMIT}"; [ -n "$FLAKY" ] && MSG="$MSG
 ⚠️ Beqaror (OK*): ${FLAKY}"
 else
-  XATO=$(grep -E "^✘ " "$LOG" | sed -E 's/ +[0-9.]+s.*//' | sort -u | head -8 | tr '\n' ';')
+  XATO=$(grep -E "^(\[[0-9:]+\] )?✘ " "$LOG" | sed -E 's/^\[[0-9:]+\] //; s/ +[0-9.]+s.*//' | sort -u | head -8 | tr '\n' ';')
   MSG="❌ Kechasi test:toliq YIQILDI (kod ${RC}) — ${DUR} daqiqa
 ${COMMIT}
 Yiqilgan: ${YIQ:-${XATO:-nomalum}}

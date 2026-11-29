@@ -217,6 +217,9 @@ const TIME_BIN = fs.existsSync('/usr/bin/time') ? '/usr/bin/time' : null;       
 const CPU_RE = /^@@CPU ([\d.]+) ([\d.]+)$/m, CG_RE = /^@@CG (\d+)$/m;
 /* haqiqiy CPU (Chromium bolalari bilan — ular /usr/bin/time ga ko'rinmaydi): har ish alohida cgroup'da (systemd-run --user --scope) */
 const CG_OK = process.env.TEST_CGROUP !== '0' && (() => { try { execFileSync('systemd-run', ['--user', '--scope', '-q', 'true'], { stdio: 'ignore', timeout: 5000 }); return true; } catch (e) { return false; } })();
+const T_START = Date.now(); const el = () => { const t = Math.round((Date.now() - T_START) / 1000); return '[' + String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0') + '] '; };          // yurish boshidan o'tgan vaqt (jadval/kritik yo'lni tahlil qilish uchun)
+function busyTicks() { try { const l = fs.readFileSync('/proc/stat', 'utf8').split('\n')[0].split(/\s+/).slice(1).map(Number); return { busy: l[0] + l[1] + l[2] + (l[5] || 0) + (l[6] || 0) + (l[7] || 0), total: l.reduce((x, y) => x + y, 0) }; } catch (e) { return null; } }
+const BUSY0 = busyTicks();
 const RUNNING = new Set();
 function runJob(job, slugs, bolak) {
   let { cmd, env, tmp } = jobSpec(job, slugs, bolak); const t0 = Date.now();
@@ -302,9 +305,9 @@ async function schedule(items) {                     // items: [{job, slugs, par
         if (!sig) { if (n >= JOBS_N && (n >= JOBS_MAX || memAvailMB() < MEM_MIN || idleNow < IDLE_MIN || now - lastStart <= 3000)) break; i++; continue; }
         if (mx && [...running].some((r) => r.job.mutex === mx)) { i++; continue; }
         queue.splice(i, 1); running.add(it); runW += w; lastStart = now;
-        console.log('▶ ' + label(it) + (it.slugs && it.slugs.length ? ' (' + it.slugs.length + ' sahifa)' : ''));
+        console.log(el() + '▶ ' + label(it) + (it.slugs && it.slugs.length ? ' (' + it.slugs.length + ' sahifa)' : ''));
         runJob(it.job, it.slugs, it.bolak).then((r) => { const v = verdict(r); r.v = v; r.part = it.part; r.it = it; results.push(r); running.delete(it); runW -= w;
-          console.log((v.ok ? '✔ ' : '✘ ') + label(it) + '  ' + (r.ms / 1000).toFixed(1) + 's' + (r.cpu != null ? ' (cpu ' + r.cpu.toFixed(0) + 's)' : '') + (v.note ? '  — ' + v.note : ''));
+          console.log(el() + (v.ok ? '✔ ' : '✘ ') + label(it) + '  ' + (r.ms / 1000).toFixed(1) + 's' + (r.cpu != null ? ' (cpu ' + r.cpu.toFixed(0) + 's)' : '') + (v.note ? '  — ' + v.note : ''));
           if (!v.ok) (v.tail || []).forEach((l) => console.log('     ' + l));
           pump(); });
       }
@@ -359,6 +362,7 @@ function cleanup() { git('checkout', '--', 'docs/dizayn-skrinshot'); }
   G.sort((a, b) => b.ms - a.ms).forEach((g) => console.log((g.ok ? (g.retried ? 'OK*   ' : 'OK    ') : 'YIQILDI') + '  ' + String((g.ms / 1000).toFixed(1)).padStart(7) + 's  ' + (g.hasCpu ? 'cpu ' + String(g.cpu.toFixed(0)).padStart(5) + 's  ' : '') + g.id + (g.parts > 1 ? '  [' + g.parts + ' bo\'lak, eng uzuni ' + (g.wall / 1000).toFixed(0) + 's]' : '')));
   if (LOAD.n) console.log('Yuk: o\'rtacha parallel jarayon ' + (LOAD.jobs / LOAD.n).toFixed(1) + ', o\'rtacha bo\'sh CPU ' + (LOAD.idle / LOAD.n * 100).toFixed(0) + '% (boshqa servislar ham CPU ishlatadi: ps -eo pcpu,args --sort=-pcpu | head)');
   const sum = results.reduce((s, r) => s + r.ms, 0) / 1000, cpuSum = results.reduce((s, r) => s + (r.cpu || 0), 0); const failed = G.filter((g) => !g.ok);
+  { const b1 = busyTicks(); if (BUSY0 && b1) { const ticks = b1.busy - BUSY0.busy, cpuT = results.reduce((x, r) => x + (r.cpu || 0), 0); console.log('Mashina CPU (/proc/stat, hamma jarayon): ' + (ticks / 100 / 60).toFixed(1) + ' daqiqa band (' + (100 * (b1.busy - BUSY0.busy) / Math.max(1, b1.total - BUSY0.total)).toFixed(0) + ' %), shundan testlar (cgroup): ' + (cpuT / 60).toFixed(1) + ' daqiqa — farq: boshqa servislar, yadro (kswapd), brauzer tozalash'); } }
   console.log('Jami devor vaqti: ' + (wall / 60).toFixed(1) + ' daqiqa (testlar yig\'indisi ' + (sum / 60).toFixed(1) + ' daqiqa, CPU ' + (cpuSum / 60).toFixed(1) + ' daqiqa)');
   const flaky = G.filter((g) => g.ok && g.retried); if (flaky.length) console.log('OK* — qayta urinib o\'tdi (birinchi urinishda yiqilgan, beqaror): ' + flaky.map((g) => g.id).join(', ') + '  — sababini tekshiring: ' + results.filter((r) => r.retried && r.first && r.v.ok).map((r) => r.job.id + ': ' + ((r.first.v.tail || []).find((l) => /Error|assert|Timeout|expected/i.test(l)) || (r.first.v.tail || [])[0] || '').trim().slice(0, 140)).join(' | '));
   if (failed.length) console.log('Yiqilgan: ' + failed.map((g) => g.id).join(', ') + '\nQayta yurgizish: node tools/testlar.js ' + MODE + ' --only ' + failed.map((g) => g.id).join(','));
