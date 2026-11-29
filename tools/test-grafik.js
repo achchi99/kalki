@@ -59,21 +59,6 @@ const wk = (rows) => WEEK.map((d, i) => Object.assign({ d, lim: 1800, kcal: 0, n
   assert.equal(h(1800), 'ok'); assert.equal(h(2200), 'ok'); assert.equal(h(1799), 'lo'); assert.equal(h(2201), 'hi'); assert.equal(h(1100), 'kam'); assert.equal(h(1900, { complete: false }), 'part'); assert.equal(h(0, { n: 0 }), 'none');
   ok('kun holati: ±10 % me\'yorda, kam/ko\'p, minimumdan past, qisman, yozilmagan'); }
 
-/* 9. grafik ma'lumoti: ustun balandligi = kkal / o'q tepasi, maqsad chizig'i = reja / tepa, makro ulushlari yig'indisi 1 */
-{ const rows = [{ d: WEEK[0], kcal: 2000, lim: 2000, n: 3, complete: true, p: 100, f: 70, c: 225, gp: 120, gf: 60, gc: 230, q: 82 }, { d: WEEK[1], kcal: 3100, lim: 2000, n: 3, complete: true, p: 60, f: 140, c: 300, gp: 120, gf: 60, gc: 230, q: 40 }, { d: WEEK[2], n: 0 }];
-  const m = G.model(rows); assert.equal(m.top, 4000); assert.equal(m.step, 1000);          // 3100 × 1,08 = 3348 → 1000 qadam
-  assert.ok(Math.abs(m.rows[0].h - 2000 / 4000) < 1e-9 && Math.abs(m.rows[0].gl - 2000 / 4000) < 1e-9); assert.equal(m.rows[1].st, 'hi'); assert.equal(m.rows[2].st, 'none'); assert.equal(m.rows[2].q, null);
-  const mk = m.rows[0].mk; assert.ok(Math.abs(mk.p + mk.f + mk.c - 1) < 1e-9); assert.ok(Math.abs(mk.p - 400 / (400 + 630 + 900)) < 1e-9);
-  const svg = G.ustunSvg(m, { id: 't', t: (k) => k, fmt: String }); assert.equal((svg.match(/class="yg-b /g) || []).length, 3); assert.equal((svg.match(/data-act="ygday"/g) || []).length, 3);
-  assert.match(svg, /yg-b yg-hi[^>]*><rect class="bar"[^>]*fill:url\(#tHi\)/, 'ortiq — naqsh bilan (rang-ko\'r)'); assert.match(svg, /class="cap"/, 'ortiq — uchburchak qalpoq');
-  assert.equal((G.makroSvg(m, { id: 't' }).match(/class="yg-mg"/g) || []).length, 2, 'me\'yor belgilari — har yozilgan kunda'); ok('grafik: balandlik, maqsad chizig\'i, makro ulushlari, naqsh va qalpoq to\'g\'ri'); }
-
-/* 10. sifat chizig'i: yozilmagan kunda uziladi; shakllar 80+ doira / 50–79 kvadrat / <50 uchburchak; silliq egri nuqtalardan o'tadi */
-{ const rows = [80, 60, null, 30, 90].map((q, i) => ({ d: WEEK[i], kcal: q == null ? 0 : 1800, lim: 1800, n: q == null ? 0 : 2, complete: true, q }));
-  const s = G.sifatSvg(G.model(rows)); assert.equal((s.match(/class="yg-ql"/g) || []).length, 2, 'bo\'sh kunda chiziq uziladi'); assert.equal((s.match(/<circle class="yg-qd qh"/g) || []).length, 2); assert.equal((s.match(/<rect class="yg-qd qm"/g) || []).length, 1); assert.equal((s.match(/<path class="yg-qd ql"/g) || []).length, 1);
-  const P = [[0, 10], [10, 30], [20, 5], [30, 40]], d = G.egri(P); P.forEach(([x, y]) => assert.ok(d.includes(x + ' ' + y), 'egri ' + x + ',' + y + ' nuqtadan o\'tadi'));
-  ok('sifat chizig\'i: uzilish, uch xil shakl, egri nuqtalardan o\'tadi'); }
-
 /* 11. «kaloriya joyida, sifat tushyapti» */
 { const mk = (qs, k = 1800) => qs.map((q, i) => ({ d: 'd' + i, kcal: k, lim: 1800, n: 3, complete: true, q }));
   assert.equal(G.tushum(mk([85, 82, 80, 70, 66, 64])).k, 'kq_down'); assert.equal(G.tushum(mk([50, 55, 60, 70, 75, 78])).k, 'kq_up'); assert.equal(G.tushum(mk([60, 61, 60, 62])), null); assert.equal(G.tushum(mk([85, 82])), null, 'kamida 4 kun');
@@ -81,15 +66,8 @@ const wk = (rows) => WEEK.map((d, i) => Object.assign({ d, lim: 1800, kcal: 0, n
 
 /* 12. kalendar darajalari va yutuqlar */
 { assert.equal(G.daraja({ n: 0 }), 0); assert.equal(G.daraja({ n: 2, kcal: 2500, lim: 2000, complete: true }), 1); assert.equal(G.daraja({ n: 2, kcal: 2000, lim: 2000, complete: true, q: 60 }), 2); assert.equal(G.daraja({ n: 2, kcal: 2000, lim: 2000, complete: true, q: 75 }), 3);
-  const h = G.kalendarHtml([{ d: 'a', n: 0 }, { d: 'b', n: 2, kcal: 2000, lim: 2000, complete: true, q: 90 }, { d: 'c', fut: true }], { today: 'b' }); assert.match(h, /lv0/); assert.match(h, /lv3 td/); assert.match(h, /lvf/);
   assert.deepEqual(G.yutuqlar({ best: 7, weeks: [{ q: 79 }], protRun: 4 }).map((x) => x.k), ['stk3', 'stk7']); assert.deepEqual(G.yutuqlar({ best: 30, weeks: [{ q: 81 }], protRun: 5 }).map((x) => x.k), ['stk3', 'stk7', 'stk14', 'stk30', 'q80', 'prot5']);
-  assert.equal(G.eniRun([1, 1, 0, 1, 1, 1, 0]), 3); ok('kalendar: 4 daraja (+ kelgusi kunlar); yutuqlar: 3/7/14/30 seriya, sifat 80+, oqsil 5 kun'); }
-
-/* 13. vazn: taxminiy yo'l faqat trend maqsad tomonga bo'lsa; diapazon (sekin ≥ tez), 12 haftadan oshmaydi */
-{ const dn = (d) => +d.slice(-2), ws = [{ d: '2026-11-01', kg: 84, avg: 84 }, { d: '2026-11-15', kg: 83, avg: 83.2 }, { d: '2026-11-29', kg: 82.1, avg: 82.3 }];
-  const vm = G.vaznModel(ws, { goal: 78, slope: -0.07, dn }); assert.ok(vm.proj); assert.ok(vm.proj.dB >= vm.proj.dA); assert.ok(vm.proj.to - vm.proj.from <= 84); assert.ok(vm.proj.a <= vm.proj.b && vm.proj.b < vm.last, 'pastga, diapazon');
-  assert.equal(G.vaznModel(ws, { goal: 78, slope: +0.05, dn }).proj, null, 'trend teskari — yo\'l chizilmaydi'); assert.equal(G.vaznModel(ws, { goal: 0, slope: -0.07, dn }).proj, null); assert.equal(G.vaznModel(ws.slice(0, 1), { dn }), null);
-  assert.match(G.vaznSvg(vm, {}), /class="yg-wp"/); ok('vazn: taxminiy yo\'l faqat maqsad tomonga, diapazon bilan, ≤ 12 hafta'); }
+  assert.equal(G.eniRun([1, 1, 0, 1, 1, 1, 0]), 3); ok('kalendar darajalari (4); yutuqlar: 3/7/14/30 seriya, sifat 80+, oqsil 5 kun'); }
 
 /* 14. A-tuzatish: xulosa matni grafik holatlariga zid emas (bitta manba — holat) */
 { const Q = require('../assets/kalkifit-sifat.js');
@@ -103,12 +81,6 @@ const wk = (rows) => WEEK.map((d, i) => Object.assign({ d, lim: 1800, kcal: 0, n
   const X2 = Q.xulosa([1800, 1750, 1850, 1790, 1700, 1820, 1500].map(day), { holat: G.holat }); assert.equal(X2.keys[0].k, 'sw_ok'); assert.equal(X2.keys[0].d.n, 6);
   ok('xulosa (sw_ok/sw_lo/sw_low/sw_over) grafik holatlari bilan bir xil chegarada'); }
 
-/* 15. A-tuzatish: tugamagan kun sifat chizig'iga kirmaydi (ball yo'q, punktir bo'sh nuqta) */
-{ const rows = [80, 70, 75].map((q, i) => ({ d: WEEK[i], kcal: 1800, lim: 1800, n: 3, complete: true, q })).concat([{ d: WEEK[3], kcal: 600, lim: 1800, n: 1, complete: false, q: null, qp: true }]);
-  const m = G.model(rows), s = G.sifatSvg(m);
-  assert.equal((s.match(/class="yg-qd /g) || []).length, 3, 'bugun ball nuqtasi yo\'q'); assert.equal((s.match(/class="yg-qp"/g) || []).length, 1); assert.equal((s.match(/class="yg-qpl"/g) || []).length, 1);
-  assert.ok(!/>29</.test(s)); ok('tugamagan kun: ball yo\'q, chiziqqa kirmaydi — punktir bo\'sh nuqta'); }
-
 /* 16. v114 Tahlil (a/b): hafta modeli — holatlar grafik bilan bir manbadan, tugamagan kun ballsiz, jumla sanoqlarga zid emas */
 { const TA = require('../assets/kalkifit-tahlil.js'), day = (i, o) => Object.assign({ d: WEEK[i], lim: 1800, floor: 1200, n: 3, complete: true, lbl: 'D' + i }, o);
   const days = [day(0, { kcal: 1800, q: 85 }), day(1, { kcal: 1500, q: 70 }), day(2, { kcal: 2300, q: 40 }), day(3, { kcal: 900, q: 30 }), day(4, { kcal: 700, n: 1, complete: false, q: 29 }), day(5, { fut: true, n: 0 }), day(6, { fut: true, n: 0 })];
@@ -119,11 +91,11 @@ const wk = (rows) => WEEK.map((d, i) => Object.assign({ d, lim: 1800, kcal: 0, n
   assert.deepEqual(m.days.slice(0, 4).map((x) => x.ql), ['h', 'm', 'l', 'l']);
   const j = TA.jumla(m); assert.notEqual(j.k, 'ta_s_ok'); assert.notEqual(j.k, 'ta_s_star'); assert.equal(j.k, 'ta_s_kam', 'kam kunlar (2) > ko\'p (1)'); assert.equal(j.d.n, 2);
   const good = TA.hafta([0, 1, 2, 3, 4].map((i) => day(i, { kcal: 1800 + (i % 2 ? 100 : -100), q: 85 })), { holat: G.holat, score: 84 }); assert.equal(TA.jumla(good).k, 'ta_s_star');
-  const ring = TA.ringA(m.days[2], { t: (k) => k }); assert.match(ring, /class="ta-ov"/, 'ortiqcha — tashqi yoy'); assert.match(ring, /<path class="ta-mk"/, 'sifat < 50 — uchburchak');
-  const part = TA.ringA(m.days[4], { t: (k) => k }); assert.match(part, /class="ta-qp"/); assert.ok(!/ta-mk/.test(part), 'tugamagan kun — sifat shakli yo\'q');
+  const ring = TA.capsB(m.days[2], { t: (k) => k, id: 'r' }); assert.match(ring, /class="ta-ov"/, 'ortiqcha — qalpoq'); assert.match(ring, /<path class="ta-mk"/, 'sifat < 50 — uchburchak');
+  const part = TA.capsB(m.days[4], { t: (k) => k, id: 'p' }); assert.match(part, /class="ta-qp"/); assert.ok(!/ta-mk/.test(part), 'tugamagan kun — sifat shakli yo\'q');
   const cap = TA.capsB(m.days[0], { t: (k) => k, id: 'x' }); assert.match(cap, /<circle class="ta-mk"/, '80+ — doira'); assert.match(cap, /clip-path="url\(#x0\)"/);
-  assert.ok(!/ta-arc/.test(TA.ringA(m.days[5], { t: (k) => k })), 'kelgusi kun — yoy yo\'q');
-  ok('Tahlil (a/b): hafta modeli holatlari = grafik holati, tugamagan kun ballsiz, jumla sanoqlarga mos, shakllar rang-ko\'r uchun'); }
+  assert.ok(!/ta-lq/.test(TA.capsB(m.days[5], { t: (k) => k, id: 'f' })), 'kelgusi kun — suyuqlik yo\'q');
+  ok('Tahlil: hafta modeli holatlari = grafik holati, tugamagan kun ballsiz, jumla sanoqlarga mos, shakllar rang-ko\'r uchun'); }
 
 /* 17. v114 Tarkib: foiz va holat, bitta tavsiya ustuvorligi (oqsil > kletchatka > yog' ko'p > uglevod), kun taomlari */
 { const TA = require('../assets/kalkifit-tahlil.js');
@@ -131,8 +103,7 @@ const wk = (rows) => WEEK.map((d, i) => Object.assign({ d, lim: 1800, kcal: 0, n
   assert.deepEqual(TA.tavsiya(r), { k: 'p', need: 28 }); assert.equal(TA.tavsiya(TA.tarkib({ p: 100, f: 80, c: 230, b: 14 }, { p: 100, f: 60, c: 250, b: 25 })).k, 'b');
   assert.equal(TA.tavsiya(TA.tarkib({ p: 100, f: 80, c: 230, b: 25 }, { p: 100, f: 60, c: 250, b: 25 })).k, 'f'); assert.equal(TA.tavsiya(TA.tarkib({ p: 100, f: 60, c: 250, b: 25 }, { p: 100, f: 60, c: 250, b: 25 })).k, 'ok');
   const t = TA.kunTaom([{ nm: 'osh', kcal: 700, p: 20, b: 2 }, { nm: 'tvorog', kcal: 160, p: 25, b: 0 }, { nm: 'salat', kcal: 90, p: 2, b: 3 }]); assert.equal(t.heavy.nm, 'osh'); assert.equal(t.best.nm, 'tvorog');
-  const h = TA.tarkibHtml(r, { t: (k) => k, v: 'a' }); assert.equal((h.match(/class="ta-marc/g) || []).length, 4); assert.equal((h.match(/class="ta-mov"/g) || []).length, 1, '100 % dan ko\'p — tashqi yoy');
-  assert.equal((TA.tarkibHtml(r, { t: (k) => k, v: 'b' }).match(/class="ta-pl /g) || []).length, 4);
-  ok('Tarkib: foiz/holat, bitta tavsiya ustuvorligi, eng foydali/og\'ir taom, a/b ko\'rinish'); }
+  const h = TA.tarkibHtml(r, { t: (k) => k }); assert.equal((h.match(/class="ta-pl /g) || []).length, 4); assert.equal((h.match(/class="ta-ms"[^>]*>↑/g) || []).length, 1, '100 % dan ko\'p — ↑ belgisi (rang-ko\'r uchun)');
+  ok('Tarkib: foiz/holat, bitta tavsiya ustuvorligi, eng foydali/og\'ir taom'); }
 
 console.log('\nHammasi o\'tdi: ' + n + ' ta tekshiruv');

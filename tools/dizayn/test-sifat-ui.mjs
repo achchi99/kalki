@@ -40,11 +40,10 @@ try {
     /* 2. maslahatchi kartasi: ta'sir + aniq to'g'rilash */
     const qid = await p.locator('#mslCard').count() ? await p.locator('#mslCard').getAttribute('data-q') : null, card = /^[abcd]$/.test(qid || '') ? await txt(p, '#mslB') : ''; if (card) { assert.match(card, lang === 'ru' ? /\d+ г [а-яё]/ : /\d+ g [a-z']/i, 'aniq taom va gramm: ' + card); ok(lang + ': maslahatchi kartasi — «' + card.slice(0, 120) + '…»'); }
     /* 3. Tahlil */
-    await p.click('[data-act=tab][data-v=history]'); await p.waitForSelector('#tlSq'); assert.equal(await p.locator('#tlSq .sq-ch .bg').count(), 4, '4 hafta'); assert.ok(await p.locator('#tlSq .sq-ch .q').count() >= 2);
-    const sw = await txt(p, '#tlSw'); assert.match(sw, lang === 'ru' ? /(калори|план)/i : /(kaloriya|reja)/i); assert.match(sw, lang === 'ru' ? /белк/i : /oqsil/i); assert.match(sw, /0,\d/, 'mushak diapazoni: ' + sw); assert.match(sw, /±1 (kg|кг)/, 'suv izohi: ' + sw); assert.ok(!/\d,\d\d/.test(sw), 'soxta aniqlik: ' + sw); assert.ok(/(qozon|казан)/i.test(sw), 'takroriy taom: ' + sw);
-    if (await p.locator('#sqTr').count()) ok(lang + ': trend — «' + await txt(p, '#sqTr') + '»');
-    assert.ok(!/(kam ozd|меньше похуд|похудели бы|сбросили бы)/i.test(await txt(p, '#tlSq')), 'vazn da\'vosi yo\'q'); assert.deepEqual(p.errs, []);
-    ok(lang + ': Tahlil — 4 haftalik grafik, hafta xulosasi: «' + sw.slice(0, 160) + '…»');
+    await p.click('[data-act=tab][data-v=history]'); await p.waitForSelector('#taHero'); assert.ok(await p.locator('#taHero .ta-dots i').count() >= 2, 'oldingi haftalar (≤ 4)'); assert.match(await txt(p, '#taHero .ta-scn b'), /^\d+$/, 'haftalik sifat bali');
+    const sw = await txt(p, '#taHero .ta-j'); assert.ok(sw.length > 5 && sw.length < 90, 'bitta qisqa jumla: ' + sw);
+    assert.ok(!/(kam ozd|меньше похуд|похудели бы|сбросили бы)/i.test(await txt(p, '#taWrap')), 'vazn da\'vosi yo\'q'); assert.deepEqual(p.errs, []);
+    ok(lang + ': Tahlil — haftalik sifat bali, 4 hafta (surish), bitta jumla: «' + sw + '»');
     await p.context().close();
   }
   /* 4. geometriya: 320–430 × uz/ru × matn 100/130 % — medal halqa tugmasi va ⓘ bilan KESISHMAYDI (0 px), doira va yorliq halqa chizig'iga tegmaydi */

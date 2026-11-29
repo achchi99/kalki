@@ -48,14 +48,14 @@ Kun holati faqat `KalkiGrafik.holat` dan: ±10 % — me'yorda, −10 % dan past 
 Haftalik xulosa (`kalkifit-sifat.js` `xulosa`: sw_ok / sw_lo / sw_low / sw_over), «4 hafta» grafigi, maktub va Tahlil (a/b) shu funksiyadan foydalanadi — matn grafikka zid bo'lolmaydi (`tools/test-grafik.js` 14-tekshiruv).
 Tugamagan kun sifat balini olmaydi (chiziqda punktir bo'sh nuqta). Vazn trendi raqami — faqat `Q.trend` yetarli bo'lsa (≥ 4 o'lchov, ≥ 14 kun), maslahatchi bilan bir xil qoida.
 
-## Tahlil 3 blokda (v114, `?tahlil=a|b` bayrog'i ostida)
+## Tahlil 3 blokda (v115 — hammaga, B «kapsulalar va to'lqin»)
 
-- Bayroq: `?tahlil=a` (yumshoq halqalar) yoki `?tahlil=b` (kapsulalar va to'lqin) — qurilmada eslab qolinadi (`localStorage.kalki_tahlil`), `?tahlil=0` — o'chirish. Demo: `/kalkifit?demo=1&yangi=1&tahlil=a`.
-- Kod: `assets/kalkifit-tahlil.js` (model + SVG), ilova ulanishi — `kalkifit-app.js` «v114» bloki (`taHistory`, `taDay`, `taClamp`), uslub — `kalkifit.css` «v114» bo'limi va `--ta-*` tokenlari.
-- **HAFTAM:** haftalik sifat bali (katta halqa / to'lqinli kapsula), bitta jumla (holat sanoqlaridan — `KalkiTahlil.jumla`), 7 kun: kaloriya to'lishi + sifat rangi va shakli bitta shaklda; ortiqcha — shaftoli yoy/qalpoq. Kun bosilsa — varaq (kkal, BJU, kletchatka, eng foydali/og'ir taom). 7/30 (30 — 5 haftalik kalendar), oldingi 3 hafta — surish yoki ‹ ›.
-- **TARKIB:** 7 kunlik o'rtacha (to'liq kunlar) oqsil/yog'/uglevod/kletchatka — me'yorga %; bitta tavsiya (oqsil > kletchatka > yog' ko'p > uglevod; taom + gramm — `KalkiTavsiya`).
-- **YO'LIM:** vazn trendi (yetarli bo'lsa) + seriya + yutuqlar + haftalik byudjet chizig'i (bosilsa — to'liq hisob varaqda).
-- Qolgani bosilganda: «Nega ozolmayapman», Kundalik, Vazn va qadamlar. Eski takror grafiklar (kaloriya ustunlari, 4 hafta, makro, alohida byudjet kartasi) bayroq ostida ko'rinmaydi.
-- **C:** bayroq ostida Bugun va Maslahat'da uzun paragraflar 2 qator (Lola pufagi 3 qator), bosilsa ochiladi; kulrang paragraf matni — asosiy rangda.
-- Testlar: `tools/test-grafik.js` (16–17), `tools/dizayn/test-tahlil-ab.mjs`, `sigmaslik` (`ta-*`), `til-aralash`.
-
+- 2026-11-29 B varianti tanlandi va bayroqsiz yoqildi; A (halqalar) va eski grafiklar (kaloriya ustunlari, sifat chizig'i, makro ustunlari, odatlar kalendari kartasi, vazn grafigi, «4 hafta», haftalik makro kartasi, alohida byudjet kartasi Tahlil'da) olib tashlandi. `?tahlil=` endi ta'sirsiz.
+- Kod: `assets/kalkifit-tahlil.js` (model + SVG), `kalkifit-app.js` «v115» bloki (`taHistory`, `taDay`, `taClamp`), `kalkifit.css` «v115» bo'limi va `--ta-*` tokenlari. `kalkifit-grafik.js` — faqat hisob (holat, byudjet, reja, tushum, daraja, yutuqlar).
+- **HAFTAM:** haftalik sifat bali (to'lqinli kapsula), bitta jumla (`KalkiTahlil.jumla` — holat sanoqlaridan), 7 kun kapsulasi: to'lish — kaloriya, rang + shakl — sifat, shaftoli qalpoq «+» — ortiqcha, punktir — tugamagan kun. Kun bosilsa — varaq (kkal, BJU, kletchatka, eng foydali/og'ir taom). 7/30 (30 — 5 haftalik kalendar), oldingi 3 hafta — surish yoki ‹ ›. «Hafta hikoyasi», «Maktub» tugmalari.
+- **TARKIB:** 7 kunlik o'rtacha (to'liq kunlar) — me'yorga %, ✓/↓/↑ belgisi; bitta tavsiya (oqsil > kletchatka > yog' ko'p > uglevod; taom + gramm — `KalkiTavsiya`).
+- **YO'LIM:** vazn trendi (yetarli bo'lsa) + seriya (bosilsa izoh) + yutuqlar + haftalik byudjet chizig'i (bosilsa — to'liq hisob varaqda).
+- Ostida (grafik emas, avvalgidek): «Nega ozolmayapman», Haftangiz, Kundalik, Natijalar.
+- **C:** Bugun va Maslahat'da uzun paragraflar 2 qator (Lola pufagi 3 qator), bosilsa ochiladi; kulrang paragraf matni — asosiy rangda.
+- Maktubdagi hafta grafigi — o'sha kapsulalar.
+- Testlar: `tools/test-grafik.js`, `tools/dizayn/test-tahlil-ab.mjs`, `test-yangi-grafik.mjs` (byudjet, toshish, yutuq, maktub), `sigmaslik` (`ta-*`), `til-aralash`.

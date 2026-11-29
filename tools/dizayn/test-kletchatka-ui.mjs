@@ -30,8 +30,8 @@ try {
     /* 3. kun xulosasi, Tahlil */
     p = await open(br, BASE, { w: 390, h: 844, lang, st: seed({ food: week }), hour: 14, reduced: true, settle: 500 });
     await p.locator('.sl-week7 .wd').nth(5).click(); await p.waitForSelector('#dsCard .ds-fb'); assert.match(await txt(p, '#dsCard .ds-fb'), new RegExp(W.fb + ' \\d'));
-    await p.click('[data-act=tab][data-v=history]'); await p.waitForSelector('#tlMb'); assert.match(await txt(p, '#tlMb .hk-fb'), new RegExp(W.fb + '.*\\d+ / \\d+ ' + W.g)); assert.deepEqual(p.errs, []); await p.context().close();
-    ok(lang + ': kun xulosasi va Tahlil (haftalik o\'rtacha) — kletchatka qatori');
+    await p.click('[data-act=tab][data-v=history]'); await p.waitForSelector('#taTk'); assert.match(await p.locator('#taTk .ta-m >> nth=3').getAttribute('aria-label'), new RegExp('^' + W.fb + ': \\d+ % \\(\\d+ / \\d+ ')); assert.deepEqual(p.errs, []); await p.context().close();
+    ok(lang + ': kun xulosasi va Tahlil «Tarkib» (7 kun o\'rtacha) — kletchatka');
     /* 4. oqsil oshdi — ✓; yog' — ▴; TEF */
     const hp = [[T0, 'tovuq-kokrak', 'l', 900, 190, 20, 0], [T0, 'yog', 'd', 900, 0, 100, 0]];
     p = await open(br, BASE, { w: 390, h: 844, lang, st: seed({ food: hp }), hour: 14, reduced: true, settle: 500 });

@@ -469,7 +469,8 @@
   kit.closeSheet = function () { try { if (typeof VO !== 'undefined' && VO && typeof fd !== 'undefined' && fd && fd.mode === 'voice') voiceCancel(); } catch (e) {} var k = kit.sheetKind(), past = k === 'add' && typeof fd !== 'undefined' && fd && fd.date && fd.date !== todayStr(); _cs0(); if (FUNC_KINDS.indexOf(k) > -1 && !past && view !== 'today') { view = 'today'; enterNext = true; var m0 = $('#rzMain'); if (m0) m0.scrollTop = 0; render(); } };
   var inst = KalkiInstall.create({ app: 'kalkifit', name: 'KalkiFit', nameAcc: "KalkiFit'ni", nameRu: 'KalkiFit', mark: 'KF', color: '#F5683A', kit: kit, lang: langNow, root: root, hasData: function () { return !!(st && st.setup); }, exportText: function () { return S.exportState(st); }, importText: function (t) { return S.importState(t); }, applyState: function (ns) { ns = safeApply(ns); ns.prefs = ns.prefs || {}; ns.setup = true; st = ns; try { S.stamp(st); } catch (e) {} seenFood = null; heroPrev = null; save(); }, onGate: function () { render(); }, rowIcon: 'sl-ci', setup: function () { return !!(st && st.setup); }, ready: function () { return !!(st && st.setup && Object.keys(st.days).some(function (d) { return st.days[d].food.length; })); }, onChange: function () { if (st && st.setup && !kit.tipsOn() && (view === 'today' || view === 'me') && (!kit.sheetKind() || kit.sheetKind() === 'install')) { if (!kit.sheetKind()) render(); } } });
   reduce = kit.reduce;
-  var TA = (function () { var q = location.search, m = /[?&]tahlil=([ab0])\b/.exec(q), v = null; try { if (m) { if (m[1] === '0') localStorage.removeItem('kalki_tahlil'); else localStorage.setItem('kalki_tahlil', m[1]); } v = localStorage.getItem('kalki_tahlil'); } catch (e) { v = m && m[1] !== '0' ? m[1] : null; } return v === 'a' || v === 'b' ? v : null; })();          // v114: Tahlil 3 blokda — faqat ?tahlil=a|b bilan (qurilmada eslab qolinadi; ?tahlil=0 — o'chirish)
+  var TA = 'b';          // v115: Tahlil 3 blokda (B — kapsulalar va to'lqin) hammaga; eski ?tahlil= bayrog'i endi ta'sirsiz
+  try { localStorage.removeItem('kalki_tahlil'); } catch (e) { /* xotira yopiq */ }
   if (TA) root.classList.add('ta-on', 'ta-' + TA);
   var esc = kit.esc, fmt = kit.fmt, digits = kit.digits, ico = kit.ico, toast = kit.toast, shHead = kit.shHead, flashEl = kit.flashEl, vib = kit.vib, wait = kit.wait;
   function $(s, r) { return (r || root).querySelector(s); }
@@ -2125,16 +2126,8 @@
   }
   function renderMore() { setMain(pgHd(T('moreT')) + '<p class="sl-mhint">' + esc(T('moreSub')) + '</p>' + moreHtml()); }
   function fbWeek(end) { var g = 0, n = 0, unk = 0; for (var i = 0; i < 7; i++) { var d = Dt.addDays(end, -i), x = S.dayOf(st, d); if (!x || !(x.food || []).length) continue; var r = fbDay(d); g += r.g; n++; if (r.unk) unk++; } return n ? { v: (unk ? '≈' : '') + dec(g / n, 0), g: fbGoal(), n: n } : null; }          // v102: oxirgi 7 kun o'rtacha (ovqat yozilgan kunlar)
-  function tlMbHtml() {          // v98: «Анализ» — haftalik makrolar me'yorga nisbatan (Haftangiz slaydi bilan bir xil ko'rinish; oxirgi 7 tugagan kun)
-    var H = window.KalkiHafta, KH = window.KalkiHikoya; if (!H || !KH || !KH.mbHtml || !st || !st.setup) return '';
-    var end = Dt.addDays(todayStr(), -1), m; try { m = H.model(S, st, end, hkCtx(end)); } catch (e) { return ''; } if (!m || !m.macros || !m.macros.n || !m.macros.vs) return '';
-    var o = { t: function (k, p) { return T(k, p); }, say: function (k, d) { return MS && MS.say ? (mslMode() !== 'off' ? say(k, d, 'tlmb' + end) : MS.say(k, d, { lang: lang, mode: 'jiddiy', i: 0 })) : ''; }, fb: fbWeek(end) };
-    return '<section class="rz-card tl-mb hk-lite" id="tlMb"><div class="rz-st">' + esc(T('tlMbT')) + '</div><p class="rz-p sm rz-mut">' + esc(T('tlMbH')) + '</p>' + KH.mbHtml(m, o, 'run') + '</section>';
-  }
   function renderHistory() {
-    if (taOn()) { setMain(pgHd(T('histT')) + taHistory()); markSeen(); resultsAfter(); taAfter(); return; }
-    var sk = S.streak(st, todayStr()), h = pgHd(T('histT')) + (sk >= 2 ? '<div class="sl-stkrow"><button type="button" class="sl-streak2" id="streakChip" data-act="streakinfo" aria-label="' + esc(T('hStreak', { n: sk }) + '. ' + T('stkQ')) + '">' + ico('flame') + esc(T('hStreak', { n: sk })) + '</button></div>' : '') + ygTahlilHtml() + tlCardHtml() + tlMbHtml() + tlSqHtml() + hkCardHtml() + secHead('histDays') + diaryHtml() + secHead('histRes') + histResultsHtml();          // v70: vitamin/BAD kartasi Tarix'da yo'q — Imkoniyatlar → Bilim → Vitaminlar orqali
-    setMain(h); markSeen(); resultsAfter(); ygAfter();
+    setMain(pgHd(T('histT')) + (taOn() ? taHistory() : taMore())); markSeen(); resultsAfter(); taAfter();          // v115: HAFTAM · TARKIB · YO'LIM + Kundalik/Natijalar (eski grafiklar olib tashlandi)
   }
   function stepsHtml() {
     var t = todayStr(), x = S.dayOf(st, t) || { steps: 0 }, stp = S.stepsStats(st, x.steps), ser = S.stepsSeries(st, t, 7), tot = S.stepsTotal(st, ser), mx = Math.max(st.stepGoal, Math.max.apply(null, ser.map(function (s) { return s.steps; })), 1), mon = S.monthSteps(st, Dt.monthOf(t));
@@ -2939,7 +2932,7 @@
   }
   function sayK(k, d, seed) { return MS && MS.say ? (mslMode() !== 'off' ? say(k, d, seed) : MS.say(k, d, { lang: lang, mode: 'jiddiy', i: 0 })) : ''; }
   /* ---- v112: TAHLIL GRAFIKLARI, HAFTALIK BYUDJET, YUTUQLAR, MAKTUB — assets/kalkifit-grafik.js (formulalar o'sha faylning boshida) ---- */
-  var GR = window.KalkiGrafik || null, ygRange = 7, ygSel = null, ygDone = {};
+  var GR = window.KalkiGrafik || null;
   function ygOn() { return !!GR; }          // kutubxona yuklanmagan bo'lsa (tarmoq xatosi) — eski ko'rinish
   function ygLs(k, v) { try { if (v !== undefined) { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } return localStorage.getItem(k); } catch (e) { return null; } }          // qurilma belgilari (bulutga yozilmaydi)
   var YG_WD = { uz: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'], ru: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'] };
@@ -2994,52 +2987,8 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add('go'); }); });
   }
   /* --- Tahlil grafiklari --- */
-  function ygHead(k, hk, extra) { return '<div class="yg-hd"><div><div class="rz-st">' + esc(T(k)) + '</div>' + (hk ? '<p class="rz-p sm rz-mut">' + esc(T(hk)) + '</p>' : '') + '</div>' + (extra || '') + '</div>'; }
-  function ygLeg(items) { return '<ul class="yg-leg">' + items.map(function (x) { return '<li><i class="sw ' + x[0] + '" aria-hidden="true"></i>' + esc(x[1]) + '</li>'; }).join('') + '</ul>'; }
-  function ygTip(d) {
-    if (!d) return '<div class="yg-tip" id="ygTip" aria-live="polite"><p class="rz-mut">' + esc(T('yg_tap')) + '</p></div>'; var r = ygRow(d, todayStr()), stt = GR.holat(r);
-    if (!r.n) return '<div class="yg-tip on" id="ygTip" aria-live="polite"><b>' + esc(kit.dLabel(d) + ', ' + ygWd(d)) + '</b><p class="rz-mut">' + esc(T('yg_dayNone')) + '</p></div>';
-    return '<div class="yg-tip on" id="ygTip" aria-live="polite"><b>' + esc(kit.dLabel(d) + ', ' + ygWd(d)) + '</b><p><span class="yg-dot yg-' + stt + '" aria-hidden="true"></span>' + esc(T('yg_dayK', { k: fmt(r.kcal), l: fmt(r.lim) }) + ' · ' + T('yg_st_' + stt)) + '</p>' +
-      (r.q != null ? '<p>' + esc(T('yg_dayQ', { q: r.q })) + '</p>' : '') + '<p class="rz-mut">' + esc(T('yg_dayM', { p: fmt(Math.round(r.p)), f: fmt(Math.round(r.f)), c: fmt(Math.round(r.c)) })) + '</p>' + (d !== todayStr() ? '<button type="button" class="sl-adv-go" data-act="ygopen" data-d="' + d + '">' + esc(T('yg_open')) + ico('chev', 'r') + '</button>' : '') + '</div>';
-  }
-  function ygKcalHtml(end) {
-    var rows = ygRows(end, ygRange), m = GR.model(rows), any = rows.filter(function (r) { return r.n > 0; }).length, ins = GR.tushum(rows), t0 = todayStr();
-    var tg = '<div class="yg-seg" role="group" aria-label="' + esc(T('yg_range')) + '"><button type="button" data-act="ygrange" data-n="7" aria-pressed="' + (ygRange === 7) + '">' + esc(T('yg_r7')) + '</button><button type="button" data-act="ygrange" data-n="30" aria-pressed="' + (ygRange === 30) + '">' + esc(T('yg_r30')) + '</button></div>';
-    var h = '<section class="rz-card yg-card" id="ygKc">' + ygHead('yg_kcT', 'yg_kcH', tg);
-    if (any < 2) return h + '<p class="rz-p yg-empty">' + esc(T('yg_empty')) + '</p></section>';
-    h += '<div class="yg-fig' + (ygDone.kc ? '' : ' grow') + '">' + GR.ustunSvg(m, { id: 'ygk', t: T, fmt: fmt, sel: ygSel, today: t0, dlab: function (d) { return kit.dLabel(d); }, label: T('yg_kcT') }) + '</div>';
-    h += ygLeg([['ok', T('yg_st_ok')], ['lo', T('yg_st_lo')], ['hi', T('yg_st_hi')], ['part', T('yg_st_part')], ['goal', T('yg_goal')]]);
-    h += '<div class="yg-sub"><div class="yg-st2">' + esc(T('yg_qT')) + '</div><p class="rz-p sm rz-mut">' + esc(T('yg_qH')) + '</p></div><div class="yg-fig' + (ygDone.kc ? '' : ' grow') + '">' + GR.sifatSvg(m, { label: T('yg_qT') }) + '</div>' + ygLeg([['qh', T('yg_q80')], ['qm', T('yg_q50')], ['ql', T('yg_q0')]]);
-    if (ins) h += '<p class="yg-ins yg-' + ins.k + '">' + esc(T('yg_' + ins.k, { x: Math.abs(ins.dq) })) + '</p>';
-    return h + ygTip(ygSel) + '</section>';
-  }
-  function ygMacroHtml(end) {
-    var rows = ygRows(end, 7), m = GR.model(rows); if (rows.filter(function (r) { return r.n > 0; }).length < 2) return '';
-    return '<section class="rz-card yg-card" id="ygMk">' + ygHead('yg_mkT', 'yg_mkH') + '<div class="yg-fig' + (ygDone.mk ? '' : ' grow') + '">' + GR.makroSvg(m, { id: 'ygm', label: T('yg_mkT') }) + '</div>' + ygLeg([['mp', T('yg_mP')], ['mf', T('yg_mF')], ['mc', T('yg_mC')], ['mg', T('yg_mNorm')]]) + '</section>';
-  }
-  function ygCalHtml() {
-    var t0 = todayStr(), m0 = Dt.addDays(ygMon(t0), -28), cells = [];
-    for (var i = 0; i < 35; i++) { var d = Dt.addDays(m0, i); if (d > t0) { cells.push({ d: d, fut: true, i: i }); continue; } var r = ygRow(d, t0); r.i = i; cells.push(r); }
-    var sk = S.streak(st, t0), best = S.bestStreak(st, t0);
-    return '<section class="rz-card yg-card" id="ygCal">' + ygHead('yg_calT', 'yg_calH', '<div class="yg-stk">' + ico('flame') + '<b>' + esc(T('yg_stk', { n: sk })) + '</b><small>' + esc(T('yg_stkBest', { n: best })) + '</small></div>') +
-      GR.kalendarHtml(cells, { today: t0, wd: YG_WD[lang === 'ru' ? 'ru' : 'uz'], t: T, dlab: function (d) { return kit.dLabel(d); }, label: T('yg_calT') }) + ygLeg([['c0', T('yg_lv0')], ['c1', T('yg_lv1')], ['c2', T('yg_lv2')], ['c3', T('yg_lv3')]]) + '</section>';
-  }
   function ygDn(d) { return Dt.daysBetween('2020-01-01', d); }
-  function ygWeightHtml() {
-    var ser = S.weightSeries(st.weights).slice(-45); if (ser.length < 2) return st.weights.length ? '<section class="rz-card yg-card" id="ygW">' + ygHead('yg_wT') + '<p class="rz-p yg-empty">' + esc(T('yg_wEmpty')) + '</p></section>' : '';
-    var t0 = todayStr(), tr = Q ? Q.trend(st.weights, t0, Dt.addDays) : { n: 0 }, vm = GR.vaznModel(ser, { goal: num(st.profile.goalWeight), slope: tr.slope || 0, dn: ygDn }); if (!vm) return '';
-    var xL = ygDn(ser[ser.length - 1].d), fr = (xL - vm.x0) / Math.max(1, vm.x1 - vm.x0), xl = [[vm.x0, kit.dLabel(ser[0].d), 'start']], p = vm.proj, note; if (!p) xl.push([xL, kit.dLabel(ser[ser.length - 1].d), 'end']); else if (fr > 0.32 && fr < 0.7) xl.push([xL, T('yg_now'), 'middle']);
-    if (p) { xl.push([vm.x1, '+' + Math.round((vm.x1 - ygDn(ser[ser.length - 1].d)) / 7) + ' ' + T('yg_wk'), 'end']); note = p.reach ? T('yg_wProj', { a: Math.max(1, Math.round(p.dA / 7)), b: Math.max(1, Math.round(p.dB / 7)), g: dec(vm.goal, 1) }) : T('yg_wProjL', { g: dec(vm.goal, 1) }); }
-    else note = tr.dw == null ? T('yg_wNoProj') : (vm.goal ? T('yg_wFlat') : T('yg_wNoGoal'));
-    return '<section class="rz-card yg-card" id="ygW">' + ygHead('yg_wT', 'yg_wH') + '<div class="yg-fig' + (ygDone.w ? '' : ' grow') + '">' + GR.vaznSvg(vm, { label: T('yg_wT'), xl: xl }) + '</div>' + ygLeg([['wd', T('yg_wDot')], ['wl', T('yg_wLine')]].concat(p ? [['wp', T('yg_wPath')]] : []).concat(vm.goal ? [['wg', T('yg_wGoal')]] : [])) + '<p class="rz-p sm yg-wn">' + esc(note) + '</p></section>';
-  }
   /* --- «Boshlaganingizdan beri» --- */
-  function snHtml() {
-    var t0 = todayStr(), s0 = S.trackStart(st) || t0, n = Math.max(1, Dt.daysBetween(s0, t0) + 1), fc = 0; Object.keys(st.days).forEach(function (d) { fc += ((st.days[d] || {}).food || []).length; });
-    var tr = Q ? Q.trend(st.weights, t0, Dt.addDays) : null, wd = tr && tr.dw != null ? tr.dw : null;          // maslahatchi bilan bir xil qoida: trend yetarli bo'lmasa (≥4 o'lchov, ≥14 kun) raqam ko'rsatilmaydi
-    var tile = function (v, l) { return '<span class="sn-t"><b>' + esc(v) + '</b><small>' + esc(l) + '</small></span>'; };
-    return '<section class="rz-card sn-card" id="snCard"><div class="rz-st">' + esc(T('sn_T')) + '</div><div class="sn-g">' + tile(fmt(n), T('sn_days')) + tile(fmt(fc), T('sn_food')) + (wd != null && Math.abs(wd) >= 0.1 ? tile((wd > 0 ? '+' : '−') + dec(Math.abs(wd), 1) + ' ' + T('yg_kg'), T('sn_w')) : '') + '</div></section>';
-  }
   /* --- yutuqlar --- */
   var ytCache = null;
   function ytModel() {
@@ -3052,7 +3001,6 @@
   }
   function ytSeen() { try { return JSON.parse(ygLs('kalki_yutuq') || '{}') || {}; } catch (e) { return {}; } }
   function ytBadge(k, on) { var n = { stk3: '3', stk7: '7', stk14: '14', stk30: '30', q80: '80', prot5: '5' }[k], sh = /^stk/.test(k) ? 'c' : k === 'q80' ? 's' : 'h'; return '<span class="yt-b yt-' + sh + (on ? ' on' : '') + '" aria-hidden="true"><svg viewBox="0 0 48 48">' + (sh === 'c' ? '<circle cx="24" cy="24" r="21"/>' : sh === 's' ? '<path d="M24 3l5.6 12.7 13.8 1.3-10.4 9.2 3.1 13.6L24 32.6l-12.1 7.2 3.1-13.6L4.6 17l13.8-1.3z"/>' : '<path d="M24 3l18.2 10.5v21L24 45 5.8 34.5v-21z"/>') + '</svg><b>' + n + '</b></span>'; }
-  function ytRowHtml() { if (!ygOn()) return ''; var m = ytModel(); return '<button type="button" class="rz-row yt-row" data-act="ytopen">' + ytBadge((m.got[m.got.length - 1] || { k: 'stk3' }).k, m.got.length > 0) + '<span class="m"><b>' + esc(T('yt_T')) + '</b><span>' + esc(T('yt_n', { n: m.got.length, t: GR.YUTUQ.length })) + '</span></span>' + ico('chev', 'r') + '</button>'; }
   function ytSheet() {
     var m = ytModel(), on = {}; m.got.forEach(function (g) { on[g.k] = 1; });
     var prog = { stk3: [m.best, 3], stk7: [m.best, 7], stk14: [m.best, 14], stk30: [m.best, 30], q80: [m.q, 80], prot5: [m.prot, 5] };
@@ -3073,14 +3021,10 @@
     var goal = few >= 3 ? 'log' : pK >= 3 ? 'prot' : fO >= 3 ? 'fat' : (Q && Q.hafta(sqDays(end, 7)).ball < 70 ? 'fb' : 'keep');
     return { end: end, rows: rows, n: log.length, ok: ok, best: best, goal: goal };
   }
-  function mkCardHtml() {
-    if (!ygOn()) return ''; var e = mkEnd(); if (!e) return ''; var m = mkModel(e); if (!m) return ''; var seen = ygLs('kalki_maktub') === e;
-    return '<button type="button" class="rz-card mk-card' + (seen ? '' : ' new') + '" id="mkCard" data-act="ygletter"><span class="mk-env" aria-hidden="true"><svg viewBox="0 0 40 30"><rect x="1.5" y="1.5" width="37" height="27" rx="4"/><path d="M3 4l17 13L37 4"/></svg></span><span class="m"><b>' + esc(T('mk_T')) + '</b><span>' + esc(T('mk_sub', { a: lolaCfg().ism })) + '</span></span>' + ico('chev', 'r') + '</button>';
-  }
   function mkText(m) { var nm = akk.name ? akk.name() : '', b = m.best; return [nm ? T('mk_hi', { n: nm }) : T('mk_hi0'), T('mk_days', { n: m.n, o: m.ok }), T('mk_best', { d: kit.dLabel(b.d) + ', ' + ygWd(b.d), k: fmt(b.kcal) }) + (b.q != null ? ' · ' + T('yg_dayQ', { q: b.q }) : ''), T('mk_goalL') + ' ' + T('mk_g_' + m.goal)]; }
   function mkSheet() {
-    var e = mkEnd() || Dt.addDays(ygMon(todayStr()), -1), m = mkModel(e); if (!m) return; ygLs('kalki_maktub', e); var L = mkText(m), c = lolaCfg(), mm = GR.model(m.rows);
-    openSheet('maktub', shHead(T('mk_T')) + '<article class="mk-letter"><p class="mk-hi">' + esc(L[0]) + '</p><p>' + esc(L[1]) + '</p><div class="yg-fig">' + GR.ustunSvg(mm, { id: 'ygl', t: T, fmt: fmt, today: '', dlab: function (d) { return kit.dLabel(d); }, label: T('yg_kcT'), H: 140 }) + '</div><p>' + esc(L[2]) + '</p><p class="mk-goal"><b>' + esc(T('mk_goalL')) + '</b> ' + esc(T('mk_g_' + m.goal)) + '</p>' + (mslMode() !== 'off' ? '<p class="mk-lola">' + lolaAv('happy') + '<span>' + esc(say('mk_lola', {}, 'mk' + e) || '') + '</span></p>' : '') + '<p class="mk-sign">— ' + esc(T('mk_sign', { a: c.ism })) + '</p></article>' +
+    var e = mkEnd() || Dt.addDays(ygMon(todayStr()), -1), m = mkModel(e); if (!m) return; ygLs('kalki_maktub', e); var L = mkText(m), c = lolaCfg(), mw = KTA ? KTA.hafta(m.rows.map(function (r) { return Object.assign({}, r, { lbl: ygWd(r.d) }); }), { holat: GR.holat }) : null;          // maktubdagi hafta — Tahlil kapsulalari
+    openSheet('maktub', shHead(T('mk_T')) + '<article class="mk-letter"><p class="mk-hi">' + esc(L[0]) + '</p><p>' + esc(L[1]) + '</p>' + (mw ? '<div class="ta-days mk-days" role="img" aria-label="' + esc(T('mk_T')) + '">' + mw.days.map(function (x) { return KTA.capsB(x, { t: T, id: 'mkc' }).replace('<button type="button"', '<span').replace(/ data-act="taday" data-d="[^"]*"/, '').replace(' disabled', '').replace('</button>', '</span>'); }).join('') + '</div>' : '') + '<p>' + esc(L[2]) + '</p><p class="mk-goal"><b>' + esc(T('mk_goalL')) + '</b> ' + esc(T('mk_g_' + m.goal)) + '</p>' + (mslMode() !== 'off' ? '<p class="mk-lola">' + lolaAv('happy') + '<span>' + esc(say('mk_lola', {}, 'mk' + e) || '') + '</span></p>' : '') + '<p class="mk-sign">— ' + esc(T('mk_sign', { a: c.ism })) + '</p></article>' +
       '<div class="rz-actions"><button type="button" class="rz-btn primary" data-act="ygshare">' + esc(T('mk_share')) + '</button><button type="button" class="rz-btn ghost" data-act="sheetclose">' + esc(T('close')) + '</button></div>');
     var cd = $('#mkCard'); if (cd) cd.classList.remove('new');
   }
@@ -3090,11 +3034,6 @@
     try { navigator.clipboard.writeText(txt).then(function () { toast(T('mk_copied')); }); } catch (x) { toast(T('mk_copied')); }
   }
   /* --- Tahlil yuqori bloki (bayroq ostida) --- */
-  function ygTahlilHtml() { if (!ygOn()) return ''; var end = todayStr(); return snHtml() + mkCardHtml() + bdCardHtml('tahlil') + ygKcalHtml(end) + ygMacroHtml(end) + ygCalHtml() + ygWeightHtml() + '<section class="rz-card yt-wrap">' + ytRowHtml() + '</section>'; }
-  function ygAfter() {          // grafiklar ochilganda bir marta o'sib chiqadi (keyingi qayta chizishlarda — darhol)
-    if (!ygOn()) return; requestAnimationFrame(function () { requestAnimationFrame(function () { $$('.yg-fig.grow').forEach(function (f) { f.classList.add('in'); }); ygDone.kc = ygDone.mk = ygDone.w = 1; }); }); bdFx(); setTimeout(ytCheck, reduce ? 300 : 1400);
-  }
-  function ygRerender(id, html) { var el = $('#' + id); if (!el) return; var w = document.createElement('div'); w.innerHTML = html; if (w.firstChild) el.replaceWith(w.firstChild); }
   /* --- halqa maqsaddan oshganda (bayroq ostida): to'lqin bir marta yengil «toshadi», raqam «+N» ga silliq o'tadi; rang — iliq to'q sariq (qizil emas) --- */
   var ygOver = null;          // oldingi chizishda bugun maqsaddan oshganmidi (sessiya)
   function ygSpill(over, isPast, t) {
@@ -3114,8 +3053,8 @@
     return true;
   }
   function rejadami(x) { var r = { n: 1, complete: true, kcal: x.kcal, lim: x.lim, floor: x.floor }; return GR ? GR.holat(r) === 'ok' : Q.holat(r) === 'ok'; }          // «rejada» — grafik bilan BITTA chegara (±10 %, minimumdan kam emas)
-  /* ---- v114 (?tahlil=a|b bayrog'i ostida): TAHLIL 3 blokda — HAFTAM · TARKIB · YO'LIM (assets/kalkifit-tahlil.js). Eski grafiklar bayroqsiz qoladi ---- */
-  var KTA = window.KalkiTahlil || null, taRange = 7, taWk = 0, taOpen = {}, taDone = false;
+  /* ---- v115: TAHLIL 3 blokda — HAFTAM · TARKIB · YO'LIM (assets/kalkifit-tahlil.js, B — kapsulalar va to'lqin) ---- */
+  var KTA = window.KalkiTahlil || null, taRange = 7, taWk = 0, taDone = false;
   function taOn() { return !!(TA && KTA && GR && Q); }
   function taWeek(w) {          // w: 0 — joriy hafta (dushanba…yakshanba), 1…3 — oldingilar
     var t0 = todayStr(), m0 = Dt.addDays(ygMon(t0), -7 * w), e0 = Dt.addDays(m0, 6), end = e0 > t0 ? t0 : e0, days = [];
@@ -3171,16 +3110,15 @@
     if (tr && tr.dw != null) { var dw = Math.round(tr.dw * 10) / 10; h += '<div class="ta-w"><div class="ta-big"><b>' + (dw > 0 ? '+' : dw < 0 ? '−' : '') + dec(Math.abs(dw), 1) + '</b><small>' + esc(T('yg_kg') + ' · ' + T('ta_w4')) + '</small></div>' + KTA.spark(pts, { id: 'taw' }) + '</div>'; }
     else { var nw = tr ? tr.n || 0 : 0; h += '<div class="ta-w ta-wn"><div class="ta-big"><b>' + Math.min(nw, 4) + '<span>/4</span></b><small>' + esc(T('ta_wneed')) + '</small></div><span class="ta-wd" aria-hidden="true">' + [0, 1, 2, 3].map(function (i) { return '<i' + (i < nw ? ' class="on"' : '') + '></i>'; }).join('') + '</span></div>'; }
     var ym = ytModel(), on = {}; ym.got.forEach(function (g) { on[g.k] = 1; }); var sk = S.streak(st, t0);
-    h += '<div class="ta-stk"><span class="ta-fl" aria-hidden="true">' + ico('flame') + '</span><div class="ta-big"><b data-cnt="' + sk + '">' + sk + '</b><small>' + esc(T('ta_stk')) + (ym.best > sk ? ' · ' + esc(T('ta_stkB', { n: ym.best })) : '') + '</small></div></div></div>';
+    h += '<button type="button" class="ta-stk ta-tap" id="streakChip" data-act="streakinfo" aria-label="' + esc(T('hStreak', { n: sk }) + '. ' + T('stkQ')) + '"><span class="ta-fl" aria-hidden="true">' + ico('flame') + '</span><span class="ta-big"><b data-cnt="' + sk + '">' + sk + '</b><small>' + esc(T('ta_stk')) + (ym.best > sk ? ' · ' + esc(T('ta_stkB', { n: ym.best })) : '') + '</small></span></button></div>';          // seriya — bosilsa «kun qanday hisoblanadi»
     h += '<button type="button" class="ta-bdg ta-tap" data-act="ytopen" aria-label="' + esc(T('yt_T') + ': ' + T('yt_n', { n: ym.got.length, t: GR.YUTUQ.length })) + '">' + GR.YUTUQ.map(function (k) { return ytBadge(k, on[k]); }).join('') + '<span class="ta-bn">' + ym.got.length + '/' + GR.YUTUQ.length + '</span></button>';
     var b = bdModel(t0), share = b.B > 0 ? Math.min(1, b.used / b.B) : 0, exp = b.B > 0 ? Math.min(1, b.sofar / b.B) : 0;
     h += '<button type="button" class="ta-bd ta-tap' + (b.plan ? ' fix' : '') + '" data-act="tabudget" aria-label="' + esc(T('bd_barA', { u: fmt(b.used), b: fmt(b.B), s: fmt(b.sofar) })) + '"><span class="ta-bdl"><b>' + esc(T('bd_T')) + '</b><span>' + fmt(b.used) + ' / ' + fmt(b.B) + ' ' + esc(T('kcal')) + '</span></span><span class="ta-bdb" aria-hidden="true"><i style="--w:' + share.toFixed(3) + '"></i><em style="--x:' + exp.toFixed(3) + '"></em></span>'
       + '<span class="ta-bdc">' + esc(b.plan ? (b.plan.per > 0 ? T('ta_bdfix', { k: b.plan.k, p: fmt(b.plan.per) }) : T('ta_bdwalk', { m: b.plan.walk })) : b.lowN ? T('ta_bdlow') : T('ta_bdok')) + '</span></button>';
     return h + '</section>';
   }
-  function taMore() {
-    var row = function (k, t, ic) { return '<button type="button" class="rz-row ta-row ta-tap" data-act="tamore" data-k="' + k + '" aria-expanded="' + !!taOpen[k] + '"><span class="sl-ci">' + ico(ic) + '</span><span class="m"><b>' + esc(t) + '</b></span>' + ico('chev', taOpen[k] ? 'up' : 'dn') + '</button>'; };
-    return '<div class="ta-more">' + tlCardHtml() + '<section class="rz-card ta-rows">' + row('diary', T('histDays'), 'bowl') + '</section>' + (taOpen.diary ? diaryHtml() : '') + '<section class="rz-card ta-rows">' + row('res', T('histRes'), 'scale') + '</section>' + (taOpen.res ? histResultsHtml() : '') + '</div>';
+  function taMore() {          // grafik emas — avvalgidek ochiq: «Nega ozolmayapman», Haftangiz, Kundalik, Natijalar (vazn, qadam, ulashish)
+    return tlCardHtml() + hkCardHtml() + secHead('histDays') + diaryHtml() + secHead('histRes') + histResultsHtml();
   }
   function taHistory() { return '<div class="ta-wrap' + (taDone || reduce ? ' ta-in' : '') + '" id="taWrap">' + taHero() + taTarkib() + taYol() + '</div>' + taMore(); }
   function taCount(scope) {          // raqamlar 0 dan sanaladi (bir marta; reduced-motion — darhol)
@@ -3223,20 +3161,6 @@
       out = X.keys.map(function (k) { return sayK(k.k, k.d, 'sw' + end + k.k); }).filter(Boolean);
     var tk = Q.takror(days); if (tk) { var f0 = foodById(tk.fid), alt = Q.muqobil(f0, db || [], 3).map(nmS); if (f0 && alt.length) out.push(sayK('rep_dish', { dish: nameOf(f0).replace(/\s*\([^)]*\)/g, ''), n: tk.n, alt: alt.join(', ') }, 'rep' + end)); }
     return out;
-  }
-  function tlSqHtml() {
-    if (!Q || !st || !st.setup) return ''; var end = Dt.addDays(todayStr(), -1), W = [];
-    for (var w = 3; w >= 0; w--) { var e = Dt.addDays(end, -7 * w), l = sqFull(sqDays(e, 7)); if (!l.length) { W.push(null); continue; } var ok = l.filter(function (x) { return rejadami(x); }).length; W.push({ k: Math.round(ok / l.length * 100), q: Q.hafta(l).ball, n: l.length }); }
-    if (W.filter(Boolean).length < 1) return '';
-    var bw = 52, gap = 18, H = 110, svg = '<svg class="sq-ch" viewBox="0 0 ' + (4 * bw + 3 * gap) + ' ' + (H + 22) + '" role="img" aria-label="' + esc(T('tlSqT')) + '">';
-    W.forEach(function (x, i) { var x0 = i * (bw + gap); svg += '<rect class="bg" x="' + x0 + '" y="0" width="' + bw + '" height="' + H + '" rx="6"/>'; if (x) { var hk = Math.round(H * x.k / 100), hq = x.q == null ? null : Math.round(H * x.q / 100); svg += '<rect class="kc" x="' + (x0 + 8) + '" y="' + (H - hk) + '" width="' + (bw - 16) + '" height="' + hk + '" rx="4"/>' + (hq == null ? '' : '<circle class="q" cx="' + (x0 + bw / 2) + '" cy="' + (H - hq) + '" r="6"/>' + (H - hq - 10 >= 12 ? '<text class="qv" x="' + (x0 + bw / 2) + '" y="' + (H - hq - 10) + '">' + x.q + '</text>' : '<text class="qv" x="' + (x0 + bw / 2 + 9) + '" y="' + (H - hq + 4) + '" text-anchor="start">' + x.q + '</text>')); }
-      svg += '<text class="wl" x="' + (x0 + bw / 2) + '" y="' + (H + 16) + '">' + esc(i === 3 ? T('tlSqNow') : T('tlSqW', { n: 3 - i })) + '</text>'; });
-    svg += '</svg>'; var a = W[2], b = W[3], trend = a && b && a.q != null && b.q != null ? (b.q <= a.q - 5 ? (b.k >= 60 ? 'tlSqDown' : 'tlSqSame') : b.q >= a.q + 5 ? 'tlSqUp' : 'tlSqSame') : null;
-    var sw = swLines(end), pt = Q.naqsh(sqFull(sqDays(end, 28)), Dt.addDays).map(function (k) { return sayK(k.k, k.d, 'pt' + end + k.k); }).filter(Boolean);
-    return '<section class="rz-card tl-sq" id="tlSq"><div class="rz-st">' + esc(T('tlSqT')) + '</div><p class="rz-p sm rz-mut">' + esc(T('tlSqH')) + '</p>' + svg + '<div class="sq-lg"><span><i class="kc"></i>' + esc(T('tlSqK')) + '</span><span><i class="q"></i>' + esc(T('tlSqQ')) + '</span></div>'
-      + (trend ? '<p class="rz-p sm sq-tr" id="sqTr">' + esc(T(trend)) + '</p>' : '')
-      + (sw.length ? '<h3 class="sl-grp">' + esc(T('tlSwT')) + '</h3><div id="tlSw">' + sw.map(function (l) { return '<p class="rz-p sm">' + esc(l) + '</p>'; }).join('') + '</div>' : '')
-      + (pt.length ? '<h3 class="sl-grp">' + esc(T('tlPtT')) + '</h3><div id="tlPt">' + pt.map(function (l) { return '<p class="rz-p sm">' + esc(l) + '</p>'; }).join('') + '</div>' : '') + '</section>';
   }
   /* ---- v102: KLETCHATKA — taom fb (g/100 g, null — noma'lum) dan; yozuvga saqlanmaydi (eski yozuvlar ham hisoblanadi). Me'yor: S.fiberGoal(maqsad kkal) ---- */
   var fbIdx = null, fbIdxN = -1;
@@ -5201,8 +5125,6 @@
       case 'pwswapx': pwScreen(); break;
       case 'baliqgo': openFish(); break;
       case 'ibtog': { var ibx = el.parentNode && el.parentNode.nextElementSibling, ibo = el.getAttribute('aria-expanded') !== 'true'; if (ibx && ibx.classList.contains('sl-ibx')) { ibx.hidden = !ibo; el.setAttribute('aria-expanded', String(ibo)); } break; }
-      case 'ygday': { var yd = el.getAttribute('data-d'); ygSel = ygSel === yd ? null : yd; $$('.yg-kc .yg-b').forEach(function (g) { var h0 = g.querySelector('.hit'); g.classList.toggle('sel', !!h0 && h0.getAttribute('data-d') === ygSel); }); ygRerender('ygTip', ygTip(ygSel)); break; }
-      case 'ygrange': ygRange = +el.getAttribute('data-n') === 30 ? 30 : 7; ygSel = null; ygDone.kc = 0; ygRerender('ygKc', ygKcalHtml(todayStr())); requestAnimationFrame(function () { requestAnimationFrame(function () { $$('#ygKc .yg-fig.grow').forEach(function (f) { f.classList.add('in'); }); ygDone.kc = 1; }); }); break;
       case 'ygopen': kit.hideToast(); view = 'today'; selDay = el.getAttribute('data-d'); wkOff = 0; enterNext = true; var mm2 = $('#rzMain'); if (mm2) mm2.scrollTop = 0; render(); break;
       case 'bdinfo': openSheet('bdinfo', shHead(T('bd_infoT')) + ['bd_info1', 'bd_info2', 'bd_info3', 'bd_info4'].map(function (k) { return '<p class="rz-p">' + esc(T(k, { f: fmt(ygFloor()) })) + '</p>'; }).join('') + okBtn()); break;
       case 'ytopen': ytSheet(); break;
@@ -5210,7 +5132,6 @@
       case 'taday': taDay(el.getAttribute('data-d')); break;
       case 'tarange': taRange = +el.getAttribute('data-n') === 30 ? 30 : 7; taMorph(); break;
       case 'tawk': { var wn = el.getAttribute('data-n'); if (wn !== '' && wn != null) { taWk = +wn; taMorph(); } break; }
-      case 'tamore': { var mk2 = el.getAttribute('data-k'); taOpen[mk2] = !taOpen[mk2]; renderHistory(); break; }
       case 'tabudget': openSheet('tabd', shHead(T('bd_T')) + bdCardHtml('tahlil').replace('<section class="rz-card bd-card', '<section class="bd-card bd-in') + okBtn()); setTimeout(bdFx, 60); break;
       case 'tainfo': openSheet('tainfo', shHead(T('ta_infoT')) + ['ta_info1', 'ta_info2', 'ta_info3', 'ta_info4'].map(function (k) { return '<p class="rz-p">' + esc(T(k)) + '</p>'; }).join('') + okBtn()); break;
       case 'ygshare': mkShare(); break;

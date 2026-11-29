@@ -69,22 +69,14 @@ try {
       await p.locator('#fdRes .sl-rw [data-act=pickfood]').first().click(); await p.waitForSelector('#fdUsul'); await p.click('#fdUsul [data-o=aerogril]'); await settle(); await scan('Porsiya oynasi (usul chiplari)'); await close(); await close(); }
     if (await p.locator('.sl-week7 .wd').count()) { await p.locator('.sl-week7 .wd').nth(5).click(); await settle(); await scan('Kecha (kun xulosasi)'); await p.click('.wk-back').catch(() => {}); await settle(); }
     await p.click('[data-act=tab][data-v=history]'); await settle(700); await scan('Tahlil');
-    /* v112: grafik kartalari, kun tanlash, 30 kun, byudjet izohi, yutuqlar, maktub */
-    for (const [sel, w, sh] of [['#ygKc .yg-b .hit >> nth=3', 'Grafik: kun tanlandi', 0], ['[data-act=ygrange][data-n="30"]', 'Grafik: 30 kun', 0], ['[data-act=bdinfo]', 'Byudjet izohi', 1], ['[data-act=ytopen]', 'Yutuqlarim', 1], ['#mkCard', 'Haftalik maktub', 1]]) {
+    /* v115: Tahlil 3 blokda — kun varag'i, 30 kun, izoh, byudjet, yutuqlar, maktub, «Batafsil» */
+    for (const [sel, w, sh] of [['#taHero .ta-day:not([disabled]) >> nth=0', 'Tahlil: kun varag\'i', 1], ['[data-act=tarange][data-n="30"]', 'Tahlil: 30 kun', 0], ['[data-act=tainfo]', 'Tahlil: izoh', 1], ['[data-act=tabudget]', 'Tahlil: byudjet', 1], ['[data-act=ytopen]', 'Yutuqlarim', 1], ['#mkCard', 'Haftalik maktub', 1]]) {
       if (!(await p.locator(sel).count())) { F[w] = ['element yo\'q: ' + sel]; continue; } await p.locator(sel).first().click(); await settle(); await scan(w); if (sh) await close(); }
     if (await p.locator('#hkCard').count()) { await p.click('#hkCard'); await p.waitForSelector('#hkStory .hk-sl.on'); await settle(600); const k = await p.locator('#hkStory .hk-prog span').count();
       for (let i = 0; i < k; i++) { await scan('Haftangiz slayd ' + (i + 1)); await p.evaluate(() => { const el = document.getElementById('hkStory'); if (!el) return; const W = el.clientWidth; el.dispatchEvent(new PointerEvent('pointerdown', { clientX: W * 0.85, clientY: 300, bubbles: true })); el.dispatchEvent(new PointerEvent('pointerup', { clientX: W * 0.85, clientY: 300, bubbles: true })); }); await settle(500); }
       if (await p.locator('#hkStory').count()) { for (const b of ['share', 'save']) { const l = p.locator('#hkStory [data-hk=' + b + ']'); if (await l.count()) { await l.first().click().catch(() => {}); await settle(900); } } await scan('Haftangiz ulashish rasmlari'); }
       await p.keyboard.press('Escape'); await settle(500); }
     await p.click('[data-act=tab][data-v=advice]').catch(() => {}); await settle(700); await scan('Maslahat');
-    /* v114 (?tahlil=a|b): Tahlil 3 blokda + C (Maslahat qisqa matn) */
-    for (const v of ['a', 'b']) { const u = new URL(p.url()); u.searchParams.set('tahlil', v); await p.goto(u.toString(), { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await settle(600);
-      await p.click('[data-act=tab][data-v=history]'); await settle(900); await scan('Tahlil ' + v);
-      if (await p.locator('#taHero .ta-day:not([disabled])').count()) { await p.locator('#taHero .ta-day:not([disabled])').first().click(); await settle(); await scan('Tahlil ' + v + ': kun varag\'i'); await close(); }
-      await p.click('[data-act=tarange][data-n="30"]').catch(() => {}); await settle(); await scan('Tahlil ' + v + ': 30 kun'); await p.click('[data-act=tainfo]').catch(() => {}); await settle(); await scan('Tahlil ' + v + ': izoh'); await close();
-      await p.click('[data-act=tabudget]').catch(() => {}); await settle(); await scan('Tahlil ' + v + ': byudjet'); await close();
-      await p.click('[data-act=tab][data-v=advice]').catch(() => {}); await settle(700); await scan('Maslahat ' + v); }
-    { const u = new URL(p.url()); u.searchParams.set('tahlil', '0'); await p.goto(u.toString(), { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await settle(400); await p.click('[data-act=tab][data-v=advice]').catch(() => {}); await settle(700); }
     const who = await p.evaluate(() => (document.querySelector('.lola-n b') || {}).textContent || ''); assert.equal(who, mode === 'uz' ? 'Holms' : 'Холмс', nm + ': maslahatchi ismi joriy yozuvda');
     await p.click('[data-act=tab][data-v=more]').catch(() => {}); await settle(700); await scan('Yana');
     /* Yana — har bir imkoniyatni ochib (oyna/ekran), skaner va yopish; kamera/ovoz/tashqi havola talab qiladiganlari o'tkaziladi */

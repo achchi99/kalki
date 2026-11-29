@@ -1,8 +1,8 @@
-// v114: Tahlil 3 blokda (?tahlil=a — halqalar, ?tahlil=b — kapsulalar) — brauzerda. WebKit + Chromium, 390 px.
-//  1. bayroqsiz — eski Tahlil o'zgarmagan; ?tahlil=a|b — qurilmada eslab qolinadi, ?tahlil=0 — o'chadi
-//  2. HAFTAM: 7 kun, holatlar KalkiGrafik.holat bilan bir xil (ma'lumot node'da hisoblangani bilan), «N/T kun me'yorda» = me'yordagi kunlar soni; tugamagan kun ballsiz
+// v115: Tahlil 3 blokda (HAFTAM · TARKIB · YO'LIM, «kapsulalar va to'lqin») — hammaga. WebKit + Chromium, 390 px.
+//  1. bayroqsiz — 3 blok; eski ?tahlil=a|0 ta'sirsiz; eski takror grafiklar yo'q
+//  2. HAFTAM: 7 kun, holatlar KalkiGrafik.holat bilan bir xil (node), «N/T kun me'yorda» = me'yordagi kunlar soni; tugamagan kun ballsiz
 //  3. kun bosilsa — tafsilot varag'i (kkal, BJU, kletchatka); 7 ↔ 30 kun (kalendar 35 katak); oldingi hafta (surish o'rniga tugma)
-//  4. TARKIB: 4 ko'rsatkich + bitta tavsiya; YO'LIM: seriya, yutuqlar, haftalik byudjet chizig'i → varaq
+//  4. TARKIB: 4 ko'rsatkich + bitta tavsiya; YO'LIM: seriya, yutuqlar, haftalik byudjet chizig'i → varaq; ostida Kundalik va Natijalar
 //  5. reduced-motion — animatsiyasiz yakuniy holat; C: Maslahat'da uzun paragraf qisqartiriladi va bosilsa ochiladi
 import assert from 'node:assert/strict';
 import path from 'node:path'; import { createRequire } from 'node:module';
@@ -22,21 +22,18 @@ function nodeWeek(st) {          // joriy hafta: dushanba…bugun — holatlar
   return out;
 }
 try {
-  /* 1. bayroq */
+  /* 1. bayroqsiz hammaga */
   { const p = await open(B.chromium, BASE, { w: 390, lang: 'uz', st: boyNamuna(), ls: SEEN, settle: 900, reduced: true });
     await p.click('[data-act=tab][data-v=history]'); await settle(p);
-    assert.equal(await p.locator('#taWrap').count(), 0, 'bayroqsiz — eski Tahlil'); assert.ok(await p.locator('#ygKc').count(), 'eski grafiklar joyida');
-    for (const v of ['a', 'b']) {
-      await p.goto(BASE + '/kalkifit?tahlil=' + v, { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await p.click('[data-act=tab][data-v=history]'); await settle(p);
-      assert.equal(await p.locator('#taWrap #taHero, #taWrap #taTk, #taWrap #taYl').count(), 3, v + ': 3 blok'); assert.equal(await p.locator('#ygKc, #tlSq, #ygMk, #bdCard').count(), 0, v + ': eski takror grafiklar yo\'q');
-      assert.ok(await p.evaluate((v) => document.querySelector('.rz').classList.contains('ta-' + v) && localStorage.getItem('kalki_tahlil') === v, v)); }
-    await p.goto(BASE + '/kalkifit', { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await p.click('[data-act=tab][data-v=history]'); await settle(p); assert.ok(await p.locator('#taWrap').count(), 'qurilmada eslab qolinadi');
-    await p.goto(BASE + '/kalkifit?tahlil=0', { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await p.click('[data-act=tab][data-v=history]'); await settle(p); assert.equal(await p.locator('#taWrap').count(), 0, '?tahlil=0 — o\'chadi');
-    assert.deepEqual(p.errs, []); await p.context().close(); ok('bayroq: bayroqsiz eski Tahlil; ?tahlil=a|b — 3 blok, eslab qolinadi; ?tahlil=0 — o\'chadi'); }
+    assert.equal(await p.locator('#taWrap #taHero, #taWrap #taTk, #taWrap #taYl').count(), 3, '3 blok'); assert.equal(await p.locator('#ygKc, #tlSq, #ygMk, #tlMb, #snCard, #taWrap #bdCard').count(), 0, 'eski takror grafiklar yo\'q');
+    assert.ok(await p.evaluate(() => document.querySelector('.rz').classList.contains('ta-b') && document.querySelector('.rz').classList.contains('ta-on')));
+    for (const q of ['tahlil=a', 'tahlil=0']) { await p.goto(BASE + '/kalkifit?' + q, { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await p.click('[data-act=tab][data-v=history]'); await settle(p); assert.ok(await p.locator('#taWrap .ta-b, .ta-b #taWrap').count() || await p.evaluate(() => document.querySelector('.rz').classList.contains('ta-b')), q + ' — ta\'sirsiz'); assert.equal(await p.locator('#taHero').count(), 1); }
+    assert.ok(await p.locator('[data-act=dprev]').count() && await p.locator('[data-act=addweight]').count(), 'Kundalik va Vazn — 3 blokdan keyin'); assert.ok(await p.locator('#hkCard').count(), 'Haftangiz kartasi');
+    assert.deepEqual(p.errs, []); await p.context().close(); ok('bayroqsiz hammaga: 3 blok, eski grafiklar yo\'q, ?tahlil= ta\'sirsiz, Kundalik va Natijalar joyida'); }
 
-  for (const [en, br] of ENG) for (const v of ['a', 'b']) {
+  for (const [en, br] of ENG) for (const v of ['b']) {
     const st = boyNamuna(), tag = en + ' ' + v, want = nodeWeek(st);
-    const p = await open(br, BASE, { w: 390, lang: 'uz', st, ls: SEEN, q: 'tahlil=' + v, settle: 900, reduced: true });
+    const p = await open(br, BASE, { w: 390, lang: 'uz', st, ls: SEEN, settle: 900, reduced: true });
     await p.click('[data-act=tab][data-v=history]'); await settle(p, 900);
     /* 2. Haftam: holatlar va sanoq */
     const days = await p.$$eval('#taHero .ta-day', (L) => L.map((e) => ({ st: (e.className.match(/\bta-(ok|lo|hi|kam|part|none|fut)\b/) || [])[1], mk: !!e.querySelector('.ta-mk'), qp: e.classList.contains('qp'), al: e.getAttribute('aria-label') })));
@@ -61,12 +58,11 @@ try {
     assert.deepEqual(p.errs, []); await p.context().close(); ok(tag + ': Haftam (holatlar = node, sanoq, tugamagan kun), kun varag\'i, 7↔30, oldingi hafta, Tarkib, Yo\'lim, reduced-motion');
   }
 
-  /* 5. C: Maslahat'da uzun paragraf 2–3 qatorga qisqaradi, bosilsa ochiladi (bayroqsiz — qisqarmaydi) */
-  { const p = await open(B.chromium, BASE, { w: 390, lang: 'uz', st: boyNamuna(), ls: SEEN, q: 'tahlil=a', settle: 900, reduced: true });
+  /* 5. C: Maslahat'da uzun paragraf 2–3 qatorga qisqaradi, bosilsa ochiladi */
+  { const p = await open(B.chromium, BASE, { w: 390, lang: 'uz', st: boyNamuna(), ls: SEEN, settle: 900, reduced: true });
     await p.click('[data-act=tab][data-v=advice]'); await settle(p, 900);
-    const cl = p.locator('#rzMain .ta-cl:not([data-act] .ta-cl)'); assert.ok(await p.locator('#rzMain .ta-cl').count() >= 1, 'qisqartirilgan paragraf bor');
+    assert.ok(await p.locator('#rzMain .ta-cl').count() >= 1, 'qisqartirilgan paragraf bor');
     const el = p.locator('#rzMain .ta-cl[role=button]').first(); if (await el.count()) { const h0 = (await el.boundingBox()).height; await el.click(); await settle(p, 300); const h1 = (await el.boundingBox()).height; assert.ok(h1 > h0, 'bosilsa to\'liq ochiladi'); assert.equal(await el.getAttribute('aria-expanded'), 'true'); }
-    await p.goto(BASE + '/kalkifit?tahlil=0', { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await p.click('[data-act=tab][data-v=advice]'); await settle(p, 900); assert.equal(await p.locator('#rzMain .ta-cl').count(), 0, 'bayroqsiz — o\'zgarmaydi');
-    void cl; assert.deepEqual(p.errs, []); await p.context().close(); ok('C: Maslahat — uzun paragraf qisqa, bosilsa ochiladi; bayroqsiz o\'zgarmaydi'); }
+    assert.deepEqual(p.errs, []); await p.context().close(); ok('C: Maslahat — uzun paragraf qisqa, bosilsa ochiladi'); }
 } finally { srv.close(); for (const b of [B.chromium, B.webkit]) if (b) await b.close(); }
 console.log('\nHammasi o\'tdi: ' + n);
