@@ -71,7 +71,7 @@ const SC = [
   { n: 'ta-b-30-kun', q: 'tahlil=b', ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await click(p, '[data-act=tarange][data-n="30"]'); return '#taHero'; } },
   { n: 'ta-b-kun-varaq', q: 'tahlil=b', ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await click(p, '#taHero .ta-day:not([disabled]) >> nth=0'); return '#rzSheet'; } },
   { n: 'ta-a-byudjet-varaq', q: 'tahlil=a', ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await click(p, '[data-act=tabudget]'); return '#rzSheet'; } },
-  { n: 'ta-bugun', q: 'tahlil=a', ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna() },
+  { n: 'ta-bugun', q: 'tahlil=a', ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), scope: '#rzMain' },
   { n: 'ta-maslahat', q: 'tahlil=b', ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), act: async (p) => { await click(p, '[data-act=tab][data-v=advice]'); return '#rzMain'; } },
 ];
 /* matritsa: WebKit (Safari) — 4 kenglik; Chromium (Android WebView) — tanlab. z = matn kattalashtirish (tor kengliklarda ×1,3) */
