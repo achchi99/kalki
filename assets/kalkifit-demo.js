@@ -24,6 +24,20 @@
   S.addWeight(st, D.addDays(today, -14), 67); S.addWeight(st, today, 66);
   [{ fid: 'tuxum', meal: 'b', unit: 'dona', qty: 2, g: 100, kcal: 155, p: 12.6, f: 10.6, c: 1.1 }, { fid: 'non', meal: 'b', unit: 'bolak', qty: 1, g: 50, kcal: 146, p: 4.5, f: 0.6, c: 30 },
    { fid: 'osh', meal: 'l', unit: 'kosa', qty: 1, g: 250, kcal: 475, p: 12, f: 21, c: 58 }, { fid: 'olma', meal: 's', unit: 'dona', qty: 1, g: 180, kcal: 94, p: 0.5, f: 0.3, c: 25 }].forEach(function (e) { S.addFood(st, today, e); });
+  /* v112: ?demo=1&yangi=1 — Tahlil grafiklari uchun 5 haftalik namuna (me'yorda / ko'p / kam / qisman kunlar, vazn trendi, maqsad vazn); bugun rejadan ~+320 kkal */
+  if (q.yangi === '1') {
+    st.created = Date.now() - 40 * 86400000; st.trackStart = D.addDays(today, -40); st.profile.goal = 'slow'; st.profile.weight = 70; st.profile.goalWeight = 65; st.weights = [];
+    for (var wi = 39; wi >= 0; wi -= 3) S.addWeight(st, D.addDays(today, -wi), Math.round((70 - (39 - wi) * 0.05 + [0.3, -0.2, 0.1, -0.3, 0.2][wi % 5]) * 10) / 10);
+    st.days[today] = { food: [], water: 0, steps: 0 };
+    var PAT = ['ok', 'ok', 'hi', 'ok', 'lo', 'ok', 'ok', 'ok', 'skip', 'ok', 'hi', 'ok', 'ok', 'part', 'ok', 'ok', 'ok', 'hi', 'ok', 'ok', 'lo', 'ok', 'ok', 'ok', 'hi', 'ok', 'ok', 'kam', 'ok', 'ok', 'ok', 'ok', 'hi', 'ok'], FD = [['tuxum', 'b'], ['osh', 'l'], ['olma', 's']];
+    for (var di = PAT.length; di >= 1; di--) {
+      var dd = D.addDays(today, -di), kind = PAT[PAT.length - di]; if (kind === 'skip') continue;
+      var L = S.dayPlan(st, dd).limit, K = Math.round(L * { ok: 1, hi: 1.22, lo: 0.82, kam: 0.5, part: 0.35 }[kind]), good = di > 14 ? di % 3 !== 0 : di % 4 === 0, parts = kind === 'part' ? [1] : [0.28, 0.42, 0.3];
+      parts.forEach(function (sh, j) { var k = Math.round(K * sh), pp = good ? k * 0.3 / 4 : k * 0.12 / 4, ff = good ? k * 0.28 / 9 : k * 0.42 / 9; S.addFood(st, dd, { fid: FD[j][0], meal: FD[j][1], unit: 'porsiya', qty: 1, g: 100, kcal: k, p: Math.round(pp), f: Math.round(ff), c: Math.round((k - pp * 4 - ff * 9) / 4), ts: di * 10 + j }); });
+    }
+    var K0 = S.dayPlan(st, today).limit + 320;
+    [[0.3, 'b', 'tuxum'], [0.45, 'l', 'osh'], [0.25, 's', 'olma']].forEach(function (a, j) { var k = Math.round(K0 * a[0]); S.addFood(st, today, { fid: a[2], meal: a[1], unit: 'porsiya', qty: 1, g: 100, kcal: k, p: Math.round(k * 0.2 / 4), f: Math.round(k * 0.33 / 9), c: Math.round(k * 0.47 / 4), ts: 9000 + j }); });
+  }
   try { window.localStorage.setItem('kalki_fit', JSON.stringify(st)); window.localStorage.setItem('kalki_news_kalkifit', '{"shown":999,"read":999}'); } catch (e) {}
   /* tarmoq: /api/* — jim */
   var oFetch = window.fetch;

@@ -40,7 +40,8 @@ const SCAN = (mode) => { const out = [], CY = /[А-Яа-яЁёЎўҚқҒғҲҳ]/
   document.querySelectorAll('[aria-label],[title],[placeholder]').forEach((e) => { if (skip(e) || !vis(e)) return; ['aria-label', 'title', 'placeholder'].forEach((a) => { const s = e.getAttribute(a); if (s && isBad(s)) out.push('@' + a + ' «' + s.slice(0, 80) + '» ⟵ ' + (e.id || e.className)); }); });
   (window.__cv || []).splice(0).forEach((s) => { if (isBad(s)) out.push('canvas «' + s.slice(0, 80) + '»'); });
   return [...new Set(out)]; };
-const st0 = () => { const food = []; for (let i = 0; i < 7; i++) { const d = D.addDays(T0, -i); food.push([d, 'osh', 'l', 750, 25, 32, 90], [d, 'tuxum', 'b', 160, 13, 11, 1], [d, 'tovuq-kokrak', 'd', 330, 60, 8, 0]); }
+const st0 = () => { const food = []; for (let i = 0; i < 14; i++) {          // v112: 14 kun — haftalik maktub (o'tgan hafta) har kuni chiqishi uchun
+ const d = D.addDays(T0, -i); food.push([d, 'osh', 'l', 750, 25, 32, 90], [d, 'tuxum', 'b', 160, 13, 11, 1], [d, 'tovuq-kokrak', 'd', 330, 60, 8, 0]); }
   const st = seed({ food, steps: 9000, water: 1500, ex: 30 }); st.prefs.lola = { av: 'timur', ism: 'Холмс' }; st.prefs.mslMode = 'hazil'; st.prefs.city = 'qarshi';
   for (let i = 1; i < 7; i++) { const d = D.addDays(T0, -i); st.days[d].steps = 8000 + i * 700; st.days[d].ex = [{ id: 'e' + i, t: 'yugurish', min: 30, lv: 1, ts: 1 }]; }
   st.days[T0].food.push({ id: 'g1', name: 'гранат', meal: 's', unit: 'g', qty: 200, g: 200, kcal: 166, p: 3, f: 2, c: 38, ts: 99 }, { id: 'g2', name: 'Olma', meal: 's', unit: 'g', qty: 150, g: 150, kcal: 78, p: 0, f: 0, c: 20, ts: 100 });
@@ -48,12 +49,12 @@ const st0 = () => { const food = []; for (let i = 0; i < 7; i++) { const d = D.a
 const { srv, BASE } = await server(); const B = await brauzerlar(); const br = B.chromium; const found = {};
 async function page(mode) {
   const c = await br.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', deviceScaleFactor: 1 });
-  await c.addInitScript((a) => { try { if (!sessionStorage.getItem('__t0')) { sessionStorage.setItem('__t0', '1'); localStorage.setItem('kalki_fit', a.st); localStorage.setItem('kalki_lang', a.lang); localStorage.setItem('kalki_intro_v2', '1'); localStorage.setItem('kalki_no_fc', '1'); localStorage.setItem('kalki_news_kalkifit', '{"shown":999,"read":999}'); } } catch (e) {}
+  await c.addInitScript((a) => { try { if (!sessionStorage.getItem('__t0')) { sessionStorage.setItem('__t0', '1'); localStorage.setItem('kalki_fit', a.st); localStorage.setItem('kalki_lang', a.lang); localStorage.setItem('kalki_intro_v2', '1'); localStorage.setItem('kalki_no_fc', '1'); localStorage.setItem('kalki_yangi', '1'); localStorage.setItem('kalki_news_kalkifit', '{"shown":999,"read":999}'); } } catch (e) {}
     window.__allow = a.allow; window.__cv = []; const P = CanvasRenderingContext2D.prototype; ['fillText', 'strokeText'].forEach((k) => { const o = P[k]; P[k] = function (s) { try { window.__cv.push(String(s)); } catch (e) {} return o.apply(this, arguments); }; });
     navigator.share = () => Promise.resolve(); navigator.canShare = () => true; },
   { st: JSON.stringify(st0()), lang: mode, allow: [...ALLOW] });
   const p = await c.newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e))); await p.route(/googlesyndication|googletagmanager|google-analytics|fonts\.g|ga\.js/, (r) => r.abort()); await p.route('**/api/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
-  await p.goto(BASE + (mode === 'ru' ? '/ru/kalkifit' : mode === 'cyr' ? '/kalkifit?lang=cyr' : '/kalkifit'), { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await p.waitForTimeout(900); return p;
+  await p.goto(BASE + (mode === 'ru' ? '/ru/kalkifit?maktub=1' : mode === 'cyr' ? '/kalkifit?lang=cyr&maktub=1' : '/kalkifit?maktub=1'), { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await p.waitForTimeout(900); return p;
 }
 const MODES = [['uz', 'uz'], ['cyr', 'ЎЗ'], ['ru', 'ru']];
 try {
@@ -68,6 +69,9 @@ try {
       await p.locator('#fdRes .sl-rw [data-act=pickfood]').first().click(); await p.waitForSelector('#fdUsul'); await p.click('#fdUsul [data-o=aerogril]'); await settle(); await scan('Porsiya oynasi (usul chiplari)'); await close(); await close(); }
     if (await p.locator('.sl-week7 .wd').count()) { await p.locator('.sl-week7 .wd').nth(5).click(); await settle(); await scan('Kecha (kun xulosasi)'); await p.click('.wk-back').catch(() => {}); await settle(); }
     await p.click('[data-act=tab][data-v=history]'); await settle(700); await scan('Tahlil');
+    /* v112 (?yangi=1): grafik kartalari, kun tanlash, 30 kun, byudjet izohi, yutuqlar, maktub */
+    for (const [sel, w, sh] of [['#ygKc .yg-b .hit >> nth=3', 'Grafik: kun tanlandi', 0], ['[data-act=ygrange][data-n="30"]', 'Grafik: 30 kun', 0], ['[data-act=bdinfo]', 'Byudjet izohi', 1], ['[data-act=ytopen]', 'Yutuqlarim', 1], ['#mkCard', 'Haftalik maktub', 1]]) {
+      if (!(await p.locator(sel).count())) { F[w] = ['element yo\'q: ' + sel]; continue; } await p.locator(sel).first().click(); await settle(); await scan(w); if (sh) await close(); }
     if (await p.locator('#hkCard').count()) { await p.click('#hkCard'); await p.waitForSelector('#hkStory .hk-sl.on'); await settle(600); const k = await p.locator('#hkStory .hk-prog span').count();
       for (let i = 0; i < k; i++) { await scan('Haftangiz slayd ' + (i + 1)); await p.evaluate(() => { const el = document.getElementById('hkStory'); if (!el) return; const W = el.clientWidth; el.dispatchEvent(new PointerEvent('pointerdown', { clientX: W * 0.85, clientY: 300, bubbles: true })); el.dispatchEvent(new PointerEvent('pointerup', { clientX: W * 0.85, clientY: 300, bubbles: true })); }); await settle(500); }
       if (await p.locator('#hkStory').count()) { for (const b of ['share', 'save']) { const l = p.locator('#hkStory [data-hk=' + b + ']'); if (await l.count()) { await l.first().click().catch(() => {}); await settle(900); } } await scan('Haftangiz ulashish rasmlari'); }

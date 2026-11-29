@@ -210,6 +210,49 @@
     hwWhy_javobsiz: "телефон не ответил (возможно, изображения слишком большие)", hwWhy_xotira: "не удалось записать в память телефона", hwWhy_ruxsat: "нет разрешения на галерею", hwWhy_canvas: "не удалось подготовить изображение (мало памяти)", hwWhy_yozish: "не удалось записать временный файл", hwWhy_yoq: "в этой версии нельзя отправить несколько фото", hwWhy_xato: "неизвестная ошибка" });
   Object.assign(D.uz, { wrMbK: "Makrolar: me'yorga nisbatan", wrMbOf: "{v} / {g} g", wrMbDays_p: "Oqsil me'yori — {t} kundan {n} tasida", wrMbDays_f: "Yog' me'yorda — {t} kundan {n} tasida", wrMbDays_c: "Uglevod me'yorda — {t} kundan {n} tasida", tlMbT: "Haftalik makrolar", tlMbH: "Oxirgi 7 kun o'rtachasi kunlik me'yorga nisbatan" });
   Object.assign(D.ru, { wrMbK: "Макросы относительно нормы", wrMbOf: "{v} из {g} г", wrMbDays_p: "Норма по белку — {n} из {t} дней", wrMbDays_f: "Жиры в норме — {n} из {t} дней", wrMbDays_c: "Углеводы в норме — {n} из {t} дней", tlMbT: "Макросы за неделю", tlMbH: "Среднее за 7 дней относительно дневной нормы" });
+  /* v112 (?yangi=1): Tahlil grafiklari, haftalik byudjet, yutuqlar, maktub */
+  Object.assign(D.uz, { yg_kcT: 'Kunlik kaloriya', yg_kcH: "Ustun — yeyilgan, chiziq — kunlik maqsad. Kunni bosing.", yg_range: 'Davr', yg_r7: '7 kun', yg_r30: '30 kun', yg_goal: 'maqsad', yg_tap: "Ustunni bosing — o'sha kun xulosasi shu yerda chiqadi.",
+    yg_st_ok: "me'yorda", yg_st_lo: 'kam', yg_st_hi: "ko'p", yg_st_kam: 'minimumdan kam', yg_st_part: "to'liq yozilmagan", yg_st_none: 'yozilmagan', yg_st_fut: '',
+    yg_qT: 'Ovqatlanish sifati', yg_qH: "0–100 bal: oqsil, yog', kletchatka, reja va muntazamlik", yg_q80: '80+ — doira', yg_q50: '50–79 — kvadrat', yg_q0: '50 dan past — uchburchak',
+    yg_kq_down: "Kaloriya joyida, lekin sifat {x} balga tushyapti — tarkibga qarang.", yg_kq_up: "Sifat {x} balga o'sdi — yaxshi yo'nalish.", yg_kq_ok: "Kaloriya ham, sifat ham joyida.",
+    yg_mkT: 'Makro tarkibi', yg_mkH: "Har kun: oqsil, yog' va uglevod ulushi (kaloriya bo'yicha). Ingichka chiziqlar — me'yor.", yg_mP: 'Oqsil', yg_mF: "Yog'", yg_mC: 'Uglevod', yg_mNorm: "me'yor chegarasi",
+    yg_calT: 'Odatlar kalendari', yg_calH: 'Oxirgi 5 hafta', yg_lv0: 'yozilmagan', yg_lv1: 'yozilgan', yg_lv2: "me'yorda", yg_lv3: "me'yorda, sifat 70+", 'yg_lv-1': '', yg_stk: 'Ketma-ket {n} kun', yg_stkBest: 'Rekord: {n} kun',
+    yg_wT: 'Vazn trendi', yg_wH: "Nuqta — o'lchov, chiziq — silliqlangan trend", yg_wDot: "o'lchov", yg_wLine: 'trend', yg_wPath: "taxminiy yo'l", yg_wGoal: 'maqsad', yg_wk: 'hafta', yg_kg: 'kg', yg_now: 'bugun',
+    yg_wProj: "Joriy trend saqlansa, {g} kg ga taxminan {a}–{b} haftada yetiladi. Bu taxmin, va'da emas.", yg_wProjL: "Joriy sur'atda {g} kg ga 12 haftadan ko'proq vaqt kerak. Bu taxmin, va'da emas.", yg_wNoProj: "Taxminiy yo'l uchun 2 hafta davomida kamida 4 marta tortiling.", yg_wFlat: "Trend hozircha maqsad tomonga emas — bu oddiy holat, haftalar bo'yicha qarang.", yg_wNoGoal: "Profilda maqsad vazn kiritilsa, unga taxminiy yo'l ham chiziladi.", yg_wEmpty: 'Vazn kamida 2 marta yozilsa, trend shu yerda chiqadi.',
+    yg_dayK: '{k} / {l} kkal', yg_dayQ: 'Sifat: {q}', yg_dayM: "Oqsil {p} g · yog' {f} g · uglevod {c} g", yg_dayNone: "Bu kunga ovqat yozilmagan.", yg_open: 'Kunni ochish', yg_empty: 'Grafik uchun kamida 2 kun ovqat yozing.',
+    bd_T: 'Haftalik byudjet', bd_how: 'Qanday hisoblanadi?', bd_barA: "Haftada {u} / {b} kkal; shu kungacha reja {s} kkal", bd_today: 'Bugun: +{x} kkal', bd_net: 'hafta bo\'yicha: +{x} kkal', bd_netIn: 'hafta hali reja ichida',
+    bd_plan: 'Keyingi {k} kunda kuniga ~{p} kkal kamroq', bd_or: 'yoki', bd_walk: 'jami ~{m} daqiqa piyoda (kuniga ~{d} daqiqa)', bd_walkOnly: "Maqsad allaqachon xavfsiz minimumda — kamroq yemang: ~{m} daqiqa piyoda yetarli.",
+    bd_rest: "Qolgan {r} kkal ni quvish shart emas — bitta kun haftani buzmaydi.", bd_safe: "Kunlik kamaytirish maqsadning 15 % idan oshmaydi va {f} kkal dan pastga tushmaydi.", bd_in: 'Hafta reja ichida: bugungacha yana {x} kkal sig\'adi.',
+    bd_lowT: "Bugun {f} kkal dan kam yeyildi. Juda kam yeyish ham natijani sekinlashtiradi — kechki ovqatni unutmang.", bd_lowW: "Bu hafta {n} kun {f} kkal dan kam yeyildi. Juda kam yeyish ham natijani sekinlashtiradi.",
+    bd_infoT: 'Haftalik byudjet qanday hisoblanadi', bd_info1: "Hafta byudjeti — dushanbadan yakshanbagacha kunlik maqsadlar yig'indisi.", bd_info2: "Ortiqcha bo'lsa, keyingi 3–7 kunga bo'linadi: kuniga maqsadning 15 % idan ko'p emas va xavfsiz minimumdan ({f} kkal) past emas.", bd_info3: "Minimumdan kam yeyilgan kun «tejam» bo'lib to'planmaydi — och qolish keyingi ortiqcha uchun zaxira emas.", bd_info4: "Piyoda varianti — sizning vazningiz bo'yicha taxminiy daqiqalar.",
+    yt_T: 'Yutuqlarim', yt_H: "Kichik g'alabalar. Har biri bir marta nishonlanadi.", yt_n: '{n} / {t} ochildi', yt_new: 'Yangi yutuq!', yt_left: '{a} / {b}',
+    yt_stk3: '3 kun ketma-ket', yt_stk3H: 'Uch kun ketma-ket ovqat yozdingiz', yt_stk7: '7 kun ketma-ket', yt_stk7H: 'Bir hafta uzluksiz', yt_stk14: '14 kun ketma-ket', yt_stk14H: 'Ikki hafta uzluksiz — odat shakllanyapti', yt_stk30: '30 kun ketma-ket', yt_stk30H: "Bir oy uzluksiz — bu endi odat",
+    yt_q80: 'Sifat 80+ hafta', yt_q80H: 'Haftalik ovqatlanish sifati 80 baldan oshdi', yt_prot5: 'Oqsil 5 kun', yt_prot5H: "5 kun ketma-ket oqsil me'yori bajarildi",
+    sn_T: 'Boshlaganingizdan beri', sn_days: 'kun birga', sn_food: 'ovqat yozildi', sn_w: 'vazn trendi',
+    mk_T: 'Haftalik maktub', mk_sub: '{a} hafta yakunini yozdi', mk_hi: 'Salom, {n}!', mk_hi0: 'Salom!', mk_days: "Bu hafta {n} kun ovqat yozildi, shundan {o} kun me'yorda o'tdi.", mk_best: 'Eng yaxshi kun: {d} — {k} kkal', mk_goalL: 'Keyingi hafta uchun bitta maqsad:',
+    mk_g_log: 'har kuni kamida 2 ta ovqat yozish', mk_g_prot: "oqsilni kamida 5 kun me'yorga yetkazish", mk_g_fat: "yog'li taomni haftada 2 kunga kamaytirish", mk_g_fb: "har kuni bitta sabzavot yoki meva qo'shish", mk_g_keep: 'shu ritmni yana bir hafta saqlash',
+    mk_sign: '{a}, maslahatchingiz', mk_share: 'Ulashish', mk_copied: 'Matn nusxalandi' });
+  Object.assign(D.ru, { yg_kcT: 'Калории по дням', yg_kcH: 'Столбец — съедено, линия — дневная цель. Нажмите на день.', yg_range: 'Период', yg_r7: '7 дней', yg_r30: '30 дней', yg_goal: 'цель', yg_tap: 'Нажмите на столбец — здесь появится итог дня.',
+    yg_st_ok: 'в норме', yg_st_lo: 'мало', yg_st_hi: 'много', yg_st_kam: 'ниже минимума', yg_st_part: 'записано не всё', yg_st_none: 'не записано', yg_st_fut: '',
+    yg_qT: 'Качество питания', yg_qH: 'Балл 0–100: белок, жиры, клетчатка, план и регулярность', yg_q80: '80+ — круг', yg_q50: '50–79 — квадрат', yg_q0: 'ниже 50 — треугольник',
+    yg_kq_down: 'Калории в норме, но качество снижается на {x} баллов — посмотрите на состав.', yg_kq_up: 'Качество выросло на {x} баллов — хорошая тенденция.', yg_kq_ok: 'И калории, и качество в порядке.',
+    yg_mkT: 'Состав макросов', yg_mkH: 'Каждый день: доля белков, жиров и углеводов (по калориям). Тонкие линии — норма.', yg_mP: 'Белки', yg_mF: 'Жиры', yg_mC: 'Углеводы', yg_mNorm: 'граница нормы',
+    yg_calT: 'Календарь привычек', yg_calH: 'Последние 5 недель', yg_lv0: 'не записано', yg_lv1: 'записано', yg_lv2: 'в норме', yg_lv3: 'в норме, качество 70+', 'yg_lv-1': '', yg_stk: '{n} дн. подряд', yg_stkBest: 'Рекорд: {n} дн.',
+    yg_wT: 'Тренд веса', yg_wH: 'Точка — взвешивание, линия — сглаженный тренд', yg_wDot: 'взвешивание', yg_wLine: 'тренд', yg_wPath: 'примерный путь', yg_wGoal: 'цель', yg_wk: 'нед.', yg_kg: 'кг', yg_now: 'сегодня',
+    yg_wProj: 'Если тренд сохранится, {g} кг — примерно через {a}–{b} нед. Это оценка, не обещание.', yg_wProjL: 'В текущем темпе до {g} кг больше 12 недель. Это оценка, не обещание.', yg_wNoProj: 'Для примерного пути взвесьтесь хотя бы 4 раза за 2 недели.', yg_wFlat: 'Тренд пока не в сторону цели — это нормально, смотрите по неделям.', yg_wNoGoal: 'Укажите целевой вес в профиле — появится и примерный путь к нему.', yg_wEmpty: 'Запишите вес хотя бы 2 раза — здесь появится тренд.',
+    yg_dayK: '{k} / {l} ккал', yg_dayQ: 'Качество: {q}', yg_dayM: 'Белки {p} г · жиры {f} г · углеводы {c} г', yg_dayNone: 'За этот день еда не записана.', yg_open: 'Открыть день', yg_empty: 'Для графика запишите еду хотя бы за 2 дня.',
+    bd_T: 'Бюджет недели', bd_how: 'Как считается?', bd_barA: 'За неделю {u} из {b} ккал; план на сегодня {s} ккал', bd_today: 'Сегодня: +{x} ккал', bd_net: 'за неделю: +{x} ккал', bd_netIn: 'неделя пока в рамках плана',
+    bd_plan: 'Следующие {k} дн. — примерно на {p} ккал в день меньше', bd_or: 'или', bd_walk: 'всего ~{m} мин пешком (~{d} мин в день)', bd_walkOnly: 'Цель уже на безопасном минимуме — не ешьте меньше: хватит ~{m} мин пешком.',
+    bd_rest: 'Остальные {r} ккал догонять не нужно — один день неделю не испортит.', bd_safe: 'Дневное снижение — не больше 15 % цели и не ниже {f} ккал.', bd_in: 'Неделя в рамках плана: на сегодня ещё помещается {x} ккал.',
+    bd_lowT: 'Сегодня съедено меньше {f} ккал. Слишком мало еды тоже тормозит результат — не пропускайте ужин.', bd_lowW: 'На этой неделе {n} дн. было меньше {f} ккал. Слишком мало еды тоже тормозит результат.',
+    bd_infoT: 'Как считается бюджет недели', bd_info1: 'Бюджет недели — сумма дневных целей с понедельника по воскресенье.', bd_info2: 'Излишек делится на следующие 3–7 дней: в день не больше 15 % цели и не ниже безопасного минимума ({f} ккал).', bd_info3: 'День ниже минимума не копится как «экономия» — недоедание не запас на потом.', bd_info4: 'Вариант с ходьбой — примерные минуты по вашему весу.',
+    yt_T: 'Мои достижения', yt_H: 'Маленькие победы. Каждая отмечается один раз.', yt_n: 'открыто {n} из {t}', yt_new: 'Новое достижение!', yt_left: '{a} / {b}',
+    yt_stk3: '3 дня подряд', yt_stk3H: 'Три дня подряд записывали еду', yt_stk7: '7 дней подряд', yt_stk7H: 'Неделя без пропусков', yt_stk14: '14 дней подряд', yt_stk14H: 'Две недели без пропусков — привычка складывается', yt_stk30: '30 дней подряд', yt_stk30H: 'Месяц без пропусков — это уже привычка',
+    yt_q80: 'Неделя качества 80+', yt_q80H: 'Качество питания за неделю выше 80 баллов', yt_prot5: 'Белок 5 дней', yt_prot5H: 'Норма белка 5 дней подряд',
+    sn_T: 'С тех пор как вы начали', sn_days: 'дней вместе', sn_food: 'блюд записано', sn_w: 'тренд веса',
+    mk_T: 'Письмо недели', mk_sub: 'Итоги недели от {a}', mk_hi: 'Здравствуйте, {n}!', mk_hi0: 'Здравствуйте!', mk_days: 'На этой неделе еда записана за {n} дн., из них {o} — в норме.', mk_best: 'Лучший день: {d} — {k} ккал', mk_goalL: 'Одна цель на следующую неделю:',
+    mk_g_log: 'записывать хотя бы 2 приёма пищи в день', mk_g_prot: 'добирать норму белка хотя бы 5 дней', mk_g_fat: 'жирные блюда — не чаще 2 дней в неделю', mk_g_fb: 'каждый день добавлять овощ или фрукт', mk_g_keep: 'сохранить этот ритм ещё неделю',
+    mk_sign: '{a}, ваш советник', mk_share: 'Поделиться', mk_copied: 'Текст скопирован' });
   Object.assign(D.ru, { wrModeOne: "Одна карточка", wrModeWeek: "Вся неделя ({n} фото)", wrShareTxt: "Моя неделя в KalkiFit 💪 kalki.uz/kalkifit", hwSavedOk: "Сохранено в галерею", hwSavedDl: "Изображение скачано (папка «Загрузки»)", hwSaveShare: "В открывшемся окне выберите «Сохранить в галерею» или «Файлы»", hwSaveIos: "В открывшемся окне выберите «Сохранить изображение»", hwLongPress: "Нажмите и удерживайте изображение, чтобы сохранить", hwSaveFail: "Не удалось сохранить. Отправьте через «Поделиться» или попробуйте снова.", hwShareFail: "Не удалось поделиться. Попробуйте снова." });
   Object.assign(D.uz, { qaLostT: "Qadam sanash to'xtadi", qaLostD: "Ilova yangilangan yoki qayta o'rnatilgan — «Jismoniy faollik» ruxsati o'chib qolgan. Ruxsatni qayta bering, qadamlaringiz yana sanaladi.", qaLostBtn: "Ruxsatni qayta berish", qaLostPill: "Ruxsat kerak", qaSetT: "Ruxsat sozlamada", qaSetD: "Telefon bu ruxsatni qayta so'ramayapti. Uni sozlamadan qo'lda bering:", qaSet1: "«Sozlamani ochish» ni bosing → «Ruxsatlar».", qaSet2: "«Jismoniy faollik» → «Ruxsat berish».", qaSet3: "KalkiFit'ga qayting — qadamlar o'zi qayta o'qiladi.", qaSetHc: "Qadam Health Connect orqali bo'lsa: Health Connect → Ilova ruxsatlari → KalkiFit → «Qadamlar».", qaSetBtn: "Sozlamani ochish", pushFixBtn: "Yoqish" });
   Object.assign(D.ru, { qaLostT: "Подсчёт шагов остановился", qaLostD: "Приложение обновили или переустановили — разрешение «Физическая активность» сбросилось. Верните разрешение, и шаги снова считаются.", qaLostBtn: "Вернуть разрешение", qaLostPill: "Нужно разрешение", qaSetT: "Разрешение в настройках", qaSetD: "Телефон больше не запрашивает это разрешение. Включите его вручную:", qaSet1: "Нажмите «Открыть настройки» → «Разрешения».", qaSet2: "«Физическая активность» → «Разрешить».", qaSet3: "Вернитесь в KalkiFit — шаги подтянутся сами.", qaSetHc: "Если шаги идут через Health Connect: Health Connect → Разрешения приложений → KalkiFit → «Шаги».", qaSetBtn: "Открыть настройки", pushFixBtn: "Включить" });
@@ -407,6 +450,8 @@
   kit.closeSheet = function () { try { if (typeof VO !== 'undefined' && VO && typeof fd !== 'undefined' && fd && fd.mode === 'voice') voiceCancel(); } catch (e) {} var k = kit.sheetKind(), past = k === 'add' && typeof fd !== 'undefined' && fd && fd.date && fd.date !== todayStr(); _cs0(); if (FUNC_KINDS.indexOf(k) > -1 && !past && view !== 'today') { view = 'today'; enterNext = true; var m0 = $('#rzMain'); if (m0) m0.scrollTop = 0; render(); } };
   var inst = KalkiInstall.create({ app: 'kalkifit', name: 'KalkiFit', nameAcc: "KalkiFit'ni", nameRu: 'KalkiFit', mark: 'KF', color: '#F5683A', kit: kit, lang: langNow, root: root, hasData: function () { return !!(st && st.setup); }, exportText: function () { return S.exportState(st); }, importText: function (t) { return S.importState(t); }, applyState: function (ns) { ns = safeApply(ns); ns.prefs = ns.prefs || {}; ns.setup = true; st = ns; try { S.stamp(st); } catch (e) {} seenFood = null; heroPrev = null; save(); }, onGate: function () { render(); }, rowIcon: 'sl-ci', setup: function () { return !!(st && st.setup); }, ready: function () { return !!(st && st.setup && Object.keys(st.days).some(function (d) { return st.days[d].food.length; })); }, onChange: function () { if (st && st.setup && !kit.tipsOn() && (view === 'today' || view === 'me') && (!kit.sheetKind() || kit.sheetKind() === 'install')) { if (!kit.sheetKind()) render(); } } });
   reduce = kit.reduce;
+  var YN = (function () { var q = location.search; try { if (/[?&]yangi=1\b/.test(q)) localStorage.setItem('kalki_yangi', '1'); else if (/[?&]yangi=0\b/.test(q)) localStorage.removeItem('kalki_yangi'); return localStorage.getItem('kalki_yangi') === '1'; } catch (e) { return /[?&]yangi=1\b/.test(q); } })();          // v112: yangi grafiklar/byudjet — faqat ?yangi=1 bilan (qurilmada eslab qolinadi; ?yangi=0 — o'chirish)
+  root.classList.toggle('yn', YN);
   var esc = kit.esc, fmt = kit.fmt, digits = kit.digits, ico = kit.ico, toast = kit.toast, shHead = kit.shHead, flashEl = kit.flashEl, vib = kit.vib, wait = kit.wait;
   function $(s, r) { return (r || root).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || root).querySelectorAll(s)); }
@@ -1755,7 +1800,7 @@
     return '<svg class="sl-vsvg" width="220" height="220" viewBox="0 0 220 220" aria-hidden="true" focusable="false"><defs><linearGradient id="kfArc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--man2)"/><stop offset="1" style="stop-color:var(--fill)"/></linearGradient><linearGradient id="kfLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--liq1)"/><stop offset="1" style="stop-color:var(--liq2)"/></linearGradient><clipPath id="kfVessel"><circle cx="110" cy="110" r="94"/></clipPath></defs>' +
       '<circle class="kv-trk" cx="110" cy="110" r="105" fill="none" stroke-width="4"/><circle class="kv-arc" cx="110" cy="110" r="105" fill="none" stroke="url(#kfArc)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 110 110)" style="' + arc + '"/>' +
       '<circle class="kv-vessel" cx="110" cy="110" r="94"/><g clip-path="url(#kfVessel)"><g class="kv-lv" style="' + riseA(fy2, ty2, d2) + '"><path class="kv-w kv-w2" d="' + waveD(5, 1.6) + '" style="fill:var(--liq3);' + swayA(W2) + '"/></g><g class="kv-lv" style="' + riseA(fy, ty, d1) + '"><path class="kv-w" d="' + waveD(4, 0) + '" style="fill:url(#kfLiq);' + swayA(W1) + '"/></g></g></svg>' +
-      '<span class="kv-ctr"><small>' + esc(o.a) + '</small><b id="kLeft" data-n="' + o.n + '">' + esc(o.b) + '</b><span>' + esc([].concat(o.c).join(' ')) + '</span></span>';
+      (o.spill ? ygSpillSvg() : '') + '<span class="kv-ctr"><small>' + esc(o.a) + '</small><b id="kLeft" data-n="' + o.n + '"' + (o.pre ? ' data-pre="' + o.pre + '"' : '') + '>' + esc(o.b) + '</b><span>' + esc([].concat(o.c).join(' ')) + '</span></span>';
   }
   var animRaf = 0, heroAnim = null, swayKey = null, swayT0 = 0, swayHid = 0;
   document.addEventListener('visibilitychange', function () {          // v57: ko'rinmasa to'lqin to'liq to'xtaydi; qaytganda vaqt chizig'i surilib davom etadi
@@ -1763,7 +1808,7 @@
     if (h) swayHid = performance.now(); else if (swayHid) { swayT0 += performance.now() - swayHid; swayHid = 0; }
   });
   function animNum(from, to, dur) {
-    var els = function () { return [$('#kLeft')]; }, set = function (n) { els().forEach(function (e) { if (e) e.textContent = fmt(n); }); };
+    var els = function () { return [$('#kLeft')]; }, set = function (n) { els().forEach(function (e) { if (e) e.textContent = ygSignTxt(e, n); }); };
     cancelAnimationFrame(animRaf); if (reduce || !(dur > 0) || from === to) { set(to); return; }
     var t0 = performance.now(); set(from); (function tick(t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); set(Math.round(from + (to - from) * e)); if (k < 1) animRaf = requestAnimationFrame(tick); })(t0);
   }
@@ -1839,9 +1884,9 @@
     h += '<div class="sl-hd2"><div class="t"><h2 class="rz-h sl-h1" id="todayHd">' + esc(isPast ? kit.dLabel(t) : T('navToday')) + '</h2><span class="d">' + esc(isPast ? wd : wd + ', ' + kit.dLabel(t)) + '</span></div><div class="r">' + avHtml(false) + '</div></div>';          // v69: Bugun sarlavhasida til tugmasi yo'q (joy tor; til — Tarix/Profil sarlavhasi va Profil → Sozlamalar)          // har ekranda sarlavha bir joyda (rz-h)
     h += isPast ? '' : bkBannerHtml();
     h += fcVis ? '' : weekStripHtml(t0);
-    h += '<section class="sl-big' + (over ? ' ovr' : '') + (fcVis ? ' fc-on' : '') + '"><div class="kc-vw"><button type="button" class="sl-vessel" id="kcalBtn" data-act="xkcal" aria-label="' + esc(!x.food.length ? T('vAriaE', { k: fmt(n) }) : (over ? T('vAriaO', { k: fmt(n) }) : T('vAria', { p: pct, k: fmt(n) }))) + '">' + vesselSvg({ ratio: ratio, fromR: fromR, ty: ty, fromTy: fromTy, upd: upd, begin: el0, swEl: swEl, n: n, a: !x.food.length ? T('rgGoal') : (over ? T('rgOverA') : T('rgRest')), b: fmt(curN), c: over ? [T('rgOverC')] : [T('kcal')] }) + '</button></div><button type="button" class="kc-i" id="kcalI" data-act="xkcal" aria-label="' + esc(T('kcInfoA')) + '"><span aria-hidden="true">i</span></button>' + (x.food.length ? sqChipHtml(t) : '') + (over ? '<p class="sl-over rz-sr" id="kOver">' + esc(T('cOver', { x: fmt(n) })) + '</p>' : '') +
+    h += '<section class="sl-big' + (over ? ' ovr' : '') + (fcVis ? ' fc-on' : '') + '"><div class="kc-vw"><button type="button" class="sl-vessel" id="kcalBtn" data-act="xkcal" aria-label="' + esc(!x.food.length ? T('vAriaE', { k: fmt(n) }) : (over ? T('vAriaO', { k: fmt(n) }) : T('vAria', { p: pct, k: fmt(n) }))) + '">' + vesselSvg({ ratio: ratio, fromR: fromR, ty: ty, fromTy: fromTy, upd: upd, begin: el0, swEl: swEl, n: n, a: !x.food.length ? T('rgGoal') : (over ? T('rgOverA') : T('rgRest')), b: (ygOn() && over ? '+' : '') + fmt(curN), pre: ygOn() && over ? '+' : '', spill: ygSpill(over, isPast, t), c: over ? [T('rgOverC')] : [T('kcal')] }) + '</button></div><button type="button" class="kc-i" id="kcalI" data-act="xkcal" aria-label="' + esc(T('kcInfoA')) + '"><span aria-hidden="true">i</span></button>' + (x.food.length ? sqChipHtml(t) : '') + (over ? '<p class="sl-over rz-sr" id="kOver">' + esc(T('cOver', { x: fmt(n) })) + '</p>' : '') +
       kcChipsHtml(tot.kcal, t) + taxChipHtml() + bjuHtml(tot, pl, t) + '</section>';
-    if (!isPast) mslEval(t); h += fcVis ? fcHtml() : ('<div class="cs" id="cardSlot">' + (isPast ? daySumHtml(t, x, tot, pl, info) : advCardHtml(t)) + '</div>');          // v93: halqadan keyin DOIM «Maslahat» kartasi; v75: birinchi ovqat kartasi (halqa ostida); ko'rinib tursa kontekst chiplar/karta o'rniga ALMASHADI          // v70: halqa + BJU — bitta ixcham blok          // v68: halqa ostida «kiritilgan ovqatlar bo'yicha»; «Keyinroq» — «Vaqtinchalik hisob»
+    if (!isPast) mslEval(t); h += fcVis ? fcHtml() : ('<div class="cs" id="cardSlot">' + (isPast ? daySumHtml(t, x, tot, pl, info) : advCardHtml(t)) + '</div>' + (isPast ? '' : bdCardHtml('today')));          // v93: halqadan keyin DOIM «Maslahat» kartasi; v75: birinchi ovqat kartasi (halqa ostida); ko'rinib tursa kontekst chiplar/karta o'rniga ALMASHADI          // v70: halqa + BJU — bitta ixcham blok          // v68: halqa ostida «kiritilgan ovqatlar bo'yicha»; «Keyinroq» — «Vaqtinchalik hisob»
     var stp = S.stepsStats(st, x.steps), rs = routeShort(stp.km), wiInfo = S.weightInfo(st, t);
     qaDetect(); var dpT = S.dayPlan(st, t);          // v68 TARTIB (birinchi kun ishonchi): halqa → BJU → bugungi ovqatlar → qadam/mashg'ulot (ma'lumot yo'q — ixcham bitta qator) → qolganlar (bitta karta, suv)
     // v70: BJU halqa kartasi ichida (yuqorida)          // v50: 3 ustunli BJU (oqsil birinchi, ko'k) + pastda bitta qator oqsil maslahati — suv/qadamdan keyin, ovqatlar ro'yxatidan oldin
@@ -1854,7 +1899,7 @@
       '</div>';          // v55: suv — alohida ixcham qator (qadam va mashg'ulot yuqorida, ikki kichik karta)
 
     setMain(h); root.classList.toggle('fc-card', !!fcVis); fcAfter(t, x, n); markSeen(); fishSwim(t); lpTipOnce(x); jokeShow(); inlineChipMount(); setTimeout(function () { chipTry(0); }, 1800);
-    goalFx(x, tot, limit); animNum(curN, n, durN); sqFx(sqNew, t); heroFx(prev, { n: n, ty: ty, r: ratio }); dayPost(); statsAnim(tot.kcal, limit, !prev); mkAnim(); mslFx(); lolaFx(); kxFx(); kxAuto(); if (!cont) heroAnim = (!reduce && durN > 0) || (!reduce && fromTy !== ty) ? { t0: now0, dur: prev ? 650 : 900, from: startN, to: n, fromTy: fromTy, fromR: fromR, ty: ty, upd: upd } : null; heroPrev = { n: n, ty: ty, r: ratio };
+    goalFx(x, tot, limit); if (ygCross(prev, over, n)) { durN = 0; } else animNum(curN, n, durN); if (ygOn()) { bdFx(); setTimeout(ytCheck, reduce ? 300 : 1600); } sqFx(sqNew, t); heroFx(prev, { n: n, ty: ty, r: ratio }); dayPost(); statsAnim(tot.kcal, limit, !prev); mkAnim(); mslFx(); lolaFx(); kxFx(); kxAuto(); if (!cont) heroAnim = (!reduce && durN > 0) || (!reduce && fromTy !== ty) ? { t0: now0, dur: prev ? 650 : 900, from: startN, to: n, fromTy: fromTy, fromR: fromR, ty: ty, upd: upd } : null; heroPrev = { n: n, ty: ty, r: ratio, ov: over };
     if (G && !jokeBoot) { jokeBoot = true; loadHazil(); loadMasofa(); if (appDays() >= 3) loadPush(function () { pushSync(); if ((view === 'today' || view === 'profile') && !kit.sheetKind()) render(); }); loadDb(function () { if (view === 'today' && !kit.sheetKind()) render(); }); }
   }
 
@@ -2068,8 +2113,8 @@
     return '<section class="rz-card tl-mb hk-lite" id="tlMb"><div class="rz-st">' + esc(T('tlMbT')) + '</div><p class="rz-p sm rz-mut">' + esc(T('tlMbH')) + '</p>' + KH.mbHtml(m, o, 'run') + '</section>';
   }
   function renderHistory() {
-    var sk = S.streak(st, todayStr()), h = pgHd(T('histT')) + (sk >= 2 ? '<div class="sl-stkrow"><button type="button" class="sl-streak2" id="streakChip" data-act="streakinfo" aria-label="' + esc(T('hStreak', { n: sk }) + '. ' + T('stkQ')) + '">' + ico('flame') + esc(T('hStreak', { n: sk })) + '</button></div>' : '') + tlCardHtml() + tlMbHtml() + tlSqHtml() + hkCardHtml() + secHead('histDays') + diaryHtml() + secHead('histRes') + histResultsHtml();          // v70: vitamin/BAD kartasi Tarix'da yo'q — Imkoniyatlar → Bilim → Vitaminlar orqali
-    setMain(h); markSeen(); resultsAfter();
+    var sk = S.streak(st, todayStr()), h = pgHd(T('histT')) + (sk >= 2 ? '<div class="sl-stkrow"><button type="button" class="sl-streak2" id="streakChip" data-act="streakinfo" aria-label="' + esc(T('hStreak', { n: sk }) + '. ' + T('stkQ')) + '">' + ico('flame') + esc(T('hStreak', { n: sk })) + '</button></div>' : '') + ygTahlilHtml() + tlCardHtml() + tlMbHtml() + tlSqHtml() + hkCardHtml() + secHead('histDays') + diaryHtml() + secHead('histRes') + histResultsHtml();          // v70: vitamin/BAD kartasi Tarix'da yo'q — Imkoniyatlar → Bilim → Vitaminlar orqali
+    setMain(h); markSeen(); resultsAfter(); ygAfter();
   }
   function stepsHtml() {
     var t = todayStr(), x = S.dayOf(st, t) || { steps: 0 }, stp = S.stepsStats(st, x.steps), ser = S.stepsSeries(st, t, 7), tot = S.stepsTotal(st, ser), mx = Math.max(st.stepGoal, Math.max.apply(null, ser.map(function (s) { return s.steps; })), 1), mon = S.monthSteps(st, Dt.monthOf(t));
@@ -2872,6 +2917,180 @@
     var v = veg ? (lang === 'ru' ? '150 г огурцов' : '150 g bodring') : ''; if (!pr) return v; return id === 'c' || !v ? pr : pr + T('fxAnd') + v;
   }
   function sayK(k, d, seed) { return MS && MS.say ? (mslMode() !== 'off' ? say(k, d, seed) : MS.say(k, d, { lang: lang, mode: 'jiddiy', i: 0 })) : ''; }
+  /* ---- v112 (?yangi=1 bayrog'i ostida): TAHLIL GRAFIKLARI, HAFTALIK BYUDJET, YUTUQLAR, MAKTUB — assets/kalkifit-grafik.js (formulalar o'sha faylning boshida) ---- */
+  var GR = window.KalkiGrafik || null, ygRange = 7, ygSel = null, ygDone = {};
+  function ygOn() { return !!(GR && YN); }
+  function ygLs(k, v) { try { if (v !== undefined) { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } return localStorage.getItem(k); } catch (e) { return null; } }          // qurilma belgilari (bulutga yozilmaydi)
+  var YG_WD = { uz: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'], ru: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'] };
+  function ygWd(d) { return (YG_WD[lang === 'ru' ? 'ru' : 'uz'])[S.weekdayIdx(d)]; }
+  function ygFloor() { return S.FLOOR[st.profile.sex === 'f' ? 'f' : 'm']; }
+  function ygRow(d, t0) {
+    var x = S.dayOf(st, d), f = x ? x.food || [] : [], tot = S.sumEntries(f), pl = planNow(), info = S.dayStatus(st, d, t0), q = null;
+    if (Q && f.length) { try { q = Q.kun(sqIn(d)).ball; } catch (e) { q = null; } }
+    return { d: d, kcal: tot.kcal, lim: S.dayPlan(st, d).limit, floor: ygFloor(), n: f.length, complete: !!info.complete, q: q, p: tot.p, f: tot.f, c: tot.c, gp: pl.macros.p, gf: pl.macros.f, gc: pl.macros.c };
+  }
+  function ygRows(end, n) { var out = [], t0 = todayStr(); for (var i = n - 1; i >= 0; i--) { var d = Dt.addDays(end, -i), r = ygRow(d, t0); r.lbl = n <= 7 ? ygWd(d) : (i % 7 === 0 ? String(+d.slice(8)) : ''); out.push(r); } return out; }
+  function ygMon(d) { return Dt.addDays(d, -S.weekdayIdx(d)); }
+  /* --- haftalik byudjet --- */
+  function bdModel(t) {
+    t = t || todayStr(); var m0 = ygMon(t), days = [], t0 = todayStr();
+    for (var i = 0; i < 7; i++) { var d = Dt.addDays(m0, i), r = d > t ? { d: d, lim: 0, kcal: 0, n: 0, complete: false } : ygRow(d, t0); days.push({ d: d, lim: r.lim, kcal: r.kcal, n: r.n, complete: r.complete }); }
+    var w = S.currentWeight(st) || num(st.profile.weight) || 70, b = GR.byudjet({ days: days, today: t, floor: ygFloor(), burn: function (k) { return S.minutesToBurn(k, w); } });
+    b.lowN = b.days.filter(function (x) { return x.st === 'kam'; }).length; return b;
+  }
+  function bdLola(b) {          // maslahatchi jumlasi (tanlangan uslubda; o'chiq bo'lsa — yo'q)
+    if (mslMode() === 'off') return ''; var k = b.lowN ? 'bd_low' : b.plan ? 'bd_over' : 'bd_in', d = { x: fmt(b.plan ? b.plan.N : Math.max(0, b.sofar - b.used)), k: b.plan ? b.plan.k : 0, p: b.plan ? fmt(b.plan.per) : 0, f: fmt(ygFloor()) };
+    var s = say(k, d, 'bd' + ygMon(todayStr()) + k); return s ? '<p class="bd-lola">' + lolaAv('think') + '<span><b>' + esc(lolaCfg().ism) + '</b> ' + esc(s) + '</span></p>' : '';
+  }
+  function bdShow(b) { return !!(b && (b.plan || b.todayOver > 0 || b.lowN)); }
+  function bdCardHtml(where) {
+    if (!ygOn() || !st || !st.setup) return ''; var t = todayStr(), b = bdModel(t); if (where === 'today' && !bdShow(b)) return '';
+    var share = b.B > 0 ? Math.min(1, b.used / b.B) : 0, exp = b.B > 0 ? Math.min(1, b.sofar / b.B) : 0, p = b.plan, mx = Math.max.apply(null, b.days.map(function (x) { return Math.max(x.lim, x.kcal); }).concat([1]));
+    var h = '<section class="rz-card bd-card' + (p ? ' bd-over' : '') + '" id="bdCard" data-n="' + (p ? p.k : 0) + '"><div class="bd-hd"><div class="rz-st">' + esc(T('bd_T')) + '</div><button type="button" class="bd-i" data-act="bdinfo" aria-label="' + esc(T('bd_how')) + '"><span aria-hidden="true">i</span></button></div>';
+    h += '<div class="bd-num"><b>' + fmt(b.used) + '</b><span> / ' + fmt(b.B) + ' ' + esc(T('kcal')) + '</span></div>';
+    h += '<div class="bd-bar" role="img" aria-label="' + esc(T('bd_barA', { u: fmt(b.used), b: fmt(b.B), s: fmt(b.sofar) })) + '"><i class="u" style="--w:' + share.toFixed(3) + '"></i><i class="e" style="--x:' + exp.toFixed(3) + '"></i></div>';
+    var ti = b.days.map(function (x) { return x.today; }).indexOf(true);
+    h += '<div class="bd-days" aria-hidden="true">' + b.days.map(function (x, i) { var hh = x.fut ? x.lim : x.kcal, ov = x.today && b.todayOver > 0 ? b.todayOver : 0, cut = p && p.per > 0 && ti >= 0 && i > ti && i <= ti + p.k;
+      return '<span class="bd-d bd-' + x.st + (x.today ? ' td' : '') + (cut ? ' cut' : '') + '" style="--j:' + Math.max(0, i - ti - 1) + '"><span class="col"><i style="--h:' + Math.min(1, (hh - ov) / mx).toFixed(3) + '"></i>' + (ov ? '<b class="bd-ov" style="--h:' + Math.min(1, ov / mx).toFixed(3) + ';--b:' + Math.min(1, (hh - ov) / mx).toFixed(3) + '"></b>' : '') + '</span>' + (cut ? '<em class="bd-cut">−' + fmt(p.per) + '</em>' : '') + '<small>' + esc(ygWd(x.d)) + '</small></span>'; }).join('') + '</div>';
+    if (b.todayOver > 0) h += '<p class="bd-l"><b>' + esc(T('bd_today', { x: fmt(b.todayOver) })) + '</b> · ' + esc(b.net > 0 ? T('bd_net', { x: fmt(b.net) }) : T('bd_netIn')) + '</p>';
+    if (p) {
+      h += '<div class="bd-fix"><p class="bd-l">' + (p.per > 0 ? esc(T('bd_plan', { k: p.k, p: fmt(p.per) })) + ' <span class="rz-mut">' + esc(T('bd_or')) + '</span> ' + esc(T('bd_walk', { m: p.walk, d: p.walkDay })) : esc(T('bd_walkOnly', { m: p.walk }))) + '</p>' +
+        (p.rest > 0 ? '<p class="bd-s">' + esc(T('bd_rest', { r: fmt(p.rest) })) + '</p>' : '') + '<p class="bd-s">' + esc(T('bd_safe', { f: fmt(ygFloor()) })) + '</p></div>';
+    } else if (!b.todayOver) h += '<p class="bd-l">' + esc(T('bd_in', { x: fmt(Math.max(0, b.sofar - b.used)) })) + '</p>';
+    if (b.lowN) h += '<p class="bd-low" role="note">' + esc(T(b.low ? 'bd_lowT' : 'bd_lowW', { n: b.lowN, f: fmt(ygFloor()) })) + '</p>';
+    return h + bdLola(b) + '</section>';
+  }
+  function bdFx() {          // ortiqcha bo'lak keyingi kunlarga kichik bo'laklar bo'lib «tarqaladi» (bir marta; reduced-motion — darhol oxirgi holat)
+    var c = $('#bdCard'); if (!c || !c.classList.contains('bd-over') || c.__fx) return; c.__fx = 1; var k = +c.getAttribute('data-n') || 0, ds = $$('.bd-d', c), ti = ds.map(function (e) { return e.classList.contains('td'); }).indexOf(true), ov = $('.bd-ov', c);
+    if (ti < 0 || !ov || !k) return; var tg = []; for (var i = 1; i <= k; i++) tg.push(ds[ti + i] || null); var r0 = ov.getBoundingClientRect();
+    tg.forEach(function (d, j) {
+      var bit = document.createElement('em'); bit.className = 'bd-bit'; bit.setAttribute('aria-hidden', 'true'); c.appendChild(bit); var cr = c.getBoundingClientRect(), x0 = r0.left + r0.width / 2 - cr.left, y0 = r0.top + r0.height / 2 - cr.top, x1, y1;
+      if (d) { var rr = $('.col', d).getBoundingClientRect(); x1 = rr.left + rr.width / 2 - cr.left; y1 = rr.top + 6 - cr.top; } else { x1 = cr.width - 14; y1 = y0 - 10 - j * 4; }
+      bit.style.left = x0 + 'px'; bit.style.top = y0 + 'px'; bit.style.setProperty('--dx', (x1 - x0).toFixed(1) + 'px'); bit.style.setProperty('--dy', (y1 - y0).toFixed(1) + 'px'); bit.style.setProperty('--j', j);
+      if (d) d.classList.add('bd-get');
+    });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add('go'); }); });
+  }
+  /* --- Tahlil grafiklari --- */
+  function ygHead(k, hk, extra) { return '<div class="yg-hd"><div><div class="rz-st">' + esc(T(k)) + '</div>' + (hk ? '<p class="rz-p sm rz-mut">' + esc(T(hk)) + '</p>' : '') + '</div>' + (extra || '') + '</div>'; }
+  function ygLeg(items) { return '<ul class="yg-leg">' + items.map(function (x) { return '<li><i class="sw ' + x[0] + '" aria-hidden="true"></i>' + esc(x[1]) + '</li>'; }).join('') + '</ul>'; }
+  function ygTip(d) {
+    if (!d) return '<div class="yg-tip" id="ygTip" aria-live="polite"><p class="rz-mut">' + esc(T('yg_tap')) + '</p></div>'; var r = ygRow(d, todayStr()), stt = GR.holat(r);
+    if (!r.n) return '<div class="yg-tip on" id="ygTip" aria-live="polite"><b>' + esc(kit.dLabel(d) + ', ' + ygWd(d)) + '</b><p class="rz-mut">' + esc(T('yg_dayNone')) + '</p></div>';
+    return '<div class="yg-tip on" id="ygTip" aria-live="polite"><b>' + esc(kit.dLabel(d) + ', ' + ygWd(d)) + '</b><p><span class="yg-dot yg-' + stt + '" aria-hidden="true"></span>' + esc(T('yg_dayK', { k: fmt(r.kcal), l: fmt(r.lim) }) + ' · ' + T('yg_st_' + stt)) + '</p>' +
+      (r.q != null ? '<p>' + esc(T('yg_dayQ', { q: r.q })) + '</p>' : '') + '<p class="rz-mut">' + esc(T('yg_dayM', { p: fmt(Math.round(r.p)), f: fmt(Math.round(r.f)), c: fmt(Math.round(r.c)) })) + '</p>' + (d !== todayStr() ? '<button type="button" class="sl-adv-go" data-act="ygopen" data-d="' + d + '">' + esc(T('yg_open')) + ico('chev', 'r') + '</button>' : '') + '</div>';
+  }
+  function ygKcalHtml(end) {
+    var rows = ygRows(end, ygRange), m = GR.model(rows), any = rows.filter(function (r) { return r.n > 0; }).length, ins = GR.tushum(rows), t0 = todayStr();
+    var tg = '<div class="yg-seg" role="group" aria-label="' + esc(T('yg_range')) + '"><button type="button" data-act="ygrange" data-n="7" aria-pressed="' + (ygRange === 7) + '">' + esc(T('yg_r7')) + '</button><button type="button" data-act="ygrange" data-n="30" aria-pressed="' + (ygRange === 30) + '">' + esc(T('yg_r30')) + '</button></div>';
+    var h = '<section class="rz-card yg-card" id="ygKc">' + ygHead('yg_kcT', 'yg_kcH', tg);
+    if (any < 2) return h + '<p class="rz-p yg-empty">' + esc(T('yg_empty')) + '</p></section>';
+    h += '<div class="yg-fig' + (ygDone.kc ? '' : ' grow') + '">' + GR.ustunSvg(m, { id: 'ygk', t: T, fmt: fmt, sel: ygSel, today: t0, dlab: function (d) { return kit.dLabel(d); }, label: T('yg_kcT') }) + '</div>';
+    h += ygLeg([['ok', T('yg_st_ok')], ['lo', T('yg_st_lo')], ['hi', T('yg_st_hi')], ['part', T('yg_st_part')], ['goal', T('yg_goal')]]);
+    h += '<div class="yg-sub"><div class="yg-st2">' + esc(T('yg_qT')) + '</div><p class="rz-p sm rz-mut">' + esc(T('yg_qH')) + '</p></div><div class="yg-fig' + (ygDone.kc ? '' : ' grow') + '">' + GR.sifatSvg(m, { label: T('yg_qT') }) + '</div>' + ygLeg([['qh', T('yg_q80')], ['qm', T('yg_q50')], ['ql', T('yg_q0')]]);
+    if (ins) h += '<p class="yg-ins yg-' + ins.k + '">' + esc(T('yg_' + ins.k, { x: Math.abs(ins.dq) })) + '</p>';
+    return h + ygTip(ygSel) + '</section>';
+  }
+  function ygMacroHtml(end) {
+    var rows = ygRows(end, 7), m = GR.model(rows); if (rows.filter(function (r) { return r.n > 0; }).length < 2) return '';
+    return '<section class="rz-card yg-card" id="ygMk">' + ygHead('yg_mkT', 'yg_mkH') + '<div class="yg-fig' + (ygDone.mk ? '' : ' grow') + '">' + GR.makroSvg(m, { id: 'ygm', label: T('yg_mkT') }) + '</div>' + ygLeg([['mp', T('yg_mP')], ['mf', T('yg_mF')], ['mc', T('yg_mC')], ['mg', T('yg_mNorm')]]) + '</section>';
+  }
+  function ygCalHtml() {
+    var t0 = todayStr(), m0 = Dt.addDays(ygMon(t0), -28), cells = [];
+    for (var i = 0; i < 35; i++) { var d = Dt.addDays(m0, i); if (d > t0) { cells.push({ d: d, fut: true, i: i }); continue; } var r = ygRow(d, t0); r.i = i; cells.push(r); }
+    var sk = S.streak(st, t0), best = S.bestStreak(st, t0);
+    return '<section class="rz-card yg-card" id="ygCal">' + ygHead('yg_calT', 'yg_calH', '<div class="yg-stk">' + ico('flame') + '<b>' + esc(T('yg_stk', { n: sk })) + '</b><small>' + esc(T('yg_stkBest', { n: best })) + '</small></div>') +
+      GR.kalendarHtml(cells, { today: t0, wd: YG_WD[lang === 'ru' ? 'ru' : 'uz'], t: T, dlab: function (d) { return kit.dLabel(d); }, label: T('yg_calT') }) + ygLeg([['c0', T('yg_lv0')], ['c1', T('yg_lv1')], ['c2', T('yg_lv2')], ['c3', T('yg_lv3')]]) + '</section>';
+  }
+  function ygDn(d) { return Dt.daysBetween('2020-01-01', d); }
+  function ygWeightHtml() {
+    var ser = S.weightSeries(st.weights).slice(-45); if (ser.length < 2) return st.weights.length ? '<section class="rz-card yg-card" id="ygW">' + ygHead('yg_wT') + '<p class="rz-p yg-empty">' + esc(T('yg_wEmpty')) + '</p></section>' : '';
+    var t0 = todayStr(), tr = Q ? Q.trend(st.weights, t0, Dt.addDays) : { n: 0 }, vm = GR.vaznModel(ser, { goal: num(st.profile.goalWeight), slope: tr.slope || 0, dn: ygDn }); if (!vm) return '';
+    var xL = ygDn(ser[ser.length - 1].d), fr = (xL - vm.x0) / Math.max(1, vm.x1 - vm.x0), xl = [[vm.x0, kit.dLabel(ser[0].d), 'start']], p = vm.proj, note; if (!p) xl.push([xL, kit.dLabel(ser[ser.length - 1].d), 'end']); else if (fr > 0.32 && fr < 0.7) xl.push([xL, T('yg_now'), 'middle']);
+    if (p) { xl.push([vm.x1, '+' + Math.round((vm.x1 - ygDn(ser[ser.length - 1].d)) / 7) + ' ' + T('yg_wk'), 'end']); note = p.reach ? T('yg_wProj', { a: Math.max(1, Math.round(p.dA / 7)), b: Math.max(1, Math.round(p.dB / 7)), g: dec(vm.goal, 1) }) : T('yg_wProjL', { g: dec(vm.goal, 1) }); }
+    else note = tr.dw == null ? T('yg_wNoProj') : (vm.goal ? T('yg_wFlat') : T('yg_wNoGoal'));
+    return '<section class="rz-card yg-card" id="ygW">' + ygHead('yg_wT', 'yg_wH') + '<div class="yg-fig' + (ygDone.w ? '' : ' grow') + '">' + GR.vaznSvg(vm, { label: T('yg_wT'), xl: xl }) + '</div>' + ygLeg([['wd', T('yg_wDot')], ['wl', T('yg_wLine')]].concat(p ? [['wp', T('yg_wPath')]] : []).concat(vm.goal ? [['wg', T('yg_wGoal')]] : [])) + '<p class="rz-p sm yg-wn">' + esc(note) + '</p></section>';
+  }
+  /* --- «Boshlaganingizdan beri» --- */
+  function snHtml() {
+    var t0 = todayStr(), s0 = S.trackStart(st) || t0, n = Math.max(1, Dt.daysBetween(s0, t0) + 1), fc = 0; Object.keys(st.days).forEach(function (d) { fc += ((st.days[d] || {}).food || []).length; });
+    var ws = st.weights, dw = ws.length >= 2 ? S.weightSeries(ws) : null, wd = dw ? (dw[dw.length - 1].avg || dw[dw.length - 1].kg) - (dw[0].avg || dw[0].kg) : null;
+    var tile = function (v, l) { return '<span class="sn-t"><b>' + esc(v) + '</b><small>' + esc(l) + '</small></span>'; };
+    return '<section class="rz-card sn-card" id="snCard"><div class="rz-st">' + esc(T('sn_T')) + '</div><div class="sn-g">' + tile(fmt(n), T('sn_days')) + tile(fmt(fc), T('sn_food')) + (wd != null && Math.abs(wd) >= 0.1 ? tile((wd > 0 ? '+' : '−') + dec(Math.abs(wd), 1) + ' ' + T('yg_kg'), T('sn_w')) : '') + '</div></section>';
+  }
+  /* --- yutuqlar --- */
+  var ytCache = null;
+  function ytModel() {
+    var t0 = todayStr(), key = t0 + '|' + Object.keys(st.days).length + '|' + (S.dayOf(st, t0) || { food: [] }).food.length; if (ytCache && ytCache.key === key) return ytCache;
+    var best = S.bestStreak(st, t0), wk = [], sun = Dt.addDays(ygMon(t0), -1), fl = [], pl = planNow();
+    for (var w = 0; w < 8; w++) { var e = Dt.addDays(sun, -7 * w); if (Q) { var l = sqDays(e, 7); if (l.length >= 3) wk.push({ end: e, q: Q.hafta(l).ball }); } }
+    for (var i = 59; i >= 0; i--) { var d = Dt.addDays(t0, -i), x = S.dayOf(st, d), tot = x ? S.sumEntries(x.food || []) : null; fl.push(!!(tot && pl.macros.p > 0 && tot.p >= pl.macros.p)); }
+    var pr = GR.eniRun(fl), got = GR.yutuqlar({ best: best, weeks: wk, protRun: pr });
+    ytCache = { key: key, got: got, best: best, prot: pr, q: wk.reduce(function (a, w) { return Math.max(a, w.q || 0); }, 0) }; return ytCache;
+  }
+  function ytSeen() { try { return JSON.parse(ygLs('kalki_yutuq') || '{}') || {}; } catch (e) { return {}; } }
+  function ytBadge(k, on) { var n = { stk3: '3', stk7: '7', stk14: '14', stk30: '30', q80: '80', prot5: '5' }[k], sh = /^stk/.test(k) ? 'c' : k === 'q80' ? 's' : 'h'; return '<span class="yt-b yt-' + sh + (on ? ' on' : '') + '" aria-hidden="true"><svg viewBox="0 0 48 48">' + (sh === 'c' ? '<circle cx="24" cy="24" r="21"/>' : sh === 's' ? '<path d="M24 3l5.6 12.7 13.8 1.3-10.4 9.2 3.1 13.6L24 32.6l-12.1 7.2 3.1-13.6L4.6 17l13.8-1.3z"/>' : '<path d="M24 3l18.2 10.5v21L24 45 5.8 34.5v-21z"/>') + '</svg><b>' + n + '</b></span>'; }
+  function ytRowHtml() { if (!ygOn()) return ''; var m = ytModel(); return '<button type="button" class="rz-row yt-row" data-act="ytopen">' + ytBadge((m.got[m.got.length - 1] || { k: 'stk3' }).k, m.got.length > 0) + '<span class="m"><b>' + esc(T('yt_T')) + '</b><span>' + esc(T('yt_n', { n: m.got.length, t: GR.YUTUQ.length })) + '</span></span>' + ico('chev', 'r') + '</button>'; }
+  function ytSheet() {
+    var m = ytModel(), on = {}; m.got.forEach(function (g) { on[g.k] = 1; });
+    var prog = { stk3: [m.best, 3], stk7: [m.best, 7], stk14: [m.best, 14], stk30: [m.best, 30], q80: [m.q, 80], prot5: [m.prot, 5] };
+    openSheet('yutuq', shHead(T('yt_T')) + '<p class="rz-p rz-mut">' + esc(T('yt_H')) + '</p><div class="yt-list">' + GR.YUTUQ.map(function (k) { var p = prog[k]; return '<div class="yt-it' + (on[k] ? ' on' : '') + '">' + ytBadge(k, on[k]) + '<span class="m"><b>' + esc(T('yt_' + k)) + '</b><span>' + esc(on[k] ? T('yt_' + k + 'H') : T('yt_left', { a: Math.min(p[0], p[1]), b: p[1] })) + '</span></span></div>'; }).join('') + '</div>' + okBtn());
+  }
+  function ytCheck() {          // yangi yutuq — bir marta kichik bayram (eng kattasi; qolganlari jim belgilanadi)
+    if (!ygOn() || kit.sheetKind()) return; var m = ytModel(), seen = ytSeen(), nw = m.got.filter(function (g) { return !seen[g.k]; }); if (!nw.length) return;
+    nw.forEach(function (g) { seen[g.k] = todayStr(); }); ygLs('kalki_yutuq', JSON.stringify(seen)); var g = nw[nw.length - 1];
+    var el = document.createElement('div'); el.className = 'yt-cel' + (reduce ? ' rd' : ''); el.setAttribute('role', 'status'); el.innerHTML = '<div class="yt-cb">' + ytBadge(g.k, true) + '<i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i></div><b>' + esc(T('yt_new')) + '</b><span>' + esc(T('yt_' + g.k)) + '</span>';
+    root.appendChild(el); el.addEventListener('click', function () { el.remove(); ytSheet(); }); setTimeout(function () { el.classList.add('out'); setTimeout(function () { el.remove(); }, 400); }, reduce ? 3200 : 2800);
+  }
+  /* --- haftalik maktub (yakshanba 18:00 dan dushanba oxirigacha; ?maktub=1 — sinov uchun har doim) --- */
+  function mkEnd() { var t0 = todayStr(), wd = S.weekdayIdx(t0), h = new Date().getHours(); if (/[?&]maktub=1\b/.test(location.search)) return wd === 6 ? t0 : Dt.addDays(ygMon(t0), -1); if (wd === 6 && h >= 18) return t0; if (wd === 0) return Dt.addDays(t0, -1); return null; }
+  function mkModel(end) {
+    var rows = ygRows(end, 7), log = rows.filter(function (r) { return r.n > 0; }), ok = rows.filter(function (r) { return GR.holat(r) === 'ok'; }).length; if (log.length < 2) return null;
+    var best = log.slice().sort(function (a, b) { var sa = (GR.holat(a) === 'ok' ? 100 : 0) + (a.q || 0), sb = (GR.holat(b) === 'ok' ? 100 : 0) + (b.q || 0); return sb - sa; })[0];
+    var pK = log.filter(function (r) { return r.gp > 0 && r.p < r.gp * 0.9; }).length, fO = log.filter(function (r) { return r.gf > 0 && r.f >= r.gf * 1.15; }).length, few = rows.filter(function (r) { return r.n < 2; }).length;
+    var goal = few >= 3 ? 'log' : pK >= 3 ? 'prot' : fO >= 3 ? 'fat' : (Q && Q.hafta(sqDays(end, 7)).ball < 70 ? 'fb' : 'keep');
+    return { end: end, rows: rows, n: log.length, ok: ok, best: best, goal: goal };
+  }
+  function mkCardHtml() {
+    if (!ygOn()) return ''; var e = mkEnd(); if (!e) return ''; var m = mkModel(e); if (!m) return ''; var seen = ygLs('kalki_maktub') === e;
+    return '<button type="button" class="rz-card mk-card' + (seen ? '' : ' new') + '" id="mkCard" data-act="ygletter"><span class="mk-env" aria-hidden="true"><svg viewBox="0 0 40 30"><rect x="1.5" y="1.5" width="37" height="27" rx="4"/><path d="M3 4l17 13L37 4"/></svg></span><span class="m"><b>' + esc(T('mk_T')) + '</b><span>' + esc(T('mk_sub', { a: lolaCfg().ism })) + '</span></span>' + ico('chev', 'r') + '</button>';
+  }
+  function mkText(m) { var nm = akk.name ? akk.name() : '', b = m.best; return [nm ? T('mk_hi', { n: nm }) : T('mk_hi0'), T('mk_days', { n: m.n, o: m.ok }), T('mk_best', { d: kit.dLabel(b.d) + ', ' + ygWd(b.d), k: fmt(b.kcal) }) + (b.q != null ? ' · ' + T('yg_dayQ', { q: b.q }) : ''), T('mk_goalL') + ' ' + T('mk_g_' + m.goal)]; }
+  function mkSheet() {
+    var e = mkEnd() || Dt.addDays(ygMon(todayStr()), -1), m = mkModel(e); if (!m) return; ygLs('kalki_maktub', e); var L = mkText(m), c = lolaCfg(), mm = GR.model(m.rows);
+    openSheet('maktub', shHead(T('mk_T')) + '<article class="mk-letter"><p class="mk-hi">' + esc(L[0]) + '</p><p>' + esc(L[1]) + '</p><div class="yg-fig">' + GR.ustunSvg(mm, { id: 'ygl', t: T, fmt: fmt, today: '', dlab: function (d) { return kit.dLabel(d); }, label: T('yg_kcT'), H: 140 }) + '</div><p>' + esc(L[2]) + '</p><p class="mk-goal"><b>' + esc(T('mk_goalL')) + '</b> ' + esc(T('mk_g_' + m.goal)) + '</p>' + (mslMode() !== 'off' ? '<p class="mk-lola">' + lolaAv('happy') + '<span>' + esc(say('mk_lola', {}, 'mk' + e) || '') + '</span></p>' : '') + '<p class="mk-sign">— ' + esc(T('mk_sign', { a: c.ism })) + '</p></article>' +
+      '<div class="rz-actions"><button type="button" class="rz-btn primary" data-act="ygshare">' + esc(T('mk_share')) + '</button><button type="button" class="rz-btn ghost" data-act="sheetclose">' + esc(T('close')) + '</button></div>');
+    var cd = $('#mkCard'); if (cd) cd.classList.remove('new');
+  }
+  function mkShare() {
+    var e = mkEnd() || Dt.addDays(ygMon(todayStr()), -1), m = mkModel(e); if (!m) return; var L = mkText(m), txt = L.join('\n') + '\n— ' + T('mk_sign', { a: lolaCfg().ism }) + ' · KalkiFit';
+    if (navigator.share) { navigator.share({ title: T('mk_T'), text: txt }).catch(function () {}); return; }
+    try { navigator.clipboard.writeText(txt).then(function () { toast(T('mk_copied')); }); } catch (x) { toast(T('mk_copied')); }
+  }
+  /* --- Tahlil yuqori bloki (bayroq ostida) --- */
+  function ygTahlilHtml() { if (!ygOn()) return ''; var end = todayStr(); return snHtml() + mkCardHtml() + bdCardHtml('tahlil') + ygKcalHtml(end) + ygMacroHtml(end) + ygCalHtml() + ygWeightHtml() + '<section class="rz-card yt-wrap">' + ytRowHtml() + '</section>'; }
+  function ygAfter() {          // grafiklar ochilganda bir marta o'sib chiqadi (keyingi qayta chizishlarda — darhol)
+    if (!ygOn()) return; requestAnimationFrame(function () { requestAnimationFrame(function () { $$('.yg-fig.grow').forEach(function (f) { f.classList.add('in'); }); ygDone.kc = ygDone.mk = ygDone.w = 1; }); }); bdFx(); setTimeout(ytCheck, reduce ? 300 : 1400);
+  }
+  function ygRerender(id, html) { var el = $('#' + id); if (!el) return; var w = document.createElement('div'); w.innerHTML = html; if (w.firstChild) el.replaceWith(w.firstChild); }
+  /* --- halqa maqsaddan oshganda (bayroq ostida): to'lqin bir marta yengil «toshadi», raqam «+N» ga silliq o'tadi; rang — iliq to'q sariq (qizil emas) --- */
+  var ygOver = null;          // oldingi chizishda bugun maqsaddan oshganmidi (sessiya)
+  function ygSpill(over, isPast, t) {
+    if (!ygOn() || isPast || !over || reduce) { if (!isPast) ygOver = !!over; return false; }
+    var was = ygOver, k = ygLs('kalki_spill'); ygOver = true; if (was === true && k === t) return false; if (was === null && k === t) return false; ygLs('kalki_spill', t); return true;
+  }
+  function ygSpillSvg() {          // halqa tepasida tashqariga chiqqan to'lqin qirrasi + ikki tomchi (1,6 s, bir marta)
+    var P = [], i, a, r; for (i = 0; i <= 48; i++) { a = (-160 + 140 * i / 48) * Math.PI / 180; P.push((110 + 92 * Math.cos(a)).toFixed(1) + ' ' + (110 + 92 * Math.sin(a)).toFixed(1)); }
+    var Q2 = []; for (i = 48; i >= 0; i--) { a = (-160 + 140 * i / 48) * Math.PI / 180; r = 101 + 3.2 * Math.sin(i / 48 * Math.PI * 6) * Math.sin(i / 48 * Math.PI); Q2.push((110 + r * Math.cos(a)).toFixed(1) + ' ' + (110 + r * Math.sin(a)).toFixed(1)); }
+    return '<svg class="kv-spill" viewBox="0 0 220 220" aria-hidden="true" focusable="false"><path class="sp-w" d="M' + P.join('L') + 'L' + Q2.join('L') + 'Z"/><circle class="sp-d d1" cx="24" cy="70" r="3.4"/><circle class="sp-d d2" cx="196" cy="74" r="2.8"/></svg>';
+  }
+  function ygSignTxt(e, n) { if (e && e.__sg) return n >= 0 ? fmt(n) : '+' + fmt(-n); return (e && e.getAttribute('data-pre') || '') + fmt(n); }
+  function ygCross(prev, over, n) {          // «qoldi N» → «+M»: qiymat N dan 0 orqali −M gacha (ko'rsatish: N … 0 … +M)
+    if (!ygOn() || !over || !prev || reduce || prev.ov) { if (prev) prev.ov = over; return false; }
+    var el = $('#kLeft'); if (!el) return false; el.__sg = true; var from = prev.n, to = -n, t0 = performance.now(), dur = 900; cancelAnimationFrame(animRaf);
+    (function tk(tm) { var k = Math.min(1, (tm - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, v = Math.round(from + (to - from) * e), x = $('#kLeft'); if (x) { x.__sg = true; x.textContent = ygSignTxt(x, v); } if (k < 1) animRaf = requestAnimationFrame(tk); else if (x) x.__sg = false; })(t0);
+    return true;
+  }
   function swLines(end) {          // haftalik xulosa jumlalari (Haftangiz + Tahlil)
     if (!Q) return []; var days = sqFull(sqDays(end, 7)); if (days.length < 3) return [];
     var X = Q.xulosa(days, { weights: st.weights, end: end, addDays: Dt.addDays, lang: lang === 'ru' ? 'ru' : 'uz', trendDays: sqFull(sqDays(end, 28)) }),          // v104: vazn — 14+ kunlik trend, oqsil ulushi shu davr bo'yicha
@@ -4855,6 +5074,13 @@
       case 'pwswapx': pwScreen(); break;
       case 'baliqgo': openFish(); break;
       case 'ibtog': { var ibx = el.parentNode && el.parentNode.nextElementSibling, ibo = el.getAttribute('aria-expanded') !== 'true'; if (ibx && ibx.classList.contains('sl-ibx')) { ibx.hidden = !ibo; el.setAttribute('aria-expanded', String(ibo)); } break; }
+      case 'ygday': { var yd = el.getAttribute('data-d'); ygSel = ygSel === yd ? null : yd; $$('.yg-kc .yg-b').forEach(function (g) { var h0 = g.querySelector('.hit'); g.classList.toggle('sel', !!h0 && h0.getAttribute('data-d') === ygSel); }); ygRerender('ygTip', ygTip(ygSel)); break; }
+      case 'ygrange': ygRange = +el.getAttribute('data-n') === 30 ? 30 : 7; ygSel = null; ygDone.kc = 0; ygRerender('ygKc', ygKcalHtml(todayStr())); requestAnimationFrame(function () { requestAnimationFrame(function () { $$('#ygKc .yg-fig.grow').forEach(function (f) { f.classList.add('in'); }); ygDone.kc = 1; }); }); break;
+      case 'ygopen': kit.hideToast(); view = 'today'; selDay = el.getAttribute('data-d'); wkOff = 0; enterNext = true; var mm2 = $('#rzMain'); if (mm2) mm2.scrollTop = 0; render(); break;
+      case 'bdinfo': openSheet('bdinfo', shHead(T('bd_infoT')) + ['bd_info1', 'bd_info2', 'bd_info3', 'bd_info4'].map(function (k) { return '<p class="rz-p">' + esc(T(k, { f: fmt(ygFloor()) })) + '</p>'; }).join('') + okBtn()); break;
+      case 'ytopen': ytSheet(); break;
+      case 'ygletter': mkSheet(); break;
+      case 'ygshare': mkShare(); break;
       case 'streakinfo': openSheet('stk', shHead(T('stkT')) + '<p class="rz-p">' + esc(T('stkB', { n: S.streak(st, todayStr()) })) + '</p>' + okBtn()); break;
       case 'wkday': { var wd0 = el.getAttribute('data-d'), tt0 = todayStr(), nsel = wd0 >= tt0 ? null : wd0; if (nsel === selDay) break; dayPre(); selDay = nsel; var wk = el.closest('.sl-week7'); if (wk) { wk.style.setProperty('--i', [].indexOf.call(wk.querySelectorAll('.wd'), el)); wk.classList.remove('nopill'); [].forEach.call(wk.querySelectorAll('.wd'), function (b) { var on = b === el; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); } render(); break; }          // v93: sahifa o'zgarmaydi; v96: joy oldindan ajratilgan, animatsiyalar dayPre/dayPost
       case 'wkprev': dayPre(); wkOff = Math.min(26, wkOff + 1); render(); break; case 'wknext': if (wkOff > 0) { dayPre(); wkOff--; render(); } break;
@@ -4940,6 +5166,7 @@
     }
   });
   root.addEventListener('focusout', function (e) { if (e.target && e.target.id === 'fdQty' && fd) { var o5 = pwO(); if (o5) e.target.value = qtyStr(o5.qty); } });
+  root.addEventListener('keydown', function (e) { var t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('data-act') === 'ygday') { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
   root.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.id === 'fdQty') { e.preventDefault(); e.target.blur(); } });
   if (window.visualViewport) { var vv = window.visualViewport, vvf = function () { var kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); root.style.setProperty('--kb', (kb > 80 ? kb : 0) + 'px'); }; vv.addEventListener('resize', vvf); vv.addEventListener('scroll', vvf); }
   root.addEventListener('input', function (e) { var t = e.target; if (xq && t.id === 'xqN') { xq.n = t.value.replace(/[^\d]/g, '').slice(0, 5); if (t.value !== xq.n) t.value = xq.n; xqUpd(); return; } if (xc && /^xc(Min|Hr|Hx|Kr|Date|Kc)$/.test(t.id) && xcRead(t.id, t.value)) xcApply(); });          // v82: skrinshot tasdiqlash oynasi — joyida yangilanadi (fokus yo'qolmaydi)

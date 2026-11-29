@@ -1,6 +1,21 @@
 {
  "uz": {
   "hazil": {
+   "bd_in": [
+    "Hafta rejadagidek ketyapti — bugungacha yana {x} kkal bemalol sig'adi 🙂",
+    "Haftalik hisob joyida, hatto {x} kkal ortib turibdi. Shu ruhda davom etamiz 😄",
+    "Byudjet tinch: bugungacha {x} kkal zaxira. Choy bilan bitta shirinlik ham sig'adi 🙂"
+   ],
+   "bd_low": [
+    "Bu hafta ba'zi kunlar juda kam yeyildi — tana ham yoqilg'isiz yurolmaydi 🙂 {f} kkal dan pastga tushmaylik.",
+    "Ozgina kam yeyilgan kunlar bor. Mashina ham benzinsiz yurmaydi-ku 😄 Kuniga kamida {f} kkal bo'lsin.",
+    "Juda kam yeyish tejash emas 🙂 Kunlik {f} kkal — pastki chegara, undan quyiga tushmaymiz."
+   ],
+   "bd_over": [
+    "Hafta hisobida +{x} kkal — dasturxon saxiy kelgan kunlar bo'ldi 🙂 Keyingi {k} kunda kuniga {p} kkal kamroq, va hafta joyiga tushadi.",
+    "Hech gap emas, +{x} kkal haftaga yoyilsa deyarli sezilmaydi. {k} kun davomida kuniga {p} kkal — shu xolos 😄",
+    "To'y-ma'rakasiz hafta bo'lmaydi-da 🙂 {k} kun ozgina yengilroq ovqat yoki kechki sayr — +{x} kkal o'z-o'zidan eriydi."
+   ],
    "c_noon": [
     "Tush bo'ldi, ro'yxat esa bo'm-bo'sh 🙂 Nonushta qildingizmi yoki yozishga ulgurmadingizmi?",
     "Ish qizib ketdi shekilli — bugun hali bitta ham ovqat yozilmabdi. Choy bilan non bo'lsa ham qo'shib qo'ying.",
@@ -165,6 +180,11 @@
     "Yog' bugun {x} g ortiqcha — qozon-kabob yoki somsa o'z ishini qildi 😄 Kechqurun {opS1} va bodring salati.",
     "Yog' +{x} g. Qozon-kabobmi, somsami — kim bo'lsa ham, kechki ovqat yengil bo'ladi 😄",
     "Saryog' bugun {x} g saxiylik qildi. Keyingi likopcha — bug'da baliq va sabzavot 🙂"
+   ],
+   "mk_lola": [
+    "Bir hafta — bu kichik, lekin haqiqiy qadam. Keyingi haftada ham shu yerdaman 🙂",
+    "Hafta yopildi! Bitta maqsadni tanlaymiz-u, qolganini o'zi ergashtiradi 😄",
+    "Yozganingiz uchun rahmat — har bir yozuv men uchun bir parcha xarita 🙂"
    ],
    "mk_p_bajarildi": [
     "Oqsil rejasi bajarildi — {v} g. Barakalla! 💪",
@@ -623,6 +643,21 @@
    ]
   },
   "jiddiy": {
+   "bd_in": [
+    "Haftalik reja bajarilmoqda. Bugungacha yana {x} kkal sig'adi.",
+    "Hafta byudjeti ichidasiz: shu kungacha {x} kkal qolgan.",
+    "Haftalik kaloriya rejaga mos. Bugungacha {x} kkal zaxira bor."
+   ],
+   "bd_low": [
+    "Bu hafta ayrim kunlar xavfsiz minimumdan past bo'ldi. Kuniga kamida {f} kkal tavsiya etiladi.",
+    "Juda kam yeyish natijani sekinlashtirishi mumkin. Kunlik pastki chegara — {f} kkal.",
+    "Ba'zi kunlarda ovqat yetarli bo'lmadi. Har kuni kamida {f} kkal yeyishga harakat qiling."
+   ],
+   "bd_over": [
+    "Hafta hisobida rejadan {x} kkal ortiq. Buni keyingi {k} kunga bo'lsak, kuniga taxminan {p} kkal kamroq kifoya.",
+    "Ortiqcha {x} kkal haftalik hisobda kichik farq. {k} kun davomida kuniga {p} kkal kamaytirish yetarli.",
+    "Haftalik balansni tiklash uchun keyingi {k} kunda kuniga {p} kkal kam yoki qo'shimcha piyoda yurish kifoya."
+   ],
    "c_noon": [
     "Tush bo'ldi, bugun hali hech narsa yozilmagan. Ertalab nima yeganingizni qo'shib qo'ying.",
     "Bugungi ro'yxat hozircha bo'sh. Nonushta qilgan bo'lsangiz, yozib qo'ying — hisob aniq chiqadi.",
@@ -787,6 +822,11 @@
     "Yog' me'yordan {x} g oshdi. Kechki ovqatga yog'siz oqsil tanlang: {opS1} va 150 g bodring.",
     "{x} g ortiqcha yog'. Qovurilgan emas, qaynatilgan tovuq yoki baliq oling.",
     "Yog' maqsaddan {x} g ko'p. Keyingi ovqatni sabzavot va yog'siz oqsil bilan muvozanatlang."
+   ],
+   "mk_lola": [
+    "Hafta yakunlandi. Keyingi haftaga bitta aniq maqsad yetarli.",
+    "Muntazam yozuv — eng ishonchli natija. Keyingi haftada davom etamiz.",
+    "Bu haftaning ma'lumotlari keyingi maslahatlarni aniqroq qiladi."
    ],
    "mk_p_bajarildi": [
     "Oqsil maqsadi bajarildi: {v}/{g} g. To'qlik uzoqroq saqlanadi.",
@@ -1247,6 +1287,21 @@
  },
  "ru": {
   "hazil": {
+   "bd_in": [
+    "Неделя идёт по плану — на сегодня ещё спокойно помещается {x} ккал 🙂",
+    "Недельный счёт в порядке, даже {x} ккал в запасе. Так держать 😄",
+    "Бюджет спокоен: в запасе {x} ккал. К чаю и десерт поместится 🙂"
+   ],
+   "bd_low": [
+    "В некоторые дни еды было совсем мало — организму тоже нужно топливо 🙂 Не опускаемся ниже {f} ккал.",
+    "Есть дни, когда еды было маловато. Машина без бензина не едет 😄 Пусть будет хотя бы {f} ккал.",
+    "Есть очень мало — это не экономия 🙂 {f} ккал в день — нижняя граница."
+   ],
+   "bd_over": [
+    "За неделю +{x} ккал — были щедрые дни 🙂 Следующие {k} дн. на {p} ккал меньше, и неделя снова в порядке.",
+    "Ничего страшного: +{x} ккал, разложенные на неделю, почти незаметны. {k} дн. по {p} ккал — и всё 😄",
+    "Неделя без застолья — редкость 🙂 Пару дней чуть легче или вечерняя прогулка, и +{x} ккал растают сами."
+   ],
    "c_noon": [
     "Уже обед, а в списке пока пусто 🙂 Завтракали или просто не успели записать?",
     "Похоже, работа затянула: сегодня ни одной записи. Даже чай с лепёшкой считается — добавьте.",
@@ -1411,6 +1466,11 @@
     "Жиров сегодня +{x} г — казан-кабоб своё дело сделал 😄 Вечером {opS1} и салат из огурцов.",
     "Жиров +{x} г. Кто постарался — самса или плов, — неважно: ужин будет лёгким 😄",
     "Сливочное масло сегодня расщедрилось на {x} г. Дальше — рыба на пару и овощи 🙂"
+   ],
+   "mk_lola": [
+    "Неделя — небольшой, но настоящий шаг. На следующей неделе я снова рядом 🙂",
+    "Неделя закрыта! Выберем одну цель, остальное подтянется 😄",
+    "Спасибо за записи — каждая для меня как кусочек карты 🙂"
    ],
    "mk_p_bajarildi": [
     "План по белку выполнен — {v} г. Отличная работа! 💪",
@@ -1869,6 +1929,21 @@
    ]
   },
   "jiddiy": {
+   "bd_in": [
+    "Недельный план выполняется. На сегодня помещается ещё {x} ккал.",
+    "Вы в рамках бюджета недели: на сегодня осталось {x} ккал.",
+    "Калории за неделю соответствуют плану. Запас на сегодня — {x} ккал."
+   ],
+   "bd_low": [
+    "На этой неделе в некоторые дни питание было ниже безопасного минимума. Рекомендуется не меньше {f} ккал в день.",
+    "Слишком мало еды может замедлять результат. Нижняя граница в день — {f} ккал.",
+    "В отдельные дни еды было недостаточно. Старайтесь съедать не меньше {f} ккал в день."
+   ],
+   "bd_over": [
+    "За неделю на {x} ккал больше плана. Если распределить это на {k} дн., достаточно примерно на {p} ккал меньше в день.",
+    "Излишек {x} ккал — небольшая разница в масштабе недели. Хватит снизить на {p} ккал в день в течение {k} дн.",
+    "Чтобы выровнять баланс недели, достаточно {k} дн. по {p} ккал меньше или дополнительной ходьбы."
+   ],
    "c_noon": [
     "Уже полдень, а за сегодня ничего не записано. Добавьте, что ели утром.",
     "Сегодня пока нет ни одной записи. Если завтракали — запишите, так подсчёт будет точнее.",
@@ -2033,6 +2108,11 @@
     "Жиры выше цели на {x} г. На ужин выберите нежирный белок: {opS1} и 150 г огурцов.",
     "Лишние {x} г жиров. Вместо жареного возьмите отварную курицу или рыбу.",
     "Жиров на {x} г больше цели. Следующий приём уравновесьте овощами и нежирным белком."
+   ],
+   "mk_lola": [
+    "Неделя завершена. На следующую достаточно одной конкретной цели.",
+    "Регулярные записи дают самый надёжный результат. Продолжим на следующей неделе.",
+    "Данные этой недели сделают следующие советы точнее."
    ],
    "mk_p_bajarildi": [
     "Цель по белку выполнена: {v}/{g} г. Сытость сохранится дольше.",

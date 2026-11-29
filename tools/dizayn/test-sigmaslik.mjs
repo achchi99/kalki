@@ -4,7 +4,7 @@
 // ekranlar: Bugun, kun xulosasi, maslahat kartasi, makro oynasi, qo'shish oynasi, Tarix, Tahlil, Profil.   Tekshiruv: tools/dizayn/sigmaslik-yadro.mjs (::before/::after matni ham).
 //   node tools/dizayn/test-sigmaslik.mjs [--tez]     (--tez: faqat Chromium, 375/320, UZ+RU)      SKRINSHOT_DIR=<papka> — buzilganlarning rasmi
 import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path';
-import { server, brauzerlar, open, seed, CHECK, nat, T0, D } from './sigmaslik-yadro.mjs'; import { pool } from './parallel.mjs';
+import { server, brauzerlar, open, seed, CHECK, nat, T0, D } from './sigmaslik-yadro.mjs'; import { pool } from './parallel.mjs'; import { boyNamuna } from './yangi-namuna.mjs';
 const TEZ = process.argv.includes('--tez'), OUT = process.env.SKRINSHOT_DIR || '';
 const day = (n, rows) => rows.map(([fid, meal, kcal, p, f, c]) => [D.addDays(T0, -n), fid, meal, kcal, p, f, c]);
 const bugun = (rows) => rows.map(([fid, meal, kcal, p, f, c]) => [T0, fid, meal, kcal, p, f, c]);
@@ -56,6 +56,14 @@ const SC = [
   { n: 'qadam-soat-oyna', st: () => seed({ food: FULL, prefs: { sman: 1 } }), act: async (p) => { await p.evaluate(() => { try { localStorage.setItem('kalki_sw_rec', '[12450,9800,7300]'); } catch (e) { } }); await click(p, '[data-act=stepin], [data-act=stepwatch]'); await p.waitForTimeout(600); return '#rzSheet'; } },
   { n: 'karta-ekran-tagida', st: () => seed({ food: OVER, steps: 0, ex: 0, water: 3 }), hour: 15, act: async (p) => { await p.evaluate(() => { const m = document.getElementById('rzMain'); m.scrollTop = m.scrollHeight; }); await p.waitForTimeout(300); return '#rzMain'; } },
   { n: 'profil', st: () => seed({ food: FULL }), act: async (p) => { await click(p, '[data-act=tab][data-v=profile]'); return '#rzMain'; } },
+  /* v112 (?yangi=1): Tahlil grafiklari, haftalik byudjet, yutuqlar, maktub; halqa «+N» */
+  { n: 'yangi-bugun-byudjet', yangi: true, ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), act: async (p) => { await p.evaluate(() => document.getElementById('bdCard').scrollIntoView({ block: 'center' })); await p.waitForTimeout(300); return '#bdCard'; } },
+  { n: 'yangi-halqa-ortiq', yangi: true, ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), scope: '.sl-big' },
+  { n: 'yangi-tahlil', yangi: true, ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, q: 'maktub=1', st: () => boyNamuna(), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await p.waitForTimeout(400); return '#rzMain'; } },
+  { n: 'yangi-tahlil-30-kun', yangi: true, ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await click(p, '[data-act=ygrange][data-n="30"]'); await click(p, '#ygKc .yg-b .hit >> nth=27'); return '#ygKc'; } },
+  { n: 'yangi-yutuqlar', yangi: true, ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await click(p, '[data-act=ytopen]'); return '#rzSheet'; } },
+  { n: 'yangi-maktub', yangi: true, ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, q: 'maktub=1', st: () => boyNamuna(), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await click(p, '#mkCard'); return '#rzSheet'; } },
+  { n: 'yangi-byudjet-izoh', yangi: true, ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), act: async (p) => { await click(p, '[data-act=bdinfo]'); return '#rzSheet'; } },
 ];
 /* matritsa: WebKit (Safari) — 4 kenglik; Chromium (Android WebView) — tanlab. z = matn kattalashtirish (tor kengliklarda ×1,3) */
 const CFG = { webkit: [[320, ['uz', 'ru', 'cyr'], [1, 1.3]], [375, ['uz', 'ru', 'cyr'], [1, 1.3]], [390, ['uz', 'ru'], [1]], [430, ['uz', 'ru'], [1]]], chromium: [[320, ['uz', 'ru', 'cyr'], [1]], [320, ['ru'], [1.3]], [390, ['uz', 'ru'], [1]], [430, ['uz'], [1]]] };
@@ -73,7 +81,7 @@ const { srv, BASE } = await server(); const B = await brauzerlar(); if (!B.webki
 const fails = []; let n = 0;
 await pool(jobs.filter((j) => B[j.eng]), 4, async (j) => {
   let p; try {
-    p = await open(B[j.eng], BASE, { w: j.w, lang: j.lang, st: j.sc.st(), hour: j.sc.hour, zoom: j.z, reduced: true, settle: 300, scheme: j.w % 2 ? 'light' : 'dark' }); let scope = j.sc.scope;
+    p = await open(B[j.eng], BASE, { w: j.w, lang: j.lang, st: j.sc.st(), hour: j.sc.hour, zoom: j.z, reduced: true, settle: 300, scheme: j.w % 2 ? 'light' : 'dark', yangi: j.sc.yangi, ls: j.sc.ls, q: j.sc.q }); let scope = j.sc.scope;
     if (j.sc.act) scope = await j.sc.act(p); if (j.sc.need) { await p.waitForTimeout(900); if (!(await p.locator(j.sc.need).count())) { fails.push([j.eng, j.sc.n, j.w, j.lang, 'z' + j.z, 'kutilgan karta yo\'q: ' + j.sc.need].join(' ')); return; } }
     const r = await p.evaluate(CHECK, scope); n++; const t = r.err || nat(r);
     if (t) { fails.push([j.eng, j.sc.n, j.w, j.lang, 'z' + j.z, t.slice(0, 260)].join(' ')); if (OUT) { fs.mkdirSync(OUT, { recursive: true }); await p.screenshot({ path: path.join(OUT, ['xato', j.eng, j.sc.n, j.w, j.lang, 'z' + j.z].join('-').replace(/[^\w.-]/g, '_') + '.png'), fullPage: false }); } }
