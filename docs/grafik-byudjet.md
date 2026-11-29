@@ -15,8 +15,9 @@ uslub — `assets/css/kalkifit.css` oxiri. Testlar: `tools/test-grafik.js` (hiso
 
 - Hafta — dushanba…yakshanba. **B** = Σ kunlik reja (o'tgan kunlar — o'z rejasi, kelgusi kunlar — bugungi reja bilan taxmin).
 - Kun farqi **Δ = yeyilgan − reja**, faqat yozilgan kunlar: bugun — yozuv bo'lsa; o'tgan kun — to'liq bo'lsa (qisman kun 0 deb olinadi).
-- Xavfsiz minimumdan (ayol 1 200 / erkak 1 500 kkal) kam kun «tejam» bo'lib to'planmaydi: **Δ = max(yeyilgan, minimum) − reja**.
-- Haftalik farq **N = Σ Δ**. N > 0 bo'lsa tiklash rejasi:
+- **Kam yeyilgan kun «tejam» emas (v113):** reja −10 % dan past yoki xavfsiz minimumdan (ayol 1 200 / erkak 1 500 kkal) kam tugagan kun uchun **Δ = 0**; me'yordagi kun (±10 %) — haqiqiy farq; bugun (tugamagan) — faqat ortiqchasi (`max(0, yeyilgan − reja)`).
+- Haftalik qoldiq hech qachon «bugun yana N kkal yesa bo'ladi» deb ko'rsatilmaydi: bugungi mo'ljal — kunlik me'yor.
+- Haftalik farq **N = Σ Δ**. N > 10 % × reja bo'lsa tiklash rejasi (kichik farq uchun reja yo'q):
   - kunlik ko'pi bilan kesish **cap = pastga10(min(15 % × reja, reja − minimum))**;
   - kunlar **k = min(7, max(3, ⌈N / cap⌉))**, kuniga **per = min(cap, yuqoriga10(N / k))**;
   - qoplanmagan qoldiq `N − per × k` quvilmaydi («bitta kun haftani buzmaydi»);
@@ -40,3 +41,21 @@ uslub — `assets/css/kalkifit.css` oxiri. Testlar: `tools/test-grafik.js` (hiso
 - Haftalik maktub: ism (akkaunt bo'lsa), hafta grafigi, eng yaxshi kun, bitta maqsad (yozuv kam → har kuni 2 ovqat; oqsil kam → 5 kun oqsil; yog' ko'p → 2 kun kamroq; sifat < 70 → sabzavot/meva; aks holda — ritmni saqlash), ulashish (matn).
 - «Boshlaganingizdan beri»: kunlar, yozilgan ovqatlar, vazn trendi o'zgarishi.
 - Halqa maqsaddan oshganda: iliq to'q sariq (qizil emas), to'lqin bir marta «toshadi», raqam «qoldi N → 0 → +M» silliq o'tadi. Reduced-motion — animatsiyasiz.
+
+## Holat chegaralari — bitta manba (v113)
+
+Kun holati faqat `KalkiGrafik.holat` dan: ±10 % — me'yorda, −10 % dan past — kam, +10 % dan yuqori — ko'p, minimumdan past — juda kam, tugamagan — qisman.
+Haftalik xulosa (`kalkifit-sifat.js` `xulosa`: sw_ok / sw_lo / sw_low / sw_over), «4 hafta» grafigi, maktub va Tahlil (a/b) shu funksiyadan foydalanadi — matn grafikka zid bo'lolmaydi (`tools/test-grafik.js` 14-tekshiruv).
+Tugamagan kun sifat balini olmaydi (chiziqda punktir bo'sh nuqta). Vazn trendi raqami — faqat `Q.trend` yetarli bo'lsa (≥ 4 o'lchov, ≥ 14 kun), maslahatchi bilan bir xil qoida.
+
+## Tahlil 3 blokda (v114, `?tahlil=a|b` bayrog'i ostida)
+
+- Bayroq: `?tahlil=a` (yumshoq halqalar) yoki `?tahlil=b` (kapsulalar va to'lqin) — qurilmada eslab qolinadi (`localStorage.kalki_tahlil`), `?tahlil=0` — o'chirish. Demo: `/kalkifit?demo=1&yangi=1&tahlil=a`.
+- Kod: `assets/kalkifit-tahlil.js` (model + SVG), ilova ulanishi — `kalkifit-app.js` «v114» bloki (`taHistory`, `taDay`, `taClamp`), uslub — `kalkifit.css` «v114» bo'limi va `--ta-*` tokenlari.
+- **HAFTAM:** haftalik sifat bali (katta halqa / to'lqinli kapsula), bitta jumla (holat sanoqlaridan — `KalkiTahlil.jumla`), 7 kun: kaloriya to'lishi + sifat rangi va shakli bitta shaklda; ortiqcha — shaftoli yoy/qalpoq. Kun bosilsa — varaq (kkal, BJU, kletchatka, eng foydali/og'ir taom). 7/30 (30 — 5 haftalik kalendar), oldingi 3 hafta — surish yoki ‹ ›.
+- **TARKIB:** 7 kunlik o'rtacha (to'liq kunlar) oqsil/yog'/uglevod/kletchatka — me'yorga %; bitta tavsiya (oqsil > kletchatka > yog' ko'p > uglevod; taom + gramm — `KalkiTavsiya`).
+- **YO'LIM:** vazn trendi (yetarli bo'lsa) + seriya + yutuqlar + haftalik byudjet chizig'i (bosilsa — to'liq hisob varaqda).
+- Qolgani bosilganda: «Nega ozolmayapman», Kundalik, Vazn va qadamlar. Eski takror grafiklar (kaloriya ustunlari, 4 hafta, makro, alohida byudjet kartasi) bayroq ostida ko'rinmaydi.
+- **C:** bayroq ostida Bugun va Maslahat'da uzun paragraflar 2 qator (Lola pufagi 3 qator), bosilsa ochiladi; kulrang paragraf matni — asosiy rangda.
+- Testlar: `tools/test-grafik.js` (16–17), `tools/dizayn/test-tahlil-ab.mjs`, `sigmaslik` (`ta-*`), `til-aralash`.
+

@@ -77,6 +77,14 @@ try {
       if (await p.locator('#hkStory').count()) { for (const b of ['share', 'save']) { const l = p.locator('#hkStory [data-hk=' + b + ']'); if (await l.count()) { await l.first().click().catch(() => {}); await settle(900); } } await scan('Haftangiz ulashish rasmlari'); }
       await p.keyboard.press('Escape'); await settle(500); }
     await p.click('[data-act=tab][data-v=advice]').catch(() => {}); await settle(700); await scan('Maslahat');
+    /* v114 (?tahlil=a|b): Tahlil 3 blokda + C (Maslahat qisqa matn) */
+    for (const v of ['a', 'b']) { const u = new URL(p.url()); u.searchParams.set('tahlil', v); await p.goto(u.toString(), { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await settle(600);
+      await p.click('[data-act=tab][data-v=history]'); await settle(900); await scan('Tahlil ' + v);
+      if (await p.locator('#taHero .ta-day:not([disabled])').count()) { await p.locator('#taHero .ta-day:not([disabled])').first().click(); await settle(); await scan('Tahlil ' + v + ': kun varag\'i'); await close(); }
+      await p.click('[data-act=tarange][data-n="30"]').catch(() => {}); await settle(); await scan('Tahlil ' + v + ': 30 kun'); await p.click('[data-act=tainfo]').catch(() => {}); await settle(); await scan('Tahlil ' + v + ': izoh'); await close();
+      await p.click('[data-act=tabudget]').catch(() => {}); await settle(); await scan('Tahlil ' + v + ': byudjet'); await close();
+      await p.click('[data-act=tab][data-v=advice]').catch(() => {}); await settle(700); await scan('Maslahat ' + v); }
+    { const u = new URL(p.url()); u.searchParams.set('tahlil', '0'); await p.goto(u.toString(), { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await settle(400); await p.click('[data-act=tab][data-v=advice]').catch(() => {}); await settle(700); }
     const who = await p.evaluate(() => (document.querySelector('.lola-n b') || {}).textContent || ''); assert.equal(who, mode === 'uz' ? 'Holms' : 'Холмс', nm + ': maslahatchi ismi joriy yozuvda');
     await p.click('[data-act=tab][data-v=more]').catch(() => {}); await settle(700); await scan('Yana');
     /* Yana — har bir imkoniyatni ochib (oyna/ekran), skaner va yopish; kamera/ovoz/tashqi havola talab qiladiganlari o'tkaziladi */

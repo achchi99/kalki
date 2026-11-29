@@ -109,4 +109,30 @@ const wk = (rows) => WEEK.map((d, i) => Object.assign({ d, lim: 1800, kcal: 0, n
   assert.equal((s.match(/class="yg-qd /g) || []).length, 3, 'bugun ball nuqtasi yo\'q'); assert.equal((s.match(/class="yg-qp"/g) || []).length, 1); assert.equal((s.match(/class="yg-qpl"/g) || []).length, 1);
   assert.ok(!/>29</.test(s)); ok('tugamagan kun: ball yo\'q, chiziqqa kirmaydi — punktir bo\'sh nuqta'); }
 
+/* 16. v114 Tahlil (a/b): hafta modeli — holatlar grafik bilan bir manbadan, tugamagan kun ballsiz, jumla sanoqlarga zid emas */
+{ const TA = require('../assets/kalkifit-tahlil.js'), day = (i, o) => Object.assign({ d: WEEK[i], lim: 1800, floor: 1200, n: 3, complete: true, lbl: 'D' + i }, o);
+  const days = [day(0, { kcal: 1800, q: 85 }), day(1, { kcal: 1500, q: 70 }), day(2, { kcal: 2300, q: 40 }), day(3, { kcal: 900, q: 30 }), day(4, { kcal: 700, n: 1, complete: false, q: 29 }), day(5, { fut: true, n: 0 }), day(6, { fut: true, n: 0 })];
+  const m = TA.hafta(days, { holat: G.holat, today: WEEK[4], score: 64 });
+  assert.deepEqual(m.days.map((x) => x.st), ['ok', 'lo', 'hi', 'kam', 'part', 'fut', 'fut']);
+  days.slice(0, 4).forEach((x, i) => assert.equal(m.days[i].st, G.holat(Object.assign({}, x)), 'holat = KalkiGrafik.holat'));
+  assert.equal(m.days[4].q, null, 'tugamagan kun ball olmaydi'); assert.equal(m.days[4].qp, true); assert.deepEqual([m.okN, m.loN, m.hiN, m.kamN, m.full, m.logged], [1, 1, 1, 1, 4, 5]);
+  assert.deepEqual(m.days.slice(0, 4).map((x) => x.ql), ['h', 'm', 'l', 'l']);
+  const j = TA.jumla(m); assert.notEqual(j.k, 'ta_s_ok'); assert.notEqual(j.k, 'ta_s_star'); assert.equal(j.k, 'ta_s_kam', 'kam kunlar (2) > ko\'p (1)'); assert.equal(j.d.n, 2);
+  const good = TA.hafta([0, 1, 2, 3, 4].map((i) => day(i, { kcal: 1800 + (i % 2 ? 100 : -100), q: 85 })), { holat: G.holat, score: 84 }); assert.equal(TA.jumla(good).k, 'ta_s_star');
+  const ring = TA.ringA(m.days[2], { t: (k) => k }); assert.match(ring, /class="ta-ov"/, 'ortiqcha — tashqi yoy'); assert.match(ring, /<path class="ta-mk"/, 'sifat < 50 — uchburchak');
+  const part = TA.ringA(m.days[4], { t: (k) => k }); assert.match(part, /class="ta-qp"/); assert.ok(!/ta-mk/.test(part), 'tugamagan kun — sifat shakli yo\'q');
+  const cap = TA.capsB(m.days[0], { t: (k) => k, id: 'x' }); assert.match(cap, /<circle class="ta-mk"/, '80+ — doira'); assert.match(cap, /clip-path="url\(#x0\)"/);
+  assert.ok(!/ta-arc/.test(TA.ringA(m.days[5], { t: (k) => k })), 'kelgusi kun — yoy yo\'q');
+  ok('Tahlil (a/b): hafta modeli holatlari = grafik holati, tugamagan kun ballsiz, jumla sanoqlarga mos, shakllar rang-ko\'r uchun'); }
+
+/* 17. v114 Tarkib: foiz va holat, bitta tavsiya ustuvorligi (oqsil > kletchatka > yog' ko'p > uglevod), kun taomlari */
+{ const TA = require('../assets/kalkifit-tahlil.js');
+  const r = TA.tarkib({ p: 72, f: 80, c: 230, b: 14 }, { p: 100, f: 60, c: 250, b: 25 }); assert.deepEqual(r.map((x) => [x.k, x.pct, x.st]), [['p', 72, 'kam'], ['f', 133, 'kop'], ['c', 92, 'ok'], ['b', 56, 'kam']]);
+  assert.deepEqual(TA.tavsiya(r), { k: 'p', need: 28 }); assert.equal(TA.tavsiya(TA.tarkib({ p: 100, f: 80, c: 230, b: 14 }, { p: 100, f: 60, c: 250, b: 25 })).k, 'b');
+  assert.equal(TA.tavsiya(TA.tarkib({ p: 100, f: 80, c: 230, b: 25 }, { p: 100, f: 60, c: 250, b: 25 })).k, 'f'); assert.equal(TA.tavsiya(TA.tarkib({ p: 100, f: 60, c: 250, b: 25 }, { p: 100, f: 60, c: 250, b: 25 })).k, 'ok');
+  const t = TA.kunTaom([{ nm: 'osh', kcal: 700, p: 20, b: 2 }, { nm: 'tvorog', kcal: 160, p: 25, b: 0 }, { nm: 'salat', kcal: 90, p: 2, b: 3 }]); assert.equal(t.heavy.nm, 'osh'); assert.equal(t.best.nm, 'tvorog');
+  const h = TA.tarkibHtml(r, { t: (k) => k, v: 'a' }); assert.equal((h.match(/class="ta-marc/g) || []).length, 4); assert.equal((h.match(/class="ta-mov"/g) || []).length, 1, '100 % dan ko\'p — tashqi yoy');
+  assert.equal((TA.tarkibHtml(r, { t: (k) => k, v: 'b' }).match(/class="ta-pl /g) || []).length, 4);
+  ok('Tarkib: foiz/holat, bitta tavsiya ustuvorligi, eng foydali/og\'ir taom, a/b ko\'rinish'); }
+
 console.log('\nHammasi o\'tdi: ' + n + ' ta tekshiruv');
