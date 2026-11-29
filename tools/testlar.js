@@ -132,7 +132,7 @@ function swFaqatVersiya(base) {
 }
 
 /* v116: kundalik darvoza (test:tez) — ≤ TEZ_BUDGET soniya (devor, taxminiy). Umumiy fayl o'zgarsa — vakil sahifalar va tez testlar (to'liq to'plam: deploydan oldin va kechasi 03:00). */
-const TEZ_BUDGET = Number(flag('budget')) || Number(process.env.TEZ_BUDGET) || 300;
+const TEZ_BUDGET = Number(flag('budget')) || Number(process.env.TEZ_BUDGET) || 230;          // taxminiy devor s; o'lchangan haqiqiy vaqt ≈ 1,25 × (kritik yo'l: verify-all «render» bo'limi ~3 daqiqa)
 const TV = (() => { try { return readJson('tools/testlar-vaqt.json'); } catch (e) { return { vaqt: {}, cpu: {} }; } })();
 const TEZ_ALWAYS = new Set(['verify-all', 'baza-mantiq', 'cyr', 'cyr-aralash', 'yangilik-qoida', 'merge', 'invariant', 'zaxira-api']);          // ma'lumot xavfsizligi va arzon ishonch testlari — hech qachon kesilmaydi
 const SMOKE_SLUGS = ['index', 'kaloriya-kalkulyator', 'oila-byudjet-kalkulyator', 'kalkifit', 'rozgor'];
