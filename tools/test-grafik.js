@@ -34,15 +34,21 @@ const wk = (rows) => WEEK.map((d, i) => Object.assign({ d, lim: 1800, kcal: 0, n
   assert.equal(b.net, 0 + 600 + 0 + 320); assert.equal(b.todayOver, 320); assert.equal(b.plan.N, 920);
   assert.deepEqual(b.days.map((x) => x.st), ['ok', 'hi', 'part', 'hi', 'fut', 'fut', 'fut']); ok('hafta: B = Σ reja, qisman kun 0 deb olinadi, net = +920, holatlar to\'g\'ri'); }
 
-/* 5. minimumdan kam yeyilgan kun «tejam» sifatida to'planmaydi (och qolish keyingi ortiqcha uchun zaxira emas) */
+/* 5. kam yeyilgan kun «tejam» emas: −10 % dan past va minimumdan kam kun haftalik farqqa 0 bo'lib kiradi (ortiqchani «yopmaydi») */
 { const b = G.byudjet({ today: WEEK[2], floor: 1200, days: wk([{ kcal: 500, n: 2, complete: true }, { kcal: 2400, n: 3, complete: true }, { kcal: 1800, n: 3 }]) });
-  assert.equal(b.days[0].delta, 1200 - 1800, 'kam kun: Δ = floor − reja (−600), −1300 emas'); assert.equal(b.net, -600 + 600 + 0); assert.equal(b.plan, null); assert.equal(b.lowN === undefined ? b.days.filter((x) => x.st === 'kam').length : b.lowN, 1);
+  assert.equal(b.days[0].delta, 0, 'minimumdan kam kun: Δ = 0'); assert.equal(b.net, 600); assert.equal(b.plan.N, 600); assert.equal(b.days.filter((x) => x.st === 'kam').length, 1);
   const b2 = G.byudjet({ today: WEEK[1], floor: 1200, days: wk([{ kcal: 300, n: 1, complete: true }, { kcal: 2700, n: 3 }]) });
-  assert.equal(b2.net, (1200 - 1800) + 900); assert.equal(b2.plan.N, 300, 'faqat floor gacha hisoblangan tejam'); ok('minimumdan kam kun faqat minimum gacha hisoblanadi; ortiqchani «yopib» yubormaydi'); }
+  assert.equal(b2.net, 900); assert.equal(b2.plan.N, 900, 'och qolingan kun ortiqchani kamaytirmaydi');
+  const b3 = G.byudjet({ today: WEEK[2], floor: 1200, days: wk([{ kcal: 1500, n: 3, complete: true }, { kcal: 1550, n: 3, complete: true }, { kcal: 2000, n: 3 }]) });
+  assert.deepEqual(b3.days.slice(0, 2).map((x) => x.delta), [0, 0], '−10 % dan past kun ham tejam emas'); assert.equal(b3.net, 200); assert.ok(b3.plan && b3.plan.N === 200);
+  ok('kam yeyilgan kun (minimumdan va −10 % dan past) «tejam» emas — ortiqchani yopmaydi'); }
 
-/* 6. byudjet ichida — reja yo'q; bugun ortiqcha, lekin hafta ichida — tiklash talab qilinmaydi */
-{ const b = G.byudjet({ today: WEEK[2], floor: 1200, days: wk([{ kcal: 1500, n: 3, complete: true }, { kcal: 1550, n: 3, complete: true }, { kcal: 2000, n: 3 }]) });
-  assert.equal(b.todayOver, 200); assert.ok(b.net < 0); assert.equal(b.plan, null); ok('bugun +200, lekin hafta reja ichida → tiklash rejasi yo\'q'); }
+/* 6. me'yordagi kunlar (±10 %) bir-birini to'ldiradi; kichik farq (≤ 10 % reja) uchun tiklash rejasi yo'q; bugun (tugamagan) kamligi hisobga olinmaydi */
+{ const b = G.byudjet({ today: WEEK[2], floor: 1200, days: wk([{ kcal: 1700, n: 3, complete: true }, { kcal: 1750, n: 3, complete: true }, { kcal: 2000, n: 3 }]) });
+  assert.equal(b.net, -100 - 50 + 200); assert.equal(b.plan, null, '+50 — me\'yor chegarasida');
+  const b2 = G.byudjet({ today: WEEK[1], floor: 1200, days: wk([{ kcal: 2400, n: 3, complete: true }, { kcal: 500, n: 1 }]) });
+  assert.equal(b2.days[1].delta, 0, 'bugun hali tugamagan — kamligi «tejam» emas'); assert.equal(b2.net, 600); assert.equal(b2.plan.N, 600);
+  ok('me\'yordagi kunlar ±10 % ichida to\'ldiradi; tugamagan bugungi kamlik hisobga olinmaydi'); }
 
 /* 7. bugun minimumdan kam (kun tugamagan) — «kam» deb belgilanmaydi; tugagan kun — belgilanadi */
 { const b = G.byudjet({ today: WEEK[0], floor: 1200, days: wk([{ kcal: 700, n: 2, complete: false }]) }); assert.notEqual(b.days[0].st, 'kam'); assert.equal(b.low, false);
@@ -84,5 +90,23 @@ const wk = (rows) => WEEK.map((d, i) => Object.assign({ d, lim: 1800, kcal: 0, n
   const vm = G.vaznModel(ws, { goal: 78, slope: -0.07, dn }); assert.ok(vm.proj); assert.ok(vm.proj.dB >= vm.proj.dA); assert.ok(vm.proj.to - vm.proj.from <= 84); assert.ok(vm.proj.a <= vm.proj.b && vm.proj.b < vm.last, 'pastga, diapazon');
   assert.equal(G.vaznModel(ws, { goal: 78, slope: +0.05, dn }).proj, null, 'trend teskari — yo\'l chizilmaydi'); assert.equal(G.vaznModel(ws, { goal: 0, slope: -0.07, dn }).proj, null); assert.equal(G.vaznModel(ws.slice(0, 1), { dn }), null);
   assert.match(G.vaznSvg(vm, {}), /class="yg-wp"/); ok('vazn: taxminiy yo\'l faqat maqsad tomonga, diapazon bilan, ≤ 12 hafta'); }
+
+/* 14. A-tuzatish: xulosa matni grafik holatlariga zid emas (bitta manba — holat) */
+{ const Q = require('../assets/kalkifit-sifat.js');
+  for (let lim = 1200; lim <= 3000; lim += 300) for (let k = 0; k <= 4000; k += 37) for (const floor of [0, 1200, 1500]) { const r = { n: 1, complete: true, kcal: k, lim, floor }; assert.equal(Q.holat(r), G.holat(r), JSON.stringify(r)); }
+  const day = (kcal) => ({ kcal, lim: 1800, floor: 1200, p: 100, gp: 90, f: 50, gf: 60 });
+  const wkD = [1800, 1750, 1500, 1520, 1550, 1850, 1790].map(day);          // 3 kun −10 % dan past («мало»), 4 kun me'yorda
+  const X = Q.xulosa(wkD, { holat: G.holat }), st = wkD.map((x) => G.holat(Object.assign({ n: 1, complete: true }, x)));
+  assert.equal(X.ok, st.filter((s) => s === 'ok').length); assert.equal(X.lo, st.filter((s) => s === 'lo').length);
+  assert.notEqual(X.keys[0].k, 'sw_ok', '«7/7 kun rejada» chiqmasligi kerak — grafikda 3 kun «kam»'); assert.equal(X.keys[0].k, 'sw_lo'); assert.equal(X.keys[0].d.n, 3);
+  assert.equal(Q.xulosa(wkD).keys[0].k, 'sw_lo', 'zaxira holat ham xuddi shunday');
+  const X2 = Q.xulosa([1800, 1750, 1850, 1790, 1700, 1820, 1500].map(day), { holat: G.holat }); assert.equal(X2.keys[0].k, 'sw_ok'); assert.equal(X2.keys[0].d.n, 6);
+  ok('xulosa (sw_ok/sw_lo/sw_low/sw_over) grafik holatlari bilan bir xil chegarada'); }
+
+/* 15. A-tuzatish: tugamagan kun sifat chizig'iga kirmaydi (ball yo'q, punktir bo'sh nuqta) */
+{ const rows = [80, 70, 75].map((q, i) => ({ d: WEEK[i], kcal: 1800, lim: 1800, n: 3, complete: true, q })).concat([{ d: WEEK[3], kcal: 600, lim: 1800, n: 1, complete: false, q: null, qp: true }]);
+  const m = G.model(rows), s = G.sifatSvg(m);
+  assert.equal((s.match(/class="yg-qd /g) || []).length, 3, 'bugun ball nuqtasi yo\'q'); assert.equal((s.match(/class="yg-qp"/g) || []).length, 1); assert.equal((s.match(/class="yg-qpl"/g) || []).length, 1);
+  assert.ok(!/>29</.test(s)); ok('tugamagan kun: ball yo\'q, chiziqqa kirmaydi — punktir bo\'sh nuqta'); }
 
 console.log('\nHammasi o\'tdi: ' + n + ' ta tekshiruv');

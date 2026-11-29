@@ -52,11 +52,17 @@
     var T = TXT[lang] || TXT.uz, a = Math.round(x * 10) / 10, b = Math.round(y * 10) / 10, f = function (s) { return s.replace('{a}', c1(a)).replace('{b}', c1(b)); };
     if (y < 0.1) return T.oz; if (x < 0.1) return f(T.upto); return a === b ? f(T.one) : f(T.rng);
   }
+  function holat(r) {          // = KalkiGrafik.holat (kun holati: ±10 % me'yorda, minimumdan kam — «kam»)
+    if (!r || !(num(r.n) > 0)) return 'none'; var k = num(r.kcal), lim = num(r.lim);
+    if (!r.complete) return 'part'; if (num(r.floor) > 0 && k < r.floor) return 'kam'; if (!(lim > 0)) return 'part';
+    var x = k / lim; return Math.abs(x - 1) <= 0.10 + 1e-9 ? 'ok' : (x < 1 ? 'lo' : 'hi');
+  }
   function xulosa(days, o) {
     o = o || {}; var t = (days || []).length, ok = 0, over = 0, low = 0, pKam = 0, fOshdi = 0, pk = function (x) { return x.gp > 0 && num(x.p) < x.gp * 0.9; };
-    (days || []).forEach(function (x) { var k = num(x.kcal), lim = num(x.lim); if (x.floor > 0 && k < x.floor) low++; else if (lim > 0 && k > lim * 1.1) over++; else ok++; if (pk(x)) pKam++; if (x.gf > 0 && num(x.f) >= x.gf * 1.15) fOshdi++; });
+    var H = o.holat || holat, lo = 0;          // holat — grafik bilan BITTA manba (KalkiGrafik.holat); bu yerdagi zaxira — aynan o'sha qoida (test-grafik tenglikni tekshiradi)
+    (days || []).forEach(function (x) { var s = H({ n: 1, complete: true, kcal: num(x.kcal), lim: num(x.lim), floor: num(x.floor) }); if (s === 'kam') low++; else if (s === 'hi') over++; else if (s === 'lo') lo++; else if (s === 'ok') ok++; if (pk(x)) pKam++; if (x.gf > 0 && num(x.f) >= x.gf * 1.15) fOshdi++; });
     var out = { t: t, ok: ok, over: over, low: low, pKam: pKam, fOshdi: fOshdi, dw: null, mus: null, tr: null, keys: [] }; if (!t) return out;
-    out.keys.push(ok >= Math.ceil(t * 0.7) ? { k: 'sw_ok', d: { n: ok, t: t } } : over >= low ? { k: 'sw_over', d: { n: over, t: t } } : { k: 'sw_low', d: { n: low, t: t } });          // maqtov — kamida 70 % kun reja ichida
+    out.lo = lo; out.keys.push(ok >= Math.ceil(t * 0.7) ? { k: 'sw_ok', d: { n: ok, t: t } } : over >= low + lo ? { k: 'sw_over', d: { n: over, t: t } } : low >= lo ? { k: 'sw_low', d: { n: low, t: t } } : { k: 'sw_lo', d: { n: lo, t: t } });          // maqtov — kamida 70 % kun reja ichida
     out.keys.push(pKam || fOshdi ? { k: 'sw_tarkib', d: { p: pKam, f: fOshdi, t: t } } : { k: 'sw_tarkib_ok', d: {} });
     var e = o.end, lang = o.lang === 'ru' ? 'ru' : 'uz', tr = e && o.addDays ? trend(o.weights, e, o.addDays) : { n: 0 }; out.tr = tr;
     if (!tr.n) { out.keys.push({ k: 'sw_now', d: {} }); return out; }
@@ -96,5 +102,5 @@
     return (foods || []).filter(function (x) { return x !== f && !x.h && !x.tm && !x.custom && x.id !== f.id && (x.gr || [])[0] === g && x.t === f.t && num(x.f) <= num(f.f) * 0.7 && num(x.k) >= num(f.k) * 0.5 && num(x.p) >= 3; })
       .sort(function (a, b) { return (b.t === 'o' ? 1 : 0) - (a.t === 'o' ? 1 : 0) || (b.top ? 1 : 0) - (a.top ? 1 : 0) || num(a.f) - num(b.f); }).slice(0, n || 3);
   }
-  return { W: W, kun: kun, hafta: hafta, xulosa: xulosa, naqsh: naqsh, takror: takror, muqobil: muqobil, MUS_LOW: MUS_LOW, MUS_OK: MUS_OK, trend: trend, diap: diap, T_MIN: T_MIN };
+  return { holat: holat, W: W, kun: kun, hafta: hafta, xulosa: xulosa, naqsh: naqsh, takror: takror, muqobil: muqobil, MUS_LOW: MUS_LOW, MUS_OK: MUS_OK, trend: trend, diap: diap, T_MIN: T_MIN };
 });

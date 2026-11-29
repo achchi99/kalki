@@ -220,9 +220,9 @@
     yg_wT: 'Vazn trendi', yg_wH: "Nuqta — o'lchov, chiziq — silliqlangan trend", yg_wDot: "o'lchov", yg_wLine: 'trend', yg_wPath: "taxminiy yo'l", yg_wGoal: 'maqsad', yg_wk: 'hafta', yg_kg: 'kg', yg_now: 'bugun',
     yg_wProj: "Joriy trend saqlansa, {g} kg ga taxminan {a}–{b} haftada yetiladi. Bu taxmin, va'da emas.", yg_wProjL: "Joriy sur'atda {g} kg ga 12 haftadan ko'proq vaqt kerak. Bu taxmin, va'da emas.", yg_wNoProj: "Taxminiy yo'l uchun 2 hafta davomida kamida 4 marta tortiling.", yg_wFlat: "Trend hozircha maqsad tomonga emas — bu oddiy holat, haftalar bo'yicha qarang.", yg_wNoGoal: "Profilda maqsad vazn kiritilsa, unga taxminiy yo'l ham chiziladi.", yg_wEmpty: 'Vazn kamida 2 marta yozilsa, trend shu yerda chiqadi.',
     yg_dayK: '{k} / {l} kkal', yg_dayQ: 'Sifat: {q}', yg_dayM: "Oqsil {p} g · yog' {f} g · uglevod {c} g", yg_dayNone: "Bu kunga ovqat yozilmagan.", yg_open: 'Kunni ochish', yg_empty: 'Grafik uchun kamida 2 kun ovqat yozing.',
-    bd_T: 'Haftalik byudjet', bd_how: 'Qanday hisoblanadi?', bd_barA: "Haftada {u} / {b} kkal; shu kungacha reja {s} kkal", bd_today: 'Bugun: +{x} kkal', bd_net: 'hafta bo\'yicha: +{x} kkal', bd_netIn: 'hafta hali reja ichida',
+    bd_T: 'Haftalik byudjet', bd_how: 'Qanday hisoblanadi?', bd_barA: "Haftada {u} / {b} kkal; shu kungacha rejada {s} kkal", bd_today: 'Bugun: +{x} kkal', bd_net: 'hafta bo\'yicha: +{x} kkal', bd_netIn: 'hafta hali reja ichida',
     bd_plan: 'Keyingi {k} kunda kuniga ~{p} kkal kamroq', bd_or: 'yoki', bd_walk: 'jami ~{m} daqiqa piyoda (kuniga ~{d} daqiqa)', bd_walkOnly: "Maqsad allaqachon xavfsiz minimumda — kamroq yemang: ~{m} daqiqa piyoda yetarli.",
-    bd_rest: "Qolgan {r} kkal ni quvish shart emas — bitta kun haftani buzmaydi.", bd_safe: "Kunlik kamaytirish maqsadning 15 % idan oshmaydi va {f} kkal dan pastga tushmaydi.", bd_in: 'Hafta reja ichida: bugungacha yana {x} kkal sig\'adi.',
+    bd_rest: "Qolgan {r} kkal ni quvish shart emas — bitta kun haftani buzmaydi.", bd_safe: "Kunlik kamaytirish maqsadning 15 % idan oshmaydi va {f} kkal dan pastga tushmaydi.", bd_in: "Hafta reja ichida. Bugungi mo'ljal — kunlik me'yor: {l} kkal.",
     bd_lowT: "Bugun {f} kkal dan kam yeyildi. Juda kam yeyish ham natijani sekinlashtiradi — kechki ovqatni unutmang.", bd_lowW: "Bu hafta {n} kun {f} kkal dan kam yeyildi. Juda kam yeyish ham natijani sekinlashtiradi.",
     bd_infoT: 'Haftalik byudjet qanday hisoblanadi', bd_info1: "Hafta byudjeti — dushanbadan yakshanbagacha kunlik maqsadlar yig'indisi.", bd_info2: "Ortiqcha bo'lsa, keyingi 3–7 kunga bo'linadi: kuniga maqsadning 15 % idan ko'p emas va xavfsiz minimumdan ({f} kkal) past emas.", bd_info3: "Minimumdan kam yeyilgan kun «tejam» bo'lib to'planmaydi — och qolish keyingi ortiqcha uchun zaxira emas.", bd_info4: "Piyoda varianti — sizning vazningiz bo'yicha taxminiy daqiqalar.",
     yt_T: 'Yutuqlarim', yt_H: "Kichik g'alabalar. Har biri bir marta nishonlanadi.", yt_n: '{n} / {t} ochildi', yt_new: 'Yangi yutuq!', yt_left: '{a} / {b}',
@@ -241,9 +241,9 @@
     yg_wT: 'Тренд веса', yg_wH: 'Точка — взвешивание, линия — сглаженный тренд', yg_wDot: 'взвешивание', yg_wLine: 'тренд', yg_wPath: 'примерный путь', yg_wGoal: 'цель', yg_wk: 'нед.', yg_kg: 'кг', yg_now: 'сегодня',
     yg_wProj: 'Если тренд сохранится, {g} кг — примерно через {a}–{b} нед. Это оценка, не обещание.', yg_wProjL: 'В текущем темпе до {g} кг больше 12 недель. Это оценка, не обещание.', yg_wNoProj: 'Для примерного пути взвесьтесь хотя бы 4 раза за 2 недели.', yg_wFlat: 'Тренд пока не в сторону цели — это нормально, смотрите по неделям.', yg_wNoGoal: 'Укажите целевой вес в профиле — появится и примерный путь к нему.', yg_wEmpty: 'Запишите вес хотя бы 2 раза — здесь появится тренд.',
     yg_dayK: '{k} / {l} ккал', yg_dayQ: 'Качество: {q}', yg_dayM: 'Белки {p} г · жиры {f} г · углеводы {c} г', yg_dayNone: 'За этот день еда не записана.', yg_open: 'Открыть день', yg_empty: 'Для графика запишите еду хотя бы за 2 дня.',
-    bd_T: 'Бюджет недели', bd_how: 'Как считается?', bd_barA: 'За неделю {u} из {b} ккал; план на сегодня {s} ккал', bd_today: 'Сегодня: +{x} ккал', bd_net: 'за неделю: +{x} ккал', bd_netIn: 'неделя пока в рамках плана',
+    bd_T: 'Бюджет недели', bd_how: 'Как считается?', bd_barA: 'За неделю {u} из {b} ккал; по плану к этому дню — {s} ккал', bd_today: 'Сегодня: +{x} ккал', bd_net: 'за неделю: +{x} ккал', bd_netIn: 'неделя пока в рамках плана',
     bd_plan: 'Следующие {k} дн. — примерно на {p} ккал в день меньше', bd_or: 'или', bd_walk: 'всего ~{m} мин пешком (~{d} мин в день)', bd_walkOnly: 'Цель уже на безопасном минимуме — не ешьте меньше: хватит ~{m} мин пешком.',
-    bd_rest: 'Остальные {r} ккал догонять не нужно — один день неделю не испортит.', bd_safe: 'Дневное снижение — не больше 15 % цели и не ниже {f} ккал.', bd_in: 'Неделя в рамках плана: на сегодня ещё помещается {x} ккал.',
+    bd_rest: 'Остальные {r} ккал догонять не нужно — один день неделю не испортит.', bd_safe: 'Дневное снижение — не больше 15 % цели и не ниже {f} ккал.', bd_in: 'Неделя в рамках плана. Ориентир на сегодня — дневная норма: {l} ккал.',
     bd_lowT: 'Сегодня съедено меньше {f} ккал. Слишком мало еды тоже тормозит результат — не пропускайте ужин.', bd_lowW: 'На этой неделе {n} дн. было меньше {f} ккал. Слишком мало еды тоже тормозит результат.',
     bd_infoT: 'Как считается бюджет недели', bd_info1: 'Бюджет недели — сумма дневных целей с понедельника по воскресенье.', bd_info2: 'Излишек делится на следующие 3–7 дней: в день не больше 15 % цели и не ниже безопасного минимума ({f} ккал).', bd_info3: 'День ниже минимума не копится как «экономия» — недоедание не запас на потом.', bd_info4: 'Вариант с ходьбой — примерные минуты по вашему весу.',
     yt_T: 'Мои достижения', yt_H: 'Маленькие победы. Каждая отмечается один раз.', yt_n: 'открыто {n} из {t}', yt_new: 'Новое достижение!', yt_left: '{a} / {b}',
@@ -2924,8 +2924,8 @@
   function ygFloor() { return S.FLOOR[st.profile.sex === 'f' ? 'f' : 'm']; }
   function ygRow(d, t0) {
     var x = S.dayOf(st, d), f = x ? x.food || [] : [], tot = S.sumEntries(f), pl = planNow(), info = S.dayStatus(st, d, t0), q = null;
-    if (Q && f.length) { try { q = Q.kun(sqIn(d)).ball; } catch (e) { q = null; } }
-    return { d: d, kcal: tot.kcal, lim: S.dayPlan(st, d).limit, floor: ygFloor(), n: f.length, complete: !!info.complete, q: q, p: tot.p, f: tot.f, c: tot.c, gp: pl.macros.p, gf: pl.macros.f, gc: pl.macros.c };
+    if (Q && f.length && info.complete) { try { q = Q.kun(sqIn(d)).ball; } catch (e) { q = null; } }          // tugamagan kun ball olmaydi (chiziqqa kirmaydi)
+    return { qp: !info.complete && f.length > 0, d: d, kcal: tot.kcal, lim: S.dayPlan(st, d).limit, floor: ygFloor(), n: f.length, complete: !!info.complete, q: q, p: tot.p, f: tot.f, c: tot.c, gp: pl.macros.p, gf: pl.macros.f, gc: pl.macros.c };
   }
   function ygRows(end, n) { var out = [], t0 = todayStr(); for (var i = n - 1; i >= 0; i--) { var d = Dt.addDays(end, -i), r = ygRow(d, t0); r.lbl = n <= 7 ? ygWd(d) : (i % 7 === 0 ? String(+d.slice(8)) : ''); out.push(r); } return out; }
   function ygMon(d) { return Dt.addDays(d, -S.weekdayIdx(d)); }
@@ -2937,9 +2937,10 @@
     b.lowN = b.days.filter(function (x) { return x.st === 'kam'; }).length; return b;
   }
   function bdLola(b) {          // maslahatchi jumlasi (tanlangan uslubda; o'chiq bo'lsa — yo'q)
-    if (mslMode() === 'off') return ''; var k = b.lowN ? 'bd_low' : b.plan ? 'bd_over' : 'bd_in', d = { x: fmt(b.plan ? b.plan.N : Math.max(0, b.sofar - b.used)), k: b.plan ? b.plan.k : 0, p: b.plan ? fmt(b.plan.per) : 0, f: fmt(ygFloor()) };
+    if (mslMode() === 'off') return ''; var k = b.lowN ? 'bd_low' : b.plan ? 'bd_over' : 'bd_in', d = { l: fmt(ygToday(b)), x: fmt(b.plan ? b.plan.N : 0), k: b.plan ? b.plan.k : 0, p: b.plan ? fmt(b.plan.per) : 0, f: fmt(ygFloor()) };
     var s = say(k, d, 'bd' + ygMon(todayStr()) + k); return s ? '<p class="bd-lola">' + lolaAv('think') + '<span><b>' + esc(lolaCfg().ism) + '</b> ' + esc(s) + '</span></p>' : '';
   }
+  function ygToday(b) { var x = (b.days || []).filter(function (y) { return y.today; })[0]; return x && x.lim > 0 ? x.lim : planNow().limit; }
   function bdShow(b) { return !!(b && (b.plan || b.todayOver > 0 || b.lowN)); }
   function bdCardHtml(where) {
     if (!ygOn() || !st || !st.setup) return ''; var t = todayStr(), b = bdModel(t); if (where === 'today' && !bdShow(b)) return '';
@@ -2954,7 +2955,7 @@
     if (p) {
       h += '<div class="bd-fix"><p class="bd-l">' + (p.per > 0 ? esc(T('bd_plan', { k: p.k, p: fmt(p.per) })) + ' <span class="rz-mut">' + esc(T('bd_or')) + '</span> ' + esc(T('bd_walk', { m: p.walk, d: p.walkDay })) : esc(T('bd_walkOnly', { m: p.walk }))) + '</p>' +
         (p.rest > 0 ? '<p class="bd-s">' + esc(T('bd_rest', { r: fmt(p.rest) })) + '</p>' : '') + '<p class="bd-s">' + esc(T('bd_safe', { f: fmt(ygFloor()) })) + '</p></div>';
-    } else if (!b.todayOver) h += '<p class="bd-l">' + esc(T('bd_in', { x: fmt(Math.max(0, b.sofar - b.used)) })) + '</p>';
+    } else if (!b.todayOver) h += '<p class="bd-l">' + esc(T('bd_in', { l: fmt(ygToday(b)) })) + '</p>';          // haftalik qoldiq hech qachon «bugun yesa bo'ladi» deb ko'rsatilmaydi — bugungi mo'ljal = kunlik me'yor
     if (b.lowN) h += '<p class="bd-low" role="note">' + esc(T(b.low ? 'bd_lowT' : 'bd_lowW', { n: b.lowN, f: fmt(ygFloor()) })) + '</p>';
     return h + bdLola(b) + '</section>';
   }
@@ -3012,7 +3013,7 @@
   /* --- «Boshlaganingizdan beri» --- */
   function snHtml() {
     var t0 = todayStr(), s0 = S.trackStart(st) || t0, n = Math.max(1, Dt.daysBetween(s0, t0) + 1), fc = 0; Object.keys(st.days).forEach(function (d) { fc += ((st.days[d] || {}).food || []).length; });
-    var ws = st.weights, dw = ws.length >= 2 ? S.weightSeries(ws) : null, wd = dw ? (dw[dw.length - 1].avg || dw[dw.length - 1].kg) - (dw[0].avg || dw[0].kg) : null;
+    var tr = Q ? Q.trend(st.weights, t0, Dt.addDays) : null, wd = tr && tr.dw != null ? tr.dw : null;          // maslahatchi bilan bir xil qoida: trend yetarli bo'lmasa (≥4 o'lchov, ≥14 kun) raqam ko'rsatilmaydi
     var tile = function (v, l) { return '<span class="sn-t"><b>' + esc(v) + '</b><small>' + esc(l) + '</small></span>'; };
     return '<section class="rz-card sn-card" id="snCard"><div class="rz-st">' + esc(T('sn_T')) + '</div><div class="sn-g">' + tile(fmt(n), T('sn_days')) + tile(fmt(fc), T('sn_food')) + (wd != null && Math.abs(wd) >= 0.1 ? tile((wd > 0 ? '+' : '−') + dec(Math.abs(wd), 1) + ' ' + T('yg_kg'), T('sn_w')) : '') + '</div></section>';
   }
@@ -3089,19 +3090,20 @@
     (function tk(tm) { var k = Math.min(1, (tm - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, v = Math.round(from + (to - from) * e), x = $('#kLeft'); if (x) { x.__sg = true; x.textContent = ygSignTxt(x, v); } if (k < 1) animRaf = requestAnimationFrame(tk); else if (x) x.__sg = false; })(t0);
     return true;
   }
+  function rejadami(x) { var r = { n: 1, complete: true, kcal: x.kcal, lim: x.lim, floor: x.floor }; return GR ? GR.holat(r) === 'ok' : Q.holat(r) === 'ok'; }          // «rejada» — grafik bilan BITTA chegara (±10 %, minimumdan kam emas)
   function swLines(end) {          // haftalik xulosa jumlalari (Haftangiz + Tahlil)
     if (!Q) return []; var days = sqFull(sqDays(end, 7)); if (days.length < 3) return [];
-    var X = Q.xulosa(days, { weights: st.weights, end: end, addDays: Dt.addDays, lang: lang === 'ru' ? 'ru' : 'uz', trendDays: sqFull(sqDays(end, 28)) }),          // v104: vazn — 14+ kunlik trend, oqsil ulushi shu davr bo'yicha
+    var X = Q.xulosa(days, { holat: GR ? GR.holat : null, weights: st.weights, end: end, addDays: Dt.addDays, lang: lang === 'ru' ? 'ru' : 'uz', trendDays: sqFull(sqDays(end, 28)) }),          // v104: vazn — 14+ kunlik trend, oqsil ulushi shu davr bo'yicha
       out = X.keys.map(function (k) { return sayK(k.k, k.d, 'sw' + end + k.k); }).filter(Boolean);
     var tk = Q.takror(days); if (tk) { var f0 = foodById(tk.fid), alt = Q.muqobil(f0, db || [], 3).map(nmS); if (f0 && alt.length) out.push(sayK('rep_dish', { dish: nameOf(f0).replace(/\s*\([^)]*\)/g, ''), n: tk.n, alt: alt.join(', ') }, 'rep' + end)); }
     return out;
   }
   function tlSqHtml() {
     if (!Q || !st || !st.setup) return ''; var end = Dt.addDays(todayStr(), -1), W = [];
-    for (var w = 3; w >= 0; w--) { var e = Dt.addDays(end, -7 * w), l = sqFull(sqDays(e, 7)); if (!l.length) { W.push(null); continue; } var ok = l.filter(function (x) { return !(x.floor > 0 && x.kcal < x.floor) && !(x.kcal > x.lim * 1.1); }).length; W.push({ k: Math.round(ok / l.length * 100), q: Q.hafta(l).ball, n: l.length }); }
+    for (var w = 3; w >= 0; w--) { var e = Dt.addDays(end, -7 * w), l = sqFull(sqDays(e, 7)); if (!l.length) { W.push(null); continue; } var ok = l.filter(function (x) { return rejadami(x); }).length; W.push({ k: Math.round(ok / l.length * 100), q: Q.hafta(l).ball, n: l.length }); }
     if (W.filter(Boolean).length < 1) return '';
     var bw = 52, gap = 18, H = 110, svg = '<svg class="sq-ch" viewBox="0 0 ' + (4 * bw + 3 * gap) + ' ' + (H + 22) + '" role="img" aria-label="' + esc(T('tlSqT')) + '">';
-    W.forEach(function (x, i) { var x0 = i * (bw + gap); svg += '<rect class="bg" x="' + x0 + '" y="0" width="' + bw + '" height="' + H + '" rx="6"/>'; if (x) { var hk = Math.round(H * x.k / 100), hq = x.q == null ? null : Math.round(H * x.q / 100); svg += '<rect class="kc" x="' + (x0 + 8) + '" y="' + (H - hk) + '" width="' + (bw - 16) + '" height="' + hk + '" rx="4"/>' + (hq == null ? '' : '<circle class="q" cx="' + (x0 + bw / 2) + '" cy="' + (H - hq) + '" r="6"/><text class="qv" x="' + (x0 + bw / 2) + '" y="' + Math.max(12, H - hq - 10) + '">' + x.q + '</text>'); }
+    W.forEach(function (x, i) { var x0 = i * (bw + gap); svg += '<rect class="bg" x="' + x0 + '" y="0" width="' + bw + '" height="' + H + '" rx="6"/>'; if (x) { var hk = Math.round(H * x.k / 100), hq = x.q == null ? null : Math.round(H * x.q / 100); svg += '<rect class="kc" x="' + (x0 + 8) + '" y="' + (H - hk) + '" width="' + (bw - 16) + '" height="' + hk + '" rx="4"/>' + (hq == null ? '' : '<circle class="q" cx="' + (x0 + bw / 2) + '" cy="' + (H - hq) + '" r="6"/>' + (H - hq - 10 >= 12 ? '<text class="qv" x="' + (x0 + bw / 2) + '" y="' + (H - hq - 10) + '">' + x.q + '</text>' : '<text class="qv" x="' + (x0 + bw / 2 + 9) + '" y="' + (H - hq + 4) + '" text-anchor="start">' + x.q + '</text>')); }
       svg += '<text class="wl" x="' + (x0 + bw / 2) + '" y="' + (H + 16) + '">' + esc(i === 3 ? T('tlSqNow') : T('tlSqW', { n: 3 - i })) + '</text>'; });
     svg += '</svg>'; var a = W[2], b = W[3], trend = a && b && a.q != null && b.q != null ? (b.q <= a.q - 5 ? (b.k >= 60 ? 'tlSqDown' : 'tlSqSame') : b.q >= a.q + 5 ? 'tlSqUp' : 'tlSqSame') : null;
     var sw = swLines(end), pt = Q.naqsh(sqFull(sqDays(end, 28)), Dt.addDays).map(function (k) { return sayK(k.k, k.d, 'pt' + end + k.k); }).filter(Boolean);

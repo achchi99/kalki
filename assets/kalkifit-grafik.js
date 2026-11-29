@@ -37,13 +37,17 @@
     days.forEach(function (x) { if (x.d === t) tl = num(x.lim); });
     days.forEach(function (x) {
       var fut = t && x.d > t, lim = fut ? (num(x.lim) || tl) : num(x.lim), k = num(x.kcal), logged = !fut && num(x.n) > 0, counts = logged && (x.d === t || x.complete), d = 0;
-      if (counts && lim > 0) d = (floor > 0 && k < floor ? floor : k) - lim;          // minimumdan kam kun: tejam — faqat floor gacha
+      if (counts && lim > 0) {          // kam yeyilgan kun «tejam» emas: −10 % dan pastdagi (va minimumdan kam) kun 0; me'yordagi kun ±10 % ichida; bugun (tugamagan) — faqat ortiqchasi
+        d = k - lim; var tugagan = x.d !== t || x.complete;
+        if (d < 0 && (!tugagan || k < lim * (1 - NEAR) - 1e-9 || (floor > 0 && k < floor))) d = 0;
+      }
       out.B += lim; if (logged) out.used += k; if (counts) out.sofar += lim; out.net += d;
       if (x.d === t) { out.todayD = counts ? k - lim : 0; out.todayOver = Math.max(0, out.todayD); out.low = !!(x.complete && floor > 0 && k > 0 && k < floor); }
       out.days.push({ d: x.d, lim: lim, kcal: logged ? k : 0, fut: !!fut, today: x.d === t, counts: counts, delta: Math.round(d), st: fut ? 'fut' : holat({ n: x.n, kcal: k, lim: lim, floor: x.d === t && k < floor ? 0 : floor, complete: x.complete || x.d === t }) });          // bugun — yeyilganiga qarab rang (kun hali tugamagan: minimumdan kam deb belgilanmaydi)
     });
     out.B = Math.round(out.B); out.used = Math.round(out.used); out.sofar = Math.round(out.sofar); out.net = Math.round(out.net);
-    if (out.net > 0) out.plan = reja(out.net, tl || (days[0] && num(days[0].lim)) || 0, floor, o.burn);
+    var pl = tl || (days[0] && num(days[0].lim)) || 0;
+    if (out.net > Math.max(0, pl * NEAR)) out.plan = reja(out.net, pl, floor, o.burn);          // me'yor chegarasidagi (±10 %) kichik farq uchun tiklash rejasi yo'q
     return out;
   }
   /* tiklash: N kkal ortiqcha → k kun × per kkal (cap bilan), muqobil piyoda daqiqalari */
@@ -77,7 +81,7 @@
     var tk = tick(Math.max(1, mx * 1.08)), out = { top: tk.top, step: tk.step, rows: [] };
     (rows || []).forEach(function (r) {
       var p4 = num(r.p) * 4, f9 = num(r.f) * 9, c4 = num(r.c) * 4, sm = p4 + f9 + c4, gp4 = num(r.gp) * 4, gf9 = num(r.gf) * 9, gc4 = num(r.gc) * 4, gs = gp4 + gf9 + gc4;
-      out.rows.push({ d: r.d, st: holat(r), kcal: Math.round(num(r.kcal)), lim: Math.round(num(r.lim)), h: num(r.kcal) / tk.top, gl: num(r.lim) / tk.top, q: r.q == null || !(num(r.n) > 0) ? null : Math.round(num(r.q)),
+      out.rows.push({ d: r.d, st: holat(r), kcal: Math.round(num(r.kcal)), lim: Math.round(num(r.lim)), h: num(r.kcal) / tk.top, gl: num(r.lim) / tk.top, q: r.q == null || !(num(r.n) > 0) || r.complete === false ? null : Math.round(num(r.q)), qp: !!(num(r.n) > 0 && r.complete === false),          // tugamagan kun — ball yo'q
         mk: sm > 0 ? { p: p4 / sm, f: f9 / sm, c: c4 / sm } : null, mg: gs > 0 ? { p: gp4 / gs, f: gf9 / gs, c: gc4 / gs } : null, lbl: r.lbl || '' });
     });
     return out;
@@ -126,6 +130,12 @@
     var seg = [], cur = []; m.rows.forEach(function (r, i) { if (r.q == null) { if (cur.length) seg.push(cur); cur = []; return; } cur.push([PL + i * bw + bw / 2, Y(r.q), r]); }); if (cur.length) seg.push(cur);
     seg.forEach(function (s) { h += '<path class="yg-ql" d="' + egri(s) + '" pathLength="1"/>'; });
     seg.forEach(function (s) { s.forEach(function (p, j) { var r = p[2], lv = r.q >= 80 ? 'qh' : r.q >= 50 ? 'qm' : 'ql'; h += lv === 'qh' ? '<circle class="yg-qd ' + lv + '" cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="' + (n > 14 ? 2.6 : 3.6) + '" style="--i:' + j + '"/>' : lv === 'qm' ? '<rect class="yg-qd ' + lv + '" x="' + f1(p[0] - 3) + '" y="' + f1(p[1] - 3) + '" width="6" height="6" style="--i:' + j + '"/>' : '<path class="yg-qd ' + lv + '" d="M' + f1(p[0]) + ' ' + f1(p[1] - 3.8) + 'l3.6 6.4h-7.2z" style="--i:' + j + '"/>'; }); });
+    var last = null; m.rows.forEach(function (r, i) {          // tugamagan kun (bugun): ball yo'q — oldingi baldan punktir va bo'sh nuqta («hali hisoblanmoqda»)
+      if (r.q != null) { last = [PL + i * bw + bw / 2, Y(r.q)]; return; }
+      if (!r.qp) return; var x = PL + i * bw + bw / 2, y = last ? last[1] : Y(50);
+      if (last) h += '<path class="yg-qpl" d="M' + f1(last[0]) + ' ' + f1(y) + 'L' + f1(x) + ' ' + f1(y) + '"/>';
+      h += '<circle class="yg-qp" cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + (n > 14 ? 2.6 : 3.6) + '"/>';
+    });
     return h + '</svg>';
   }
   /* ---------- SVG: makro tarkibi (100 % ustun: oqsil · yog' · uglevod) + me'yor belgilari ---------- */

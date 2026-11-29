@@ -2,9 +2,9 @@
  "uz": {
   "hazil": {
    "bd_in": [
-    "Hafta rejadagidek ketyapti — bugungacha yana {x} kkal bemalol sig'adi 🙂",
-    "Haftalik hisob joyida, hatto {x} kkal ortib turibdi. Shu ruhda davom etamiz 😄",
-    "Byudjet tinch: bugungacha {x} kkal zaxira. Choy bilan bitta shirinlik ham sig'adi 🙂"
+    "Hafta rejadagidek ketyapti 🙂 Bugun ham kunlik me'yor — {l} kkal atrofida yeymiz.",
+    "Haftalik hisob joyida 😄 Bugungi mo'ljal odatdagidek: {l} kkal.",
+    "Byudjet tinch 🙂 Bugun ham {l} kkal atrofida — shunisi kifoya."
    ],
    "bd_low": [
     "Bu hafta ba'zi kunlar juda kam yeyildi — tana ham yoqilg'isiz yurolmaydi 🙂 {f} kkal dan pastga tushmaylik.",
@@ -406,6 +406,11 @@
     "Bir-ikki raqamdan yo'nalish chiqmaydi. Ertalab, nonushtadan oldin tarozi sizni kutadi!",
     "Tarozi daftari hali yupqa. Haftada 2–3 marta tortilib boring — keyin mushak va yog'ni chamalaymiz."
    ],
+   "sw_lo": [
+    "{t} kundan {n} kunida likopcha rejadan biroz yengil bo'ldi. Yetarli yeyish ham natijaning bir qismi 🙂",
+    "Bu hafta {n}/{t} kun rejadan kamroq yedingiz. Kechki ovqatni o'tkazib yubormang 😊",
+    "{n} kun ({t} dan) kaloriya rejadan pastroq chiqdi — tana yoqilg'isiz ishlamaydi 🙂"
+   ],
    "sw_low": [
     "{t} kundan {n} kunida likopcha juda kamtarin bo'ldi. Kam yeyish musobaqasida sovrin yo'q 🙂",
     "Bu hafta {n} kun ({t} dan) ovqat juda oz bo'ldi — ish kunida tushlikni o'tkazib yubormang.",
@@ -644,9 +649,9 @@
   },
   "jiddiy": {
    "bd_in": [
-    "Haftalik reja bajarilmoqda. Bugungacha yana {x} kkal sig'adi.",
-    "Hafta byudjeti ichidasiz: shu kungacha {x} kkal qolgan.",
-    "Haftalik kaloriya rejaga mos. Bugungacha {x} kkal zaxira bor."
+    "Haftalik reja bajarilmoqda. Bugungi mo'ljal — kunlik me'yor, {l} kkal.",
+    "Hafta byudjeti ichidasiz. Bugun ham {l} kkal atrofida yeying.",
+    "Haftalik kaloriya rejaga mos. Bugungi mo'ljal — {l} kkal."
    ],
    "bd_low": [
     "Bu hafta ayrim kunlar xavfsiz minimumdan past bo'ldi. Kuniga kamida {f} kkal tavsiya etiladi.",
@@ -1048,6 +1053,11 @@
     "Vazn yozuvlari hali kam, shuning uchun mushak ulushini baholamaymiz. Shu orada oqsilni me'yorda ushlang.",
     "Ishonchli xulosa uchun 14 kunlik ma'lumot kerak. Ertalab, nonushtadan oldin tortilib, natijani kiriting."
    ],
+   "sw_lo": [
+    "Bu hafta {t} kundan {n} kunida kaloriya rejadan 10 % dan ko'proq kam bo'ldi. Kunlik me'yorga yaqin yeyishga harakat qiling.",
+    "Kaloriya {n}/{t} kun rejadan past bo'ldi. Ehtimol, ba'zi taomlar yozilmay qolgan.",
+    "Rejadan kam kunlar: {n} ta, jami {t} kundan. Barqaror natija uchun me'yorga yaqin yeying."
+   ],
    "sw_low": [
     "{t} kundan {n} kunida kaloriya xavfsiz chegaradan past bo'ldi. Juda kam yeyish natijani tezlashtirmaydi.",
     "Haftaning {n}/{t} kunida kaloriya juda past edi. Ehtimol, ba'zi taomlar yozilmay qolgandir.",
@@ -1288,9 +1298,9 @@
  "ru": {
   "hazil": {
    "bd_in": [
-    "Неделя идёт по плану — на сегодня ещё спокойно помещается {x} ккал 🙂",
-    "Недельный счёт в порядке, даже {x} ккал в запасе. Так держать 😄",
-    "Бюджет спокоен: в запасе {x} ккал. К чаю и десерт поместится 🙂"
+    "Неделя идёт по плану 🙂 Сегодня — как обычно, около {l} ккал.",
+    "Недельный счёт в порядке 😄 Сегодня просто едим по своей норме — примерно {l} ккал.",
+    "Бюджет спокоен 🙂 Сегодня тоже около {l} ккал — этого достаточно."
    ],
    "bd_low": [
     "В некоторые дни еды было совсем мало — организму тоже нужно топливо 🙂 Не опускаемся ниже {f} ккал.",
@@ -1692,6 +1702,11 @@
     "По паре цифр направление не увидишь. Утром, до завтрака, весы ждут вас!",
     "Тетрадка весов пока тонкая. Добавляйте 2–3 записи в неделю — потом прикинем мышцы и жир."
    ],
+   "sw_lo": [
+    "В {n} из {t} дней тарелка была легче плана. Есть достаточно — тоже часть результата 🙂",
+    "На этой неделе {n}/{t} дней вы ели меньше плана. Не пропускайте ужин 😊",
+    "{n} дней из {t} калорий было меньше плана — организму нужно топливо 🙂"
+   ],
    "sw_low": [
     "В {n} из {t} дней тарелка была слишком скромной. За «кто меньше съест» призов не дают 🙂",
     "На этой неделе {n} дней из {t} еды было совсем мало. Даже машина без бензина не едет!",
@@ -1930,9 +1945,9 @@
   },
   "jiddiy": {
    "bd_in": [
-    "Недельный план выполняется. На сегодня помещается ещё {x} ккал.",
-    "Вы в рамках бюджета недели: на сегодня осталось {x} ккал.",
-    "Калории за неделю соответствуют плану. Запас на сегодня — {x} ккал."
+    "Недельный план выполняется. Ориентир на сегодня — дневная норма, {l} ккал.",
+    "Вы в рамках бюджета недели. Сегодня ешьте около {l} ккал.",
+    "Калории за неделю соответствуют плану. Ориентир на сегодня — {l} ккал."
    ],
    "bd_low": [
     "На этой неделе в некоторые дни питание было ниже безопасного минимума. Рекомендуется не меньше {f} ккал в день.",
@@ -2333,6 +2348,11 @@
     "Для тренда нужно минимум 4 записи веса за 2 недели. Взвешивайтесь 2–3 раза в неделю утром.",
     "Записей веса пока мало, поэтому долю мышц не оцениваем. А пока держите белок в норме.",
     "Для надёжного вывода нужны данные за 14 дней. Взвешивайтесь утром до завтрака и вносите результат."
+   ],
+   "sw_lo": [
+    "На этой неделе в {n} из {t} дней калорий было больше чем на 10 % меньше плана. Старайтесь есть ближе к дневной норме.",
+    "Калорий было меньше плана {n} дней из {t}. Возможно, часть блюд не записана.",
+    "Дней ниже плана: {n} из {t}. Для стабильного результата ешьте ближе к норме."
    ],
    "sw_low": [
     "В {n} из {t} дней калорийность была ниже безопасного минимума. Есть слишком мало — не значит быстрее.",
