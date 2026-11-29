@@ -53,15 +53,15 @@ Faqat ko'rinish/imlo o'zgartirsangiz commit nomi `design:` yoki `matn:` bilan bo
 
 ## Ish tartibi: preview tarmog'i va reliz darvozasi (tezlik uchun — QAT'IY)
 
-To'liq `test:tez` ~50 daqiqa edi va har tuzatishdan keyin qayta yurilardi. Endi:
+To'liq to'plam har tuzatishdan keyin qayta yurilardi (~50 daqiqa). Endi kundalik darvoza `test:tez` (≤ 5 daqiqa), to'liq to'plam — deploydan oldin va kechasi:
 
 1. **Iteratsiya** (preview tarmog'i, `main` emas): faqat o'zgarishga tegishli testlar — `node tools/testlar.js tez --only <id>[,<id>]` (qaysilari tanlanishi: `node tools/testlar.js tez --list`) — va `npm run check:sw`.
    Skrinshot: FAQAT `OUT=<papka> node tools/dizayn/kalkifit-ekranlar.mjs --faqat` (o'zgargan fayllarga qarab bo'limlar, 2 kombinatsiya; qo'lda: `--faqat v56,asosiy`, ko'rish: `--list`).
-   To'liq `test:tez` va to'liq skrinshot YURGIZILMAYDI. Test yiqilsa — tuzat va FAQAT o'sha testni qayta yurgiz.
+   To'liq `test:toliq` va to'liq skrinshot iteratsiyada YURGIZILMAYDI. Test yiqilsa — tuzat va FAQAT o'sha testni qayta yurgiz.
 2. **Kamchiliklarni to'plab tuzat:** tekshiruv bir nechta kamchilik topsa — HAMMASINI birga tuzatib, keyin BIR marta qayta tekshir (har biridan keyin emas).
 3. **Fondagi jarayon:** kodni o'zgartirsangiz, fonda yurayotgan test/skrinshot DARHOL to'xtatiladi — eski kod natijasini kutma. `tools/testlar.js` va `kalkifit-ekranlar.mjs` o'zi ham kod o'zgarganini sezib to'xtaydi (chiqish kodi 3, `tools/kod-kuzat.cjs`).
-4. **Ish oxirida BIR marta:** to'liq skrinshot (`kalkifit-ekranlar.mjs`, 4 sahifa parallel) + to'liq darvoza (`npm run test:tez`/`test:toliq`, parallel ishchilar) → merge → production.
-   Darvozada yiqilganlar tuzatiladi va faqat ular qayta yuritiladi (`--only`). Darvoza yashil bo'lmaguncha `main`'ga merge qilinmaydi.
+4. **Ish oxirida BIR marta:** to'liq skrinshot (`kalkifit-ekranlar.mjs`, 4 sahifa parallel) + **kundalik darvoza `npm run test:tez`** (o'zgargan fayllarga tegishli testlar, ≤ 5 daqiqa) → **main'ga chiqarishdan (deploy) OLDIN `npm run test:toliq`** (~25 daqiqa, yashil bo'lishi SHART) → merge → production.
+   **Har kecha 03:00** cron (`tools/kecha-toliq.sh`): origin/main'ning toza nusxasida to'liq to'plam, natija Telegram admin guruhiga (✅/❌ + yiqilganlar). Darvozada yiqilganlar tuzatiladi va faqat ular qayta yuritiladi (`--only`). Darvoza yashil bo'lmaguncha `main`'ga merge qilinmaydi.
    «OK*» (qayta urinib o'tdi) — beqarorlik belgisi: sababini qayd et (hisobotda), keyingi ishda tuzat.
 5. **Skrinshotlar (foydalanuvchiga):** faqat o'zgargan ekran, 1–2 holatda (390 dark + 360 light). Barcha kombinatsiyalar (til, tema, shrift, o'lcham) faqat testda, rasmsiz.
 6. **Hisobot qisqa:** nima qilindi, preview havolasi, foydalanuvchi nimani sinashi kerak. Uzun tafsilot faqat `docs/` da (hisobotga ko'chirilmaydi).
@@ -69,27 +69,24 @@ To'liq `test:tez` ~50 daqiqa edi va har tuzatishdan keyin qayta yurilardi. Endi:
 
 ## Testlar: ikki rejim (tezlik)
 
-To'liq to'plam avval ~5 soat olardi. Endi ikki rejim (`tools/testlar.js`; slug bo'yicha bo'laklangan, yukga qarab 3–5 jarayon; natija jadvali + vaqt + CPU chiqadi; qachon yurgizilishi — yuqoridagi «Ish tartibi»):
+To'liq to'plam avval ~5 soat olardi, endi **~25–29 daqiqa** (193 test; server 8 vCPU / 16 GB). Ikki rejim (`tools/testlar.js`; slug bo'yicha bo'laklangan; natija jadvali + vaqt + CPU chiqadi):
 
-- `npm run test:tez` — o'zgargan fayllarga qarab tanlaydi (maqsad < 15 daqiqa): har doim `verify-all` + `test-cyr`;
-  o'zgargan sahifalar uchun `golden`, `test-pages`, kontrast, Katta, qadamlar (faqat o'sha sahifalar);
-  `assets/<modul>.js` o'zgarsa — shu modulning testi (`test-<nom>.mjs`). Ko'rish: `node tools/testlar.js tez --list`.
-- `npm run test:toliq` — hamma testlar (maqsad < 1 soat).
+- `npm run test:tez` — **kundalik darvoza, ≤ 5 daqiqa**: o'zgargan fayllarga qarab tanlaydi; taxminiy vaqt `TEZ_BUDGET` (standart 300 s, `--budget <s>`) dan oshsa — eng ko'p fayl tegadigan va arzon testlar oldin, qolgani «kechaga qoldi» (to'liq to'plamda yuradi; hammasini yurgizish: `--hammasi`). Har doim: `verify-all`, `cyr`, `cyr-aralash`, `yangilik-qoida`, ma'lumot xavfsizligi (`merge`, `invariant`, `zaxira-api`), `baza-mantiq`; KalkiFit interfeysi/CSS o'zgarsa — `sigmaslik` (yengil: faqat Chromium), `dizayn-tizim` (+ CSS bo'lsa `tema`). Umumiy fayl (`site-chrome`, `assets/css/*`, `nav.js`, …) o'zgarsa — endi to'liq to'plamga O'TMAYDI: vakil sahifalar + tez testlar; to'liq — deploydan oldin va kechasi. Ko'rish: `node tools/testlar.js tez --list`.
+- `npm run test:toliq` — hamma testlar (maqsad ≤ 30 daqiqa): deploydan OLDIN va har kecha 03:00 (cron, Telegram).
+- **Parallellikni qo'lda cheklamang** (`TEST_JOBS=3` to'liq yurishni 58 daqiqaga cho'zgan edi): runner CPU-og'irlik byudjeti bilan o'zi boshqaradi (`TEST_LOAD`, yadro × 1,2; xotira ≥ 1,5 GB). `/tmp` (RAM) to'lib qolgan bo'lsa «Page crashed» — avval `bash tools/disk-tozala.sh --tmp`.
 
 **Qaysi biri:**
-- `matn:`, kichik `design:`, yangi sahifa, bitta kalkulyator/generator → `test:tez`.
-- `tools/site-chrome.js`, `assets/css/typo.css` (va boshqa `assets/css/*`), `sw.js` (faqat `SW_VERSION` qatori o'zgarsa — umumiy EMAS: `sw`, `pwa` testlari), `tools/prerender.js`, `assets/tarif-core.js`,
-  `nav.js`/`lang.js`/`footer-lang.js`/`calc-v2.js` yoki boshqa umumiy modul → `test:toliq` (`test:tez` o'zi ham shunga o'tadi).
+- Kundalik ish (har tuzatish/commit) → `test:tez` (yoki `--only <id>`); **main'ga chiqarish oldidan** (har qanday ilova/sahifa o'zgarishi) → `test:toliq`; `matn:`/kichik `design:` (faqat matn/imlo) — `test:tez` yetarli.
 
 **Qoidalar:**
 - Bitta test yiqilsa: tuzat va **FAQAT o'sha testni** qayta yurgiz: `node tools/testlar.js tez --only <id>[,<id>]`
-  (yoki testning o'zini). To'liq to'plamni qayta boshlash TAQIQLANADI.
+  (yoki testning o'zini). To'liq to'plamni qayta boshlash TAQIQLANADI (yiqilganlar `--only` bilan; so'ng to'liq yurish — faqat deploy oldidan bir marta).
 - Golden farqi faqat qadam matni yoki bugungi sanaga bog'liq bo'lsa (kechikish kunlari, staj, oy nomi) — bu xato emas:
   runner "ogohlantirish" deb belgilaydi; kerak bo'lsa `node tools/dizayn/oltin.mjs record . <slug>` bilan qayta yozib davom et.
 - 15b (prerender: `ru/oila-byudjet-kalkulyator.html` random demo soni) flaky — e'tiborsiz (runner ham o'tkazib yuboradi).
 - Test oldidan osilib qolgan jarayonlarni tekshir: `ps -eo pid,etimes,args | grep -E "[c]hrom|[w]orkerd|[w]rangler|[e]sbuild"` — runner ham ogohlantiradi.
 - Yangi brauzer testi yozsangiz: BITTA brauzer, sahifalarni `tools/dizayn/parallel.mjs` dagi `pool()` bilan 3–4 tadan baravar kuting
-  (har vazifa o'z konteksti — `localStorage` tilni aralashtirmasin); `track(...)` bilan yopilsin.
+  (har vazifa o'z konteksti — `localStorage` tilni aralashtirmasin); `track(...)` bilan yopilsin. Sahifa yuklash eng qimmat amal (WebKit ~3 CPU-s): keraksiz qayta yuklamang.
 - Natija yig'ilmaguncha "kutyapman" kabi bo'sh xabar yozma — hisobotda faqat natijani yoz.
 
 ## Ilovalarga yangi funksiya qoidasi (KalkiFit, Ro'zg'or)

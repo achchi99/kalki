@@ -93,3 +93,24 @@ KalkiFit/Ro'zg'or testlari (kodida `kalkifit|rozgor|kalki_fit|push-yubor|eslatma
 - Qo'lda: `node --require ./tools/test-vaqt.cjs tools/dizayn/test-x.mjs`; boshqa sana: `KF_VAQT=2026-11-19T11:00:00`; o'chirish: `KF_VAQT=haqiqiy`; testni chiqarish: `T(..., { haqiqiy: true })`.
 - Tekshiruv: to'plam payshanba 11:00, dushanba 11:00, yakshanba 20:00 va 1-dekabr (oy boshi) soatlarida yurgizildi — bitta ham yiqilish yo'q.
 - Qotirilgan kutish (`waitForTimeout`) o'rniga shart: `tools/dizayn/kut.mjs`; tezlik testlari — devor soati emas, asosiy oqim CPU vaqti (CDP `ThreadTime`).
+
+## v116 (2026-11-29): to'liq to'plam ~29 daqiqa, kundalik darvoza ≤ 5 daqiqa, har kecha 03:00 Telegram
+
+**Nega «58 daqiqa» chiqqan edi:** to'liq yurish `TEST_JOBS=3 TEST_JOBS_MAX=4` bilan (qo'lda cheklangan) va `/tmp` (RAM) to'lib turganda («Page crashed») yurgizilgan. `/tmp` tozalangach standart sozlamalar bilan (`npm run test:toliq`, qo'lda cheklovsiz) **29,0 daqiqa**, 193 test yashil, OK* yo'q (CPU 183,7 daqiqa, bo'sh CPU 12 % — mashina to'yingan). Eng uzun yagona zanjir — `sigmaslik` (19,4 daqiqa, 3 726 CPU-s = butun CPU'ning 34 %).
+
+### O'lchov (sigmaslik, 1 sahifa yuklash)
+| | CPU-s / yuklash |
+|---|---:|
+| WebKit (yangi kontekst yoki mavjud kontekstda yangi sahifa yoki `reload`) | 3,0–3,3 |
+| Chromium | 1,2–1,5 |
+`deviceScaleFactor` 2 → 1: −12 % (WebKit), Chromium farqsiz; `networkidle`+`settle` o'rniga shartli kutish (fonts+rAF): −5 %. **Sahifa yuklashning o'zi qimmat** (~4,3 MB: ovqatlar.json 1,6 MB, kalkifit-app.js 0,9 MB; Chromium'da JS atigi ~0,3 s) — kontekstni qayta ishlatish ham, `reload` ham arzonlashtirmaydi. Yagona yo'l — YUKLASHLAR SONINI kamaytirish.
+
+### O'zgarishlar
+1. **sigmaslik: bir xil boshlang'ich holatdagi senariylar bitta sahifada** (`tools/dizayn/sigmaslik-guruh.mjs`): 49 senariy → 20 holat (`created`/`prefs.h_*` vaqt maydonlari e'tiborga olinmaydi). Xavfsizlik: har senariydan keyin interfeys boshlang'ich holatga qaytariladi va yangi yuklangan sahifa bilan solishtiriladi (farq → qayta yuklash); ichki holatni o'zgartiradigan senariylar (`mut: true`: kun tanlash, qo'shish oynasi, 30 kun, maktub …) keyin qayta yuklaydi; **qayta ishlatilgan sahifada xato chiqsa — o'sha senariy YANGI sahifada qayta tekshiriladi, yakuniy hukm faqat toza sahifadan**. Tekshiruv kuchi sinaldi (`SIG_CSS=<buzilgan CSS>`: eski va yangi test, bir xil buzilgan CSS ostida): yiqilganlar to'plami **bir xil** — 113 (sheet'larda `white-space:nowrap`), 40 (Tahlil kapsulalari), 284 (sahifa bo'ylab nowrap); 2 ta buzilish ikkala testda ham topilmadi. Yengil rejimda CPU −25…−34 %.
+2. **sigmaslik 3 jarayonga bo'lindi** (`bolak: 3`, `TEST_BOLAK=i/n`): kritik yo'l 19 → ~7 daqiqa, boshqa testlar orasiga sig'adi.
+3. **Rejalashtiruvchi: CPU-og'irlik byudjeti.** Har testning og'irligi = CPU-s / devor-s (`tools/testlar-vaqt.json`: `cpu`, `vaqt`), bir vaqtdagi og'irliklar yig'indisi ≤ yadro × 1,2 (`TEST_LOAD`); katta test sig'masa kichigi oldinga o'tadi. Oldin: yuk o'rtacha 37 (8 yadroda!) — beqaror kutishlar; endi ≈ 10. `TEST_JOBS` — kafolatlangan minimum (3), `TEST_JOBS_MAX` — mutlaq chegara (24).
+4. **`test:tez` — byudjetli kundalik darvoza (≤ 300 s taxminiy devor vaqti):** tanlov bahosi (CPU / (yadro × 0,8)) byudjetdan oshsa — ma'lumot xavfsizligi va arzon ishonch testlari + KalkiFit interfeysi o'zgarsa `sigmaslik` (yengil: faqat Chromium), `dizayn-tizim`, `tema` majburiy; qolganlari «ko'p fayl tegadigan + arzon» tartibida; kesilganlar «kechaga qoldi» deb chiqadi. Umumiy fayl o'zgarsa — endi to'liq to'plamga ko'chmaydi: vakil sahifalar (`SMOKE_SLUGS`) + `sw`, `pwa`, `v2`, `ilovalar-ui`, `sayt-sogliq`, `dizayn-tizim`. `--budget <s>`, `--hammasi`.
+5. **Har kecha 03:00** — `tools/kecha-toliq.sh`: origin/main ning toza worktree'sida `test:toliq`, natija Telegram admin guruhiga (token `~/infodigest-bot/.env`, `disk-ogohlantir.sh` bilan bir xil); ish papkasiga tegmaydi; log `~/test-kecha/<sana>.log`. `bash tools/kecha-toliq.sh --sinov` — xabar yo'lini sinash.
+
+### Nega boshqa testlarga tegilmadi
+Qolgan CPU (≈ 120 CPU-daqiqa) bitta testda to'planmagan: kontrast + kontrast-katta 19,5, gun-almash 4,2, golden 4,5, kalkifit 4, pages 4, verify-all 3,2 … + 160 ta kichik test ≈ 45. Kontrast/katta KATTA-rejimni bitta yuklashga birlashtirish ~3–4 CPU-daqiqa beradi, lekin `fs-big`ni sahifada almashtirish yangi yuklashga teng ekani isbotlanmagan — qilinmadi. Brauzerni takroriy ishga tushirish (har test faylida 1 ta) CPU'ning <1 % i; `waitForTimeout` — devor vaqtini uzaytiradi, CPU'ni emas (mashina CPU'ga tiralgan, shuning uchun to'liq yurish vaqtiga ta'siri yo'q).

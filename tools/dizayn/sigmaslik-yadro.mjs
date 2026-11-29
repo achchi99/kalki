@@ -38,6 +38,7 @@ export async function open(b, BASE, o = {}) {
   const p = await c.newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e))); await p.route(/googlesyndication|googletagmanager|google-analytics|fonts\.g|ga\.js/, (r) => r.abort()); await p.route('**/api/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
   const q0 = o.lang === 'cyr' ? '?lang=cyr' : '', q1 = o.q ? (q0 ? '&' : '?') + o.q : '';          // o.q — qo'shimcha so'rov (masalan bugun=YYYY-MM-DD, maktub=1; faqat lokal)
   await p.goto(BASE + (o.lang === 'ru' ? '/ru/kalkifit' : '/kalkifit') + q0 + q1, { waitUntil: 'networkidle' }); await p.waitForSelector('#bjuCard'); await p.waitForTimeout(o.settle || 700);
+  if (process.env.SIG_CSS) await p.addStyleTag({ content: process.env.SIG_CSS });          // faqat tekshiruv kuchini sinash uchun: ataylab buzilgan CSS (testlar o'zgarishini solishtirish)
   if (o.big) await p.evaluate(() => document.documentElement.classList.add('fs-big'));          // ilovaning «Katta shrift» rejimi
   if (o.zoom && o.zoom !== 1) await p.evaluate(ZOOM, o.zoom);          // tizim matn kattalashtirishi (Dynamic Type / Android textZoom) — har bir elementning shrifti k marta
   if (o.big || o.zoom) await p.waitForTimeout(300);
