@@ -40,7 +40,7 @@ try {
     /* 2. maslahatchi kartasi: ta'sir + aniq to'g'rilash */
     const qid = await p.locator('#mslCard').count() ? await p.locator('#mslCard').getAttribute('data-q') : null, card = /^[abcd]$/.test(qid || '') ? await txt(p, '#mslB') : ''; if (card) { assert.match(card, lang === 'ru' ? /\d+ г [а-яё]/ : /\d+ g [a-z']/i, 'aniq taom va gramm: ' + card); ok(lang + ': maslahatchi kartasi — «' + card.slice(0, 120) + '…»'); }
     /* 3. Tahlil */
-    await p.click('[data-act=tab][data-v=history]'); await p.waitForSelector('#taHero'); assert.ok(await p.locator('#taHero .ta-dots i').count() >= 2, 'oldingi haftalar (≤ 4)'); assert.match(await txt(p, '#taHero .ta-scn b'), /^\d+$/, 'haftalik sifat bali');
+    await p.click('[data-act=tab][data-v=history]'); await p.waitForSelector('#taHero'); assert.ok(await p.locator('#taHero .ta-dots i').count() >= 2, 'oldingi haftalar (≤ 4)'); assert.match(await txt(p, '#taHero .ta-scn b'), /^(\d+|—)$/, 'haftalik sifat bali (to\'liq kun < 2 bo\'lsa «—»)');
     const sw = await txt(p, '#taHero .ta-j'); assert.ok(sw.length > 5 && sw.length < 90, 'bitta qisqa jumla: ' + sw);
     assert.ok(!/(kam ozd|меньше похуд|похудели бы|сбросили бы)/i.test(await txt(p, '#taWrap')), 'vazn da\'vosi yo\'q'); assert.deepEqual(p.errs, []);
     ok(lang + ': Tahlil — haftalik sifat bali, 4 hafta (surish), bitta jumla: «' + sw + '»');

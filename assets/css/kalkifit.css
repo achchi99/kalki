@@ -261,6 +261,10 @@ html[data-theme=dark] .sl{--ta-mint:#45D3A0;--ta-mint2:#1D4E3D;--ta-sun:#F3C14E;
 .rz .sl-cta{position:sticky;bottom:0;z-index:2;background:var(--card);padding:16px 0 4px;margin-top:12px;display:flex;align-items:center;gap:8px;box-shadow:0 -12px 12px -8px var(--card)}.rz .sl-cta .sl-main{flex:1}
 .rz .sl-sticky{position:sticky;bottom:0;z-index:2;background:var(--card);padding:10px 0 2px;margin-top:10px;box-shadow:0 -8px 8px -6px var(--card)}
 .rz .sl-src{margin:0}
+/* yordamchi xabarlar: bir qatorli tepa banner */
+.rz.sl .yg-bn{top:calc(60px + env(safe-area-inset-top,0px));bottom:auto;left:12px;right:12px;max-height:none;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border:1px solid var(--line2);border-radius:16px;background:var(--soft);color:var(--ink);box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.rz .yg-bn .yg-bt{flex:1;min-width:0;font-size:var(--t-xs);font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rz .yg-bn .rz-btn{flex:none;min-height:44px;background:var(--card);color:var(--accink)}.rz .yg-bn .rz-x{flex:none;width:44px;height:44px;color:var(--mut)}
 .rz .sl-info{font-weight:600;font-size:var(--t-m);min-width:44px;min-height:44px;color:var(--mut)}
 
 .rz .rz-sheet{bottom:var(--kb,0px);max-height:calc(94% - var(--kb,0px))}
@@ -402,7 +406,7 @@ html.fs-big .rz.sl .rz-tab .l{display:block}html.fs-big .rz.sl .rz-tab .s{displa
 .rz .sl-pn,.rz.sl .sl-pn{font-weight:600}
 .rz .sl-big .sl-rsub b{font-size:var(--t-s);font-weight:600;letter-spacing:0;line-height:1.45}
 /* umumiy (appkit) komponentlar KalkiFit ichida: og'irlik ≤ 600, matn ≥ 13/15 px */
-.rz.sl :is(.rz-lang,.rz-langmenu button,.rz-card.nudge .t,.rz-btn,.rz-notein,.rz-f input[type=text],.rz-f input[type=email],.rz-pad button,.rz-f,.rz-chk,.rz-toast,.rz-toast button,.rz-q,.rz-f.big input,.rz-f.big small,.rz-chip,.rz-fl,.rz-dpv,.rz-dpv.none,.rz-link,.rz-xr .sg,.rz-xr.sum .lb,.rz-xr.sum b,.rz-tipcard p,.inst-sw,.inst-sw button,.inst-step p,.ig-t.b,.inst-note,.bk-code,.akk-code,.akk-priv a,.akk-more>summary,.rz-amt,.rz-amt small,.rz-calg i,.rz-calg button){font-weight:600}
+.rz.sl :is(.rz-lang,.rz-langmenu button,.rz-card.nudge .t,.rz-btn,.rz-notein,.rz-f input[type=text],.rz-f input[type=email],.rz-pad button,.rz-f,.rz-chk,.rz-toast,.rz-toast button,.rz-q,.rz-f.big input,.rz-f.big small,.rz-chip,.rz-fl,.rz-dpv,.rz-dpv.none,.rz-link,.rz-xr .sg,.rz-xr.sum .lb,.rz-xr.sum b,.rz-tipcard p,.inst-sw,.inst-sw button,.inst-step p,.ig-t.b,.inst-note,.bk-code,.akk-code,.akk-priv a,.akk-more>summary,.yg-d,.rz-amt,.rz-amt small,.rz-calg i,.rz-calg button){font-weight:600}
 .rz.sl .ig-t.sm{font-size:var(--t-lbl)}
 .rz.sl :where(b,strong,th){font-weight:600}
 .rz.sl:not([data-view=today]) .rz-main{padding-bottom:calc(184px + env(safe-area-inset-bottom,0px))}
@@ -2192,7 +2196,8 @@ html.fs-big .rz .ft-qb small{font-size:11px;letter-spacing:-.02em}html.fs-big .r
 .rz .sl-bju.bj3 .mk-row .tr .mk-f,.rz .sl-bju .mk-row .tr .mk-f{transition:transform 450ms var(--mo-ease),background-color .3s ease}          /* eski «width» transition'i transform'ni to'sib qo'ygan edi */
 .rz .wk-mid{overflow:hidden}.rz .wk-back{min-width:0;max-width:100%}.rz .wk-back span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* v97: «Yangi: …» banneri sarlavha va avatarni yopmaydi — pastda{top:auto;bottom:calc(var(--navh,92px) + 34px)}
+/* v97: «Yangi: …» banneri sarlavha va avatarni yopmaydi — pastda, ➕ ustida */
+.rz.sl .yg-bn{top:auto;bottom:calc(var(--navh,92px) + 34px)}
 /* v97: taqvim kunlari (320 px, katta matn, WebKit) — ikki xonali raqam katakdan toshmasin */
 .rz .sl-calg .c>span{inset:2px;letter-spacing:-.03em;font-size:min(1em,3.6vw)}
 .rz .sl-duo.one .sl-wb .v{white-space:normal;flex-wrap:wrap}
@@ -2325,6 +2330,7 @@ html[data-theme=dark] .rz.sl .sl-adv.lola .sl-adv-go{color:color-mix(in srgb,var
 .rz .sl-vessel .sl-vsvg,.rz .sl-vessel .kv-ctr{inset:-50px;width:auto;height:auto}
 .rz .sl-vessel::before{content:"";position:absolute;inset:-50px;border-radius:50%}
 .rz .sl-vessel:focus-visible{outline:none}.rz .sl-vessel:focus-visible::before{outline:2px solid var(--acc);outline-offset:2px}
+.rz .sl-vessel.yg-hl{animation:none}.rz .sl-vessel.yg-hl::before{animation:ygHl 2s ease both}
 .rz .sq-bar{display:block;height:5px;margin-top:5px;border-radius:3px;background:var(--track);overflow:hidden;color:var(--sqlo)}.rz .sq-bar.sq-hi{color:var(--sqhi)}.rz .sq-bar.sq-mid{color:var(--sqmid)}.rz .sq-bar.sq-off{opacity:.5}
 .rz .sq-bar i{display:block;height:100%;border-radius:3px;background:currentColor;transform-origin:0 50%;transform:scaleX(var(--w));animation:sqGrow calc(var(--mo-slow) * 2) var(--mo-ease) calc(var(--i) * 90ms + var(--mo-fast)) both}
 @keyframes sqGrow{from{transform:scaleX(0)}}
@@ -2366,6 +2372,7 @@ html.fs-big .hk-s{gap:6px;padding-top:calc(env(safe-area-inset-top,0px) + 64px);
 
 /* ===================== v112: Tahlil grafiklari, haftalik byudjet, yutuqlar, maktub — assets/kalkifit-grafik.js ===================== */
 /* ranglar: rang + naqsh/shakl (rang-ko'r uchun): me'yorda — yaxlit yashil, ko'p — iliq to'q sariq + qiya chiziq + uchburchak qalpoq, kam — ko'k + nuqtalar,.bd-card,.sn-card{margin-bottom:var(--g-sec)}
+.yg-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--yg-ok)}.yg-dot.yg-hi{background:repeating-linear-gradient(45deg,var(--yg-hi) 0 3px,var(--yg-hi2) 3px 5px)}.yg-dot.yg-lo,.yg-dot.yg-kam{background:radial-gradient(circle,var(--yg-lo2) 1px,transparent 1.3px) 0 0/4px 4px,var(--yg-lo)}.yg-dot.yg-part{background:transparent;border:1.3px dashed var(--yg-ax)}
 /* «Boshlaganingizdan beri» */
 .sn-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5em),1fr));gap:8px}.sn-t{display:flex;flex-direction:column;min-width:0;padding:10px 12px;border-radius:14px;background:var(--soft)}.sn-t b{font-size:var(--t-l);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.sn-t small{color:var(--mut);font-weight:600;font-size:var(--t-xs);overflow-wrap:anywhere}
 /* haftalik byudjet */
