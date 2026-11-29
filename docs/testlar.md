@@ -107,10 +107,24 @@ KalkiFit/Ro'zg'or testlari (kodida `kalkifit|rozgor|kalki_fit|push-yubor|eslatma
 
 ### O'zgarishlar
 1. **sigmaslik: bir xil boshlang'ich holatdagi senariylar bitta sahifada** (`tools/dizayn/sigmaslik-guruh.mjs`): 49 senariy → 20 holat (`created`/`prefs.h_*` vaqt maydonlari e'tiborga olinmaydi). Xavfsizlik: har senariydan keyin interfeys boshlang'ich holatga qaytariladi va yangi yuklangan sahifa bilan solishtiriladi (farq → qayta yuklash); ichki holatni o'zgartiradigan senariylar (`mut: true`: kun tanlash, qo'shish oynasi, 30 kun, maktub …) keyin qayta yuklaydi; **qayta ishlatilgan sahifada xato chiqsa — o'sha senariy YANGI sahifada qayta tekshiriladi, yakuniy hukm faqat toza sahifadan**. Tekshiruv kuchi sinaldi (`SIG_CSS=<buzilgan CSS>`: eski va yangi test, bir xil buzilgan CSS ostida): yiqilganlar to'plami **bir xil** — 113 (sheet'larda `white-space:nowrap`), 40 (Tahlil kapsulalari), 284 (sahifa bo'ylab nowrap); 2 ta buzilish ikkala testda ham topilmadi. Yengil rejimda CPU −25…−34 %.
-2. **sigmaslik 3 jarayonga bo'lindi** (`bolak: 3`, `TEST_BOLAK=i/n`): kritik yo'l 19 → ~7 daqiqa, boshqa testlar orasiga sig'adi.
-3. **Rejalashtiruvchi: CPU-og'irlik byudjeti.** Har testning og'irligi = CPU-s / devor-s (`tools/testlar-vaqt.json`: `cpu`, `vaqt`), bir vaqtdagi og'irliklar yig'indisi ≤ yadro × 1,2 (`TEST_LOAD`); katta test sig'masa kichigi oldinga o'tadi. Oldin: yuk o'rtacha 37 (8 yadroda!) — beqaror kutishlar; endi ≈ 10. `TEST_JOBS` — kafolatlangan minimum (3), `TEST_JOBS_MAX` — mutlaq chegara (24).
+2. **sigmaslik 3 jarayonga bo'lindi** (`bolak: 3`, `TEST_BOLAK=i/n`): kritik yo'l 19,4 → 7,8 daqiqa (eng uzun bo'lak), boshqa testlar orasiga sig'adi.
+3. **Rejalashtiruvchi: CPU-og'irlik byudjeti.** Har testning og'irligi = CPU-s / devor-s (`tools/testlar-vaqt.json`: `cpu`, `vaqt`), bir vaqtdagi og'irliklar yig'indisi ≤ yadro × 1,2 (`TEST_LOAD`); katta test sig'masa kichigi oldinga o'tadi. Oldin: bir vaqtda 21 tagacha jarayon (yuk o'rtacha ≈ 37 — 8 yadroda); endi og'irlik byudjeti. `TEST_JOBS` — kafolatlangan minimum (3), `TEST_JOBS_MAX` — mutlaq chegara (24).
 4. **`test:tez` — byudjetli kundalik darvoza (≤ 230 s taxminiy, o'lchangan ≈ 5 daqiqa):** tanlov bahosi (CPU / (yadro × 0,8)) byudjetdan oshsa — ma'lumot xavfsizligi va arzon ishonch testlari + KalkiFit interfeysi o'zgarsa `sigmaslik` (yengil: faqat Chromium), `dizayn-tizim`, `tema` majburiy; qolganlari «ko'p fayl tegadigan + arzon» tartibida; kesilganlar «kechaga qoldi» deb chiqadi. Umumiy fayl o'zgarsa — endi to'liq to'plamga ko'chmaydi: vakil sahifalar (`SMOKE_SLUGS`) + `sw`, `pwa`, `v2`, `ilovalar-ui`, `sayt-sogliq`, `dizayn-tizim`. `--budget <s>`, `--hammasi`.
 5. **Har kecha 03:00** — `tools/kecha-toliq.sh`: origin/main ning toza worktree'sida `test:toliq`, natija Telegram admin guruhiga (token `~/infodigest-bot/.env`, `disk-ogohlantir.sh` bilan bir xil); ish papkasiga tegmaydi; log `~/test-kecha/<sana>.log`. `bash tools/kecha-toliq.sh --sinov` — xabar yo'lini sinash.
 
 ### Nega boshqa testlarga tegilmadi
 Qolgan CPU (≈ 120 CPU-daqiqa) bitta testda to'planmagan: kontrast + kontrast-katta 19,5, gun-almash 4,2, golden 4,5, kalkifit 4, pages 4, verify-all 3,2 … + 160 ta kichik test ≈ 45. Kontrast/katta KATTA-rejimni bitta yuklashga birlashtirish ~3–4 CPU-daqiqa beradi, lekin `fs-big`ni sahifada almashtirish yangi yuklashga teng ekani isbotlanmagan — qilinmadi. Brauzerni takroriy ishga tushirish (har test faylida 1 ta) CPU'ning <1 % i; `waitForTimeout` — devor vaqtini uzaytiradi, CPU'ni emas (mashina CPU'ga tiralgan, shuning uchun to'liq yurish vaqtiga ta'siri yo'q).
+
+### Natija: oldin / keyin (o'lchangan, 2026-11-29)
+| | oldin | keyin |
+|---|---:|---:|
+| To'liq to'plam, qo'lda `TEST_JOBS=3` (`/tmp` 78 % to'lgan paytda) | 48,2 daq; 58 daq chegarasida tugamadi | — (qo'lda cheklash kerak emas) |
+| **To'liq to'plam, standart sozlama, bo'sh mashina** | 29,0 daq (CPU 183,7) | **25,3 va 25,4 daq** ketma-ket (CPU 167,9 / 167,0), 193/193, OK* yo'q |
+| Xuddi shu, mashinada boshqa sessiyaning testlari 3–4 yadro band | — | 31,3 / 34,3 / 36,4 daq (testlar CPU'si o'sha 164–170) |
+| `sigmaslik` kritik yo'li | 19,4 daq (3 726 CPU-s) | 7,8 daq (3 bo'lak, 2 780 CPU-s) |
+| `test:tez` (KalkiFit app + CSS o'zgardi) | to'liq to'plamga o'tardi | **4,5 daq** (50 test; qolgani kechasi) |
+| Mashina yuki (to'liq yurish) | 12 % bo'sh CPU, yuk ≈ 37 | 11 % bo'sh CPU, 8,6 parallel ish |
+
+**Tashqi yuk haqida (muhim):** bu server boshqa loyihalar bilan bo'lishiladi (masalan kpgen `pytest -n 4` bir soatdan ko'p 3–4 yadroni band qiladi). To'liq to'plam CPU'ga tiralgan (≈ 167 CPU-daqiqa ≈ 8 yadroda 21 daqiqa + 85 % samaradorlik), shuning uchun tashqi yuk vaqtni to'g'ridan-to'g'ri oshiradi: bir xil kod 25 → 36 daqiqa. Runner buni ko'rsatadi: boshida `! Tashqi yuk: …`, oxirida «Mashina CPU (/proc/stat) … shundan testlar (cgroup) …» (farq = tashqi yuk). Kechasi 03:00 mashina bo'sh bo'ladi.
+
+**Yana tuzatildi:** `kalkifit` 15-bo'lim animatsiya tekshiruvi yuk ostida o'rtadagi `--r0` qiymatini o'qib OK* berardi — animatsiyalar oxiriga keltirilib o'qiladi.
