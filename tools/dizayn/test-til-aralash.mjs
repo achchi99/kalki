@@ -17,11 +17,11 @@ if (!process.env.ONLY_UI) { const SAMPLE = { uz: { name: 'anor', src: 'qozon-kab
     ru: { name: 'гранат', src: 'казан-кабоб и хлеб', Src: 'Казан-кабоб и хлеб', dish: 'Казан-кабоб', alt: 'димлама, мастава', top: 'гречка, фасоль', fix: '200 г куриной грудки и 150 г огурцов', m: 'белок', M: 'Белок', f: 'Плов', ab: '0,2–0,3 кг', cd: 'совсем немного' } };
   const NUM = { x: 25, p: 40, sh: 52, k: '1 200', min: '1 500', l: '2 400', left: 400, n: 3, t: 7, v: 131, g: 130, pg: 22, pleft: 30, fg: 24, pct: 26, dw: '0,8' };
   const errs = []; let cnt = 0;
-  for (const L of ['uz', 'ru']) for (const m of ['hazil', 'jiddiy']) for (const k of Object.keys(M[L][m])) M[L][m][k].forEach((tpl, i) => { for (const g of ['f', 'm']) {
-    const t = MS.say(k, Object.assign({}, NUM, SAMPLE[L]), { lang: L, mode: m, i, g, ism: L === 'ru' ? 'Холмс' : 'Holms' }); cnt++;
+  for (const L of ['uz', 'ru']) for (const m of ['hazil', 'jiddiy', 'qattiq']) for (const k of Object.keys(M[L][m])) M[L][m][k].forEach((tpl, i) => { for (const g of ['f', 'm']) {
+    const t = MS.say(k, Object.assign({}, NUM, SAMPLE[L], { d: '1,4', lo: '0,9', hi: '1,9', l: '0,4', a: 41, b: 28, m: L === 'ru' ? 'Белок' : 'Oqsil', w: 6, late: 9, gp: 30, gb: 10 }), { lang: L, mode: m, i, g, ism: L === 'ru' ? 'Холмс' : 'Holms' }); cnt++;
     if (bad(t, L)) errs.push(`${L}/${m}/${k}#${i}: «${t}»`);
     if (L === 'uz') { const c = TR.translit(t); if (latWords(c).length) errs.push(`ЎЗ ${m}/${k}#${i}: «${c}» (${latWords(c)})`); } } });
-  assert.deepEqual(errs.slice(0, 8), [], 'maslahatchi matnlarida til aralashuvi'); ok('Maslahatchi: ' + cnt + ' render (uz/ru × hazil/jiddiy × ayol/erkak) + ЎЗ translit — aralashuv yo\'q');
+  assert.deepEqual(errs.slice(0, 8), [], 'maslahatchi matnlarida til aralashuvi'); ok('Maslahatchi: ' + cnt + ' render (uz/ru × hazil/jiddiy/qattiq × ayol/erkak) + ЎЗ translit — aralashuv yo\'q');
   /* push (veb + Android): sarlavha va matn har rejimda */
   const Q = await import(path.join(ROOT, 'functions/_lib/eslatma-qoida.js')), tx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/eslatmalar.json'), 'utf8')), pe = []; let pc = 0;
   for (const til of ['uz', 'cyr', 'ru']) for (const u of ['hazil', 'jiddiy']) for (const ism of [null, 'Lola', 'Лола', 'Холмс', 'Holms']) for (const it of [{ meal: 'b' }, { meal: 'l' }, { meal: 's' }, { meal: 'd' }, { kind: 'x', miss: 'b' }, { kind: 'x', miss: 'l' }])

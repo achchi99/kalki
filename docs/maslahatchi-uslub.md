@@ -75,3 +75,8 @@ ru: «нервно курит», «в лёгком шоке», «помахал�
 - `{src}` — kichik harfli taom nomi(lar)i; gap boshida `{Src}`.
 - Taqiqlangan so'zlar (`BAN`): semiz, ozg'in, qorin, vazningiz, tanangiz, kilo, «halol», cho'chqa … (test ro'yxati).
 - Ruscha sonlar: «{n} дней» yozing — `plRu` o'zi «1 день / 3 дня / 5 дней» qiladi.
+
+## «Qattiq murabbiy» / «Жёсткий тренер» (v115 yangilik, kod v118)
+
+Uchinchi uslub (`prefs.mslMode = 'qattiq'`): qisqa, aniq, bahonasiz — haqorat, uyaltirish, tana/vazn hazili YO'Q (talabchan, lekin hurmatli). Matnlar `data/maslahatchi-matn.json` da `qattiq` bo'limi (uz/ru): asosiy qoida kartalari (`r_a`…`r_f`) va yangi «Bu menga nima qiladi?» kalitlari (`po_*`, `mq_*`).
+Qattiq'da yo'q kalit — jiddiyga qaytadi (`list()` kalitlari). Eslatmalar (push) qattiq'da jiddiy matn bilan boradi. Tekshiruv: `tools/maslahat-uslub.cjs` (`qattiq` ham), `test-maslahatchi` («Qattiq murabbiy» bloki), `test-til-aralash`, `test-oqibat` (taqiqlangan vazn da'volari).

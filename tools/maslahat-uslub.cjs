@@ -51,12 +51,12 @@ const phs = (s) => (s.replace(/\{[^{}|]*\|[^{}|]*\}/g, '').match(/\{(\w+)\}/g) |
 /* maslahatchi formati: X — tekshiriladigan, ORIG — asl manba (placeholder qoidasi uchun) */
 function checkMatn(X, ORIG) {
   const err = [];
-  for (const L of ['uz', 'ru']) for (const m of ['hazil', 'jiddiy']) for (const k of Object.keys((X[L] || {})[m] || {})) {
-    const a = X[L][m][k], o = ((ORIG || {})[L] || {})[m] && ORIG[L][m][k];
+  for (const L of ['uz', 'ru']) for (const m of ['hazil', 'jiddiy', 'qattiq']) for (const k of Object.keys((X[L] || {})[m] || {})) {
+    const a = X[L][m][k], om = m === 'qattiq' ? 'jiddiy' : m, o = ((ORIG || {})[L] || {})[om] && ORIG[L][om][k];
     if (!Array.isArray(a) || a.length < 3) err.push(`${L}/${m}/${k}: < 3 variant`);
     if (new Set(a).size !== a.length) err.push(`${L}/${m}/${k}: takror variant`);
     let need = null, allow = null;
-    if (o && o.length) { const sets = o.map((s) => new Set(phs(s))); need = [...sets[0]].filter((p) => sets.every((S) => S.has(p))); allow = new Set(o.flatMap(phs)); }
+    if (o && o.length) { const sets = o.map((s) => new Set(phs(s))); need = m === 'qattiq' ? null : [...sets[0]].filter((p) => sets.every((S) => S.has(p))); allow = new Set(o.flatMap(phs)); if (m === 'qattiq') ((ORIG[L] || {}).hazil[k] || []).forEach((s) => phs(s).forEach((p) => allow.add(p))); }
     a.forEach((s, i) => { check(s, L, m).forEach((x) => err.push(`${L}/${m}/${k}#${i}: ${x} — «${s}»`));
       if (need) need.forEach((p) => { if (!phs(s).includes(p) && !(p === 'src' && phs(s).includes('Src')) && !(p === 'Src' && phs(s).includes('src'))) err.push(`${L}/${m}/${k}#${i}: {${p}} yo'q — «${s}»`); });
       if (allow) phs(s).forEach((p) => { if (!allow.has(p) && !(p === 'Src' && allow.has('src')) && !(p === 'src' && allow.has('Src'))) err.push(`${L}/${m}/${k}#${i}: ruxsatsiz {${p}} — «${s}»`); }); });

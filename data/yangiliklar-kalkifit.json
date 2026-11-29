@@ -1,28 +1,485 @@
 {
  "app": "kalkifit",
  "items": [
-  {"v": 114, "d": "2026-11-29", "bn": {"uz": "Yangi Tahlil", "ru": "Новый «Анализ»"}, "items": [{"uz": "Tahlil uch blokda: Haftam (har kun — kaloriya va sifat kapsulasi), Tarkib va Yo'lim (vazn, seriya, yutuqlar)", "ru": "«Анализ» в трёх блоках: Моя неделя (капсула калорий и качества за каждый день), Состав и Мой путь (вес, серия, достижения)", "show": "history"}, {"uz": "Kunni bossangiz — kkal, BJU, kletchatka, eng foydali va eng og'ir taom; o'tgan haftalar — surib ko'ring", "ru": "Нажмите на день — ккал, БЖУ, клетчатка, самое полезное и самое калорийное блюдо; прошлые недели — смахните"}, {"uz": "Maslahat va Bugun'dagi uzun matnlar qisqardi — bosilsa to'liq ochiladi", "ru": "Длинные тексты в «Советах» и на главном экране стали короче — нажмите, чтобы раскрыть"}]},
-  {"v": 113, "d": "2026-11-29", "bn": {"uz": "Tahlil aniqroq", "ru": "Анализ стал точнее"}, "items": [{"uz": "Haftalik byudjet endi «bugun yana N kkal yesa bo'ladi» demaydi: bugungi mo'ljal — doim kunlik me'yoringiz", "ru": "Недельный бюджет больше не предлагает «доесть» запас недели: ориентир на сегодня — всегда дневная норма", "show": "history"}, {"uz": "Kam yeyilgan kun «tejam» hisoblanmaydi, xulosa va grafik endi bir xil chegarada", "ru": "Дни, когда вы ели мало, не считаются «экономией»; итоги и графики теперь считают одинаково"}, {"uz": "Bugungi tugamagan kun sifat ballini olmaydi; vazn trendi faqat yetarli o'lchovda ko'rsatiladi", "ru": "Незавершённый день не получает балл качества; тренд веса показывается только при достаточном числе взвешиваний"}]},
-  {"v": 112, "d": "2026-11-29", "bn": {"uz": "Tahlil: grafiklar va haftalik byudjet", "ru": "Анализ: графики и недельный бюджет"}, "items": [{"uz": "Tahlilda yangi grafiklar: kunlik kaloriya, sifat bali, makrolar, odatlar kalendari va vazn trendi — kunni bossangiz, xulosasi ochiladi", "ru": "В «Анализе» новые графики: калории по дням, оценка качества, макро, календарь привычек и тренд веса — нажмите на день, чтобы увидеть итог", "show": "history", "btn": {"uz": "Grafiklarni ko'rish", "ru": "Показать графики"}}, {"uz": "Rejadan oshsangiz «Haftalik byudjet» ortiqchani keyingi kunlarga yengil yoyib beradi — och qolishni hech qachon taklif qilmaydi", "ru": "Если вышли за план, «Недельный бюджет» мягко распределяет излишек на ближайшие дни — и никогда не предлагает голодать"}, {"uz": "Kichik g'alabalar uchun nishonlar va yakshanba kechqurun haftalik maktub", "ru": "Награды за небольшие победы и воскресное письмо с итогами недели"}]},
-  {"v": 111, "d": "2026-11-28", "bn": {"uz": "Qidiruv: x va h bir xil", "ru": "Поиск: х и h не различаются"}, "items": [{"uz": "Qidiruvda x va h harflari farq qilmaydi: «baxor» = «bahor», «xolodets» = «holodets», «baxroma» = «bahroma»", "ru": "Поиск не различает написание буквы «х» и «h» в узбекской латинице — найдёт одно и то же"}, {"uz": "Yangi bazalar telefonda endi darhol yangilanadi (eski saqlangan baza qolib ketmaydi)", "ru": "Новые продукты в базе теперь сразу появляются на телефоне (старая сохранённая база больше не мешает)"}]},
-  {"v": 110, "d": "2026-11-28", "bn": {"uz": "Bahroma muzqaymoqlari", "ru": "Мороженое «Бахрома»"}, "items": [{"uz": "Bazada Bahroma muzqaymoqlari paydo bo'ldi (fruktli lukum, eskimo, sutli muz, pinta) — qadoq yorlig'i bo'yicha. «Bahroma» yoki «Bahrom» deb yozing", "ru": "В базе появилось мороженое «Бахрома» (фруктовый лукум, эскимо, молочный лёд, пинта) — по этикетке упаковки. Напишите «Бахрома» или «Бахром»", "show": "search"}]},
-  {"v": 109, "d": "2026-11-28", "bn": {"uz": "Muzqaymoq brendlari: 48 kopeek", "ru": "Бренды мороженого: 48 копеек"}, "items": [{"uz": "Bazada «48 kopeek» muzqaymoqlari paydo bo'ldi (stakanchada, briket, eskimo, rojok) — qadoq yorlig'i bo'yicha. Yozing: «48 kopeek»", "ru": "В базе появилось мороженое «48 копеек» (в стаканчике, брикет, эскимо, рожок) — по этикетке упаковки. Напишите: «48 копеек»", "show": "search"}, {"uz": "Brend nomi yozilsa-yu, aniq turi bazada bo'lmasa — «Balki:» ostida mos umumiy muzqaymoq chiqadi", "ru": "Если бренд назван, а точного вида в базе нет — под «Возможно, вы имели в виду:» появится подходящее мороженое"}]},
-  {"v": 108, "d": "2026-11-28", "bn": {"uz": "Sushi, kimbap va beze", "ru": "Суши, кимбап и безе"}, "items": [{"uz": "Bazada sushi (rollar, nigiri, sashimi), kimbap va beze paydo bo'ldi — yozing: «roll», «kimbap», «beze»", "ru": "В базе появились суши (роллы, нигири, сашими), кимбап и безе — напишите: «ролл», «кимбап», «безе»", "show": "search"}, {"uz": "Sushida endi «set» (8 dona), kimbapda — bo'lak va butun rulet", "ru": "Для суши теперь есть «сет» (8 шт.), для кимбапа — кусочек и целый ролл"}]},
-  {"v": 107, "d": "2026-11-27", "bn": {"uz": "Tayyorlash usuli", "ru": "Способ приготовления"}, "items": [{"uz": "Kotlet, tovuq, baliq, kartoshka va boshqa taomlarda usulni tanlang: tovada, duxovkada, aerogrilda, bug'da — kaloriya shunga qarab hisoblanadi", "ru": "Для котлет, курицы, рыбы, картошки и других блюд выберите способ: на сковороде, в духовке, в аэрогриле, на пару — калории пересчитаются", "show": "bugun"}, {"uz": "Oxirgi tanlagan usulingiz eslab qolinadi, qidiruvda «tovuq kotlet aerogril» deb yozsangiz ham bo'ladi", "ru": "Последний выбранный способ запоминается; можно искать сразу: «котлета в аэрогриле»"}]},
-  {"v": 106, "d": "2026-11-25", "bn": {"uz": "Aniq porsiya maslahatlari", "ru": "Точные порции в советах"}, "items": [{"uz": "Maslahatchi endi qolgan oqsil, uglevod va yog'ga qarab porsiyani hisoblaydi: nima va qancha yeyish kerak", "ru": "Советник считает порцию под оставшийся белок, углеводы и жиры: что и сколько съесть", "show": "bugun"}, {"uz": "Matnlardagi noaniq iboralar tuzatildi: «oqsil yo'q» o'rniga «oqsil kam»", "ru": "Исправлены неточные формулировки: вместо «белка нет» — «белка мало»"}]},
-  {"v": 105, "d": "2026-11-25", "bn": {"uz": "Maslahatchi endi sodda gapiradi", "ru": "Советник говорит проще"}, "items": [{"uz": "Maslahatchi va hazillar qayta yozildi: qisqa, tushunarli, raqam va aniq taom bilan", "ru": "Советы и шутки переписаны: коротко, понятно, с цифрами и конкретными блюдами", "show": "bugun"}, {"uz": "Taom va maslahatchi nomlari, Haftangiz va eslatmalar endi doim tanlangan tilda", "ru": "Названия блюд, имя советника, «Ваша неделя» и напоминания — всегда на выбранном языке"}]},
-  {"v": 104, "d": "2026-11-25", "bn": {"uz": "Sifat medali", "ru": "Медаль качества"}, "items": [{"uz": "Sifat bali endi halqa burchagidagi rangli medal: 80+ yashil, ovqat qo'shilganda silliq o'zgaradi", "ru": "Балл качества теперь — цветная медаль у кольца: 80+ зелёная, плавно меняется после еды", "show": "bugun"}, {"uz": "Mushak ulushi taxmini endi 2+ haftalik vazn trendidan: suv tufayli ±1 kg tebranish chalg'itmaydi", "ru": "Оценка доли мышц теперь по тренду веса за 2+ недели: колебания воды ±1 кг не сбивают"}]},
-  {"v": 103, "d": "2026-11-25", "bn": {"uz": "Nima bilan to'ldirdingiz?", "ru": "Чем вы наполнили день?"}, "items": [{"uz": "Ovqatlanish sifati bali (0–100) halqa yonida: oqsil, yog', kletchatka, kaloriya va muntazamlik — «i» da formula", "ru": "Балл качества питания (0–100) у кольца: белок, жир, клетчатка, калории и регулярность — формула в «i»", "show": "bugun"}, {"uz": "Maslahatchi endi oshgan makro nimaga ta'sir qilishini va kunni qanday to'g'irlashni aniq taom bilan aytadi", "ru": "Советник объясняет, на что влияет перебор макроса, и как поправить день конкретным блюдом"}, {"uz": "Tahlil: 4 haftalik kaloriya va sifat grafigi, hafta xulosasi va sizning odatlaringiz", "ru": "Анализ: график калорий и качества за 4 недели, итог недели и ваши привычки"}]},
-  {"v": 102, "d": "2026-11-24", "bn": {"uz": "Kletchatka va oqsil", "ru": "Клетчатка и белок"}, "items": [{"uz": "Kletchatka: makrolar ostida «12 / 32 g» qatori, taom va porsiyada ham; kam bo'lsa maslahatchi aniq taom tavsiya qiladi", "ru": "Клетчатка: строка «12 / 32 г» под макросами, а также в блюде и порции; если мало — советник подскажет конкретные блюда", "show": "bugun"}, {"uz": "Oqsil maqsaddan oshsa endi yashil ✓ — bu yaxshi, ogohlantirish emas", "ru": "Белок сверх цели теперь зелёная ✓ — это хорошо, а не предупреждение"}, {"uz": "Halqa izohida: ko'p oqsilli kunda hazmga qo'shimcha ≈ +N kkal sarflanadi (ma'lumot sifatida)", "ru": "В пояснении к кольцу: в белковый день на переваривание уходит ещё ≈ +N ккал (для справки)"}]},
-  {"v": 101, "d": "2026-11-24", "bn": {"uz": "Onigiri bazada", "ru": "Онигири в базе"}, "items": [{"uz": "Onigiri qo'shildi: tunets-mayonez, losos, tovuq (teriyaki) va oddiy — «onigiri» deb yozing", "ru": "Добавлены онигири: с тунцом и майонезом, с лососем, с курицей терияки и простой — просто напишите «онигири»"}]},
-  {"v": 100, "d": "2026-11-24", "bn": {"uz": "Qidiruv xatoga chidamli, baza kengaydi", "ru": "Поиск прощает опечатки, база стала шире"}, "items": [{"uz": "Qidiruv imlo xatosiga chidamli: «afisyanka» ham topiladi, aniq natija bo'lmasa — «Balki: …»", "ru": "Поиск прощает опечатки: «афисянка» тоже находится, если точного нет — «Возможно, вы имели в виду»"}, {"uz": "Yog'lilik to'liq: tvorog 0–18 %, qatiq, yogurt, ryajenka, sariyog'; «tvorog 1» deb yozsangiz bo'ldi", "ru": "Жирность полная: творог 0–18 %, катык, йогурт, ряженка, масло; достаточно написать «творог 1»"}, {"uz": "41 ta yangi taom: go'sht qismlari, qiyma 5/10/20 %, kari, labne, San-Sebastyan chizkeyki", "ru": "41 новое блюдо: части мяса, фарш 5/10/20 %, карри, лабне, баскский чизкейк"}]},
-  {"v": 99, "d": "2026-11-23", "bn": {"uz": "Zaxira eslatmasi aniqroq", "ru": "Понятнее напоминание о копии"}, "items": [{"uz": "Google bilan kirganlarga «zaxira vaqti» eslatmasi endi chiqmaydi — ma'lumot o'zi saqlanadi", "ru": "Тем, кто вошёл через Google, напоминание о копии больше не показывается — данные сохраняются сами"}, {"uz": "Kirmaganlarga eslatma tushunarli: «Ma'lumotlaringizni yo'qotmang» — Google orqali kirish yoki faylga saqlash", "ru": "Тем, кто не вошёл, напоминание понятнее: «Не потеряйте свои записи» — войти через Google или сохранить в файл"}, {"uz": "«Keyinroq» — 7 kun jim; 3 marta rad etilsa — 30 kun", "ru": "«Позже» — тишина на 7 дней; после 3 отказов — на 30 дней"}]},
-  {"v": 98, "d": "2026-11-23", "bn": {"uz": "Makrolar me'yorga nisbatan", "ru": "Макросы относительно нормы"}, "items": [{"uz": "«Haftangiz» va «Tahlil»da: har makro me'yordan qancha kam yoki ko'p — aniq foiz bilan", "ru": "В «Вашей неделе» и «Анализе»: насколько каждый макрос ниже или выше нормы — с точным процентом", "show": "week7"}, {"uz": "Butun haftani ulashish va saqlash Android'da tuzatildi; ishlamasa — bitta rasm bilan", "ru": "Исправлены «Поделиться» и «Сохранить» для всей недели на Android; если не выходит — одним изображением"}, {"uz": "Soatdagi qadamni bir bosishda kiriting — kechqurun eslatamiz", "ru": "Шаги с часов — ввод в одно касание, вечером напомним"}]},
-  {"v": 97, "d": "2026-11-22", "bn": {"uz": "Iliq dizayn va o'z maslahatchingiz", "ru": "Тёплый дизайн и свой советник"}, "items": [{"uz": "Ilova yangi, iliq ko'rinishda — tungi rejim ham qayta ishlandi", "ru": "Приложение в новом тёплом оформлении — тёмная тема тоже обновлена"}, {"uz": "Maslahatchingiz qiyofasi va ismini o'zingiz tanlang: «Maslahat» bo'limida", "ru": "Выберите образ и имя советника — в разделе «Совет»", "show": "maslahat"}, {"uz": "«Hazil bilan» uslubi endi chindan hazilkash", "ru": "Стиль «С юмором» теперь по-настоящему с юмором", "show": "maslahat"}]},
-  {"v": 96, "d": "2026-11-22", "bn": {"uz": "Tanishing: maslahatchingiz Lola", "ru": "Знакомьтесь: ваш советник Лола"}, "items": [{"uz": "Lola ovqat qo'shilishi bilan javob beradi, kechagi kunni eslaydi va ba'zan hol so'raydi", "ru": "Лола отвечает сразу после записи еды, помнит вчерашний день и иногда спрашивает, как вы", "show": "maslahat"}, {"uz": "Tanlangan uslub — hazil yoki jiddiy — endi hamma maslahatlarda", "ru": "Выбранный стиль — с юмором или серьёзно — теперь во всех советах", "show": "maslahat"}, {"uz": "Oqsil holati aniq: «deyarli, yana 19 g» — «bajarildi» faqat yetganda", "ru": "Статус белка точный: «почти, ещё 19 г» — «выполнено» только когда цель достигнута"}]},
-  {"v": 95, "d": "2026-11-22", "bn": {"uz": "«Yana» bo'limi ixchamroq", "ru": "Раздел «Ещё» аккуратнее"}, "items": [{"uz": "«Yana»da bo'limlar o'z rangida, uzun nomlar kesilmaydi", "ru": "В «Ещё» разделы — своими цветами, длинные названия не обрезаются"}]},
-  {"v": 94, "d": "2026-11-22", "bn": {"uz": "Kun almashishi silliq", "ru": "Плавная смена дня"}, "items": [{"uz": "Kun bosilganda sahifa siljimaydi: halqa, raqam va makrolar silliq yangilanadi", "ru": "При выборе дня экран не прыгает: кольцо, число и БЖУ плавно обновляются", "show": "week7"}, {"uz": "«Maslahat»da tahlillar bir joyda; Profil ixchamlashdi — imkoniyatlar «Yana»da", "ru": "В «Советах» — все разборы; профиль стал короче — возможности в «Ещё»", "show": "maslahat"}]},
-  {"v": 93, "d": "2026-11-22", "bn": {"uz": "Hammasi endi ko'z oldingizda", "ru": "Всё теперь на виду"}, "items": [{"uz": "Nima qayerga ko'chdi: pastda 5 ta tugma — Bugun · Tahlil · «+» · Maslahat · Yana; Profil — tepa o'ngdagi avatar, Imkoniyatlar — «Yana»da", "ru": "Что куда переехало: внизу 5 кнопок — Сегодня · Анализ · «+» · Совет · Ещё; Профиль — аватар справа вверху, возможности — в «Ещё»", "show": "imkoniyatlar"}, {"uz": "Bugun'da doimiy «Maslahat» kartasi: nutritsiolog nimaga qarab fikr aytayotgani ko'rinib turadi", "ru": "На экране «Сегодня» — постоянная карточка «Совет»: видно, на чём основан совет", "show": "maslahat"}, {"uz": "Haftalik tasmada kunni bossangiz sahifa o'zgarmaydi: halqa va xulosa shu yerning o'zida yangilanadi", "ru": "Нажали день в ленте — страница не меняется: кольцо и итог обновляются прямо здесь", "show": "week7"}]},
+  {
+   "v": 115,
+   "d": "2026-11-29",
+   "bn": {
+    "uz": "Bu menga nima qiladi?",
+    "ru": "Что это даёт мне?"
+   },
+   "items": [
+    {
+     "uz": "Tahlil → Haftam: «Bu menga nima qiladi?» — 4 haftada taxminan necha kg, shundan qancha mushak va nega tez och qolasiz",
+     "ru": "«Анализ» → Моя неделя: «Что это даёт мне?» — сколько примерно кг за 4 недели, сколько из них мышцы и почему быстро хочется есть",
+     "show": "history"
+    },
+    {
+     "uz": "Maqsad qo'ying (vazn va sana, oqsil/kletchatka/yog' haftada necha kun) — murabbiy har kuni bitta qadamni eslatadi",
+     "ru": "Поставьте цели (вес и дата, белок/клетчатка/жиры дней в неделю) — тренер каждый день напомнит один шаг",
+     "show": "history"
+    },
+    {
+     "uz": "Yangi «Qattiq murabbiy» uslubi: qisqa, aniq, bahonasiz",
+     "ru": "Новый стиль «Жёсткий тренер»: коротко, чётко, без отговорок",
+     "show": "maslahat"
+    }
+   ]
+  },
+  {
+   "v": 114,
+   "d": "2026-11-29",
+   "bn": {
+    "uz": "Yangi Tahlil",
+    "ru": "Новый «Анализ»"
+   },
+   "items": [
+    {
+     "uz": "Tahlil uch blokda: Haftam (har kun — kaloriya va sifat kapsulasi), Tarkib va Yo'lim (vazn, seriya, yutuqlar)",
+     "ru": "«Анализ» в трёх блоках: Моя неделя (капсула калорий и качества за каждый день), Состав и Мой путь (вес, серия, достижения)",
+     "show": "history"
+    },
+    {
+     "uz": "Kunni bossangiz — kkal, BJU, kletchatka, eng foydali va eng og'ir taom; o'tgan haftalar — surib ko'ring",
+     "ru": "Нажмите на день — ккал, БЖУ, клетчатка, самое полезное и самое калорийное блюдо; прошлые недели — смахните"
+    },
+    {
+     "uz": "Maslahat va Bugun'dagi uzun matnlar qisqardi — bosilsa to'liq ochiladi",
+     "ru": "Длинные тексты в «Советах» и на главном экране стали короче — нажмите, чтобы раскрыть"
+    }
+   ]
+  },
+  {
+   "v": 113,
+   "d": "2026-11-29",
+   "bn": {
+    "uz": "Tahlil aniqroq",
+    "ru": "Анализ стал точнее"
+   },
+   "items": [
+    {
+     "uz": "Haftalik byudjet endi «bugun yana N kkal yesa bo'ladi» demaydi: bugungi mo'ljal — doim kunlik me'yoringiz",
+     "ru": "Недельный бюджет больше не предлагает «доесть» запас недели: ориентир на сегодня — всегда дневная норма",
+     "show": "history"
+    },
+    {
+     "uz": "Kam yeyilgan kun «tejam» hisoblanmaydi, xulosa va grafik endi bir xil chegarada",
+     "ru": "Дни, когда вы ели мало, не считаются «экономией»; итоги и графики теперь считают одинаково"
+    },
+    {
+     "uz": "Bugungi tugamagan kun sifat ballini olmaydi; vazn trendi faqat yetarli o'lchovda ko'rsatiladi",
+     "ru": "Незавершённый день не получает балл качества; тренд веса показывается только при достаточном числе взвешиваний"
+    }
+   ]
+  },
+  {
+   "v": 112,
+   "d": "2026-11-29",
+   "bn": {
+    "uz": "Tahlil: grafiklar va haftalik byudjet",
+    "ru": "Анализ: графики и недельный бюджет"
+   },
+   "items": [
+    {
+     "uz": "Tahlilda yangi grafiklar: kunlik kaloriya, sifat bali, makrolar, odatlar kalendari va vazn trendi — kunni bossangiz, xulosasi ochiladi",
+     "ru": "В «Анализе» новые графики: калории по дням, оценка качества, макро, календарь привычек и тренд веса — нажмите на день, чтобы увидеть итог",
+     "show": "history",
+     "btn": {
+      "uz": "Grafiklarni ko'rish",
+      "ru": "Показать графики"
+     }
+    },
+    {
+     "uz": "Rejadan oshsangiz «Haftalik byudjet» ortiqchani keyingi kunlarga yengil yoyib beradi — och qolishni hech qachon taklif qilmaydi",
+     "ru": "Если вышли за план, «Недельный бюджет» мягко распределяет излишек на ближайшие дни — и никогда не предлагает голодать"
+    },
+    {
+     "uz": "Kichik g'alabalar uchun nishonlar va yakshanba kechqurun haftalik maktub",
+     "ru": "Награды за небольшие победы и воскресное письмо с итогами недели"
+    }
+   ]
+  },
+  {
+   "v": 111,
+   "d": "2026-11-28",
+   "bn": {
+    "uz": "Qidiruv: x va h bir xil",
+    "ru": "Поиск: х и h не различаются"
+   },
+   "items": [
+    {
+     "uz": "Qidiruvda x va h harflari farq qilmaydi: «baxor» = «bahor», «xolodets» = «holodets», «baxroma» = «bahroma»",
+     "ru": "Поиск не различает написание буквы «х» и «h» в узбекской латинице — найдёт одно и то же"
+    },
+    {
+     "uz": "Yangi bazalar telefonda endi darhol yangilanadi (eski saqlangan baza qolib ketmaydi)",
+     "ru": "Новые продукты в базе теперь сразу появляются на телефоне (старая сохранённая база больше не мешает)"
+    }
+   ]
+  },
+  {
+   "v": 110,
+   "d": "2026-11-28",
+   "bn": {
+    "uz": "Bahroma muzqaymoqlari",
+    "ru": "Мороженое «Бахрома»"
+   },
+   "items": [
+    {
+     "uz": "Bazada Bahroma muzqaymoqlari paydo bo'ldi (fruktli lukum, eskimo, sutli muz, pinta) — qadoq yorlig'i bo'yicha. «Bahroma» yoki «Bahrom» deb yozing",
+     "ru": "В базе появилось мороженое «Бахрома» (фруктовый лукум, эскимо, молочный лёд, пинта) — по этикетке упаковки. Напишите «Бахрома» или «Бахром»",
+     "show": "search"
+    }
+   ]
+  },
+  {
+   "v": 109,
+   "d": "2026-11-28",
+   "bn": {
+    "uz": "Muzqaymoq brendlari: 48 kopeek",
+    "ru": "Бренды мороженого: 48 копеек"
+   },
+   "items": [
+    {
+     "uz": "Bazada «48 kopeek» muzqaymoqlari paydo bo'ldi (stakanchada, briket, eskimo, rojok) — qadoq yorlig'i bo'yicha. Yozing: «48 kopeek»",
+     "ru": "В базе появилось мороженое «48 копеек» (в стаканчике, брикет, эскимо, рожок) — по этикетке упаковки. Напишите: «48 копеек»",
+     "show": "search"
+    },
+    {
+     "uz": "Brend nomi yozilsa-yu, aniq turi bazada bo'lmasa — «Balki:» ostida mos umumiy muzqaymoq chiqadi",
+     "ru": "Если бренд назван, а точного вида в базе нет — под «Возможно, вы имели в виду:» появится подходящее мороженое"
+    }
+   ]
+  },
+  {
+   "v": 108,
+   "d": "2026-11-28",
+   "bn": {
+    "uz": "Sushi, kimbap va beze",
+    "ru": "Суши, кимбап и безе"
+   },
+   "items": [
+    {
+     "uz": "Bazada sushi (rollar, nigiri, sashimi), kimbap va beze paydo bo'ldi — yozing: «roll», «kimbap», «beze»",
+     "ru": "В базе появились суши (роллы, нигири, сашими), кимбап и безе — напишите: «ролл», «кимбап», «безе»",
+     "show": "search"
+    },
+    {
+     "uz": "Sushida endi «set» (8 dona), kimbapda — bo'lak va butun rulet",
+     "ru": "Для суши теперь есть «сет» (8 шт.), для кимбапа — кусочек и целый ролл"
+    }
+   ]
+  },
+  {
+   "v": 107,
+   "d": "2026-11-27",
+   "bn": {
+    "uz": "Tayyorlash usuli",
+    "ru": "Способ приготовления"
+   },
+   "items": [
+    {
+     "uz": "Kotlet, tovuq, baliq, kartoshka va boshqa taomlarda usulni tanlang: tovada, duxovkada, aerogrilda, bug'da — kaloriya shunga qarab hisoblanadi",
+     "ru": "Для котлет, курицы, рыбы, картошки и других блюд выберите способ: на сковороде, в духовке, в аэрогриле, на пару — калории пересчитаются",
+     "show": "bugun"
+    },
+    {
+     "uz": "Oxirgi tanlagan usulingiz eslab qolinadi, qidiruvda «tovuq kotlet aerogril» deb yozsangiz ham bo'ladi",
+     "ru": "Последний выбранный способ запоминается; можно искать сразу: «котлета в аэрогриле»"
+    }
+   ]
+  },
+  {
+   "v": 106,
+   "d": "2026-11-25",
+   "bn": {
+    "uz": "Aniq porsiya maslahatlari",
+    "ru": "Точные порции в советах"
+   },
+   "items": [
+    {
+     "uz": "Maslahatchi endi qolgan oqsil, uglevod va yog'ga qarab porsiyani hisoblaydi: nima va qancha yeyish kerak",
+     "ru": "Советник считает порцию под оставшийся белок, углеводы и жиры: что и сколько съесть",
+     "show": "bugun"
+    },
+    {
+     "uz": "Matnlardagi noaniq iboralar tuzatildi: «oqsil yo'q» o'rniga «oqsil kam»",
+     "ru": "Исправлены неточные формулировки: вместо «белка нет» — «белка мало»"
+    }
+   ]
+  },
+  {
+   "v": 105,
+   "d": "2026-11-25",
+   "bn": {
+    "uz": "Maslahatchi endi sodda gapiradi",
+    "ru": "Советник говорит проще"
+   },
+   "items": [
+    {
+     "uz": "Maslahatchi va hazillar qayta yozildi: qisqa, tushunarli, raqam va aniq taom bilan",
+     "ru": "Советы и шутки переписаны: коротко, понятно, с цифрами и конкретными блюдами",
+     "show": "bugun"
+    },
+    {
+     "uz": "Taom va maslahatchi nomlari, Haftangiz va eslatmalar endi doim tanlangan tilda",
+     "ru": "Названия блюд, имя советника, «Ваша неделя» и напоминания — всегда на выбранном языке"
+    }
+   ]
+  },
+  {
+   "v": 104,
+   "d": "2026-11-25",
+   "bn": {
+    "uz": "Sifat medali",
+    "ru": "Медаль качества"
+   },
+   "items": [
+    {
+     "uz": "Sifat bali endi halqa burchagidagi rangli medal: 80+ yashil, ovqat qo'shilganda silliq o'zgaradi",
+     "ru": "Балл качества теперь — цветная медаль у кольца: 80+ зелёная, плавно меняется после еды",
+     "show": "bugun"
+    },
+    {
+     "uz": "Mushak ulushi taxmini endi 2+ haftalik vazn trendidan: suv tufayli ±1 kg tebranish chalg'itmaydi",
+     "ru": "Оценка доли мышц теперь по тренду веса за 2+ недели: колебания воды ±1 кг не сбивают"
+    }
+   ]
+  },
+  {
+   "v": 103,
+   "d": "2026-11-25",
+   "bn": {
+    "uz": "Nima bilan to'ldirdingiz?",
+    "ru": "Чем вы наполнили день?"
+   },
+   "items": [
+    {
+     "uz": "Ovqatlanish sifati bali (0–100) halqa yonida: oqsil, yog', kletchatka, kaloriya va muntazamlik — «i» da formula",
+     "ru": "Балл качества питания (0–100) у кольца: белок, жир, клетчатка, калории и регулярность — формула в «i»",
+     "show": "bugun"
+    },
+    {
+     "uz": "Maslahatchi endi oshgan makro nimaga ta'sir qilishini va kunni qanday to'g'irlashni aniq taom bilan aytadi",
+     "ru": "Советник объясняет, на что влияет перебор макроса, и как поправить день конкретным блюдом"
+    },
+    {
+     "uz": "Tahlil: 4 haftalik kaloriya va sifat grafigi, hafta xulosasi va sizning odatlaringiz",
+     "ru": "Анализ: график калорий и качества за 4 недели, итог недели и ваши привычки"
+    }
+   ]
+  },
+  {
+   "v": 102,
+   "d": "2026-11-24",
+   "bn": {
+    "uz": "Kletchatka va oqsil",
+    "ru": "Клетчатка и белок"
+   },
+   "items": [
+    {
+     "uz": "Kletchatka: makrolar ostida «12 / 32 g» qatori, taom va porsiyada ham; kam bo'lsa maslahatchi aniq taom tavsiya qiladi",
+     "ru": "Клетчатка: строка «12 / 32 г» под макросами, а также в блюде и порции; если мало — советник подскажет конкретные блюда",
+     "show": "bugun"
+    },
+    {
+     "uz": "Oqsil maqsaddan oshsa endi yashil ✓ — bu yaxshi, ogohlantirish emas",
+     "ru": "Белок сверх цели теперь зелёная ✓ — это хорошо, а не предупреждение"
+    },
+    {
+     "uz": "Halqa izohida: ko'p oqsilli kunda hazmga qo'shimcha ≈ +N kkal sarflanadi (ma'lumot sifatida)",
+     "ru": "В пояснении к кольцу: в белковый день на переваривание уходит ещё ≈ +N ккал (для справки)"
+    }
+   ]
+  },
+  {
+   "v": 101,
+   "d": "2026-11-24",
+   "bn": {
+    "uz": "Onigiri bazada",
+    "ru": "Онигири в базе"
+   },
+   "items": [
+    {
+     "uz": "Onigiri qo'shildi: tunets-mayonez, losos, tovuq (teriyaki) va oddiy — «onigiri» deb yozing",
+     "ru": "Добавлены онигири: с тунцом и майонезом, с лососем, с курицей терияки и простой — просто напишите «онигири»"
+    }
+   ]
+  },
+  {
+   "v": 100,
+   "d": "2026-11-24",
+   "bn": {
+    "uz": "Qidiruv xatoga chidamli, baza kengaydi",
+    "ru": "Поиск прощает опечатки, база стала шире"
+   },
+   "items": [
+    {
+     "uz": "Qidiruv imlo xatosiga chidamli: «afisyanka» ham topiladi, aniq natija bo'lmasa — «Balki: …»",
+     "ru": "Поиск прощает опечатки: «афисянка» тоже находится, если точного нет — «Возможно, вы имели в виду»"
+    },
+    {
+     "uz": "Yog'lilik to'liq: tvorog 0–18 %, qatiq, yogurt, ryajenka, sariyog'; «tvorog 1» deb yozsangiz bo'ldi",
+     "ru": "Жирность полная: творог 0–18 %, катык, йогурт, ряженка, масло; достаточно написать «творог 1»"
+    },
+    {
+     "uz": "41 ta yangi taom: go'sht qismlari, qiyma 5/10/20 %, kari, labne, San-Sebastyan chizkeyki",
+     "ru": "41 новое блюдо: части мяса, фарш 5/10/20 %, карри, лабне, баскский чизкейк"
+    }
+   ]
+  },
+  {
+   "v": 99,
+   "d": "2026-11-23",
+   "bn": {
+    "uz": "Zaxira eslatmasi aniqroq",
+    "ru": "Понятнее напоминание о копии"
+   },
+   "items": [
+    {
+     "uz": "Google bilan kirganlarga «zaxira vaqti» eslatmasi endi chiqmaydi — ma'lumot o'zi saqlanadi",
+     "ru": "Тем, кто вошёл через Google, напоминание о копии больше не показывается — данные сохраняются сами"
+    },
+    {
+     "uz": "Kirmaganlarga eslatma tushunarli: «Ma'lumotlaringizni yo'qotmang» — Google orqali kirish yoki faylga saqlash",
+     "ru": "Тем, кто не вошёл, напоминание понятнее: «Не потеряйте свои записи» — войти через Google или сохранить в файл"
+    },
+    {
+     "uz": "«Keyinroq» — 7 kun jim; 3 marta rad etilsa — 30 kun",
+     "ru": "«Позже» — тишина на 7 дней; после 3 отказов — на 30 дней"
+    }
+   ]
+  },
+  {
+   "v": 98,
+   "d": "2026-11-23",
+   "bn": {
+    "uz": "Makrolar me'yorga nisbatan",
+    "ru": "Макросы относительно нормы"
+   },
+   "items": [
+    {
+     "uz": "«Haftangiz» va «Tahlil»da: har makro me'yordan qancha kam yoki ko'p — aniq foiz bilan",
+     "ru": "В «Вашей неделе» и «Анализе»: насколько каждый макрос ниже или выше нормы — с точным процентом",
+     "show": "week7"
+    },
+    {
+     "uz": "Butun haftani ulashish va saqlash Android'da tuzatildi; ishlamasa — bitta rasm bilan",
+     "ru": "Исправлены «Поделиться» и «Сохранить» для всей недели на Android; если не выходит — одним изображением"
+    },
+    {
+     "uz": "Soatdagi qadamni bir bosishda kiriting — kechqurun eslatamiz",
+     "ru": "Шаги с часов — ввод в одно касание, вечером напомним"
+    }
+   ]
+  },
+  {
+   "v": 97,
+   "d": "2026-11-22",
+   "bn": {
+    "uz": "Iliq dizayn va o'z maslahatchingiz",
+    "ru": "Тёплый дизайн и свой советник"
+   },
+   "items": [
+    {
+     "uz": "Ilova yangi, iliq ko'rinishda — tungi rejim ham qayta ishlandi",
+     "ru": "Приложение в новом тёплом оформлении — тёмная тема тоже обновлена"
+    },
+    {
+     "uz": "Maslahatchingiz qiyofasi va ismini o'zingiz tanlang: «Maslahat» bo'limida",
+     "ru": "Выберите образ и имя советника — в разделе «Совет»",
+     "show": "maslahat"
+    },
+    {
+     "uz": "«Hazil bilan» uslubi endi chindan hazilkash",
+     "ru": "Стиль «С юмором» теперь по-настоящему с юмором",
+     "show": "maslahat"
+    }
+   ]
+  },
+  {
+   "v": 96,
+   "d": "2026-11-22",
+   "bn": {
+    "uz": "Tanishing: maslahatchingiz Lola",
+    "ru": "Знакомьтесь: ваш советник Лола"
+   },
+   "items": [
+    {
+     "uz": "Lola ovqat qo'shilishi bilan javob beradi, kechagi kunni eslaydi va ba'zan hol so'raydi",
+     "ru": "Лола отвечает сразу после записи еды, помнит вчерашний день и иногда спрашивает, как вы",
+     "show": "maslahat"
+    },
+    {
+     "uz": "Tanlangan uslub — hazil yoki jiddiy — endi hamma maslahatlarda",
+     "ru": "Выбранный стиль — с юмором или серьёзно — теперь во всех советах",
+     "show": "maslahat"
+    },
+    {
+     "uz": "Oqsil holati aniq: «deyarli, yana 19 g» — «bajarildi» faqat yetganda",
+     "ru": "Статус белка точный: «почти, ещё 19 г» — «выполнено» только когда цель достигнута"
+    }
+   ]
+  },
+  {
+   "v": 95,
+   "d": "2026-11-22",
+   "bn": {
+    "uz": "«Yana» bo'limi ixchamroq",
+    "ru": "Раздел «Ещё» аккуратнее"
+   },
+   "items": [
+    {
+     "uz": "«Yana»da bo'limlar o'z rangida, uzun nomlar kesilmaydi",
+     "ru": "В «Ещё» разделы — своими цветами, длинные названия не обрезаются"
+    }
+   ]
+  },
+  {
+   "v": 94,
+   "d": "2026-11-22",
+   "bn": {
+    "uz": "Kun almashishi silliq",
+    "ru": "Плавная смена дня"
+   },
+   "items": [
+    {
+     "uz": "Kun bosilganda sahifa siljimaydi: halqa, raqam va makrolar silliq yangilanadi",
+     "ru": "При выборе дня экран не прыгает: кольцо, число и БЖУ плавно обновляются",
+     "show": "week7"
+    },
+    {
+     "uz": "«Maslahat»da tahlillar bir joyda; Profil ixchamlashdi — imkoniyatlar «Yana»da",
+     "ru": "В «Советах» — все разборы; профиль стал короче — возможности в «Ещё»",
+     "show": "maslahat"
+    }
+   ]
+  },
+  {
+   "v": 93,
+   "d": "2026-11-22",
+   "bn": {
+    "uz": "Hammasi endi ko'z oldingizda",
+    "ru": "Всё теперь на виду"
+   },
+   "items": [
+    {
+     "uz": "Nima qayerga ko'chdi: pastda 5 ta tugma — Bugun · Tahlil · «+» · Maslahat · Yana; Profil — tepa o'ngdagi avatar, Imkoniyatlar — «Yana»da",
+     "ru": "Что куда переехало: внизу 5 кнопок — Сегодня · Анализ · «+» · Совет · Ещё; Профиль — аватар справа вверху, возможности — в «Ещё»",
+     "show": "imkoniyatlar"
+    },
+    {
+     "uz": "Bugun'da doimiy «Maslahat» kartasi: nutritsiolog nimaga qarab fikr aytayotgani ko'rinib turadi",
+     "ru": "На экране «Сегодня» — постоянная карточка «Совет»: видно, на чём основан совет",
+     "show": "maslahat"
+    },
+    {
+     "uz": "Haftalik tasmada kunni bossangiz sahifa o'zgarmaydi: halqa va xulosa shu yerning o'zida yangilanadi",
+     "ru": "Нажали день в ленте — страница не меняется: кольцо и итог обновляются прямо здесь",
+     "show": "week7"
+    }
+   ]
+  },
   {
    "v": 92,
    "d": "2026-11-21",

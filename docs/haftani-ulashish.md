@@ -1,0 +1,5 @@
+# «Haftangiz» ulashish va saqlash (v117) — Android / Honor
+
+Muammo (2026-11-29, Honor, APK 1.0.13): «Одна карточка» ishlaydi, «Вся неделя» (5 fayl) Поделиться ham, Сохранить ham ishlamaydi. Statistika (`haftangiz` → `ulashish.*`/`saqlash.*`, 47 urinish / 19 kun): `ulashish.ok` = 0; Capacitor Share va'dasi Honor'da hech tugamaydi («Can't share while sharing»), ko'p faylli Filesystem + Share zanjiri va kartalar ketma-ket ko'prikdan o'tishi ishonchsiz.
+Yechim: «Вся неделя» = BITTA PNG (`kalkifit-hafta.png`, 2 ustun, 1088 × ~2800); Android'da o'z `Galereya` plagini (`ulash`/`saqla`, APK 1.0.13 da bor) — birinchi yo'l, Capacitor Share — zaxira; har bosqichga vaqt chegarasi; xatoda aniq matn + muqobil tugma («Saqlash» ↔ «Ulashish», «Rasmni ochish», «Qayta urinish»); diagnostika hodisalari `...xato.<kod>`, `...bosqich.<qadam>`. Yangi APK KERAK EMAS.
+Test: `tools/dizayn/test-haftangiz-ulash.mjs` (Honor kabi osilgan Share, CPU ×6, toBlob null/osilish, katta canvas getContext null, qayta urinish).

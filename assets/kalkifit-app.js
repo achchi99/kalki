@@ -199,15 +199,15 @@
     pCta_b: 'Добавить в завтрак', pCta_l: 'Добавить в обед', pCta_d: 'Добавить в ужин', pCta_s: 'Добавить в перекус', ft_taomlarim: 'Мои блюда', ft_taomlarimH: 'Блюда и рецепты, которые вы добавили' });
   Object.assign(D.uz, { wrTitle: "Haftangiz", wrIntro: "Haftangiz tayyor", wrIntroEmpty: "Yangi hafta — yangi boshlanish", wrIntroD: "{n} kun yozdingiz — ajoyib!", wrIntroE: "Bu hafta yozuv kam bo'ldi. Bitta ovqat yozish ham yaxshi boshlanish.", wrDaysK: "Yozilgan kunlar", wrStreak: "Eng uzun ketma-ketlik: {n} kun", wrFewDays: "Har bir yozilgan kun — yaxshi qadam. Davom eting!", wrNoDays: "Bu hafta hali yozuv yo'q — hammasi oldinda.", wrKcalK: "Kaloriya", wrAvgVs: "o'rtacha kunlik · maqsad {g}", wrBestDay: "Haftaning eng yaxshi kuni: {d}", wrFewK: "Maqsadga eng yaqin kun hali aniqlanmadi — ko'proq kun yozing", wrLostK: "Bu hafta yo'qotganingiz", wrNDays: "{n} kun bo'yicha", wrLostNote: "Taxminiy hisob: kiritilgan ovqat va sarf bo'yicha. Vaznda suv tufayli kunlik ±1 kg tebranish normal.", wrLow: "Juda kam yeyapsiz — bu sog'liqqa zarar, mo'tadil defitsit yaxshiroq", wrLowD: "O'rtacha {e} kkal/kun; tinch holatdagi sarfingiz ≈ {b} kkal.", wrEven: "Vazningizni ushlab turdingiz", wrEvenD: "Farq atigi ≈ {x} kkal — bu ham yutuq", wrEvenS: "sarf va iste'mol muvozanatda", wrSurplus: "Bu hafta ≈ {x} kkal ortiqcha. Kelasi hafta kichik qadamdan boshlaymiz", wrSavedLine: "tejaldingiz → ≈ {kg} kg yog'", wrSaved: "tejaldi", wrFat: "yog'", wrPacks: "bu {n} paket sariyog' (200 g)", wrKg: "kg", wrKm: "km", wrG: "g", wrFunK: "Qiziqarli taqqoslash", wrFunIs: "Bu taxminan", wrFunU_dona: "{n} ta {x}", wrFunU_kosa: "{n} kosa {x}", wrFunU_bolak: "{n} bo'lak {x}", wrTopK: "Sevimli taomlar", wrTopH: "Bu hafta {n} marta {x}", wrTimes: "marta", wrMacroK: "Makrolar", wrPerDay: "kkal/kun", wrProtDays: "Oqsil maqsadiga {n} kun yetdingiz", wrWaterK: "Suv", wrLiters: "litr", wrWaterDays: "{n} kun suv maqsadiga yetdingiz", wrWaterFew: "Suvni ko'proq ichishga harakat qiling", wrMoveK: "Harakat", wrSteps: "qadam", wrRoute: "{a} — {b} yo'lini {n} marta bosib o'tdingiz", wrRoutePart: "{a} — {b} yo'li: {p}% bosib o'tildi", wrMin: "daq mashg'ulot", wrBurn: "kkal kuydirildi", wrPulse: "o'rt. puls", wrWeightK: "Vazn", wrWChg: "bu haftadagi o'zgarish", wrWSame: "bu hafta o'zgarmadi", wrWNote: "Vazn ulashish rasmiga tushmaydi.", wrVsK: "O'tgan hafta bilan", wrVsH: "Bu hafta o'tgan haftadan qanday?", wrVs_days: "Yozilgan kunlar", wrVs_steps: "Qadam", wrVs_water: "Suv (litr)", wrVs_prot: "Oqsil kunlari", wrVs_ex: "Mashg'ulot (daq)", wrBadgeK: "Yutuqlar", wrBadgeNew: "Yangi nishon!", wrBadgeH: "Bu haftaning nishonlari", wrNew: "yangi", wrB_streak7: "7 kun ketma-ket", wrBd_streak7: "Har kuni yozdingiz", wrB_near4: "Aniq nishon", wrBd_near4: "Maqsadga yaqin 4+ kun", wrB_protein: "Oqsil ustasi", wrBd_protein: "Oqsil maqsadiga 5+ kun", wrB_water: "Suv chempioni", wrBd_water: "Suv maqsadiga 5+ kun", wrB_steps: "Qadam ustasi", wrBd_steps: "O'rtacha qadam maqsaddan yuqori", wrB_firstEx: "Birinchi mashg'ulot", wrBd_firstEx: "Mashg'ulotni boshladingiz", wrB_balance: "Muvozanat ustasi", wrBd_balance: "Vazningizni ushlab turdingiz", wrB_saver: "Tejamkor hafta", wrBd_saver: "Mo'tadil defitsit", wrGoalK: "Kelasi hafta maqsadi", wrGoalOk: "O'tgan hafta maqsadi bajarildi!", wrGoalNo: "O'tgan hafta maqsadiga yaqinlashdingiz", wrGoal_log: "Haftada {n} kun yozing", wrGoalD_log: "Ko'proq yozilgan kun — aniqroq natija.", wrGoal_water: "Kuniga {n} stakan suv", wrGoalD_water: "Kichik odat — katta farq.", wrGoal_dinner: "Kechki ovqatni {n} kkal kamaytiring", wrGoalD_dinner: "Yengilroq kechki ovqat — barqaror natija.", wrGoal_steps: "Kuniga {n} qadam", wrGoalD_steps: "Har kuni biroz ko'proq yuring.", wrGoal_prot: "Oqsil maqsadiga haftada {n} kun", wrGoalD_prot: "Oqsil to'qlik beradi va mushaklarni saqlaydi.", wrGoal_keep: "Shu tartibni saqlang", wrGoalD_keep: "Natijangiz yaxshi — shu ritmda davom eting.", wrAccept: "Qabul qilaman", wrAccepted: "Qabul qilindi — keyingi haftangizda natijasini ko'rsatamiz", wrFinalK: "Ulashing", wrShareA: "Haftangiz kartasi", wrShare: "Ulashish", wrSave: "Saqlash", wrOther: "Boshqa hafta", wrShareT: "Haftam", wrAvgK: "o'rtacha kkal/kun", wrWeeksT: "Haftangiz", wrWeeksH: "Qaysi haftani ko'rasiz?", wrWeekNow: "Oxirgi 7 kun", wrWeekN: "{n} kun yozilgan", wrWeekEmpty: "yozuv yo'q", wrPrevWeeks: "Oldingi haftalar" });          // v76: «Haftangiz» (Wrapped uslubi)
   Object.assign(D.ru, { wrTitle: "Ваша неделя", wrIntro: "Ваша неделя готова", wrIntroEmpty: "Новая неделя — новое начало", wrIntroD: "Вы записывали {n} дн. — отлично!", wrIntroE: "На этой неделе записей мало. Даже одна запись — хорошее начало.", wrDaysK: "Дни с записями", wrStreak: "Самая длинная серия: {n} дн.", wrFewDays: "Каждый день с записью — шаг вперёд. Продолжайте!", wrNoDays: "На этой неделе записей пока нет — всё впереди.", wrKcalK: "Калории", wrAvgVs: "в среднем за день · цель {g}", wrBestDay: "Лучший день недели: {d}", wrFewK: "Самый близкий к цели день пока не определён — записывайте больше дней", wrLostK: "Что вы потеряли за неделю", wrNDays: "по {n} дн.", wrLostNote: "Приблизительный расчёт по введённой еде и расходу. Колебания веса ±1 кг в день из-за воды — это нормально.", wrLow: "Вы едите слишком мало — это вредно для здоровья, умеренный дефицит лучше", wrLowD: "В среднем {e} ккал/день; расход в покое ≈ {b} ккал.", wrEven: "Вы удержали вес", wrEvenD: "Разница всего ≈ {x} ккал — это тоже успех", wrEvenS: "расход и питание в балансе", wrSurplus: "На этой неделе ≈ {x} ккал сверх. Со следующей недели начнём с маленького шага", wrSavedLine: "сэкономили → ≈ {kg} кг жира", wrSaved: "сэкономлено", wrFat: "жира", wrPacks: "это {n} пачки сливочного масла (200 г)", wrKg: "кг", wrKm: "км", wrG: "г", wrFunK: "Забавное сравнение", wrFunIs: "Это примерно", wrFunU_dona: "{n} шт. · {x}", wrFunU_kosa: "{n} коса · {x}", wrFunU_bolak: "{n} куск. · {x}", wrTopK: "Любимые блюда", wrTopH: "На этой неделе {n} раз — {x}", wrTimes: "раз", wrMacroK: "Макро", wrPerDay: "ккал/день", wrProtDays: "Цель по белку выполнена {n} дн.", wrWaterK: "Вода", wrLiters: "литров", wrWaterDays: "Норма воды выполнена {n} дн.", wrWaterFew: "Постарайтесь пить больше воды", wrMoveK: "Движение", wrSteps: "шагов", wrRoute: "Вы прошли путь {a} — {b} {n} раз", wrRoutePart: "Путь {a} — {b}: пройдено {p}%", wrMin: "мин тренировок", wrBurn: "ккал сожжено", wrPulse: "ср. пульс", wrWeightK: "Вес", wrWChg: "изменение за неделю", wrWSame: "без изменений за неделю", wrWNote: "Вес не попадает на картинку для публикации.", wrVsK: "К прошлой неделе", wrVsH: "Как эта неделя по сравнению с прошлой?", wrVs_days: "Дни с записями", wrVs_steps: "Шаги", wrVs_water: "Вода (л)", wrVs_prot: "Дни по белку", wrVs_ex: "Тренировки (мин)", wrBadgeK: "Достижения", wrBadgeNew: "Новый значок!", wrBadgeH: "Значки этой недели", wrNew: "новый", wrB_streak7: "7 дней подряд", wrBd_streak7: "Вы записывали каждый день", wrB_near4: "Точно в цель", wrBd_near4: "4+ дня близко к цели", wrB_protein: "Мастер белка", wrBd_protein: "Цель по белку 5+ дн.", wrB_water: "Чемпион воды", wrBd_water: "Норма воды 5+ дн.", wrB_steps: "Мастер шагов", wrBd_steps: "Средние шаги выше цели", wrB_firstEx: "Первая тренировка", wrBd_firstEx: "Вы начали тренироваться", wrB_balance: "Мастер баланса", wrBd_balance: "Вы удержали вес", wrB_saver: "Экономная неделя", wrBd_saver: "Умеренный дефицит", wrGoalK: "Цель на следующую неделю", wrGoalOk: "Цель прошлой недели выполнена!", wrGoalNo: "Вы приблизились к цели прошлой недели", wrGoal_log: "Записывайте {n} дн. в неделю", wrGoalD_log: "Больше дней с записями — точнее результат.", wrGoal_water: "{n} стаканов воды в день", wrGoalD_water: "Маленькая привычка — большая разница.", wrGoal_dinner: "Уменьшите ужин на {n} ккал", wrGoalD_dinner: "Лёгкий ужин — стабильный результат.", wrGoal_steps: "{n} шагов в день", wrGoalD_steps: "Каждый день немного больше ходьбы.", wrGoal_prot: "Цель по белку {n} дн. в неделю", wrGoalD_prot: "Белок даёт сытость и сохраняет мышцы.", wrGoal_keep: "Сохраняйте этот ритм", wrGoalD_keep: "Результат хороший — продолжайте в том же духе.", wrAccept: "Принимаю", wrAccepted: "Принято — на следующей неделе покажем результат", wrFinalK: "Поделитесь", wrShareA: "Карточка недели", wrShare: "Поделиться", wrSave: "Сохранить", wrOther: "Другая неделя", wrShareT: "Моя неделя", wrAvgK: "средн. ккал/день", wrWeeksT: "Ваша неделя", wrWeeksH: "Какую неделю посмотреть?", wrWeekNow: "Последние 7 дней", wrWeekN: "{n} дн. с записями", wrWeekEmpty: "записей нет", wrPrevWeeks: "Прошлые недели" });
-  Object.assign(D.uz, { wrModeOne: "Bitta karta", wrModeWeek: "Butun hafta ({n} rasm)", wrShareTxt: "Mening KalkiFit haftam 💪 kalki.uz/kalkifit", hwSavedOk: "Galereyaga saqlandi", hwSavedDl: "Rasm yuklab olindi (Yuklamalar papkasi)", hwSaveShare: "Ochilgan oynada «Galereyaga saqlash» yoki «Fayllar»ni tanlang", hwSaveIos: "Ochilgan oynada «Rasmni saqlash»ni tanlang", hwLongPress: "Rasmni uzun bosib saqlang", hwSaveFail: "Saqlab bo'lmadi. «Ulashish» orqali yuboring yoki qayta urinib ko'ring.", hwShareFail: "Ulashib bo'lmadi. Qayta urinib ko'ring." });
+  Object.assign(D.uz, { wrModeOne: "Bitta karta", wrModeWeek: "Butun hafta (bitta rasm)", wrShareTxt: "Mening KalkiFit haftam 💪 kalki.uz/kalkifit", hwSavedOk: "Galereyaga saqlandi", hwSavedDl: "Rasm yuklab olindi (Yuklamalar papkasi)", hwSaveShare: "Ochilgan oynada «Galereyaga saqlash» yoki «Fayllar»ni tanlang", hwSaveIos: "Ochilgan oynada «Rasmni saqlash»ni tanlang", hwLongPress: "Rasmni uzun bosib saqlang", hwSaveFail: "Saqlab bo'lmadi. «Ulashish» orqali yuboring yoki qayta urinib ko'ring.", hwShareFail: "Ulashib bo'lmadi. Qayta urinib ko'ring." });
   Object.assign(D.uz, { swT: "Soatdagi qadamlar", swH: "Soatingiz (yoki bilaguzuk ilovasi) ko'rsatayotgan bugungi jami qadamni yozing.", swAuto: "Telefon sanagan: {n} — kattasi olinadi", swL: "Soatdagi qadamlar soni", swRec: "Oxirgilar", swShot: "Soat skrinshotidan o'qish", swBtn: "Soatdagi qadamni kiritish", swSrc: "soatdan (qo'lda)",
     swMan: "Qadamni qo'lda kiritaman", swManH: "Soatim Health Connect'ga ulanmaydi — ulanish so'rovlari va ogohlantirishlar chiqmaydi", swRemT: "Kechki eslatma", swRemH: "«Soatda bugun necha qadam?»", swRemB: "Soatda bugun necha qadam? Bosing — darrov kiritasiz", chSw: "Soatda bugun necha qadam?", chSwY: "Kechagi qadam kiritilmagan — kiritamizmi?" });
   Object.assign(D.ru, { swT: "Шаги с часов", swH: "Введите сегодняшнее число шагов, которое показывают часы (или приложение браслета).", swAuto: "Телефон насчитал: {n} — берётся большее", swL: "Шаги на часах", swRec: "Недавние", swShot: "Считать со скриншота часов", swBtn: "Ввести шаги с часов", swSrc: "с часов (вручную)",
     swMan: "Шаги ввожу вручную", swManH: "Часы не подключаются к Health Connect — запросы подключения и предупреждения не показываются", swRemT: "Вечернее напоминание", swRemH: "«Сколько шагов на часах сегодня?»", swRemB: "Сколько шагов на часах сегодня? Нажмите — и сразу введите", chSw: "Сколько шагов на часах сегодня?", chSwY: "Вчерашние шаги не внесены — ввести?" });
-  Object.assign(D.uz, { hwUpd: "Ilovani yangilash", hwOneImg: "Bitta rasm bilan urinib ko'rish", hwPrep: "Rasmlar tayyorlanmoqda…", hwOldApk: "Ilovangiz eski versiyada — butun haftani saqlash uchun yangilang.", hwSaveFail2: "Saqlab bo'lmadi: {w}", hwShareFail2: "Ulashib bo'lmadi: {w}",
-    hwWhy_javobsiz: "telefon javob bermadi (rasmlar juda katta bo'lishi mumkin)", hwWhy_xotira: "telefon xotirasiga yozib bo'lmadi", hwWhy_ruxsat: "galereyaga ruxsat berilmadi", hwWhy_canvas: "rasmni tayyorlab bo'lmadi (xotira kam)", hwWhy_yozish: "vaqtinchalik faylni yozib bo'lmadi", hwWhy_yoq: "bu versiyada ko'p rasm yuborish yo'q", hwWhy_xato: "noma'lum xato" });
-  Object.assign(D.ru, { hwUpd: "Обновить приложение", hwOneImg: "Попробовать одним изображением", hwPrep: "Готовим изображения…", hwOldApk: "У вас старая версия приложения — обновите, чтобы сохранять всю неделю.", hwSaveFail2: "Не удалось сохранить: {w}", hwShareFail2: "Не удалось поделиться: {w}",
-    hwWhy_javobsiz: "телефон не ответил (возможно, изображения слишком большие)", hwWhy_xotira: "не удалось записать в память телефона", hwWhy_ruxsat: "нет разрешения на галерею", hwWhy_canvas: "не удалось подготовить изображение (мало памяти)", hwWhy_yozish: "не удалось записать временный файл", hwWhy_yoq: "в этой версии нельзя отправить несколько фото", hwWhy_xato: "неизвестная ошибка" });
+  Object.assign(D.uz, { hwUpd: "Ilovani yangilash", hwOneImg: "Bitta rasm bilan urinib ko'rish", hwPrep: "Rasm tayyorlanmoqda…", hwOldApk: "Ilovangiz eski versiyada — butun haftani saqlash uchun yangilang.", hwSaveFail2: "Saqlab bo'lmadi: {w}", hwShareFail2: "Ulashib bo'lmadi: {w}",
+    hwWhy_javobsiz: "telefon vaqtida javob bermadi", hwWhy_xotira: "telefon xotirasiga yozib bo'lmadi", hwWhy_ruxsat: "galereyaga ruxsat berilmadi", hwWhy_canvas: "rasmni tayyorlab bo'lmadi (xotira kam)", hwWhy_yozish: "vaqtinchalik faylni yozib bo'lmadi", hwWhy_yoq: "bu telefonda ulashish oynasi topilmadi", hwWhy_xato: "noma'lum xato", hwWhy_band: "oldingi «Ulashish» oynasi hali ochiq — uni yoping", hwAltSave: "Galereyaga saqlash", hwAltShare: "Ulashish", hwShowImg: "Rasmni ochish", hwRetry: "Qayta urinish" });
+  Object.assign(D.ru, { hwUpd: "Обновить приложение", hwOneImg: "Попробовать одним изображением", hwPrep: "Готовим картинку…", hwOldApk: "У вас старая версия приложения — обновите, чтобы сохранять всю неделю.", hwSaveFail2: "Не удалось сохранить: {w}", hwShareFail2: "Не удалось поделиться: {w}",
+    hwWhy_javobsiz: "телефон не ответил вовремя", hwWhy_xotira: "не удалось записать в память телефона", hwWhy_ruxsat: "нет разрешения на галерею", hwWhy_canvas: "не удалось подготовить изображение (мало памяти)", hwWhy_yozish: "не удалось записать временный файл", hwWhy_yoq: "на телефоне не нашлось окна «Поделиться»", hwWhy_xato: "неизвестная ошибка", hwWhy_band: "предыдущее окно «Поделиться» ещё открыто — закройте его", hwAltSave: "Сохранить в галерею", hwAltShare: "Поделиться", hwShowImg: "Открыть картинку", hwRetry: "Попробовать ещё раз" });
   Object.assign(D.uz, { wrMbK: "Makrolar: me'yorga nisbatan", wrMbOf: "{v} / {g} g", wrMbDays_p: "Oqsil me'yori — {t} kundan {n} tasida", wrMbDays_f: "Yog' me'yorda — {t} kundan {n} tasida", wrMbDays_c: "Uglevod me'yorda — {t} kundan {n} tasida", tlMbT: "Haftalik makrolar", tlMbH: "Oxirgi 7 kun o'rtachasi kunlik me'yorga nisbatan" });
   Object.assign(D.ru, { wrMbK: "Макросы относительно нормы", wrMbOf: "{v} из {g} г", wrMbDays_p: "Норма по белку — {n} из {t} дней", wrMbDays_f: "Жиры в норме — {n} из {t} дней", wrMbDays_c: "Углеводы в норме — {n} из {t} дней", tlMbT: "Макросы за неделю", tlMbH: "Среднее за 7 дней относительно дневной нормы" });
   /* v112: Tahlil grafiklari, haftalik byudjet, yutuqlar, maktub */
@@ -272,7 +272,7 @@
     ta_w4: 'тренд за 4 недели', ta_wneed: 'Для тренда — 4 взвешивания за 2 недели', ta_stk: 'дн. подряд', ta_stkB: 'рекорд {n}', ta_bdfix: 'Следующие {k} дн.: по −{p} ккал', ta_bdwalk: 'хватит ~{m} мин пешком', ta_bdlow: 'Были дни недоедания — ешьте ближе к норме', ta_bdok: 'Неделя в рамках плана',
     ta_story: 'История недели', ta_letter: 'Письмо', ta_best: 'Самое полезное', ta_heavy: 'Самое калорийное',
     ta_infoT: 'Как читать', ta_info1: 'Кольцо (капсула) — заполнение дневного плана калорий. Персиковая дуга — сверх плана.', ta_info2: 'Цвет и форма — качество питания: круг 80+, квадрат 50–79, треугольник ниже 50. Незавершённый день балл не получает.', ta_info3: 'В норме — план ±10 %. День, когда вы ели мало, не считается «экономией».', ta_info4: 'Большое число — балл качества недели (по полным дням).' });
-  Object.assign(D.ru, { wrModeOne: "Одна карточка", wrModeWeek: "Вся неделя ({n} фото)", wrShareTxt: "Моя неделя в KalkiFit 💪 kalki.uz/kalkifit", hwSavedOk: "Сохранено в галерею", hwSavedDl: "Изображение скачано (папка «Загрузки»)", hwSaveShare: "В открывшемся окне выберите «Сохранить в галерею» или «Файлы»", hwSaveIos: "В открывшемся окне выберите «Сохранить изображение»", hwLongPress: "Нажмите и удерживайте изображение, чтобы сохранить", hwSaveFail: "Не удалось сохранить. Отправьте через «Поделиться» или попробуйте снова.", hwShareFail: "Не удалось поделиться. Попробуйте снова." });
+  Object.assign(D.ru, { wrModeOne: "Одна карточка", wrModeWeek: "Вся неделя (одной картинкой)", wrShareTxt: "Моя неделя в KalkiFit 💪 kalki.uz/kalkifit", hwSavedOk: "Сохранено в галерею", hwSavedDl: "Изображение скачано (папка «Загрузки»)", hwSaveShare: "В открывшемся окне выберите «Сохранить в галерею» или «Файлы»", hwSaveIos: "В открывшемся окне выберите «Сохранить изображение»", hwLongPress: "Нажмите и удерживайте изображение, чтобы сохранить", hwSaveFail: "Не удалось сохранить. Отправьте через «Поделиться» или попробуйте снова.", hwShareFail: "Не удалось поделиться. Попробуйте снова." });
   Object.assign(D.uz, { qaLostT: "Qadam sanash to'xtadi", qaLostD: "Ilova yangilangan yoki qayta o'rnatilgan — «Jismoniy faollik» ruxsati o'chib qolgan. Ruxsatni qayta bering, qadamlaringiz yana sanaladi.", qaLostBtn: "Ruxsatni qayta berish", qaLostPill: "Ruxsat kerak", qaSetT: "Ruxsat sozlamada", qaSetD: "Telefon bu ruxsatni qayta so'ramayapti. Uni sozlamadan qo'lda bering:", qaSet1: "«Sozlamani ochish» ni bosing → «Ruxsatlar».", qaSet2: "«Jismoniy faollik» → «Ruxsat berish».", qaSet3: "KalkiFit'ga qayting — qadamlar o'zi qayta o'qiladi.", qaSetHc: "Qadam Health Connect orqali bo'lsa: Health Connect → Ilova ruxsatlari → KalkiFit → «Qadamlar».", qaSetBtn: "Sozlamani ochish", pushFixBtn: "Yoqish" });
   Object.assign(D.ru, { qaLostT: "Подсчёт шагов остановился", qaLostD: "Приложение обновили или переустановили — разрешение «Физическая активность» сбросилось. Верните разрешение, и шаги снова считаются.", qaLostBtn: "Вернуть разрешение", qaLostPill: "Нужно разрешение", qaSetT: "Разрешение в настройках", qaSetD: "Телефон больше не запрашивает это разрешение. Включите его вручную:", qaSet1: "Нажмите «Открыть настройки» → «Разрешения».", qaSet2: "«Физическая активность» → «Разрешить».", qaSet3: "Вернитесь в KalkiFit — шаги подтянутся сами.", qaSetHc: "Если шаги идут через Health Connect: Health Connect → Разрешения приложений → KalkiFit → «Шаги».", qaSetBtn: "Открыть настройки", pushFixBtn: "Включить" });
   Object.assign(D.uz, { xsBtn: "Soat skrinshotidan", xsBtnH: "Natija ekranidan o'qiladi", xsT: "Soat skrinshotidan", xsHint: "Soat ilovasidagi mashg'ulot natijasi skrinshotini tanlang (Huawei Health, Samsung Health, Apple Fitness…). Bir mashg'ulotning 3 tagacha ekrani bo'lishi mumkin: umumiy, puls, kkal.", xsPick: "Skrinshot tanlash", xsMore: "Yana skrinshot qo'shish", xsRead: "O'qish", xsRm: "Olib tashlash", xsN: "{n} / 3 skrinshot", xsBusy: "Skrinshot o'qilmoqda…", xsNote: "Skrinshot AI xizmatiga yuboriladi va saqlanmaydi.", xsNone: "Bu mashg'ulot natijasiga o'xshamaydi. Soat ilovasidagi mashg'ulot natijasi ekranini tanlang. Bu urinish limitdan hisoblanmadi.", xsErr: "Skrinshot o'qilmadi. Qayta urinib ko'ring yoki mashg'ulotni qo'lda kiriting.", xsManual: "Qo'lda kiritish",
@@ -1462,7 +1462,7 @@
   }
   function mkStL(k, st0) { return T(st0 === 'bajarildi' && k !== 'p' ? 'mkSt_norma' : 'mkSt_' + st0); }          // yorliq: oqsil — «bajarildi», yog'/uglevod — «me'yorda» (ikkalasi ham ≥ 100 %)
   function mkGlyph(st0) { var b = MS ? MS.belgi(st0) : (st0 === 'oshdi' ? 'up' : 'dn'); return b === 'ok' ? '<b class="mk-st mk-ok" aria-hidden="true">✓</b>' : '<b class="mk-st mk-' + b + '" aria-hidden="true"></b>'; }
-  function mslMode() { var m = prefs().mslMode; return m === 'jiddiy' || m === 'off' ? m : 'hazil'; }
+  function mslMode() { var m = prefs().mslMode; return m === 'jiddiy' || m === 'off' || m === 'qattiq' ? m : 'hazil'; }
   function mslP() { var p = prefs(), m = p.msl || (p.msl = {}), t = todayStr(); if (m.d !== t) { m.d = t; m.shown = []; m.dis = []; m.cur = null; m.n = -1; m.fx = 0; } m.lv = m.lv || {}; return m; }
   function mslNm(e) { return entNm(e); }
   function mslDay1() { var ts = S.trackStart(st); return !st.created || Date.now() - st.created < DAY_MS || ts === todayStr(); }
@@ -2110,8 +2110,8 @@
     else h += '<div class="adv-sec"><h3 class="sl-grp">' + esc(T('advXT')) + '</h3><section class="rz-card"><p class="rz-mut">' + esc(T('advXE')) + '</p></section></div>';
     var LA = featList().filter(function (z) { return z.k === 'tahlil' || z.k === 'plato' || z.k === 'yesam' || z.k === 'hafta'; }); if (LA.length) h += '<div class="adv-sec"><h3 class="sl-grp">' + esc(T('advLinksT')) + '</h3><section class="rz-card sl-feats gc-nat">' + LA.map(function (z) { return featRow(z); }).join('') + '</section></div>';          // v97: tahlillar Maslahat'da ham 1 bosishda
     h += '<section class="rz-card" id="lolaSetC"><div class="rz-st">' + esc(T('lolaSetT')) + '</div><p class="rz-p sm rz-mut">' + esc(T('lolaSetH')) + '</p>' + lolaPickHtml() + '</section>';
-    h += '<section class="rz-card" id="mslSetA"><div class="rz-st">' + esc(T('advSetT')) + '</div>' + segHtml(T('advSetT'), [['hazil', 'mslM_hazil'], ['jiddiy', 'mslM_jiddiy'], ['off', 'mslM_off']].map(function (m) { return { attrs: 'data-act="mslmode" data-v="' + m[0] + '"', on: mslMode() === m[0], text: T(m[1]) }; })) + '</section>';
-    setMain(h); kxFx();
+    h += '<section class="rz-card" id="mslSetA"><div class="rz-st">' + esc(T('advSetT')) + '</div>' + segHtml(T('advSetT'), [['hazil', 'mslM_hazil'], ['jiddiy', 'mslM_jiddiy'], ['qattiq', 'mslM_qattiq'], ['off', 'mslM_off']].map(function (m) { return { attrs: 'data-act="mslmode" data-v="' + m[0] + '"', on: mslMode() === m[0], text: T(m[1]) }; })) + '</section>';
+    h += oqRemind(); setMain(h); kxFx();
   }
   function moreRow(attrs, ic, nameK, subK, cls) { return '<button type="button" class="rz-row sl-feat sl-more' + (cls ? ' ' + cls : '') + '" ' + attrs + ' aria-label="' + esc(T(nameK)) + '"><span class="sl-ci">' + ico(ic) + '</span><span class="m"><b>' + esc(T(nameK)) + '</b><span>' + esc(T(subK)) + '</span></span>' + ico('chev', 'r') + '</button>'; }
   function moreHtml() {
@@ -2273,7 +2273,7 @@
       '<div class="rz-st" style="margin-top:14px">' + esc(T('sFont')) + '</div>' + segHtml(T('sFont'), [{ attrs: 'data-act="font" data-f="n"', on: !big, text: T('fN') }, { attrs: 'data-act="font" data-f="b"', on: big, text: T('fB') }]) + '</section>';
     h += '<section class="rz-card">' + row('intro', 'help', T('sIntro'), '') + '</section>';          // v69: «Tanishtiruvni qayta ko'rish» — panel o'rniga Sozlamalar ichida
     h += jokesCardHtml();
-    h += '<section class="rz-card" id="mslSet"><div class="rz-st">' + esc(T('mslSetT')) + '</div>' + seg('mslmode', 'v', [['hazil', T('mslM_hazil')], ['jiddiy', T('mslM_jiddiy')], ['off', T('mslM_off')]], mslMode(), T('mslSetT')) + '</section>';
+    h += '<section class="rz-card" id="mslSet"><div class="rz-st">' + esc(T('mslSetT')) + '</div>' + seg('mslmode', 'v', [['hazil', T('mslM_hazil')], ['jiddiy', T('mslM_jiddiy')], ['qattiq', T('mslM_qattiq')], ['off', T('mslM_off')]], mslMode(), T('mslSetT')) + '</section>';
     h += grp('pgApp');
     h += '<section class="rz-card">' + (window.KalkiNative && KalkiNative.isAndroidBrowser() ? row('apk', 'download', T('apkT'), T('apkH')) : '') + news.row() + '<span class="rz-aboutrow">' + row('about', 'info', T('sAbout'), '') + '</span></section>';
     h += grp('pgAcc');
@@ -3024,7 +3024,7 @@
   function mkText(m) { var nm = akk.name ? akk.name() : '', b = m.best; return [nm ? T('mk_hi', { n: nm }) : T('mk_hi0'), T('mk_days', { n: m.n, o: m.ok }), T('mk_best', { d: kit.dLabel(b.d) + ', ' + ygWd(b.d), k: fmt(b.kcal) }) + (b.q != null ? ' · ' + T('yg_dayQ', { q: b.q }) : ''), T('mk_goalL') + ' ' + T('mk_g_' + m.goal)]; }
   function mkSheet() {
     var e = mkEnd() || Dt.addDays(ygMon(todayStr()), -1), m = mkModel(e); if (!m) return; ygLs('kalki_maktub', e); var L = mkText(m), c = lolaCfg(), mw = KTA ? KTA.hafta(m.rows.map(function (r) { return Object.assign({}, r, { lbl: ygWd(r.d) }); }), { holat: GR.holat }) : null;          // maktubdagi hafta — Tahlil kapsulalari
-    openSheet('maktub', shHead(T('mk_T')) + '<article class="mk-letter"><p class="mk-hi">' + esc(L[0]) + '</p><p>' + esc(L[1]) + '</p>' + (mw ? '<div class="ta-days mk-days" role="img" aria-label="' + esc(T('mk_T')) + '">' + mw.days.map(function (x) { return KTA.capsB(x, { t: T, id: 'mkc' }).replace('<button type="button"', '<span').replace(/ data-act="taday" data-d="[^"]*"/, '').replace(' disabled', '').replace('</button>', '</span>'); }).join('') + '</div>' : '') + '<p>' + esc(L[2]) + '</p><p class="mk-goal"><b>' + esc(T('mk_goalL')) + '</b> ' + esc(T('mk_g_' + m.goal)) + '</p>' + (mslMode() !== 'off' ? '<p class="mk-lola">' + lolaAv('happy') + '<span>' + esc(say('mk_lola', {}, 'mk' + e) || '') + '</span></p>' : '') + '<p class="mk-sign">— ' + esc(T('mk_sign', { a: c.ism })) + '</p></article>' +
+    openSheet('maktub', shHead(T('mk_T')) + '<article class="mk-letter"><p class="mk-hi">' + esc(L[0]) + '</p><p>' + esc(L[1]) + '</p>' + (mw ? '<div class="ta-days mk-days" role="img" aria-label="' + esc(T('mk_T')) + '">' + mw.days.map(function (x) { return KTA.capsB(x, { t: T, id: 'mkc' }).replace('<button type="button"', '<span').replace(/ data-act="taday" data-d="[^"]*"/, '').replace(' disabled', '').replace('</button>', '</span>'); }).join('') + '</div>' : '') + '<p>' + esc(L[2]) + '</p>' + oqLetterP() + '<p class="mk-goal"><b>' + esc(T('mk_goalL')) + '</b> ' + esc(T('mk_g_' + m.goal)) + '</p>' + (mslMode() !== 'off' ? '<p class="mk-lola">' + lolaAv('happy') + '<span>' + esc(say('mk_lola', {}, 'mk' + e) || '') + '</span></p>' : '') + '<p class="mk-sign">— ' + esc(T('mk_sign', { a: c.ism })) + '</p></article>' +
       '<div class="rz-actions"><button type="button" class="rz-btn primary" data-act="ygshare">' + esc(T('mk_share')) + '</button><button type="button" class="rz-btn ghost" data-act="sheetclose">' + esc(T('close')) + '</button></div>');
     var cd = $('#mkCard'); if (cd) cd.classList.remove('new');
   }
@@ -3073,6 +3073,117 @@
     return '<div class="ta-pg ta-pg30"><div class="ta-top"><div class="ta-big"><b data-cnt="' + ok + '">' + ok + '</b><small>' + esc(T('ta_okD')) + '</small></div><div class="ta-tx"><span class="ta-wk">' + esc(T('ta_30h')) + '</span><b class="ta-j">' + esc(T(sk >= 3 ? 'ta_s30stk' : 'ta_s30', { n: sk, l: lg })) + '</b></div></div>'
       + KTA.kalendar(cells, { t: T, wd: YG_WD[lang === 'ru' ? 'ru' : 'uz'] }) + '</div>';
   }
+  /* ---- v118: «BU MENGA NIMA QILADI?» — natija va oqibat (assets/kalkifit-oqibat.js: formulalar o'sha faylning boshida; matnlar — maslahatchi: po_* / mq_*) ----
+     Tahlil: «Haftam» ichida ixcham chiziq → oyna (bashorat, vaznning sifati, kundalik oqibatlar, tarmoqlangan yo'l); «Yo'lim» ichida maqsadlar; Maslahat bo'limida kunlik eslatma; maktub va Haftangiz'da. */
+  var OQ = window.KalkiOqibat || null;
+  Object.assign(D.uz, { oq_kg: 'kg', oq_btn: 'Bu menga nima qiladi?', oq_T: 'Bu menga nima qiladi?', oq_few: 'Yana {n} kun to\'liq yozing — keyin hisoblayman', oq_l_lose: '4 haftada ≈ −{d} kg', oq_l_gain: '4 haftada ≈ +{d} kg', oq_l_keep: '4 haftada vazn deyarli o\'zgarmaydi', oq_l_mus: 'mushak ~{l} kg', oq_h1: 'Shunday davom etsang, 4 haftada', oq_rng: 'Taxminiy oraliq: {lo}–{hi} kg (hisob va yozuv xatosi bilan)', oq_cap: 'Bu tezlik haddan tez: hisob haftasiga vaznning ~1 % i bilan cheklandi.', oq_trend: 'Tarozi trendi: {t} kg (4 haftaga)', oq_mix: 'Tarozi va hisob farq qilmoqda — hamma ovqat yozilganmi?', oq_q: 'O\'sha vaznning sifati', oq_qH: 'Tarozi bir xil raqamni ko\'rsatadi, lekin ketayotgan narsa farq qiladi (taxminiy).', oq_colNow: 'Hozirgidek', oq_colGood: 'Oqsil me\'yorda bo\'lsa', oq_lean: 'Mushak', oq_fat: 'Yog\'', oq_share: 'mushak ulushi {a}–{b} %', oq_save: 'Farq: taxminan {x} kg mushak saqlanadi.', oq_protOk: 'Oqsilingiz me\'yorda — mushak ulushi kam. Shu tartibni saqlang.', oq_fork: 'Mushak yo\'qotish: ikki yo\'l', oq_forkNow: 'hozirgidek', oq_forkGood: 'to\'g\'ri ovqatlansa', oq_cT: 'Kundalik oqibatlar', oq_cNone: 'Oxirgi 14 kunda tez och qolishga olib keladigan takroriy naqsh topilmadi.', oq_cNeed: 'Oqibatlar uchun kamida 7 ta to\'liq kun kerak.', oq_gT: 'Maqsadlarim', oq_gSet: 'Maqsadlarni sozlash', oq_gEdit: 'O\'zgartirish', oq_gNone: 'Maqsad yo\'q', oq_next: 'Keyingi qadam', oq_w_done: 'Maqsad vaznga yetdingiz.', oq_w_hold: 'Vazn joyida turibdi — maqsad sari siljish yo\'q.', oq_g_ok: '{m}: {d} / {n} kun — bajarildi', oq_m_p: 'Oqsil', oq_m_b: 'Kletchatka', oq_m_f: 'Yog\' me\'yori', oq_dis: 'Bu taxminiy hisob (energiya balansi), tibbiy tavsiya emas. Aniq natijani tarozi va vaqt ko\'rsatadi.', oq_ge_T: 'Maqsadlarim', oq_ge_w: 'Maqsad vazn (kg)', oq_ge_d: 'Sana (ixtiyoriy)', oq_ge_p: 'Oqsil me\'yori: haftada necha kun', oq_ge_b: 'Kletchatka: haftada necha kun', oq_ge_f: 'Yog\' me\'yori: haftada necha kun', oq_ge_off: 'Yo\'q', oq_ge_save: 'Saqlash', oq_ge_clear: 'Hammasini o\'chirish', oq_ge_h: 'Men har kuni bitta qadamni eslataman. Haftalik holat — «yaqinlashdingiz yoki uzoqlashdingiz».', oq_ge_pa: '{n} kun', oq_hkK: 'Bu sizga nima qiladi', oq_hkB: 'Batafsil', oq_lt: 'Hozirgi ritm bo\'yicha 4 haftada: {l}.', mslM_qattiq: 'Qattiq murabbiy', mslM_qattiqH: 'Qisqa, aniq, bahonasiz — hurmat bilan.' });
+  Object.assign(D.ru, { oq_kg: 'кг', oq_btn: 'Что это даёт мне?', oq_T: 'Что это даёт мне?', oq_few: 'Запишите полностью ещё {n} дн. — тогда посчитаю', oq_l_lose: 'За 4 недели ≈ −{d} кг', oq_l_gain: 'За 4 недели ≈ +{d} кг', oq_l_keep: 'За 4 недели вес почти не изменится', oq_l_mus: 'мышцы ~{l} кг', oq_h1: 'Если так пойдёт дальше, за 4 недели', oq_rng: 'Примерный диапазон: {lo}–{hi} кг (с учётом погрешности расчёта и записей)', oq_cap: 'Такая скорость слишком высока: расчёт ограничен ~1 % веса в неделю.', oq_trend: 'Тренд по весам: {t} кг (за 4 недели)', oq_mix: 'Весы и расчёт расходятся — вся ли еда записана?', oq_q: 'Качество этого веса', oq_qH: 'Весы покажут одно и то же число, но уходит разное (приблизительно).', oq_colNow: 'Как сейчас', oq_colGood: 'Если белок в норме', oq_lean: 'Мышцы', oq_fat: 'Жир', oq_share: 'доля мышц {a}–{b} %', oq_save: 'Разница: примерно {x} кг мышц сохранится.', oq_protOk: 'Белок у вас в норме — доля мышц невелика. Держите этот порядок.', oq_fork: 'Потеря мышц: два пути', oq_forkNow: 'как сейчас', oq_forkGood: 'если питаться правильно', oq_cT: 'Последствия по дням', oq_cNone: 'За последние 14 дней повторяющегося сценария, ведущего к быстрому аппетиту, не найдено.', oq_cNeed: 'Для вывода нужно минимум 7 полных дней.', oq_gT: 'Мои цели', oq_gSet: 'Настроить цели', oq_gEdit: 'Изменить', oq_gNone: 'Целей нет', oq_next: 'Следующий шаг', oq_w_done: 'Вы достигли целевого веса.', oq_w_hold: 'Вес на месте — движения к цели нет.', oq_g_ok: '{m}: {d} / {n} дн. — выполнено', oq_m_p: 'Белок', oq_m_b: 'Клетчатка', oq_m_f: 'Норма жира', oq_dis: 'Это приблизительный расчёт (энергетический баланс), не медицинская рекомендация. Точный результат покажут весы и время.', oq_ge_T: 'Мои цели', oq_ge_w: 'Целевой вес (кг)', oq_ge_d: 'Дата (по желанию)', oq_ge_p: 'Норма белка: сколько дней в неделю', oq_ge_b: 'Клетчатка: сколько дней в неделю', oq_ge_f: 'Норма жира: сколько дней в неделю', oq_ge_off: 'Нет', oq_ge_save: 'Сохранить', oq_ge_clear: 'Убрать все', oq_ge_h: 'Я буду каждый день напоминать один шаг. Недельный итог — «приблизились или отдалились».', oq_ge_pa: '{n} дн.', oq_hkK: 'Что это даёт вам', oq_hkB: 'Подробнее', oq_lt: 'При нынешнем ритме за 4 недели: {l}.', mslM_qattiq: 'Жёсткий тренер', mslM_qattiqH: 'Коротко, чётко, без отговорок — с уважением.' });
+  function oqF(x) { return dec(Math.abs(x), 1); }
+  function oqRows() {
+    var t0 = todayStr(), out = [], fg = fbGoal();
+    for (var i = 14; i >= 1; i--) {
+      var d = Dt.addDays(t0, -i), r = ygRow(d, t0); if (!r.n) { out.push({ d: d, n: 0, full: false }); continue; }
+      var din = 0, has = false; ((S.dayOf(st, d) || { food: [] }).food || []).forEach(function (e) { if (e.meal === 'd') { din += num(e.kcal); has = true; } });
+      out.push({ d: d, kcal: r.kcal, sarf: S.dayPlan(st, d).sarf, p: r.p, gp: r.gp, f: r.f, gf: r.gf, fb: fbDay(d).g, fbGoal: fg, dinner: has ? din : null, lim: r.lim, n: r.n, full: !!r.complete });
+    }
+    return out;
+  }
+  function oqModel() {
+    if (!OQ || !st.profile) return null; var t0 = todayStr(), rows = oqRows(), b = OQ.balans(rows), w = S.currentWeight(st) || num(st.profile.weight), tr = Q && Q.trend ? Q.trend(st.weights, t0, Dt.addDays) : null;
+    var dw28 = tr && tr.dw != null && tr.span > 0 ? tr.dw * 28 / tr.span : null, pred = OQ.bashorat(b, { w: w, dw28: dw28 }), prot = OQ.oqsilOk(rows), tk = OQ.tarkib(pred, prot), oqb = OQ.oqibat(rows);
+    var mq = st.profile.mq || {}, g = { kg: num(st.profile.goalWeight), date: mq.date || null, p: mq.p, b: mq.b, f: mq.f };
+    var avg = function (a, z) { var s = 0, n = 0; (st.weights || []).forEach(function (x) { if (x.d >= Dt.addDays(t0, a) && x.d <= Dt.addDays(t0, z)) { s += x.kg; n++; } }); return n >= 2 ? s / n : null; };
+    var goals = OQ.maqsad(g, { today: t0, cur: w, slope: tr && tr.slope != null ? tr.slope : null, prev7: avg(-13, -7), last7: avg(-6, 0), rows7: rows.slice(-7), dir: pred.ok ? pred.dir : null });
+    return { rows: rows, b: b, pred: pred, prot: prot, tk: tk, oqb: oqb, g: g, goals: goals, w: w, tr: tr, has: !!(g.kg > 0 || g.p || g.b || g.f) };
+  }
+  function oqSay(k, d, slot) { return sayK(k, d, 'oq' + slot) || ''; }
+  function oqLine(m) {          // ixcham chiziq: «4 haftada ≈ −1,4 kg · mushak ~0,4 kg»
+    var p = m.pred; if (!p.ok) return T('oq_few', { n: p.need }); if (p.dir === 'keep') return T('oq_l_keep');
+    return T(p.dir === 'lose' ? 'oq_l_lose' : 'oq_l_gain', { d: oqF(p.mid) }) + (m.tk ? ' · ' + T('oq_l_mus', { l: oqF(m.tk.now.lean.mid) }) : '');
+  }
+  function oqStrip() {
+    var m = oqModel(); if (!m) return ''; return '<button type="button" class="ta-oq ta-tap" data-act="oqopen" id="oqStrip"><span class="ta-oqx"><b>' + esc(T('oq_btn')) + '</b><span>' + esc(oqLine(m)) + '</span></span>' + ico('chev', 'r') + '</button>';
+  }
+  function oqPredKey(m) { var p = m.pred; return p.dir === 'keep' ? 'po_keep' : p.dir === 'gain' ? 'po_gain' : m.tk && m.tk.protOk ? 'po_lose_ok' : 'po_lose_low'; }
+  function oqPredData(m) { var p = m.pred, d = { d: oqF(p.mid), lo: oqF(p.dir === 'lose' ? p.hi : p.lo), hi: oqF(p.dir === 'lose' ? p.lo : p.hi) }; if (m.tk) { d.l = oqF(m.tk.now.lean.mid); d.g = oqF(m.tk.good.lean.mid); } return d; }
+  function oqFork(m) {          // ikki shox: mushak yo'qotish — hozirgidek va oqsil me'yorda (umumiy vazn bir xil, farq — tarkibda)
+    var y = OQ.yol(m.pred, m.tk); if (!y || !y.now) return ''; var W = 300, H = 140, X0 = 24, X1 = 232, mx = Math.max(0.2, -y.now[4].v), Y0 = 22, Y1 = 118, X = function (d) { return X0 + (X1 - X0) * d / 28; }, Y = function (v) { return Y0 + (Y1 - Y0) * (-v) / mx; };
+    var pa = function (a) { return a.map(function (p, i) { return (i ? 'L' : 'M') + X(p.d).toFixed(1) + ' ' + Y(p.v).toFixed(1); }).join(''); };
+    return '<figure class="oq-fork"><figcaption>' + esc(T('oq_fork')) + '</figcaption><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T('oq_fork') + ': ' + T('oq_forkNow') + ' −' + oqF(m.tk.now.lean.mid) + ' ' + T('oq_kg') + ', ' + T('oq_forkGood') + ' −' + oqF(m.tk.good.lean.mid) + ' ' + T('oq_kg')) + '"><line class="ax" x1="' + X0 + '" y1="' + Y0 + '" x2="' + X1 + '" y2="' + Y0 + '"/>'
+      + '<path class="pn" d="' + pa(y.now) + '" pathLength="100"/><path class="pg" d="' + pa(y.good) + '" pathLength="100"/><circle class="dn" cx="' + X(28) + '" cy="' + Y(y.now[4].v).toFixed(1) + '" r="4"/><circle class="dg" cx="' + X(28) + '" cy="' + Y(y.good[4].v).toFixed(1) + '" r="4"/>'
+      + '<text x="' + (X1 + 8) + '" y="' + (Y(y.now[4].v) + 4).toFixed(1) + '" class="ln">−' + oqF(m.tk.now.lean.mid) + '</text><text x="' + (X1 + 8) + '" y="' + (Y(y.good[4].v) + 4).toFixed(1) + '" class="lg">−' + oqF(m.tk.good.lean.mid) + '</text></svg><div class="oq-leg"><span class="n">' + esc(T('oq_forkNow')) + '</span><span class="g">' + esc(T('oq_forkGood')) + '</span></div></figure>';
+  }
+  function oqCols(m) {
+    var t = m.tk, col = function (k, c, cls) { var tot = Math.max(0.01, t.loss), lp = Math.max(4, Math.min(96, c.lean.mid / tot * 100)); return '<div class="oq-col ' + cls + '"><b class="oq-ct">' + esc(T(k)) + '</b><span class="oq-bar" aria-hidden="true"><i class="l" style="--w:' + lp.toFixed(1) + '"></i><i class="f" style="--w:' + (100 - lp).toFixed(1) + '"></i></span><span class="oq-lf"><em class="l"></em>' + esc(T('oq_lean')) + ' <b>~' + oqF(c.lean.mid) + ' ' + esc(T('oq_kg')) + '</b></span><span class="oq-lf"><em class="f"></em>' + esc(T('oq_fat')) + ' <b>~' + oqF(c.fat.mid) + ' ' + esc(T('oq_kg')) + '</b></span><small>' + esc(T('oq_share', { a: c.share[0], b: c.share[1] })) + '</small></div>'; };
+    return '<div class="oq-cols">' + col('oq_colNow', t.now, 'now') + col('oq_colGood', t.good, 'good') + '</div>' + '<p class="rz-p sm oq-sv">' + esc(t.protOk ? T('oq_protOk') : T('oq_save', { x: oqF(t.save) })) + '</p>';
+  }
+  function oqCons(m) {          // kundalik oqibatlar — faqat o'z naqshlari bilan isbotlanadi
+    var q = m.oqb, h = '', L = [], add = function (k, d) { var s = oqSay(k, d, k); if (s) L.push(s); };
+    if (!q.ok) return '<p class="rz-p sm rz-mut">' + esc(T('oq_cNeed')) + '</p>';
+    if (q.kombo) add('po_c_kombo', {}); else { if (q.protL >= 3) add('po_c_prot', { b: q.protL }); if (q.fibL >= 3) add('po_c_fib', { b: q.fibL }); }
+    if (q.proof) add(q.proof.k === 'dinner' ? 'po_proof_dinner' : 'po_proof_next', { a: q.proof.low, b: q.proof.ok });
+    if (!L.length) return '<p class="rz-p sm rz-mut">' + esc(T('oq_cNone')) + '</p>';
+    return L.map(function (s, i) { return '<p class="oq-cs' + (i && q.proof && i === L.length - 1 ? ' pf' : '') + '">' + esc(s) + '</p>'; }).join('');
+  }
+  function oqGoalRows(m) {
+    return m.goals.map(function (g) {
+      var s, cls = 'ok';
+      if (g.k === 'w') { var wk = g.eta ? Math.max(1, Math.round(g.eta.days / 7)) : 0;
+        if (g.st === 'done') s = T('oq_w_done'); else if (g.st === 'yaqin') s = oqSay('mq_w_yaqin', { left: oqF(g.left), w: wk, late: g.late || 0 }, 'wy'); else if (g.st === 'uzoq') { s = oqSay('mq_w_uzoq', { left: oqF(g.left) }, 'wu'); cls = 'bad'; } else { s = T('oq_w_hold'); cls = 'mid'; }
+        if (g.late > 0 && g.st !== 'uzoq' && g.st !== 'done') { s = oqSay('mq_w_sekin', { late: g.late }, 'ws'); cls = 'mid'; } }
+      else { var lb = T('oq_m_' + g.k); if (g.st === 'ok') s = T('oq_g_ok', { m: lb, d: g.days, n: g.target }); else { s = oqSay('mq_g_kam', { m: lb, n: g.need }, 'g' + g.k); cls = g.st === 'uzoq' ? 'bad' : 'mid'; } }
+      return '<li class="oq-g ' + cls + '"><i aria-hidden="true"></i><span>' + esc(s) + '</span></li>';
+    }).join('');
+  }
+  function oqStepLine(m) {
+    var k = OQ.qadam(m.goals); if (!k) return ''; var key = { p: 'mq_step_p', b: 'mq_step_b', f: 'mq_step_f', w: 'mq_step_w' }[k]; return key ? oqSay(key, { gp: 30, gb: 10 }, 'st' + k) : '';
+  }
+  function oqGoalsHtml(m) {
+    var h = '<h3 class="oq-h">' + esc(T('oq_gT')) + '</h3>';
+    if (!m.has) return h + '<p class="rz-p sm">' + esc(oqSay('mq_set', {}, 'set')) + '</p><div class="rz-actions"><button type="button" class="rz-btn" data-act="oqgoals">' + esc(T('oq_gSet')) + '</button></div>';
+    var step = oqStepLine(m); return h + '<ul class="oq-gl">' + (oqGoalRows(m) || '<li class="oq-g mid"><i aria-hidden="true"></i><span>' + esc(T('oq_cNeed')) + '</span></li>') + '</ul>' + (step ? '<p class="oq-st"><b>' + esc(T('oq_next')) + '</b> ' + esc(step) + '</p>' : (m.goals.length ? '<p class="oq-st">' + esc(oqSay('mq_ok', {}, 'ok')) + '</p>' : '')) + '<div class="rz-actions"><button type="button" class="rz-btn" data-act="oqgoals">' + esc(T('oq_gEdit')) + '</button></div>';
+  }
+  function oqSheet() {
+    var m = oqModel(); if (!m) return; stEv('oqibat', 'ochildi'); var p = m.pred, h = shHead(T('oq_T'));
+    if (!p.ok) h += lolaB(oqSay('po_few', { n: p.need }, 'few'), { cls: 'oq-lb' });
+    else {
+      var sg = p.dir === 'lose' ? '−' : p.dir === 'gain' ? '+' : '≈';
+      h += '<p class="oq-k">' + esc(T('oq_h1')) + '</p><div class="oq-big"><b data-cnt="1">' + sg + (p.dir === 'keep' ? '0' : oqF(p.mid)) + '</b><small>' + esc(T('oq_kg')) + '</small></div>' + (p.dir !== 'keep' ? '<p class="oq-r">' + esc(T('oq_rng', { lo: oqF(p.dir === 'lose' ? p.hi : p.lo), hi: oqF(p.dir === 'lose' ? p.lo : p.hi) })) + '</p>' : '');
+      if (p.capped) h += '<p class="oq-r">' + esc(T('oq_cap')) + '</p>';
+      if (p.trend != null) h += '<p class="oq-r">' + esc(T('oq_trend', { t: (p.trend > 0 ? '+' : p.trend < 0 ? '−' : '') + oqF(p.trend) })) + (p.mix ? ' · ' + esc(T('oq_mix')) : '') + '</p>';
+      h += lolaB(oqSay(oqPredKey(m), oqPredData(m), 'pred'), { cls: 'oq-lb' });
+      if (m.tk) h += '<h3 class="oq-h">' + esc(T('oq_q')) + '</h3><p class="rz-p sm rz-mut">' + esc(T('oq_qH')) + '</p>' + oqCols(m) + oqFork(m);
+      h += '<h3 class="oq-h">' + esc(T('oq_cT')) + '</h3>' + oqCons(m);
+    }
+    h += oqGoalsHtml(m) + '<p class="rz-p sm rz-mut oq-dis">' + esc(T('oq_dis')) + '</p>' + okBtn();
+    openSheet('oqibat', h); var sh = $('#rzSheet'); if (sh) { sh.classList.remove('oq-go'); void sh.offsetWidth; sh.classList.add('oq-go'); }
+  }
+  function oqNum(v) { var n = parseFloat(String(v || '').replace(',', '.')); return isFinite(n) ? n : 0; }
+  function oqGoalsEdit() {
+    var mq = st.profile.mq || {}, gw = num(st.profile.goalWeight), opts = function (id, cur) { var o = '<option value=""' + (!cur ? ' selected' : '') + '>' + esc(T('oq_ge_off')) + '</option>'; for (var i = 1; i <= 7; i++) o += '<option value="' + i + '"' + (cur === i ? ' selected' : '') + '>' + esc(T('oq_ge_pa', { n: i })) + '</option>'; return '<label class="rz-lbl" for="' + id + '">' + esc(T('oq_ge_' + id.slice(2))) + '</label><select class="rz-in" id="' + id + '">' + o + '</select>'; };
+    openSheet('oqge', shHead(T('oq_ge_T')) + '<p class="rz-p sm rz-mut">' + esc(T('oq_ge_h')) + '</p><label class="rz-lbl" for="oqW">' + esc(T('oq_ge_w')) + '</label><input class="rz-in" id="oqW" type="text" inputmode="decimal" autocomplete="off" value="' + (gw ? esc(dec(gw, 1)) : '') + '"><label class="rz-lbl" for="oqD">' + esc(T('oq_ge_d')) + '</label><input class="rz-in" id="oqD" type="date" min="' + todayStr() + '" value="' + esc(mq.date || '') + '">'
+      + opts('oqp', mq.p) + opts('oqb', mq.b) + opts('oqf', mq.f) + '<div class="rz-actions"><button type="button" class="rz-btn primary" data-act="oqsave">' + esc(T('oq_ge_save')) + '</button><button type="button" class="rz-btn" data-act="oqclear">' + esc(T('oq_ge_clear')) + '</button></div>');
+  }
+  function oqGoalsSave(clear) {
+    var mq = {}, w = clear ? 0 : oqNum(($('#oqW') || {}).value), dt = clear ? '' : (($('#oqD') || {}).value || '');
+    if (!clear) { ['p', 'b', 'f'].forEach(function (k) { var n = parseInt(($('#oq' + k) || {}).value, 10); if (n >= 1 && n <= 7) mq[k] = n; }); if (dt && dt >= todayStr() && /^\d{4}-\d\d-\d\d$/.test(dt)) mq.date = dt; }
+    if (w > 0 && (w < 30 || w > 300)) return flashEl($('#oqW'));
+    st.profile.goalWeight = w > 0 ? Math.round(w * 10) / 10 : null; if (Object.keys(mq).length) st.profile.mq = mq; else delete st.profile.mq;
+    stEv('oqibat', clear ? 'maqsad_ochirildi' : 'maqsad_saqlandi'); kit.closeSheet(); heroPrev = null; commit(); vib(); setTimeout(oqSheet, 220);
+  }
+  function oqRemind() {          // Maslahat bo'limi: har kuni bitta qadam (qo'yilgan maqsad bo'lsa)
+    var m = oqModel(); if (!m || !m.has) return ''; var s = oqStepLine(m) || (m.goals.length ? oqSay('mq_ok', {}, 'ok') : ''); if (!s) return '';
+    return '<div class="adv-sec"><h3 class="sl-grp">' + esc(T('oq_gT')) + '</h3><button type="button" class="rz-card oq-rem ta-tap" data-act="oqopen"><span class="oq-rx">' + esc(s) + '</span>' + ico('chev', 'r') + '</button></div>';
+  }
+  function oqYolRow() {
+    var m = oqModel(); if (!m) return ''; var s = m.has ? (oqStepLine(m) || (m.goals.length ? oqSay('mq_ok', {}, 'ok') : T('oq_cNeed'))) : T('oq_gSet');
+    return '<button type="button" class="ta-oq ta-oqg ta-tap" data-act="oqopen" id="oqYol"><span class="ta-oqx"><b>' + esc(T('oq_gT')) + '</b><span>' + esc(s) + '</span></span>' + ico('chev', 'r') + '</button>';
+  }
+  function oqLetterP() { var m = oqModel(); if (!m || !m.pred.ok) return ''; var s = oqSay(oqPredKey(m), oqPredData(m), 'lt'); return s ? '<p class="mk-oq">' + esc(s) + '</p>' : ''; }
+  function oqStory(m) {          // «Ваша неделя» — «Bu sizga nima qiladi» slaydi (goal'dan oldin)
+    var o = oqModel(); if (!o || !o.pred.ok || !m || !m.kinds) return; var p = o.pred, ix = m.kinds.indexOf('goal'); if (ix < 0) return;
+    m.oq = { big: (p.dir === 'lose' ? '−' : p.dir === 'gain' ? '+' : '≈') + (p.dir === 'keep' ? '0' : oqF(p.mid)), line: oqSay(oqPredKey(o), oqPredData(o), 'hk'), mus: o.tk ? oqF(o.tk.now.lean.mid) : null, good: o.tk ? oqF(o.tk.good.lean.mid) : null }; m.kinds.splice(ix, 0, 'oqibat');
+  }
   function taHero() {
     var o = { t: T, v: TA }, h = '<section class="rz-card ta-blk ta-hero" id="taHero" style="--i:0"><div class="ta-hd"><h2 class="ta-h">' + esc(T('ta_haftam')) + '</h2><button type="button" class="ta-i ta-tap" data-act="tainfo" aria-label="' + esc(T('ta_infoT')) + '"><span aria-hidden="true">i</span></button>' + taSeg() + '</div>';
     if (taRange === 30) h += taCal();
@@ -3082,7 +3193,7 @@
       if (ws.length > 1) h += '<div class="ta-nav"><button type="button" class="ta-ar ta-tap" data-act="tawk" data-n="' + (ws[at + 1] == null ? '' : ws[at + 1]) + '"' + (ws[at + 1] == null ? ' disabled' : '') + ' aria-label="' + esc(T('ta_prev')) + '">' + ico('back') + '</button><span class="ta-dots" aria-hidden="true">' + ws.slice().reverse().map(function (w) { return '<i' + (w === taWk ? ' class="on"' : '') + '></i>'; }).join('') + '</span><button type="button" class="ta-ar ta-tap" data-act="tawk" data-n="' + (at > 0 ? ws[at - 1] : '') + '"' + (at > 0 ? '' : ' disabled') + ' aria-label="' + esc(T('ta_next')) + '">' + ico('chev') + '</button></div>';
     }
     var e = mkEnd(), mk = e ? mkModel(e) : null, seen = e && ygLs('kalki_maktub') === e;
-    h += '<div class="ta-acts"><button type="button" class="ta-btn ta-tap" data-act="hafta">' + ico('play') + esc(T('ta_story')) + '</button>' + (mk ? '<button type="button" class="ta-btn ta-tap' + (seen ? '' : ' new') + '" data-act="ygletter" id="mkCard">' + '<svg class="ta-env" viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="3"/><path d="M3 3.5l9 7 9-7"/></svg>' + esc(T('ta_letter')) + '</button>' : '') + '</div>';
+    h += '<div class="ta-acts"><button type="button" class="ta-btn ta-tap" data-act="hafta">' + ico('play') + esc(T('ta_story')) + '</button>' + (mk ? '<button type="button" class="ta-btn ta-tap' + (seen ? '' : ' new') + '" data-act="ygletter" id="mkCard">' + '<svg class="ta-env" viewBox="0 0 24 18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="3"/><path d="M3 3.5l9 7 9-7"/></svg>' + esc(T('ta_letter')) + '</button>' : '') + '</div>' + (taRange === 30 ? '' : oqStrip());
     return h + '</section>';
   }
   function taEx(kind, need) { var KT = window.KalkiTavsiya; if (!KT || dbState !== 2 || !(need > 0)) return null; try { var r = KT.opts(kind, need, lang === 'ru' ? 'ru' : 'uz', { seed: Dt.daysBetween('2026-01-01', todayStr()), n: 1 }); return r && !r.generic ? r.first : null; } catch (e) { return null; } }
@@ -3115,6 +3226,7 @@
     var b = bdModel(t0), share = b.B > 0 ? Math.min(1, b.used / b.B) : 0, exp = b.B > 0 ? Math.min(1, b.sofar / b.B) : 0;
     h += '<button type="button" class="ta-bd ta-tap' + (b.plan ? ' fix' : '') + '" data-act="tabudget" aria-label="' + esc(T('bd_barA', { u: fmt(b.used), b: fmt(b.B), s: fmt(b.sofar) })) + '"><span class="ta-bdl"><b>' + esc(T('bd_T')) + '</b><span>' + fmt(b.used) + ' / ' + fmt(b.B) + ' ' + esc(T('kcal')) + '</span></span><span class="ta-bdb" aria-hidden="true"><i style="--w:' + share.toFixed(3) + '"></i><em style="--x:' + exp.toFixed(3) + '"></em></span>'
       + '<span class="ta-bdc">' + esc(b.plan ? (b.plan.per > 0 ? T('ta_bdfix', { k: b.plan.k, p: fmt(b.plan.per) }) : T('ta_bdwalk', { m: b.plan.walk })) : b.lowN ? T('ta_bdlow') : T('ta_bdok')) + '</span></button>';
+    h += oqYolRow();
     return h + '</section>';
   }
   function taMore() {          // grafik emas — avvalgidek ochiq: «Nega ozolmayapman», Haftangiz, Kundalik, Natijalar (vazn, qadam, ulashish)
@@ -4314,7 +4426,7 @@
   function peRepaint() { var cur = peRead() || {}; var p = Object.assign({}, st.profile, cur); var sh = $('#rzSheet'); var keep = sh.scrollTop; setSheet(profHtml(p)); sh.scrollTop = keep; }
   function peSave() {
     var r = peRead(), np = { sex: pe.sex, preg: pe.sex === 'f' && pe.preg, age: r.age, height: r.height, weight: r.weight, act: pe.act, goal: pe.goal, goalWeight: r.goalWeight };
-    if (st.profile.tartib) np.tartib = st.profile.tartib; if (st.profile.protG) np.protG = st.profile.protG; if (pe.job || st.profile.job) np.job = pe.job || st.profile.job; if (st.profile.corr) np.corr = st.profile.corr;          // v50/v51: tahrirlashda «Kun tartibi» va qo'lda oqsil maqsadi o'chib ketmasin
+    if (st.profile.tartib) np.tartib = st.profile.tartib; if (st.profile.protG) np.protG = st.profile.protG; if (pe.job || st.profile.job) np.job = pe.job || st.profile.job; if (st.profile.corr) np.corr = st.profile.corr; if (st.profile.mq) np.mq = st.profile.mq;          // v50/v51: tahrirlashda «Kun tartibi» va qo'lda oqsil maqsadi o'chib ketmasin
     var er = S.validate(np); if (er.age) return flashEl($('#peA')); if (er.height) return flashEl($('#peH')); if (er.weight) return flashEl($('#peW'));
     st.profile = np; var d = todayStr(); if (st.weights.length === 0 || Math.abs(S.currentWeight(st) - np.weight) > 0.04) S.addWeight(st, d, np.weight);
     kit.closeSheet(); heroPrev = null; commit(); vib(); toast(T('pfSaved', { x: fmt(planNow().target) }), null, true);
@@ -4434,7 +4546,7 @@
     if (plato) { plPrefs().hk = end; save(); }          // «Nega sekin?» — Haftangiz ichida bir marta
     return { m: m, t: function (k, p) { return T(k, p); }, tr: natTr, city: function (n) { return window.KalkiHafta && KalkiHafta.city ? KalkiHafta.city(n, lang) : n; }, range: kit.dLabel(m.from) + ' – ' + kit.dLabel(end), dow: dow, dayName: function (d) { return (WDN[lang === 'ru' ? 'ru' : 'uz'] || WDN.uz)[S.weekdayIdx(d)]; },
       dark: isDarkNow(), reduce: !!(reduce || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)), joke: joke, plato: plato ? { t: plato.t, b: plato.b } : null,
-      onPlato: function () { setTimeout(openPlato, 260); }, onOther: function () { setTimeout(weeksOpen, 120); },
+      onPlato: function () { setTimeout(openPlato, 260); }, onOq: function () { setTimeout(oqSheet, 260); }, onOther: function () { setTimeout(weeksOpen, 120); },
       say: function (k, d) { return MS && MS.say ? (mslMode() !== 'off' ? say(k, d, 'hk' + end) : MS.say(k, d, { lang: lang, mode: 'jiddiy', i: 0 })) : ''; }, fb: fbWeek(end), sw: swLines(end),
       onShare: function (items, mode, say) { hwShare(items, mode, say); }, onSave: function (items, mode, say) { hwSave(items, mode, say); },
       onGoal: function (gl) { var hw = hwPf(); hw.g = { id: gl.id, n: gl.n, end: end }; save(); stEv('haftangiz', 'maqsad_qabul'); },
@@ -4448,7 +4560,7 @@
   function openWeek(end) {                             // «Haftangiz» — to'liq ekranli hikoya; Tarix kartasi, Dushanba chipi, Imkoniyatlar, eslatma va ?hafta=1 shu yerni ochadi
     var H = window.KalkiHafta, KH = window.KalkiHikoya; if (!H || !KH || HK) return; end = end || hwDue() || todayStr(); prefs().hwSeen = end; save(); stEv('haftalik_ochildi'); stEv('haftangiz', 'ochildi'); var nd = $('[data-nudge=hafta]'); if (nd) nd.remove();
     if (kit.sheetKind()) kit.closeSheet(); chipHide();
-    var m = H.model(S, st, end, hkCtx(end)); HK = KH.open(hkOpts(end, m));
+    var m = H.model(S, st, end, hkCtx(end)); oqStory(m); HK = KH.open(hkOpts(end, m));
     try { history.pushState({ hk: 1 }, '', location.href); HK_PUSHED = true; } catch (e) { HK_PUSHED = false; }          // Android «orqaga» tugmasi — qatlamni yopadi (ilovadan chiqarmaydi)
   }
   window.addEventListener('popstate', function () { if (HK) { HK_PUSHED = false; HK.close(true); } });
@@ -4636,21 +4748,31 @@
      Hodisalar: haftangiz.ulashildi(.bitta|.toplam), .saqlash.ok, .saqlash.usul.<…>, .saqlash.xato.<sabab>, .ulashish.xato.<sabab> */
   function isIOS() { try { var ua = navigator.userAgent || ''; return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); } catch (e) { return false; } }
   function hwCode(e) { var c = String((e && (e.code || e.message)) || 'xato').toLowerCase().replace(/[^a-z_]/g, '').slice(0, 16); return c || 'xato'; }
-  /* v98: kartalar BITTADAN chiziladi va PNG qilinadi (canvas darhol bo'shatiladi) — 4 ta 1080×1920 canvas bir vaqtda xotirada turmaydi */
+  /* v117: «Haftangiz» ulashish/saqlash — HAR DOIM BITTA FAYL. Sabab (statistika, 19 kun): native «Share» va ko'p fayl ko'prigi Honor/Android'da ishonchsiz
+     (ulashish.ok hech qachon yozilmagan; «Can't share while sharing» — oldingi oyna «band»). «Butun hafta» → kartalar 2 ustunli BITTA rasmga (1088 px) birlashtiriladi;
+     ilovada AVVAL o'zimizning Galereya plagini (ulash/saqla: oynani ochib darhol qaytadi — kutib turadigan va'da yo'q), Capacitor Share faqat eski APK uchun.
+     Har bosqichda kutish chegarasi; xato — aniq sabab + ishlaydigan muqobil tugmalar (hech qachon jim emas). */
+  var HW_BUSY = false, HW_LAST = null, HW_PEND = false;
   function hwCanvas(it) { if (it.cv) return it.cv; var cv = document.createElement('canvas'); it.draw(cv); return cv; }
-  function hwFiles(items, cb) {                       // → [{ name, blob, file }] (ketma-ket: xotira kam)
-    var out = [], i = 0; (function nx() {
-      if (i >= items.length) return cb(out); var it = items[i++], cv = null;
-      try { cv = hwCanvas(it); cv.toBlob(function (b) { if (b) { var f = null; try { f = new File([b], it.file, { type: 'image/png' }); } catch (e) { f = null; } out.push({ name: it.file, blob: b, file: f }); } if (!it.cv) { cv.width = 0; cv.height = 0; } nx(); }, 'image/png'); } catch (e) { nx(); }
-    })();
+  function hwFree(cv) { try { cv.width = 0; cv.height = 0; } catch (e) { /* */ } }
+  function hwTick() { return new Promise(function (ok) { setTimeout(ok, 0); }); }
+  function hwBlob(cv, ms) { return new Promise(function (ok, no) { var t = setTimeout(function () { no({ code: 'javobsiz', stage: 'png' }); }, window.__hwTO || ms || 20000); try { cv.toBlob(function (b) { clearTimeout(t); if (b) ok(b); else no({ code: 'canvas', stage: 'png' }); }, 'image/png'); } catch (e) { clearTimeout(t); no({ code: 'canvas', stage: 'png' }); } }); }
+  function hwFile(name, b) { var f = null; try { f = new File([b], name, { type: 'image/png' }); } catch (e) { f = null; } return { name: name, blob: b, file: f }; }
+  function hwOne(it) {          // bitta karta → PNG
+    if (it.pre) return Promise.resolve(it.pre); var cv; try { cv = hwCanvas(it); } catch (e) { return Promise.reject({ code: 'canvas', stage: 'chizish' }); }
+    return hwBlob(cv).then(function (b) { if (!it.cv) hwFree(cv); return hwFile(it.file, b); }, function (e) { if (!it.cv) hwFree(cv); throw e; });
   }
-  /* zaxira: hamma kartalar BITTA uzun rasmda (720 px eni, ketma-ket) — ko'p faylli ulashish/saqlash ishlamasa */
-  function hwLong(items, cb) {
-    var n = items.length, W = 720, H = 1280, gap = 24, big = document.createElement('canvas'); big.width = W; big.height = n * H + (n - 1) * gap;
-    var c = big.getContext('2d'); c.fillStyle = isDarkNow() ? '#121012' : '#FBF4EE'; c.fillRect(0, 0, big.width, big.height);
-    items.forEach(function (it, k) { var cv = hwCanvas(it); c.drawImage(cv, 0, k * (H + gap), W, H); if (!it.cv) { cv.width = 0; cv.height = 0; } });
-    big.toBlob(function (b) { big.width = 0; big.height = 0; if (!b) return cb(null); var f = null; try { f = new File([b], 'kalkifit-hafta-toliq.png', { type: 'image/png' }); } catch (e) { f = null; } cb({ name: 'kalkifit-hafta-toliq.png', blob: b, file: f }); }, 'image/png');
+  function hwGrid(items) {          // butun hafta → BITTA rasm: 2 ustun, kartalar ketma-ket (xotira: bir vaqtda bitta 1080×1920 canvas)
+    var n = items.length, CW = 512, CH = 910, G = 16, M = 24, cols = n > 2 ? 2 : n, rows = Math.ceil(n / cols), big = document.createElement('canvas'), c = null;
+    big.width = M * 2 + cols * CW + (cols - 1) * G; big.height = M * 2 + rows * CH + (rows - 1) * G;
+    try { c = big.getContext('2d'); } catch (e) { c = null; } if (!c) return Promise.reject({ code: 'canvas', stage: 'chizish' });
+    c.fillStyle = isDarkNow() ? '#121012' : '#FBF4EE'; c.fillRect(0, 0, big.width, big.height);
+    return items.reduce(function (pr, it, k) { return pr.then(function () { return hwTick(); }).then(function () {
+      var cv; try { cv = hwCanvas(it); c.drawImage(cv, M + (k % cols) * (CW + G), M + Math.floor(k / cols) * (CH + G), CW, CH); } catch (e) { throw { code: 'canvas', stage: 'chizish' }; }
+      if (!it.cv) hwFree(cv); }); }, Promise.resolve())
+      .then(function () { return hwBlob(big, 30000); }).then(function (b) { hwFree(big); return hwFile('kalkifit-hafta.png', b); }, function (e) { hwFree(big); throw e; });
   }
+  function hwPrep(items) { return (items.length > 1 ? hwGrid(items) : hwOne(items[0])).then(function (f) { HW_LAST = f; return f; }); }
   /* __hwTO — faqat sinov uchun (qisqa kutish) */
   function hwTimeout(pr, ms) { return new Promise(function (ok, no) { var t = setTimeout(function () { no({ code: 'javobsiz' }); }, window.__hwTO || ms || 25000); pr.then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); no(e); }); }); }
   function hwB64(blob) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1] || ''); }; r.onerror = function () { no({ code: 'oqish' }); }; r.readAsDataURL(blob); }); }
@@ -4662,15 +4784,16 @@
     return hwSeqP(fl, function (f) { return hwB64(f.blob).then(function (b64) { return hwTimeout(N.call('Filesystem', 'writeFile', { path: 'hafta/' + f.name, data: b64, directory: 'CACHE', recursive: true }), 20000); }).then(function (w) { return w && w.uri; }); })
       .then(function (uris) { uris = uris.filter(Boolean); if (uris.length !== fl.length) throw { code: 'yozish' }; return hwTimeout(N.call('Share', 'share', txt ? { files: uris, text: txt, title: 'KalkiFit', dialogTitle: 'KalkiFit' } : { files: uris, title: 'KalkiFit', dialogTitle: 'KalkiFit' }), 60000); });
   }
-  /* APK ≥ 1.0.10: Galereyaga — har rasm ALOHIDA chaqiruvda (bitta katta xabar ko'prikda jim yo'qolardi) */
-  function hwNatSave(fl) { var N = window.KalkiNative; return hwSeqP(fl, function (f) { return hwTimeout(N.galereya.saqla([f]), 25000); }); }
   function hwApkOld() { var N = window.KalkiNative; return isNativeApp() && N && !(N.galereya && N.galereya.ok()); }
   function hwUpdBtn() { return { label: T('hwUpd'), fn: function () { stEv('haftangiz', 'yangilash_taklifi.bosildi'); if (!openExternal('https://kalki.uz/ilova/')) location.href = '/ilova/'; } }; }
-  /* xatoda — sababi + «Bitta rasm bilan urinib ko'rish» (uzun rasm); hech qachon jim emas */
-  function hwFail(kind, e, items, say, retry) {
-    var c = hwCode(e); stEv('haftangiz', kind + '.xato.' + c); if (window.KalkiNative && isNativeApp()) stEv('haftangiz', kind + '.xato_apk.' + c);
-    var why = T('hwWhy_' + (/^(javobsiz|xotira|ruxsat|canvas|yozish|yoq)$/.test(c) ? c : 'xato'));
-    if (items.length > 1 && retry) say(T(kind === 'saqlash' ? 'hwSaveFail2' : 'hwShareFail2', { w: why }), { label: T('hwOneImg'), fn: retry }); else if (hwApkOld()) say(T('hwOldApk'), hwUpdBtn()); else say(T(kind === 'saqlash' ? 'hwSaveFail2' : 'hwShareFail2', { w: why }));
+  function hwFail(kind, e, items, mode, say) {          // sabab + ishlaydigan muqobillar: boshqa amal (saqlash ↔ ulashish), rasmni to'liq ochish, qayta urinish
+    var c = hwCode(e); stEv('haftangiz', kind + '.xato.' + c); if (window.KalkiNative && isNativeApp()) stEv('haftangiz', kind + '.xato_apk.' + c); if (e && e.stage) stEv('haftangiz', kind + '.bosqich.' + e.stage);
+    var known = /^(javobsiz|xotira|ruxsat|canvas|yozish|yoq|band)$/.test(c) ? c : (/cantshare|sharing/.test(c) ? 'band' : 'xato');
+    var msg = T(kind === 'saqlash' ? 'hwSaveFail2' : 'hwShareFail2', { w: T('hwWhy_' + known) }), btns = [];
+    if (HW_LAST) { btns.push({ label: T(kind === 'saqlash' ? 'hwAltShare' : 'hwAltSave'), fn: function () { hwRun(kind === 'saqlash' ? 'ulashish' : 'saqlash', items, mode, say); } }); btns.push({ label: T('hwShowImg'), fn: function () { hwImgs([HW_LAST], say); } }); }
+    else btns.push({ label: T('hwRetry'), fn: function () { hwRun(kind, items, mode, say); } });
+    if (hwApkOld()) btns.unshift(hwUpdBtn());
+    say(msg, btns);
   }
   function hwDownload(fl, say, done) { var i = 0; (function nx() { if (i >= fl.length) { if (done) done(); return; } kcDownload(fl[i].blob, fl[i].name); i++; setTimeout(nx, 380); })(); }
   function hwImgs(fl, say) {                          // iPhone zaxirasi: rasmlar sahifa ichida — «uzun bosib saqlang»
@@ -4680,53 +4803,44 @@
     document.body.appendChild(d); d.querySelector('#hkImgsX').addEventListener('click', function () { urls.forEach(function (u) { URL.revokeObjectURL(u); }); d.remove(); });
     say(T('hwLongPress'));
   }
-  function hwSeq(fl, txt, say) {                      // fayllar bilan ko'p-ulashish yo'q: bittadan ketma-ket (har biri alohida oyna); bo'lmasa yuklab olish
-    var i = 0; (function nx() { if (i >= fl.length) return; var f = fl[i].file, k = i++; if (!(f && navigator.share && navigator.canShare && navigator.canShare({ files: [f] }))) { say(T('hwSavedDl')); hwDownload(fl.slice(k), say); return; }
-      navigator.share(k === 0 && txt ? { files: [f], text: txt, title: 'KalkiFit' } : { files: [f], title: 'KalkiFit' }).then(nx, function (e) { if (e && e.name === 'AbortError') return; stEv('haftangiz', 'ulashish.xato.' + hwCode(e)); say(T('hwSavedDl')); hwDownload(fl.slice(k), say); }); })();
-  }
-  function hwShare(items, mode, say, long) {
-    say = say || function () {}; stEv('haftangiz', 'ulashildi'); stEv('haftangiz', 'ulashildi.' + (long ? 'uzun' : mode === 'week' ? 'toplam' : 'bitta'));
-    var retry = items.length > 1 && !long ? function () { hwLong(items, function (one) { if (!one) return hwFail('ulashish', { code: 'canvas' }, [], say); hwShare([{ id: 'uzun', file: one.name, cv: null, draw: null, pre: one }], 'one', say, true); }); } : null;
-    var go = function (fl) {
-      if (!fl.length || fl.length !== items.length) return hwFail('ulashish', { code: 'canvas' }, items, say, retry);
-      var txt = T('wrShareTxt'), files = fl.map(function (f) { return f.file; }).filter(Boolean), N = window.KalkiNative, can = false;
-      if (isNativeApp() && N && N.has('Filesystem') && N.has('Share')) { say(T('hwPrep')); hwNatShare(fl, txt).then(function () { say(''); stEv('haftangiz', 'ulashish.ok'); }, function (e) { if (hwCanceled(e)) { say(''); return; } hwFail('ulashish', e, items, say, retry); }); return; }
-      try { can = files.length === fl.length && !!navigator.share && !!navigator.canShare && navigator.canShare({ files: files }); } catch (e) { can = false; }
-      if (can) { navigator.share({ files: files, text: txt, title: 'KalkiFit' }).catch(function (e) { if (e && e.name === 'AbortError') return; stEv('haftangiz', 'ulashish.xato.' + hwCode(e)); hwSeq(fl, txt, say); }); return; }
-      if (isNativeApp() && N && N.galereya && N.galereya.ok()) { hwTimeout(N.galereya.ulash(fl, txt), 30000).catch(function (e) { hwFail('ulashish', e, items, say, retry); }); return; }
-      if (isNativeApp()) return hwFail('ulashish', { code: 'yoq' }, items, say, retry);
-      hwSeq(fl, txt, say);
-    };
-    if (items.length === 1 && items[0].pre) return go([items[0].pre]); hwFiles(items, go);
-  }
-  function hwSave(items, mode, say, long) {
-    say = say || function () {};
-    var ok = function (usul) { stEv('haftangiz', 'saqlash.ok'); stEv('haftangiz', 'saqlash.usul.' + usul); };
-    var retry = items.length > 1 && !long ? function () { hwLong(items, function (one) { if (!one) return hwFail('saqlash', { code: 'canvas' }, [], say); hwSave([{ id: 'uzun', file: one.name, pre: one }], 'one', say, true); }); } : null;
-    var go = function (fl) {
-      if (!fl.length || fl.length !== items.length) return hwFail('saqlash', { code: 'canvas' }, items, say, retry);
-      var N = window.KalkiNative, app = isNativeApp(), files = fl.map(function (f) { return f.file; }).filter(Boolean), can = false;
-      try { can = files.length === fl.length && !!navigator.share && !!navigator.canShare && navigator.canShare({ files: files }); } catch (e) { can = false; }
-      var viaShare = function (hint, usul, onFail) {                          // tizim ulashish oynasi (foydalanuvchi u yerda «Galereyaga saqlash» / «Fayllar»ni tanlaydi)
-        say(hint); navigator.share({ files: files, title: 'KalkiFit' }).then(function () { ok(usul); say(hint); }, function (e) { if (e && e.name === 'AbortError') return; stEv('haftangiz', 'saqlash.xato.' + hwCode(e)); onFail(); });
-      };
-      if (app) {
-        if (N && N.galereya && N.galereya.ok()) {                             // APK ≥ 1.0.10: Galereyaga (MediaStore), har rasm alohida chaqiruvda
-          say(T('hwPrep')); hwNatSave(fl).then(function () { ok(long ? 'galereya.uzun' : 'galereya'); say(T('hwSavedOk')); }, function (e) { hwFail('saqlash', e, items, say, retry); });
-          return;
-        }
-        stEv('haftangiz', 'saqlash.eski_apk');
-        if (N && N.has('Filesystem') && N.has('Share')) { say(T('hwSaveShare')); hwNatShare(fl, '').then(function () { ok('ulashish'); say(T('hwOldApk'), hwUpdBtn()); }, function (e) { if (hwCanceled(e)) { say(T('hwOldApk'), hwUpdBtn()); return; } hwFail('saqlash', e, items, say, retry); }); return; }
-        say(T('hwOldApk'), hwUpdBtn()); return;
+  function hwDoShare(f, say) {          // → Promise (tugadi yoki bekor qilindi: resolve; ishlamadi: reject)
+    var N = window.KalkiNative, txt = T('wrShareTxt'), okEv = function (u) { stEv('haftangiz', 'ulashish.ok'); if (u) stEv('haftangiz', 'ulashish.usul.' + u); };
+    if (isNativeApp()) {
+      if (N && N.galereya && N.galereya.ok()) return hwTimeout(N.galereya.ulash([f], txt), 30000).then(function () { say(''); okEv('galereya'); });          // o'zimizning plagin: tizim oynasini ochib darhol qaytadi
+      if (N && N.has('Filesystem') && N.has('Share')) {                                                                                                      // eski APK: Capacitor Share (band bo'lsa — qayta chaqirmaymiz: «Can't share while sharing»)
+        if (HW_PEND) return Promise.reject({ code: 'band' }); HW_PEND = true;
+        return hwNatShare([f], txt).then(function () { HW_PEND = false; say(''); okEv('share'); }, function (e) { if (hwCanceled(e)) { HW_PEND = false; say(''); return; } if (!(e && e.code === 'javobsiz') && !/cantshare|sharing/i.test(String((e && e.message) || ''))) HW_PEND = false; throw e; });          // javobsiz/«band» — plagin hali ochiq deb hisoblanadi: qayta chaqirmaymiz
       }
-      if (isIOS()) {
-        if (can) return viaShare(T('hwSaveIos'), 'share', function () { hwImgs(fl, say); });
-        ok('oyna'); return hwImgs(fl, say);
-      }
-      hwDownload(fl, say, function () { ok('yuklab'); say(T('hwSavedDl')); });
-    };
-    if (items.length === 1 && items[0].pre) return go([items[0].pre]); hwFiles(items, go);
+      return Promise.reject({ code: 'yoq' });
+    }
+    var can = false; try { can = !!(f.file && navigator.share && navigator.canShare && navigator.canShare({ files: [f.file] })); } catch (e) { can = false; }
+    if (can) return navigator.share({ files: [f.file], text: txt, title: 'KalkiFit' }).then(function () { say(''); okEv('share'); }, function (e) { if (e && e.name === 'AbortError') { say(''); return; } stEv('haftangiz', 'ulashish.xato.' + hwCode(e)); say(T('hwSavedDl')); hwDownload([f], say); });
+    say(T('hwSavedDl')); hwDownload([f], say); return Promise.resolve();
   }
+  function hwDoSave(f, say) {
+    var N = window.KalkiNative, app = isNativeApp(), ok = function (u) { stEv('haftangiz', 'saqlash.ok'); stEv('haftangiz', 'saqlash.usul.' + u); };
+    if (app) {
+      if (N && N.galereya && N.galereya.ok()) return hwTimeout(N.galereya.saqla([f]), 40000).then(function () { ok('galereya'); say(T('hwSavedOk')); });          // APK ≥ 1.0.10: MediaStore (Pictures/KalkiFit)
+      stEv('haftangiz', 'saqlash.eski_apk');
+      if (N && N.has('Filesystem') && N.has('Share')) { say(T('hwSaveShare')); return hwNatShare([f], '').then(function () { ok('ulashish'); say(T('hwOldApk'), hwUpdBtn()); }, function (e) { if (hwCanceled(e)) { say(T('hwOldApk'), hwUpdBtn()); return; } throw e; }); }
+      say(T('hwOldApk'), hwUpdBtn()); return Promise.resolve();
+    }
+    var can = false; try { can = !!(f.file && navigator.share && navigator.canShare && navigator.canShare({ files: [f.file] })); } catch (e) { can = false; }
+    if (isIOS()) {
+      if (can) return navigator.share({ files: [f.file], title: 'KalkiFit' }).then(function () { ok('share'); say(T('hwSaveIos')); }, function (e) { if (e && e.name === 'AbortError') return; stEv('haftangiz', 'saqlash.xato.' + hwCode(e)); hwImgs([f], say); });
+      ok('oyna'); hwImgs([f], say); return Promise.resolve();
+    }
+    hwDownload([f], say, function () { ok('yuklab'); say(T('hwSavedDl')); }); return Promise.resolve();
+  }
+  function hwRun(kind, items, mode, say) {          // kind: 'ulashish' | 'saqlash'; BITTA tayyorlash — takroriy bosish e'tiborsiz
+    say = say || function () {}; if (HW_BUSY) { say(T('hwPrep')); return; } HW_BUSY = true;
+    var fin = function () { HW_BUSY = false; };
+    if (kind === 'ulashish') { stEv('haftangiz', 'ulashildi'); stEv('haftangiz', 'ulashildi.' + (mode === 'week' ? 'toplam' : 'bitta')); }
+    say(T('hwPrep'));
+    hwPrep(items).then(function (f) { return kind === 'ulashish' ? hwDoShare(f, say) : hwDoSave(f, say); }).then(fin, function (e) { fin(); hwFail(kind, e, items, mode, say); });
+  }
+  function hwShare(items, mode, say) { hwRun('ulashish', items, mode, say); }
+  function hwSave(items, mode, say) { hwRun('saqlash', items, mode, say); }
   function kcShare() { kcPaint(function (cv) { sharePng(cv, 'kalkifit-kun.png', 'kun_kartochka_ulashildi'); }); }
 
   /* ---------- eksport / import / o'chirish ---------- */
@@ -5132,6 +5246,10 @@
       case 'taday': taDay(el.getAttribute('data-d')); break;
       case 'tarange': taRange = +el.getAttribute('data-n') === 30 ? 30 : 7; taMorph(); break;
       case 'tawk': { var wn = el.getAttribute('data-n'); if (wn !== '' && wn != null) { taWk = +wn; taMorph(); } break; }
+      case 'oqopen': oqSheet(); break;
+      case 'oqgoals': oqGoalsEdit(); break;
+      case 'oqsave': oqGoalsSave(false); break;
+      case 'oqclear': oqGoalsSave(true); break;
       case 'tabudget': openSheet('tabd', shHead(T('bd_T')) + bdCardHtml('tahlil').replace('<section class="rz-card bd-card', '<section class="bd-card bd-in') + okBtn()); setTimeout(bdFx, 60); break;
       case 'tainfo': openSheet('tainfo', shHead(T('ta_infoT')) + ['ta_info1', 'ta_info2', 'ta_info3', 'ta_info4'].map(function (k) { return '<p class="rz-p">' + esc(T(k)) + '</p>'; }).join('') + okBtn()); break;
       case 'ygshare': mkShare(); break;

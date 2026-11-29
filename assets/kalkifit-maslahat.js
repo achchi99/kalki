@@ -62,13 +62,13 @@
   /* ---------- v95: Lola matnlari — assets/kalkifit-maslahat-matn.js (uslub × til × kalit → 5 variant). Hamma maslahatchi matni shu yerdan ---------- */
   var MATN = null; try { if (typeof module === 'object' && module.exports) MATN = require('./kalkifit-maslahat-matn.js'); } catch (e) { MATN = null; }
   function lib() { return MATN || (typeof self !== 'undefined' && self.KalkiMaslahatMatn) || null; }
-  function uslub(mode) { return mode === 'hazil' ? 'hazil' : 'jiddiy'; }          // «O'chirilgan» rejimda ko'rinadigan joylar (Tahlil, kun xulosasi) — jiddiy
-  function list(key, lang, mode) { var M = lib(), L = lang === 'ru' ? 'ru' : 'uz', m = uslub(mode); return (M && M[L] && M[L][m] && M[L][m][key]) || []; }
+  function uslub(mode) { return mode === 'hazil' ? 'hazil' : mode === 'qattiq' ? 'qattiq' : 'jiddiy'; }          // «O'chirilgan» rejimda ko'rinadigan joylar (Tahlil, kun xulosasi) — jiddiy
+  function list(key, lang, mode) { var M = lib(), L = lang === 'ru' ? 'ru' : 'uz', m = uslub(mode); var a = M && M[L] && M[L][m] && M[L][m][key]; return a || (m === 'qattiq' && M && M[L] && M[L].jiddiy && M[L].jiddiy[key]) || []; }          // v118: «Qattiq murabbiy» — yo'q kalit jiddiyga qaytadi
   function bor(key) { return list(key, 'uz', 'jiddiy').length > 0; }
   /* v106: tavsiya porsiyalari — qattiq gramm YO'Q: {opP} {opZ} {opS} {opC} {opF} {opB} {opK} {opL} (+ «1» — bitta variant) assets/kalkifit-tavsiya.js dan, farqdan hisoblanadi */
   var KT = null; try { if (typeof module === 'object' && module.exports) KT = require('./kalkifit-tavsiya.js'); } catch (e) { KT = null; }
   function tav() { return KT || (typeof self !== 'undefined' && self.KalkiTavsiya) || null; }
-  var OPG = { r_b: 'p', r_c: 'p', mk_p_kam: 'left', mk_p_deyarli: 'left', mk_c_kam: 'left', mk_c_deyarli: 'left', mk_f_kam: 'left', mk_f_deyarli: 'left', r_g: 'x', qr_full_mid: 'left', qr_full_no: 'left', s_ok: 'left' };          // kalit → farq maydoni; qolganlarida — «bitta ovqat» (gm, standart 25 g oqsil)
+  var OPG = { r_b: 'p', r_c: 'p', mk_p_kam: 'left', mk_p_deyarli: 'left', mk_c_kam: 'left', mk_c_deyarli: 'left', mk_f_kam: 'left', mk_f_deyarli: 'left', r_g: 'x', qr_full_mid: 'left', qr_full_no: 'left', s_ok: 'left', mq_step_p: 'gp', mq_step_b: 'gb' };          // kalit → farq maydoni; qolganlarida — «bitta ovqat» (gm, standart 25 g oqsil)
   var GM_DEF = 25;
   function withOps(key, tpl, d, lang, i) {
     var m = String(tpl).match(/\{op[PZSCFBKL]1?\}/g); if (!m) return d; var T = tav(), out = Object.assign({}, d), L = lang === 'ru' ? 'ru' : 'uz', fld = OPG[key], gap = fld ? d[fld] : (d.gm != null ? d.gm : GM_DEF);

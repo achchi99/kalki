@@ -206,6 +206,106 @@
     "Oqsil rejadan {x} g ko'p — muammo emas, aksincha 💪 Faqat umumiy kaloriyaga ko'z qirini tashlab turing.",
     "Oqsil {x} g ortiq — qassob sizdan mamnun 😄 Kaloriya chegarada bo'lsa, hammasi joyida."
    ],
+   "mq_g_kam": [
+    "{m}: haftada {n} kun yetishmayapti — hali ulgurasiz 🙂",
+    "{m} maqsadi: oxirgi 7 kunda {n} kun kam. Bugundan boshlasak, tuzaladi 🙂",
+    "{m} bo'yicha {n} kun qoldi — kichik qadamlar bilan yetamiz."
+   ],
+   "mq_ok": [
+    "Maqsadlar izda — shu ritmni ushlang 🙂",
+    "Hamma maqsad yo'lida: bu hafta rejadan chiqmadingiz 🙂",
+    "Maqsadlar bo'yicha hammasi joyida — davom!"
+   ],
+   "mq_set": [
+    "Biror maqsad tanlasangiz bas — men har kuni bir kichik qadamni pichirlab turaman 🙂",
+    "Maqsad bo'lsa, yo'l aniqroq: ayting, men har kuni bitta kichik qadam beraman 🙂",
+    "Maqsadni belgilang — va men kunlik qadamni eslatib turaman."
+   ],
+   "mq_step_b": [
+    "Kletchatka maqsadi uchun bugun: {opB} — oddiy, lekin ishlaydi 🙂",
+    "Bugungi kichik vazifa: {opB}. Kletchatka shundan boshlanadi 🙂",
+    "Kletchatka uchun bugun {opB} qo'shsak, maqsad yaqinlashadi."
+   ],
+   "mq_step_f": [
+    "Bugungi mayda g'alaba: qovurilganni dimlamaga almashtirish 🙂",
+    "Bugungi kichik vazifa: bitta qovurilgan taomni dimlama bilan almashtiring 🙂",
+    "Yog' maqsadi uchun bugun yog'liroq taomni yengilroq variantga almashtiramiz."
+   ],
+   "mq_step_p": [
+    "Maqsad uchun bugun: oqsilga {opP} — kichik qadam, katta farq 🙂",
+    "Bugungi kichik vazifa: {opP}. Oqsil maqsadi shundan boshlanadi 🙂",
+    "Oqsil uchun bugun {opP} qo'shsak, maqsad yaqinlashadi."
+   ],
+   "mq_step_w": [
+    "Bu haftaga reja oddiy: hamma ovqatni yozib boring, oqsil esa joyida tursin 🙂",
+    "Vazn maqsadi uchun kichik reja: to'liq yozuv + oqsil me'yorda — qolganini hisob qiladi 🙂",
+    "Maqsad sari bu hafta: yozuv to'liq, oqsil joyida, kaloriya me'yorda."
+   ],
+   "mq_w_sekin": [
+    "Joriy tezlikda maqsad sanasidan ~{late} kun kechroq chiqadi. Bitta kichik tuzatish — va muddatga yetamiz 🙂",
+    "Maqsad sanasiga ~{late} kun yetmayapti. Oqsil va kunlik me'yorni ushlasak, tezlik oshadi 🙂",
+    "Yo'nalish to'g'ri, lekin sana ~{late} kun uzoqroq. Tezlikni biroz oshiramiz."
+   ],
+   "mq_w_uzoq": [
+    "Bu hafta maqsaddan biroz uzoqlashdingiz ({left} kg qoldi). Bitta kichik tuzatish yetadi 🙂",
+    "Maqsad vaznga {left} kg, yo'nalish bu hafta teskari bo'ldi. Qaytamiz — bitta qadam bilan 🙂",
+    "Maqsaddan ozgina uzoqlashdik: {left} kg qoldi. Ertadan yengil tuzatish."
+   ],
+   "mq_w_yaqin": [
+    "Maqsadga {left} kg qoldi — shu tezlikda taxminan {w} hafta. Yaqinlashyapsiz 🙂",
+    "Maqsad vazngacha {left} kg, joriy tezlikda ≈ {w} hafta. To'g'ri yo'ldasiz 🙂",
+    "Maqsadga yaqinlashyapsiz: {left} kg qoldi, taxminan {w} hafta (diapazon bilan)."
+   ],
+   "po_c_fib": [
+    "Kletchatka {b} kun kam — to'qlik qisqa, hazm sekin; sabzavot yoki meva yordam beradi 🙂",
+    "{b} kunda kletchatka yetmadi: bunday kunlarda to'qlik tezroq o'tadi 🙂",
+    "Kletchatka {b} kun orqada. Bir kosa salat yoki meva — va holat tekislanadi."
+   ],
+   "po_c_kombo": [
+    "Yog' ko'p, oqsil va kletchatka kam kunlar ko'paydi — bunday tarkibda tez och qolinadi, kechqurun ortiqcha yeyish ehtimoli oshadi 🙂",
+    "Oxirgi kunlarda yog' oldinda, oqsil va kletchatka orqada. Bunda to'qlik tez o'tadi va kechqurun qo'l uzayishi mumkin.",
+    "Yog' ko'p, oqsil va kletchatka kam: to'qlik qisqa, energiya pastroq bo'lishi ehtimoli bor 🙂"
+   ],
+   "po_c_prot": [
+    "Oxirgi 14 kunning {b} tasida oqsil kam — to'qlik tez o'tadi, kechki ovqatda qo'l likopchaga ko'proq cho'zilishi mumkin 🙂",
+    "Oqsil {b} kunda yetmadi: shunday kunlarda to'qlik qisqa bo'lishi ehtimoli bor 🙂",
+    "{b} kun oqsil kam bo'ldi — bu odatda tezroq ochiqish va kechki ortiqcha bilan birga keladi."
+   ],
+   "po_few": [
+    "Bashorat uchun yana {n} kun to'liq yozing — keyin aniq raqam beraman 🙂",
+    "Hisob uchun ma'lumot hali kam: yana {n} kunni to'liq yozsangiz, natijani ko'rsataman.",
+    "Yana {n} kun to'liq yozing — shunda 4 haftalik natijani chizib beraman 🙂"
+   ],
+   "po_gain": [
+    "Shu tartibda 4 haftada ≈ +{d} kg ({lo}–{hi}) ortadi. Kichik tuzatish — va ritm o'zgaradi 🙂",
+    "Balans ortiqcha tomonda: 4 haftada taxminan +{d} kg ({lo}–{hi}). Bitta kichik qadam yetadi.",
+    "Hisob: 4 haftada ≈ +{d} kg. Bir-ikki taomni yengillashtirsak, ritm tekislanadi 🙂"
+   ],
+   "po_keep": [
+    "Shu tartibda vazn 4 haftada deyarli o'zgarmaydi — barqaror ritm 🙂",
+    "Balans nolga yaqin: 4 haftadan keyin ham vazn taxminan shu yerda turadi.",
+    "Hisob-kitob tinch: vazn 4 haftada joyida qoladi, tebranish ±0,3 kg atrofida 🙂"
+   ],
+   "po_lose_low": [
+    "Hisobchi aytadi: bir oyda ≈ {d} kg ({lo}–{hi}), oqsil kam bo'lsa uning ~{l} kg mushakdan bo'lib qolishi mumkin 🙂",
+    "Hozirgi ritm 4 haftaga ≈ {d} kg beradi ({lo}–{hi}). Oqsilni oshirsak, mushak ulushi ~{l} kg dan ~{g} kg ga tushadi.",
+    "Kaloriya hisobi: 4 haftada ≈ {d} kg. Oqsil kam — mushakdan ~{l} kg ketishi mumkin; oqsil joyida bo'lsa ~{g} kg 🙂"
+   ],
+   "po_lose_ok": [
+    "Shu tartibda 4 haftada ≈ {d} kg ({lo}–{hi}). Oqsil joyida — mushakdan atigi ~{l} kg ketadi 🙂",
+    "Bir oyga ≈ {d} kg ({lo}–{hi}) chiqdi, oqsil o'z joyida — mushakka atigi ~{l} kg tegadi.",
+    "Ritm yaxshi: ≈ {d} kg / 4 hafta, oqsil joyida — mushakdan ~{l} kg xolos 🙂"
+   ],
+   "po_proof_dinner": [
+    "Kunlaringizga qarasak: oqsil yetmasa kechki dasturxon {a} % ga cho'ziladi, yetsa {b} % 🙂",
+    "Raqamlar: oqsil kam kunlarda kechki ovqat {a} %, me'yordagi kunlarda {b} % — farq sezilarli.",
+    "O'z ma'lumotingiz: oqsil yetmagan kunlarda kechki ovqat ulushi {a} %, yetgan kunlarda {b} % 🙂"
+   ],
+   "po_proof_next": [
+    "Kunlaringiz hikoyasi: oqsilsiz kundan keyin ertasi rejadan chiqish {a} %, oqsilli kundan keyin {b} % 🙂",
+    "Qiziq raqam: oqsil qarz bo'lgan kunning ertasida {a} % rejadan chiqilgan, qarzsiz kundan keyin {b} %.",
+    "O'z ma'lumotingiz: oqsil kam kundan so'ng ertasi {a} % hollarda rejadan oshgan, joyida kundan so'ng {b} % 🙂"
+   ],
    "pt_fat": [
     "Kuzatuv: yog'li kundan keyin {n} holatdan {k} tasida ertasi ham kaloriya oshgan. Qozon-kabob ertangi kunga ham salom yo'llaydi 😄",
     "Sizda shunday odat bor: yog'li kunning ertasi {n} martadan {k} marta rejadan chiqqan. Ertalab tuxum — zanjirni uzadi 🙂",
@@ -853,6 +953,106 @@
     "Oqsil {x} g ortiq — bu odatda muammo emas. Kunlik kaloriya me'yorda qolsa bo'ldi.",
     "Oqsil {x} g oshdi. To'qlik uchun foydali, kaloriya chegarasiga e'tibor bering."
    ],
+   "mq_g_kam": [
+    "{m} maqsadi: oxirgi 7 kunda {n} kun yetishmadi.",
+    "{m}: maqsadga {n} kun yetmayapti (oxirgi 7 kun).",
+    "{m} bo'yicha haftalik maqsadga yana {n} kun kerak."
+   ],
+   "mq_ok": [
+    "Maqsadlar bo'yicha hammasi me'yorda.",
+    "Barcha maqsadlar izda: hozircha reja bajarilmoqda.",
+    "Maqsadlar bo'yicha holat yaxshi; shu tartibni saqlang."
+   ],
+   "mq_set": [
+    "Maqsad qo'ying (vazn, oqsil, kletchatka, yog'): men har kuni bitta qadamni eslataman.",
+    "Maqsad bo'lsa, natijani kuzatish osonlashadi: belgilang, men yo'nalishni ko'rsataman.",
+    "Maqsad belgilang — kunlik qadam va haftalik holat shunga qarab chiqadi."
+   ],
+   "mq_step_b": [
+    "Kletchatka maqsadi uchun keyingi qadam: {opB}.",
+    "Bugungi vazifa — kletchatka maqsadiga yetish: {opB}.",
+    "Kletchatka uchun bugun {opB} tanlang."
+   ],
+   "mq_step_f": [
+    "Yog' me'yori uchun keyingi qadam: qovurilgan o'rniga dimlama yoki qaynatma tanlang.",
+    "Bugungi vazifa — yog' me'yorida qolish: bitta taomni yengilroq usulda tayyorlang.",
+    "Yog' maqsadi uchun bugun bitta qovurilgan taomni dimlama bilan almashtiring."
+   ],
+   "mq_step_p": [
+    "Maqsad uchun keyingi qadam: oqsilga {opP} qo'shing.",
+    "Bugungi vazifa — oqsil maqsadiga yetish: {opP}.",
+    "Oqsil maqsadi uchun bugun {opP} tanlang."
+   ],
+   "mq_step_w": [
+    "Vazn maqsadi uchun bu hafta: har kuni to'liq yozing va oqsilni me'yorda ushlang.",
+    "Keyingi qadam: kunlik me'yorga amal qilish, oqsilni ushlash va haftada 2–3 marta tortilish.",
+    "Maqsad sari: to'liq yozuv, oqsil me'yorda, haftada bir necha marta tarozi."
+   ],
+   "mq_w_sekin": [
+    "Joriy tezlikda maqsad sanasidan ~{late} kun kechroq. Kunlik me'yorga aniqroq amal qilish kerak.",
+    "Maqsadga erishish sanadan ~{late} kun orqada qolmoqda; tezlikni oshirish uchun kunlik me'yorni ushlang.",
+    "Muddat ~{late} kunga kechikadi. Yozuvni to'liq yuritish va oqsilni me'yorda ushlash tezlikni oshiradi."
+   ],
+   "mq_w_uzoq": [
+    "Bu hafta maqsaddan uzoqlashdingiz: {left} kg qoldi, yo'nalish teskari. Reja bo'yicha bir narsani tuzating.",
+    "Oxirgi hafta maqsad vazndan uzoqroq ({left} kg qoldi). Oqsil va kunlik me'yorga e'tibor bering.",
+    "Maqsadga yo'nalish teskari: {left} kg qoldi. Kunlik me'yorni ushlash yo'nalishni tiklaydi."
+   ],
+   "mq_w_yaqin": [
+    "Maqsad vazngacha {left} kg; joriy tezlikda taxminan {w} hafta (diapazon bilan).",
+    "Oxirgi hafta maqsadga yaqinlashdingiz: {left} kg qoldi, taxminan {w} hafta.",
+    "Maqsad sari yo'nalish to'g'ri: {left} kg qoldi, tahminiy muddat — {w} hafta."
+   ],
+   "po_c_fib": [
+    "Kletchatka {b} kunda me'yordan past: to'qlik qisqa, hazm sekinlashishi mumkin.",
+    "Oxirgi 14 kunning {b} tasida kletchatka yetishmadi — bu to'qlik va hazmga ta'sir qiladi.",
+    "Kletchatka kam kunlar: {b} ta. Sabzavot, meva yoki yorma bilan to'ldirish mumkin."
+   ],
+   "po_c_kombo": [
+    "Yog' ko'p, oqsil va kletchatka kam bo'lganda to'qlik tez o'tadi: kechki ortiqcha yeyish va charchoq ehtimoli oshadi.",
+    "Oxirgi 14 kunda yog' ko'p, oqsil va kletchatka kam kunlar takrorlandi. Bunday tarkib tez ochiqish va energiya pasayishi bilan bog'liq.",
+    "Yog' ortiqcha, oqsil va kletchatka yetishmayapti: to'qlik qisqa bo'lishi va kechqurun ko'proq yeyish ehtimoli bor."
+   ],
+   "po_c_prot": [
+    "Oqsil {b} kunda me'yordan past: to'qlik tez o'tib, kechqurun ko'proq yeyish ehtimoli oshadi.",
+    "Oxirgi 14 kunning {b} tasida oqsil yetishmadi — bu to'qlikning qisqarishi va kechki ortiqcha bilan bog'liq.",
+    "Oqsil kam kunlar: {b} ta. Ularda to'qlik qisqa, mushak uchun material kam bo'ladi."
+   ],
+   "po_few": [
+    "Hisob uchun kamida 7 ta to'liq kun kerak; yana {n} kun yozing.",
+    "Ma'lumot yetarli emas: 4 haftalik hisob uchun yana {n} kunni to'liq yozing.",
+    "Natijani hisoblash uchun yana {n} kun to'liq yozuv kerak."
+   ],
+   "po_gain": [
+    "Oxirgi 14 kun balansi bo'yicha 4 haftada taxminan +{d} kg ({lo}–{hi}) kutiladi.",
+    "Shu tartibda 4 haftada vazn ≈ +{d} kg ({lo}–{hi}) ortishi mumkin.",
+    "Kaloriya balansi musbat: 4 haftada taxminan +{d} kg ({lo}–{hi})."
+   ],
+   "po_keep": [
+    "Oxirgi 14 kun balansi bo'yicha vazn 4 haftada deyarli o'zgarmaydi.",
+    "Kaloriya balansi nolga yaqin: 4 haftada vazn taxminan shu darajada qoladi.",
+    "Shu tartibda vazn barqaror qoladi (4 haftada o'zgarish ±0,3 kg dan oz)."
+   ],
+   "po_lose_low": [
+    "Shu tartibda 4 haftada kutilgan o'zgarish: taxminan {d} kg ({lo}–{hi}). Oqsil yetishmasa, shundan ~{l} kg mushak bo'ladi.",
+    "Oxirgi 14 kun balansi bo'yicha 4 haftada ≈ {d} kg ({lo}–{hi}). Oqsil me'yorda bo'lsa mushak ulushi ~{g} kg gacha kamayadi.",
+    "Hozirgi ritm: ≈ {d} kg / 4 hafta. Oqsil kam bo'lgani uchun ~{l} kg mushak yo'qolishi mumkin; me'yorda — ~{g} kg."
+   ],
+   "po_lose_ok": [
+    "Shu tartibda 4 haftada taxminan {d} kg ({lo}–{hi}); oqsil me'yorda, shuning uchun mushak ulushi kichik — ~{l} kg.",
+    "Oxirgi 14 kun balansi bo'yicha ≈ {d} kg / 4 hafta ({lo}–{hi}). Oqsil yetarli: mushak yo'qotishi ~{l} kg gacha.",
+    "Kutilgan o'zgarish: ≈ {d} kg ({lo}–{hi}). Oqsil me'yorda — mushak ulushi ~{l} kg."
+   ],
+   "po_proof_dinner": [
+    "Ma'lumotlaringizdan: oqsil kam kunlarda kechki ovqat kaloriyaning {a} % i, me'yorda kunlarda — {b} %.",
+    "Sizning kunlaringizda oqsil yetmaganda kechki ovqat ulushi {a} %, yetganda {b} %.",
+    "Oxirgi 14 kun: kechki ovqat ulushi oqsil kam kunlarda {a} %, me'yordagi kunlarda {b} %."
+   ],
+   "po_proof_next": [
+    "Ma'lumotlaringizdan: oqsil kam kundan keyingi kunda reja oshgan hollar — {a} %, me'yordagi kundan keyin — {b} %.",
+    "Oqsil yetmagan kundan keyin ertasi kuni rejadan oshish {a} %, yetgandan keyin — {b} %.",
+    "Oxirgi 14 kun: oqsil kam kunning ertasi {a} % hollarda rejadan oshgan, me'yordagi kunning ertasi — {b} %."
+   ],
    "pt_fat": [
     "Ma'lumotingizga ko'ra, yog' oshgan {n} kundan {k} tasining ertasi kaloriya ham rejadan yuqori bo'lgan.",
     "{n} ta yog'i ko'p kunning {k} tasidan so'ng ertangi kaloriya rejadan oshdi. Ertasiga oqsilli nonushta qiling.",
@@ -1293,6 +1493,138 @@
     "Kunlik suv: {v} ml — maqsadga yetdingiz",
     "{v} ml suv ichildi, me'yor bajarildi"
    ]
+  },
+  "qattiq": {
+   "mq_g_kam": [
+    "{m} bo'yicha {n} kun qarzdorsan. Bugundan boshla.",
+    "{m}: maqsaddan {n} kun orqada. Bahona qabul qilinmaydi.",
+    "{m} — {n} kun yetmadi. Ertadan tuzat, muhokama yo'q."
+   ],
+   "mq_ok": [
+    "Maqsadlar izda. Bu intizomni buzma.",
+    "Hammasi rejada. Endi ritmni ushla, to'xtama.",
+    "Maqsadlar bajarilmoqda. Ertaga ham xuddi shunday."
+   ],
+   "mq_set": [
+    "Maqsadsiz natija bo'lmaydi. Belgila: vazn, oqsil, kletchatka — men har kuni eslataman.",
+    "Maqsad qo'y. Men har kuni bitta qadam talab qilaman — muhokamasiz.",
+    "Natija kerak bo'lsa, maqsad kerak. Belgila va boshla."
+   ],
+   "mq_step_b": [
+    "Bugun kletchatka: {opB}. Muhokama yo'q.",
+    "Kletchatka — {opB}. Birinchi ovqatdan boshla.",
+    "{opB} — bugungi majburiy qadam."
+   ],
+   "mq_step_f": [
+    "Bugun yog'li taomlarning biri — o'rniga dimlama yoki qaynatma. Muhokama yo'q.",
+    "Yog' me'yori: qovurilganni kes, qaynatma ol. Bugundan.",
+    "Yog'ni ushla: bugun bitta taomni yengil usulda tayyorla."
+   ],
+   "mq_step_p": [
+    "Ertaga {opP} — muhokama yo'q.",
+    "Oqsil birinchi: {opP}. Boshqa gap yo'q.",
+    "Bugun {opP}. Maqsad bahona qabul qilmaydi."
+   ],
+   "mq_step_w": [
+    "Bu hafta: har kun to'liq yozuv, oqsil me'yorda, haftada 2–3 marta tarozi. Boshqa yo'l yo'q.",
+    "Maqsad vazn uchun uch narsa: yoz, oqsilni ushla, tort. Hammasi — har hafta.",
+    "Vazn maqsadi: kunlik me'yor, oqsil, tarozi. Bahonasiz."
+   ],
+   "mq_w_sekin": [
+    "Joriy tezlikda sanadan ~{late} kun kechikasan. Yo'nalish to'g'ri, tezlik yetmaydi. Kunlik me'yorni qattiq ushla.",
+    "Sana ~{late} kun uzoqda. Maqsad rost bo'lsa — rejani qattiqlashtir.",
+    "~{late} kun kechikish — bu ortiqcha kunlar hisobi. Ularni kamaytir, muddat qaytadi."
+   ],
+   "mq_w_uzoq": [
+    "Maqsaddan uzoqlashyapsan: {left} kg qoldi, yo'nalish teskari. Bu hafta rejani tuzat.",
+    "Orqaga ketding: maqsadga {left} kg. Sababi — ortiqcha kunlar. Ularni kes.",
+    "Maqsad vazn uzoqlashdi ({left} kg). Qaytish — sening qo'lingda; ertadan reja bo'yicha."
+   ],
+   "mq_w_yaqin": [
+    "Maqsadgacha {left} kg, taxminan {w} hafta. Yo'ldasan — to'xtama.",
+    "{left} kg qoldi, ≈ {w} hafta. Yo'nalish to'g'ri, endi intizom.",
+    "Maqsadga yaqinlashding: {left} kg, ≈ {w} hafta. Tezlikni ushla, bahona qidirma."
+   ],
+   "po_c_fib": [
+    "Kletchatka {b} kun kam: to'qlik qisqa, hazm og'ir. Har ovqatga sabzavot yoki meva qo'sh.",
+    "{b} kun kletchatkasiz o'tdi. Och qolish tezlashadi. Bugun bitta sabzavotli taom — majburiy.",
+    "Kletchatka — {b} kun qarz. Bu mayda ish emas: to'qlikni u ushlab turadi."
+   ],
+   "po_c_kombo": [
+    "Yog' ko'p, oqsil va kletchatka kam — to'qlik tez tugaydi, kechqurun ortiqcha yeyish xavfi katta. Oxirgi 14 kunda bu takrorlandi.",
+    "Yog' oshdi, oqsil va kletchatka yetmadi. Natija — tez och qolish va charchoq. Tarkibni tuzat.",
+    "Bu kombinatsiya — och qolish va kechki ortiqcha yeyishning klassik retsepti. Sening kunlaringda ham bor."
+   ],
+   "po_c_prot": [
+    "Oqsil {b} kun kam. Natija: tez och qolish va kechki ortiqcha. Buni tuzatish — sening ishing.",
+    "{b} kunda oqsil yetmadi. Ochlik tez qaytadi, mushak material olmaydi. Oqsilni birinchi likopchaga qo'y.",
+    "Oqsil — {b} kun qarz. Qarz to'lanmasa, kechki ovqat uni undiradi. Bugundan boshla."
+   ],
+   "po_few": [
+    "Yozuvsiz hisob yo'q. Yana {n} kunni to'liq yoz — shundan keyin gaplashamiz.",
+    "Raqam kerak bo'lsa, ma'lumot ber: yana {n} kun to'liq yoz. Bahonasiz.",
+    "Hisob uchun yana {n} kun kerak. Har ovqatni yoz — oson yo'l yo'q."
+   ],
+   "po_gain": [
+    "Shunday davom etsang, 4 haftada ≈ +{d} kg ({lo}–{hi}). Bu tasodif emas — har kungi ortiqcha yig'iladi. Rejaga qayt.",
+    "+{d} kg ({lo}–{hi}) — 4 haftada shuncha qo'shiladi. Ortiqcha kunlarni kamaytirmasang, bu o'zgarmaydi.",
+    "Balans ortiqcha: 4 haftada ≈ +{d} kg ({lo}–{hi}). Buni to'xtatish — sening qarorin."
+   ],
+   "po_keep": [
+    "Balans nolga yaqin — vazn joyidan qimirlamaydi. Maqsading ozish bo'lsa, rejani o'zgartirish kerak.",
+    "Hozirgi ritm vaznni ushlab turadi, ozdirmaydi. Natija kerak bo'lsa — kunlik me'yorga qattiqroq amal qil.",
+    "Vazn joyida turibdi: ritm barqaror, lekin siljish yo'q. Maqsad bo'lsa, bir narsani o'zgartir."
+   ],
+   "po_lose_low": [
+    "Kaloriya joyida — bu yarim ish. 4 haftada ≈ {d} kg, lekin oqsil kam: ~{l} kg mushak ketadi. Oqsilni tuzat.",
+    "Hozirgidek davom etsang: {d} kg ({lo}–{hi}), shundan ~{l} kg mushak; oqsil me'yorda bo'lsa ~{g} kg. Tanlov sening qo'lingda.",
+    "Natija raqamdan emas, tarkibdan: {d} kg ketadi, ~{l} kg mushak. Oqsil me'yorda bo'lsa — ~{g} kg. Bahona yo'q."
+   ],
+   "po_lose_ok": [
+    "Oqsil joyida — to'g'ri yo'l. 4 haftada ≈ {d} kg ({lo}–{hi}), mushakdan atigi ~{l} kg. Shu intizomni saqla.",
+    "{d} kg 4 haftada ({lo}–{hi}), mushak ~{l} kg. Oqsil me'yorda — davom et, to'xtama.",
+    "To'g'ri ishlayapsan: ≈ {d} kg ({lo}–{hi}), shundan mushak ~{l} kg. Ritmni buzma."
+   ],
+   "po_proof_dinner": [
+    "Raqamlar yolg'on gapirmaydi: oqsil kam kunlarda kechki ovqat {a} %, me'yorda kunlarda {b} %.",
+    "O'z kunlaringdan: oqsil yetmasa kechki ovqat {a} % ga cho'ziladi, yetsa — {b} %. Xulosani o'zing chiqar.",
+    "Oqsil kam kunlarda kechki ovqat kaloriyaning {a} % i, joyida kunlarda {b} %. Farq — oqsilda."
+   ],
+   "po_proof_next": [
+    "Raqamlar yolg'on gapirmaydi: oqsil kam kundan keyin ertasi {a} % rejadan oshgan, me'yordan keyin — {b} %.",
+    "O'z kunlaringdan: oqsil yetmasa ertasi kuni {a} % ortiqcha, yetsa {b} %. Oqsil — qarz emas, himoya.",
+    "Oqsil kam kunning ertasi {a} % hollarda rejadan oshgan. Me'yordagi kunning ertasi — {b} %."
+   ],
+   "r_a": [
+    "Yog' me'yordan {x} g ortiq, asosiy manba — {src}. Kechki ovqat: yog'siz oqsil — {opS1}. Muhokama yo'q.",
+    "Bugun yog' {x} g oshdi. Keyingi taom — qaynatma yoki dimlama, qovurilgani emas.",
+    "Yog' +{x} g, ko'pi — {src}. Kechqurun non va moyni kes, tovuq yoki baliq ol."
+   ],
+   "r_b": [
+    "Uglevod {x} g ko'p, oqsil esa {p} g kam. Kechqurun nonni kes, {opP} qo'sh.",
+    "Uglevod me'yordan {x} g oshdi, oqsil {p} g yetmadi. Garnirni yarmiga kamaytir, oqsilni to'ldir.",
+    "Asosiy uglevod manbai — {src}, ortiqcha {x} g. Oqsilga {p} g qoldi: {opP}."
+   ],
+   "r_c": [
+    "Oqsil {p} g kam. Kechki ovqatda {opP} — tamom.",
+    "Oqsilga {p} g qoldi. Kechqurun: {opP}. Bahonasiz.",
+    "Oqsil me'yordan {p} g past. Likopchaning asosi — go'sht, baliq yoki dukkakli."
+   ],
+   "r_d": [
+    "Kaloriya joyida — bu yarim ish: {sh} % i yog'dan, ko'pi — {src}. Ertaga oqsil: tovuq, baliq yoki tuxum.",
+    "Kaloriyaning {sh} % i yog'dan keldi. Keyingi ovqat — yog'siz oqsil va sabzavot.",
+    "Raqam me'yorda, tarkib emas: yog' {sh} %. Ertaga oqsilni birinchi likopchaga qo'y."
+   ],
+   "r_e": [
+    "Bugun me'yordan {x} kkal ko'p, asosan {src}dan. Ertaga nonni yarim bo'lakka kamaytir — kelishildi.",
+    "{x} kkal ortiqcha. Bir kun — xato emas, takror — odat. Ertaga kechki porsiyani kichraytir.",
+    "Me'yor oshdi: +{x} kkal. Bahona qidirma — ertaga reja bo'yicha."
+   ],
+   "r_f": [
+    "Kaloriya ham, oqsil ham, yog' ham joyida. Yaxshi ish. Ertaga ham shunday.",
+    "Hamma ko'rsatkich me'yorda. Bu intizom — natijaning asosi. Buzma.",
+    "To'g'ri kun. Ertaga xuddi shu tartib."
+   ]
   }
  },
  "ru": {
@@ -1501,6 +1833,106 @@
     "Белка сегодня +{x} г — с куриной грудкой немного увлеклись 😄 Это хорошо: сытость продержится дольше.",
     "Белок выше плана на {x} г — не беда, скорее наоборот 💪 Просто поглядывайте на общие калории.",
     "Белка на {x} г больше — мясник вами доволен 😄 Если калории в норме, всё в порядке."
+   ],
+   "mq_g_kam": [
+    "{m}: за неделю не хватает {n} дн. — ещё успеете 🙂",
+    "С целью «{m}» отстаём на {n} дн. за неделю — начнём сегодня и догоним 🙂",
+    "По цели «{m}» осталось {n} дн. — малыми шагами дойдём."
+   ],
+   "mq_ok": [
+    "Цели идут по плану — держите этот ритм 🙂",
+    "Все цели на верном пути: на этой неделе вы не сбились 🙂",
+    "По целям всё в порядке — продолжаем!"
+   ],
+   "mq_set": [
+    "Выберите любую цель — и каждый день я буду подбрасывать по одному маленькому шагу 🙂",
+    "С целью путь яснее: скажите, и я буду давать по одному маленькому шагу в день 🙂",
+    "Задайте цель — и я буду напоминать про ежедневный шаг."
+   ],
+   "mq_step_b": [
+    "Для цели по клетчатке сегодня: {opB} — просто, но работает 🙂",
+    "Маленькое задание на сегодня: {opB}. Клетчатка начинается с этого 🙂",
+    "Если сегодня добавить для клетчатки {opB}, цель станет ближе."
+   ],
+   "mq_step_f": [
+    "Мини-победа на сегодня: жареное — на тушёное 🙂",
+    "Попробуем сегодня одну сковородку отправить на заслуженный отдых — пусть будет тушёное 🙂",
+    "Для цели по жиру сегодня заменим одно жирное блюдо более лёгким вариантом."
+   ],
+   "mq_step_p": [
+    "Для цели сегодня: к белку добавьте {opP} — маленький шаг, большая разница 🙂",
+    "Маленькое задание на сегодня: {opP}. Цель по белку начинается с этого 🙂",
+    "Если сегодня добавить для белка {opP}, цель станет ближе."
+   ],
+   "mq_step_w": [
+    "План на неделю простой: пишем всё, что съели, и не забываем про белок 🙂",
+    "Небольшой план к цели: полная запись + белок в норме — остальное посчитаю я 🙂",
+    "К цели на этой неделе: запись полная, белок в порядке, калории в норме."
+   ],
+   "mq_w_sekin": [
+    "В нынешнем темпе цель наступит на ~{late} дн. позже срока. Одна небольшая поправка — и успеем 🙂",
+    "До срока не хватает ~{late} дн. Если держать норму белка и калорий, темп вырастет 🙂",
+    "Направление верное, но срок дальше на ~{late} дн. Чуть прибавим темп."
+   ],
+   "mq_w_uzoq": [
+    "На этой неделе вы немного отдалились от цели (осталось {left} кг). Хватит одной небольшой поправки 🙂",
+    "До целевого веса {left} кг, направление на этой неделе обратное. Вернёмся — одним шагом 🙂",
+    "Чуть отошли от цели: осталось {left} кг. С завтрашнего дня лёгкая поправка."
+   ],
+   "mq_w_yaqin": [
+    "До цели {left} кг — при таком темпе примерно {w} нед. Вы приближаетесь 🙂",
+    "Цель всё ближе: {left} кг пути и ≈ {w} нед. — вы идёте как надо 🙂",
+    "Цель ближе: осталось {left} кг, примерно {w} нед. (с диапазоном)."
+   ],
+   "po_c_fib": [
+    "Клетчатки не хватало {b} дн. — сытость короче, пищеварение медленнее; поможет овощ или фрукт 🙂",
+    "В {b} дн. клетчатки не хватило: в такие дни сытость проходит быстрее 🙂",
+    "Клетчатка отстаёт уже {b} дн. Миска салата или фрукт — и всё выровняется."
+   ],
+   "po_c_kombo": [
+    "Жира много, белка и клетчатки мало — при таком составе быстро хочется есть, а вечером растёт шанс переборщить 🙂",
+    "Последние дни жир впереди, белок и клетчатка отстают. Сытость быстро проходит, к вечеру рука тянется за добавкой.",
+    "Жира много, белка и клетчатки мало: сытость короткая, возможно, и энергия ниже 🙂"
+   ],
+   "po_c_prot": [
+    "В {b} из последних 14 дней белка не хватало — сытость быстро проходит, к вечеру рука тянется к добавке 🙂",
+    "Белка не хватило в {b} дн.: в такие дни сытость, скорее всего, короткая 🙂",
+    "{b} дн. с недобором белка — обычно это быстро снова хочется есть и вечерний перебор."
+   ],
+   "po_few": [
+    "Чтобы посчитать результат, запишите ещё {n} дн. полностью — и я покажу точное число 🙂",
+    "Данных пока мало: запишите ещё {n} дн. полностью — покажу итог за 4 недели.",
+    "Ещё {n} дн. полной записи — и я нарисую картину на 4 недели 🙂"
+   ],
+   "po_gain": [
+    "При таком режиме за 4 недели ≈ +{d} кг ({lo}–{hi}). Небольшая поправка — и ритм изменится 🙂",
+    "Баланс с плюсом: за 4 недели примерно +{d} кг ({lo}–{hi}). Хватит одного маленького шага.",
+    "Расчёт: за 4 недели ≈ +{d} кг. Облегчим пару приёмов пищи — ритм выровняется 🙂"
+   ],
+   "po_keep": [
+    "При таком режиме вес за 4 недели почти не изменится — ритм стабильный 🙂",
+    "Баланс около нуля: и через 4 недели вес будет примерно здесь же.",
+    "Расчёт спокойный: вес за 4 недели останется на месте, колебания около ±0,3 кг 🙂"
+   ],
+   "po_lose_low": [
+    "Шаг за шагом: за 4 недели примерно {d} кг ({lo}–{hi}). Если белка мало, около {l} кг из этого уйдёт из мышц 🙂",
+    "Нынешний ритм даёт ≈ {d} кг за 4 недели ({lo}–{hi}). С нормой белка доля мышц снизится с ~{l} до ~{g} кг.",
+    "По калориям: за 4 недели ≈ {d} кг. Белка мало — до ~{l} кг может уйти из мышц; с нормой белка ~{g} кг 🙂"
+   ],
+   "po_lose_ok": [
+    "Месячный счёт: ≈ {d} кг ({lo}–{hi}), и благодаря белку мышцам достанется лишь ~{l} кг 🙂",
+    "Примерно {d} кг за 4 недели ({lo}–{hi}), и белок в норме: доля мышц небольшая, ~{l} кг.",
+    "Ритм хороший: ≈ {d} кг за 4 недели, белок в порядке — мышц уйдёт ~{l} кг 🙂"
+   ],
+   "po_proof_dinner": [
+    "Из ваших дней: когда белка мало, на ужин приходится {a} % калорий, когда в норме — {b} % 🙂",
+    "Цифры: в дни с недобором белка ужин — {a} %, в дни с нормой — {b} %. Разница заметная.",
+    "Смотрим на ваши дни: без белка ужин разрастается до {a} %, с белком — всего {b} % 🙂"
+   ],
+   "po_proof_next": [
+    "Любопытная закономерность: за днём без белка завтра выходим за план в {a} % случаев, а за днём с белком — в {b} % 🙂",
+    "Любопытно: если вчера не добрали белок, сегодня перебор в {a} % случаев, а если добрали — в {b} %.",
+    "Из практики ваших дней: завтра после белкового долга перебор в {a} % случаев, после нормы — в {b} % 🙂"
    ],
    "pt_fat": [
     "Наблюдение: после жирного дня в {k} случаях из {n} следующий день тоже выходил за план. Казан-кабоб передаёт привет и завтрашнему дню 😄",
@@ -2149,6 +2581,106 @@
     "Белка на {x} г больше нужного — обычно это не проблема. Главное, чтобы калории остались в норме.",
     "Белок выше цели на {x} г. Для сытости это полезно, только держите калории в пределах."
    ],
+   "mq_g_kam": [
+    "Цель «{m}»: за последние 7 дней не хватило {n} дн.",
+    "{m}: до цели не хватает {n} дн. (последние 7 дней).",
+    "По цели «{m}» для недельной нормы нужно ещё {n} дн."
+   ],
+   "mq_ok": [
+    "По целям всё в норме.",
+    "Все цели идут по плану: пока всё выполняется.",
+    "Состояние по целям хорошее; сохраняйте этот порядок."
+   ],
+   "mq_set": [
+    "Поставьте цель (вес, белок, клетчатка, жиры): я буду ежедневно напоминать один шаг.",
+    "С целью проще следить за результатом: задайте её, и я покажу направление.",
+    "Задайте цель — ежедневный шаг и недельная оценка строятся по ней."
+   ],
+   "mq_step_b": [
+    "Следующий шаг к цели по клетчатке: {opB}.",
+    "Задача на сегодня — выйти на цель по клетчатке: {opB}.",
+    "Для клетчатки сегодня выберите {opB}."
+   ],
+   "mq_step_f": [
+    "Следующий шаг к норме жира: вместо жареного выберите тушёное или варёное.",
+    "Задача на сегодня — остаться в норме по жиру: приготовьте одно блюдо легче.",
+    "Для цели по жиру сегодня замените одно жареное блюдо тушёным."
+   ],
+   "mq_step_p": [
+    "Следующий шаг к цели: добавьте для белка {opP}.",
+    "Задача на сегодня — выйти на цель по белку: {opP}.",
+    "Для цели по белку сегодня выберите {opP}."
+   ],
+   "mq_step_w": [
+    "Для цели по весу на этой неделе: ежедневно записывайте всё и держите белок в норме.",
+    "Следующий шаг: соблюдать дневную норму, держать белок и взвешиваться 2–3 раза в неделю.",
+    "К цели: полная запись, белок в норме, несколько взвешиваний в неделю."
+   ],
+   "mq_w_sekin": [
+    "Цель наступит позже срока на ~{late} дн. Нужно точнее держать дневную норму.",
+    "Достижение цели отстаёт от срока на ~{late} дн.; чтобы ускориться, держите дневную норму.",
+    "Срок сдвигается на ~{late} дн. Полная запись и норма белка помогут ускориться."
+   ],
+   "mq_w_uzoq": [
+    "На этой неделе вы отдалились от цели: осталось {left} кг, направление обратное. Скорректируйте одну вещь в плане.",
+    "За последнюю неделю вес дальше от цели (осталось {left} кг). Уделите внимание белку и дневной норме.",
+    "Направление к цели обратное: осталось {left} кг. Соблюдение дневной нормы вернёт курс."
+   ],
+   "mq_w_yaqin": [
+    "До целевого веса {left} кг; в нынешнем темпе примерно {w} нед. (с диапазоном).",
+    "За последнюю неделю вы приблизились к цели: осталось {left} кг, примерно {w} нед.",
+    "Направление к цели верное: осталось {left} кг, ориентировочный срок — {w} нед."
+   ],
+   "po_c_fib": [
+    "Клетчатки меньше нормы в {b} дн.: сытость короче, пищеварение может замедляться.",
+    "В {b} из последних 14 дней клетчатки не хватило — это влияет на сытость и пищеварение.",
+    "Дней с недобором клетчатки: {b}. Можно восполнить овощами, фруктами или крупами."
+   ],
+   "po_c_kombo": [
+    "Когда жира много, а белка и клетчатки мало, сытость быстро проходит: растёт вероятность вечернего переедания и усталости.",
+    "За 14 дней повторялись дни с избытком жира и нехваткой белка и клетчатки. Такой состав связан с быстрым чувством аппетита и спадом энергии.",
+    "Жира избыток, белка и клетчатки не хватает: сытость короткая, вероятно вечернее переедание."
+   ],
+   "po_c_prot": [
+    "Белок ниже нормы в {b} дн.: сытость быстро проходит, растёт вероятность вечернего переедания.",
+    "В {b} из последних 14 дней белка не хватило — это связано с короткой сытостью и вечерним перебором.",
+    "Дней с недобором белка: {b}. В такие дни сытость короче, а мышцам не хватает материала."
+   ],
+   "po_few": [
+    "Для расчёта нужно минимум 7 полных дней; запишите ещё {n} дн.",
+    "Данных недостаточно: для расчёта на 4 недели запишите ещё {n} дн. полностью.",
+    "Для расчёта результата нужно ещё {n} дн. полной записи."
+   ],
+   "po_gain": [
+    "По балансу последних 14 дней за 4 недели ожидается примерно +{d} кг ({lo}–{hi}).",
+    "При таком режиме вес за 4 недели может вырасти на ≈ {d} кг ({lo}–{hi}).",
+    "Калорийный баланс положительный: за 4 недели примерно +{d} кг ({lo}–{hi})."
+   ],
+   "po_keep": [
+    "По балансу последних 14 дней вес за 4 недели почти не изменится.",
+    "Калорийный баланс близок к нулю: за 4 недели вес останется примерно на том же уровне.",
+    "При таком режиме вес стабилен (изменение за 4 недели меньше ±0,3 кг)."
+   ],
+   "po_lose_low": [
+    "При таком режиме за 4 недели ожидается примерно {d} кг ({lo}–{hi}). Если белка не хватает, около {l} кг составят мышцы.",
+    "По балансу последних 14 дней за 4 недели ≈ {d} кг ({lo}–{hi}). С нормой белка доля мышц снизится до ~{g} кг.",
+    "Нынешний ритм: ≈ {d} кг за 4 недели. Из-за нехватки белка может уйти ~{l} кг мышц; при норме — ~{g} кг."
+   ],
+   "po_lose_ok": [
+    "При таком режиме за 4 недели примерно {d} кг ({lo}–{hi}); белок в норме, поэтому доля мышц невелика — ~{l} кг.",
+    "По балансу последних 14 дней ≈ {d} кг за 4 недели ({lo}–{hi}). Белка достаточно: потеря мышц до ~{l} кг.",
+    "Ожидаемое изменение: ≈ {d} кг ({lo}–{hi}). Белок в норме — доля мышц ~{l} кг."
+   ],
+   "po_proof_dinner": [
+    "По вашим данным: в дни с недобором белка на ужин приходится {a} % калорий, в дни с нормой — {b} %.",
+    "В ваших днях при нехватке белка доля ужина {a} %, при норме {b} %.",
+    "Последние 14 дней: доля ужина в дни с недобором белка {a} %, в дни с нормой {b} %."
+   ],
+   "po_proof_next": [
+    "По вашим данным: после дня с недобором белка план превышен на следующий день в {a} % случаев, после нормы — в {b} %.",
+    "После дня без нормы белка превышение плана на следующий день — {a} %, после нормы — {b} %.",
+    "Последние 14 дней: на следующий день после недобора белка план превышен в {a} % случаев, после нормы — в {b} %."
+   ],
    "pt_fat": [
     "По вашим данным, после дней с превышением жиров калории на следующий день были выше плана в {k} случаях из {n}.",
     "Из {n} дней с избытком жиров после {k} следующий день превышал калории. Белковый завтрак поможет это изменить.",
@@ -2588,6 +3120,138 @@
     "Цель по воде выполнена: {v} мл",
     "Вода за день: {v} мл — цель достигнута",
     "Выпито {v} мл воды — норма выполнена"
+   ]
+  },
+  "qattiq": {
+   "mq_g_kam": [
+    "По цели «{m}» за тобой долг: {n} дн. Начни сегодня.",
+    "{m}: отставание {n} дн. Отговорки не принимаются.",
+    "{m}: не хватило {n} дн. С завтрашнего дня исправь, без обсуждений."
+   ],
+   "mq_ok": [
+    "Цели идут по плану. Не ломай эту дисциплину.",
+    "Всё по плану. Теперь держи ритм и не останавливайся.",
+    "Цели выполняются. Завтра так же."
+   ],
+   "mq_set": [
+    "Без цели нет результата. Задай: вес, белок, клетчатку — я буду напоминать каждый день.",
+    "Поставь цель. Я каждый день потребую один шаг — без обсуждений.",
+    "Нужен результат — нужна цель. Задай и начинай."
+   ],
+   "mq_step_b": [
+    "Сегодня клетчатка: {opB}. Без обсуждений.",
+    "Клетчатка — {opB}. Начни с первого приёма пищи.",
+    "{opB} — обязательный шаг на сегодня."
+   ],
+   "mq_step_f": [
+    "Сегодня одно жирное блюдо — на тушёное или варёное. Без обсуждений.",
+    "Норма жира: убери жареное, возьми варёное. С сегодняшнего дня.",
+    "Держи жир: сегодня приготовь одно блюдо по-лёгкому."
+   ],
+   "mq_step_p": [
+    "Завтра {opP} — без обсуждений.",
+    "Белок — первым: {opP}. Других разговоров нет.",
+    "Сегодня {opP}. Цель отговорок не принимает."
+   ],
+   "mq_step_w": [
+    "На этой неделе: полная запись каждый день, белок в норме, 2–3 взвешивания. Другого пути нет.",
+    "Для цели по весу три вещи: записывай, держи белок, взвешивайся. Каждую неделю.",
+    "Цель по весу: дневная норма, белок, весы. Без отговорок."
+   ],
+   "mq_w_sekin": [
+    "В нынешнем темпе опоздание ~{late} дн. Направление верное, темпа не хватает. Держи дневную норму жёстко.",
+    "Срок отодвигается: ~{late} дн. Если цель настоящая — ужесточи план.",
+    "Опоздание ~{late} дн. — это счёт за дни с перебором. Сократи их, и срок вернётся."
+   ],
+   "mq_w_uzoq": [
+    "Ты отдаляешься от цели: осталось {left} кг, направление обратное. На этой неделе поправь план.",
+    "Откат: до цели {left} кг. Причина — дни с перебором. Режь их.",
+    "Целевой вес отдалился ({left} кг). Вернуться — в твоих руках; с завтрашнего дня по плану."
+   ],
+   "mq_w_yaqin": [
+    "До цели {left} кг, примерно {w} нед. Ты на пути — не останавливайся.",
+    "Осталось {left} кг, ≈ {w} нед. Направление верное, теперь дисциплина.",
+    "Ты приблизился к цели: {left} кг, ≈ {w} нед. Держи темп, без отговорок."
+   ],
+   "po_c_fib": [
+    "Клетчатки не хватало {b} дн.: сытость короткая, пищеварение тяжёлое. Добавляй овощ или фрукт в каждый приём.",
+    "Дней без клетчатки: {b}. Есть хочется быстрее. Сегодня блюдо с овощами — обязательно.",
+    "Клетчатка — долг в {b} дн. Это не мелочь: именно она держит сытость."
+   ],
+   "po_c_kombo": [
+    "Жира много, белка и клетчатки мало — сытость быстро кончается, риск вечернего переедания высок. Этот сценарий повторялся в последние 14 дней.",
+    "Жир выше нормы, белка и клетчатки не хватает — итог: быстро хочется есть и падает энергия. Исправь состав.",
+    "Такое сочетание — классический путь к быстрому аппетиту и вечернему перебору. В твоих днях оно есть."
+   ],
+   "po_c_prot": [
+    "Дней с недобором белка: {b}. Итог — быстро снова хочется есть и вечерний перебор. Исправлять тебе.",
+    "Дней без нормы белка: {b}. Аппетит возвращается быстро, мышцам не хватает материала. Белок — в первую тарелку.",
+    "Белок — долг в {b} дн. Не вернёшь днём — вечером вернёт ужин. Начни сегодня."
+   ],
+   "po_few": [
+    "Без записей расчёта нет. Запиши ещё {n} дн. полностью — потом поговорим.",
+    "Нужна цифра — дай данные: запиши ещё {n} дн. полностью. Без отговорок.",
+    "Для расчёта нужно ещё {n} дн. Записывай каждый приём пищи — лёгкого пути нет."
+   ],
+   "po_gain": [
+    "Если так пойдёт дальше, за 4 недели ≈ +{d} кг ({lo}–{hi}). Это не случайность — копится каждый день. Вернись к плану.",
+    "+{d} кг ({lo}–{hi}) — столько добавится за 4 недели. Пока не сократишь дни с перебором, это не изменится.",
+    "Баланс с избытком: за 4 недели ≈ +{d} кг ({lo}–{hi}). Остановить это — твоё решение."
+   ],
+   "po_keep": [
+    "Баланс около нуля — вес не сдвинется с места. Если цель — снижение, план нужно менять.",
+    "Нынешний ритм удерживает вес, а не снижает. Нужен результат — строже держи дневную норму.",
+    "Вес стоит: ритм ровный, но движения нет. Есть цель — измени одну вещь."
+   ],
+   "po_lose_low": [
+    "Калории в норме — это полдела. За 4 недели ≈ {d} кг, но белка мало: уйдёт ~{l} кг мышц. Исправь белок.",
+    "Если так пойдёт дальше: {d} кг ({lo}–{hi}), из них ~{l} кг мышцы; с нормой белка ~{g} кг. Выбор за тобой.",
+    "Результат — не в цифре, а в составе: уйдёт {d} кг, из них ~{l} кг мышц. С нормой белка — ~{g} кг. Без отговорок."
+   ],
+   "po_lose_ok": [
+    "Белок в норме — путь верный. За 4 недели ≈ {d} кг ({lo}–{hi}), из мышц лишь ~{l} кг. Держи эту дисциплину.",
+    "{d} кг за 4 недели ({lo}–{hi}), мышцы ~{l} кг. Белок в норме — продолжай, не останавливайся.",
+    "Работаешь правильно: ≈ {d} кг ({lo}–{hi}), из них мышцы ~{l} кг. Не ломай ритм."
+   ],
+   "po_proof_dinner": [
+    "Цифры не врут: в дни с недобором белка ужин — {a} % калорий, в дни с нормой — {b} %.",
+    "По твоим дням: когда белка мало, ужин растягивается до {a} %, когда достаточно — {b} %. Вывод сделай сам.",
+    "В дни с недобором белка на ужин {a} % калорий, в дни с нормой {b} %. Разница — в белке."
+   ],
+   "po_proof_next": [
+    "Цифры не врут: после дня с недобором белка на следующий день перебор в {a} % случаев, после нормы — в {b} %.",
+    "По твоим дням: не хватило белка — на следующий день перебор в {a} %, хватило — в {b} %. Белок — защита.",
+    "После дня с недобором белка план превышен на следующий день в {a} % случаев. После нормы — в {b} %."
+   ],
+   "r_a": [
+    "Жиры выше нормы на {x} г, основной источник — {src}. На ужин — нежирный белок: {opS1}. Без обсуждений.",
+    "Сегодня жиров на {x} г больше. Следующее блюдо — варёное или на пару, не жареное.",
+    "Жиров +{x} г, больше всего — {src}. Вечером убери хлеб и масло, возьми курицу или рыбу."
+   ],
+   "r_b": [
+    "Углеводов на {x} г больше, белка не хватает {p} г. Вечером убери хлеб и добавь {opP}.",
+    "Углеводы выше нормы на {x} г, белок ниже на {p} г. Гарнир — вдвое меньше, белок — добери.",
+    "Главный источник углеводов — {src}, превышение {x} г. До цели по белку {p} г: {opP}."
+   ],
+   "r_c": [
+    "Белка не хватает {p} г. На ужин — {opP}. Точка.",
+    "До цели по белку {p} г. Вечером: {opP}. Без отговорок.",
+    "Белка ниже нормы на {p} г. Основа тарелки — мясо, рыба или бобовые."
+   ],
+   "r_d": [
+    "Калории в норме — это полдела: {sh} % из них жиры, главный источник — {src}. Завтра белок: курица, рыба или яйца.",
+    "{sh} % калорий пришло из жиров. Следующий приём — нежирный белок и овощи.",
+    "Цифра в норме, состав — нет: жиры {sh} %. Завтра белок — в первую тарелку."
+   ],
+   "r_e": [
+    "Сегодня на {x} ккал больше нормы, в основном из-за {src}. Завтра хлеба вполовину меньше — договорились.",
+    "+{x} ккал. Один день — не ошибка, повтор — привычка. Завтра порцию на ужин меньше.",
+    "Норма превышена: +{x} ккал. Не ищи отговорок — завтра по плану."
+   ],
+   "r_f": [
+    "Калории, белок, жиры — всё в норме. Хорошая работа. Завтра так же.",
+    "Все показатели в норме. Эта дисциплина — основа результата. Не ломай.",
+    "Правильный день. Завтра тот же порядок."
    ]
   }
  }

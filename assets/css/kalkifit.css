@@ -2602,3 +2602,25 @@ html[data-theme=dark] .bd-cut{color:var(--yg-hi)}@media (prefers-color-scheme:da
 .ta-on #rzMain .adv-tip{font-size:var(--t-s);font-weight:500}
 .ta-on #rzMain .msl-b{font-weight:500}
 @media (prefers-reduced-motion:reduce){.ta-blk,.ta-arc,.ta-ov,.ta-sarc,.ta-marc,.ta-mov,.ta-lq,.ta-pl i,.ta-bdb i,.ta-spl,.ta-c,.ta-tap{transition:none!important}.ta-wv,.ta-sw .ta-pg,.ta-sw .ta-arc,.ta-sw .ta-sarc,.ta-sw .ta-lq,.ta-sw .ta-c,.ta-goal::before{animation:none!important}.ta-tap:active{transform:none}}
+/* ===================== v118: «BU MENGA NIMA QILADI?» — Tahlil chizig'i, oyna (bashorat, sifat, oqibat, tarmoqlangan yo'l), maqsadlar. Faqat tokenlar; harakat — transform/opacity ===================== */
+.ta-oq{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:12px 14px;border:0;border-radius:16px;background:var(--card);box-shadow:var(--sh-c);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.ta-oq .ta-oqx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ta-oq b{font-size:var(--t-s);font-weight:700;overflow-wrap:anywhere}.ta-oq .ta-oqx span{font-size:var(--fs-aux);color:var(--mut);overflow-wrap:anywhere}.ta-oq svg{flex:none;width:18px;height:18px;color:var(--mut)}
+.ta-oqg{margin-top:12px}
+.oq-k{margin:4px 0 0;color:var(--mut);font-size:var(--fs-aux)}.oq-big{display:flex;align-items:baseline;gap:6px;margin:2px 0 6px}.oq-big b{font-size:var(--fs-hero);font-weight:700;line-height:1.05;letter-spacing:-.02em}.oq-big small{font-size:var(--t-l);color:var(--mut);font-weight:600}
+.oq-r{margin:0 0 4px;font-size:var(--fs-aux);color:var(--mut);overflow-wrap:anywhere}.oq-h{margin:18px 0 6px;font-size:var(--fs-sec);font-weight:700}.oq-dis{margin-top:14px}
+.oq-lb{margin-top:8px}.oq-cs{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:var(--accsoft);overflow-wrap:anywhere}.oq-cs.pf{border-left:3px solid var(--yg-hi)}
+.oq-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr));gap:10px}.oq-col{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;background:var(--card);box-shadow:var(--sh-c);min-width:0}.oq-col.good{outline:2px solid var(--yg-ok);outline-offset:-2px}
+.oq-ct{font-size:var(--t-s);font-weight:700;overflow-wrap:anywhere}.oq-col small{font-size:var(--fs-aux);color:var(--mut);overflow-wrap:anywhere}.oq-lf{display:flex;align-items:center;gap:6px;font-size:var(--fs-aux);flex-wrap:wrap}.oq-lf b{font-weight:700}
+.oq-lf em{flex:none;width:10px;height:10px;border-radius:3px;background:var(--yg-hi)}.oq-lf em.f{background:var(--yg-ok)}
+.oq-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line)}.oq-bar i{display:block;height:100%;width:calc(var(--w)*1%);transform-origin:left;transform:scaleX(0);transition:transform var(--mo-slow) var(--mo-ease)}.oq-bar i.l{background:var(--yg-hi)}.oq-bar i.f{background:var(--yg-ok);transition-delay:120ms}
+.oq-go .oq-bar i{transform:scaleX(1)}.oq-sv{margin:8px 0 0}
+.oq-fork{margin:14px 0 0}.oq-fork figcaption{font-size:var(--t-s);font-weight:700;margin-bottom:4px}.oq-fork svg{display:block;width:100%;height:auto;overflow:visible}.oq-fork .ax{stroke:var(--line);stroke-width:1.5}
+.oq-fork path{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1100ms var(--mo-ease)}.oq-fork .pn{stroke:var(--yg-hi)}.oq-fork .pg{stroke:var(--yg-ok);transition-delay:260ms}
+.oq-go .oq-fork path{stroke-dashoffset:0}.oq-fork circle{opacity:0;transition:opacity var(--mo-slow) var(--mo-ease) 1000ms}.oq-go .oq-fork circle{opacity:1}.oq-fork .dn{fill:var(--yg-hi)}.oq-fork .dg{fill:var(--yg-ok)}.oq-fork text{font-size:13px;font-weight:700;fill:var(--ink)}
+.oq-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:var(--fs-aux);color:var(--mut)}.oq-leg span::before{content:'';display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}.oq-leg .n::before{background:var(--yg-hi)}.oq-leg .g::before{background:var(--yg-ok)}
+.oq-gl{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:6px}.oq-g{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--card);box-shadow:var(--sh-c);overflow-wrap:anywhere}.oq-g i{flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:var(--yg-ok)}.oq-g.mid i{background:var(--yg-lo)}.oq-g.bad i{background:var(--yg-hi)}
+.oq-st{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:var(--accsoft);overflow-wrap:anywhere}.oq-st b{display:block;font-size:var(--fs-aux);color:var(--mut);font-weight:700}
+.oq-rem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}.oq-rem .oq-rx{flex:1;min-width:0;overflow-wrap:anywhere}.oq-rem svg{flex:none;width:18px;height:18px;color:var(--mut)}
+.mk-oq{padding:10px 12px;border-radius:12px;background:var(--accsoft)}
+.hk .hk-u{font-size:.5em;font-weight:700;opacity:.8}
+@media (prefers-reduced-motion:reduce){.oq-bar i,.oq-fork path,.oq-fork circle{transition:none;transform:none;stroke-dashoffset:0;opacity:1}}

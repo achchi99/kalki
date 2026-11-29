@@ -110,7 +110,12 @@
   function sIntro(m, o) {
     var t = o.t; return '<div class="hk-logo" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="r"/><path d="M14 74c14-9 28 9 46 0s32 9 46 0v8a50 50 0 0 1-92 0z" class="w"/><text x="60" y="73" text-anchor="middle" class="k">K</text></svg></div><p class="hk-k">' + esc(o.range) + '</p><h2 class="hk-big">' + esc(t(m.empty ? 'wrIntroEmpty' : 'wrIntro')) + '</h2><p class="hk-sub">' + esc(m.logged ? t('wrIntroD', { n: m.logged }) : t('wrIntroE')) + '</p>' + (o.joke ? '<p class="hk-joke">' + esc(o.joke) + '</p>' : '');
   }
-  var BUILD = { intro: sIntro, days: sDays, kcal: sKcal, lost: sLost, fun: sFun, top: sTop, macros: sMacros, water: sWater, move: sMove, weight: sWeight, vs: sVs, badges: sBadges, goal: sGoal, final: sFinal };
+  function sOq(m, o) {          // v118: «Bu sizga nima qiladi» — kaloriya balansidan 4 haftalik kutilgan o'zgarish (taxminiy), mushak ulushi
+    var t = o.t, q = m.oq || { big: '', line: '' };
+    return '<p class="hk-k">' + esc(t('oq_hkK')) + '</p><h2 class="hk-big">' + esc(q.big) + ' <span class="hk-u">' + esc(t('oq_kg')) + '</span></h2><p class="hk-sub">' + esc(q.line) + '</p>'
+      + (q.mus ? '<p class="hk-pill">' + svgI('shield') + '<span>' + esc(t('oq_lt', { l: t('oq_l_mus', { l: q.mus }) })) + '</span></p>' : '') + (o.onOq ? '<div class="hk-act"><button type="button" class="hk-btn" data-hk="oq">' + esc(t('oq_hkB')) + '</button></div>' : '');
+  }
+  var BUILD = { oqibat: sOq, intro: sIntro, days: sDays, kcal: sKcal, lost: sLost, fun: sFun, top: sTop, macros: sMacros, water: sWater, move: sMove, weight: sWeight, vs: sVs, badges: sBadges, goal: sGoal, final: sFinal };
   function slideHtml(kind, m, o) { return '<div class="hk-s hk-sd-' + kind + '">' + BUILD[kind](m, o) + '</div>'; }
   /* ============================ count-up, konfetti ============================ */
   function countUp(el, reduce) {
@@ -230,9 +235,10 @@
     doc.addEventListener('keydown', key, true);
     /* v81: ulashish/saqlash tanlovi — «Bitta karta» (odatiy) yoki «Butun hafta» (3–4 ta 9:16 karta); ilova (o.onShare/o.onSave) fayllarni platformaga mos yo'l bilan ulashadi/saqlaydi */
     var mode = 'one', sayT = null;
-    function say(msg, btn) {          // v98: holat xabari (+ ixtiyoriy tugma: { label, fn }) — tugmali xabar o'zi yopilmaydi
+    function say(msg, btn) {          // v98/v117: holat xabari (+ tugma yoki tugmalar ro'yxati: { label, fn }) — tugmali xabar o'zi yopilmaydi
       var p = el.querySelector('.hk-say'); if (!p) return; clearTimeout(sayT); p.textContent = msg || ''; p.hidden = !msg;
-      if (msg && btn && btn.label) { var b2 = doc.createElement('button'); b2.type = 'button'; b2.className = 'hk-btn ghost hk-say-b'; b2.setAttribute('data-hk', 'sayb'); b2.textContent = btn.label; b2.addEventListener('click', function (e) { e.stopPropagation(); say(''); btn.fn(); }); p.appendChild(doc.createTextNode(' ')); p.appendChild(b2); }
+      var L = btn ? (btn.length != null && !btn.label ? [].slice.call(btn) : [btn]) : []; L = L.filter(function (b) { return b && b.label; });
+      if (msg && L.length) L.forEach(function (bt) { var b2 = doc.createElement('button'); b2.type = 'button'; b2.className = 'hk-btn ghost hk-say-b'; b2.setAttribute('data-hk', 'sayb'); b2.textContent = bt.label; b2.addEventListener('click', function (e) { e.stopPropagation(); say(''); bt.fn(); }); p.appendChild(doc.createTextNode(' ')); p.appendChild(b2); });
       else if (msg) sayT = setTimeout(function () { p.hidden = true; }, 7000);
     }
     function setMode(v) {
@@ -248,7 +254,7 @@
     el.addEventListener('pointerup', function (e) {
       var b = e.target.closest && e.target.closest('[data-hk]');
       if (b) { var a = b.getAttribute('data-hk'); if (a === 'sayb') return; if (a === 'close') close(); else if (a === 'goal') { var gb = el.querySelector('[data-hk=goal]'); if (gb && !gb.disabled) { gb.disabled = true; gb.classList.add('done'); gb.textContent = o.t('wrAccepted'); var ok = el.querySelector('.hk-sd-goal .hk-foot.ok'); if (ok) ok.hidden = false; if (o.onGoal) o.onGoal(m.goal); } }
-        else if (a === 'mode') { setMode(b.getAttribute('data-v')); } else if (a === 'share' && o.onShare) { o.onShare(make(), mode, say); } else if (a === 'save' && o.onSave) { o.onSave(make(), mode, say); } else if (a === 'other' && o.onOther) { close(); o.onOther(); } else if (a === 'plato' && o.onPlato) { close(); o.onPlato(); } return; }
+        else if (a === 'mode') { setMode(b.getAttribute('data-v')); } else if (a === 'share' && o.onShare) { o.onShare(make(), mode, say); } else if (a === 'save' && o.onSave) { o.onSave(make(), mode, say); } else if (a === 'other' && o.onOther) { close(); o.onOther(); } else if (a === 'plato' && o.onPlato) { close(); o.onPlato(); } else if (a === 'oq' && o.onOq) { close(); o.onOq(); } return; }
       var dy = y0 == null ? 0 : e.clientY - y0, long = Date.now() - t0 > 350; y0 = null; paused = false; el.classList.remove('hold'); el.style.transform = '';
       if (dy > 100) { close(); return; } if (moved || long) { arm(); return; }
       if (x0 != null && x0 < el.clientWidth * 0.33) prev(); else next(); arm();

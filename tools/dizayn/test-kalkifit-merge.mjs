@@ -57,4 +57,8 @@ T('11 v98: soatdan qo\'lda kiritilgan qadam (day.sw) — kattasi, yo\'qolmaydi; 
   const d = '2026-11-20', l = base(); S.setWatchSteps(l, d, 9000); S.stamp(l, 10); const r = base(); S.setAutoSteps(r, d, 4000); S.stamp(r, 20); S.stampReset();
   const m = S.mergeStates(l, r); assert.equal(m.days[d].sw, 9000); assert.equal(m.days[d].steps, 9000); assert.equal(m.days[d].sa, 4000);
   const r2 = base(); S.setWatchSteps(r2, d, 6000); S.stamp(r2, 30); S.stampReset(); assert.equal(S.mergeStates(l, r2).days[d].sw, 9000, 'kichigi kattasini bosmaydi'); });
-console.log('OK ' + n + '/11 kalkifit-merge');
+T('12 v118: profile.mq (maqsadlar) — migrate saqlaydi, yaroqsizini tashlaydi; birlashmada yangi nusxadan; qurilmadan qurilmaga o\'tadi', () => {
+  const a = base(); S.stamp(a, 1000); a.profile.mq = { date: '2027-01-15', p: 5, b: 9, f: 'x', z: 1 }; S.stamp(a, 1001); const s1 = sync(a); assert.deepEqual(s1.profile.mq, { date: '2027-01-15', p: 5 }, 'yaroqlilari qoldi, bo\'lmaganlari tashlandi'); S.stampReset();
+  const b = sync(s1); S.stamp(b, 5000); b.profile.mq.p = 6; S.stamp(b, 5001); S.stampReset(); assert.equal(S.mergeStates(s1, b).profile.mq.p, 6, 'yangi qurilma maqsadi'); assert.equal(S.mergeStates(b, s1).profile.mq.p, 6, 'tartibga bog\'liq emas');
+  const c = base(); S.stamp(c, 100); const e = sync(c); assert.equal(e.profile.mq, undefined, 'maqsad yo\'q — maydon yo\'q'); });
+console.log('OK ' + n + '/12 kalkifit-merge');
