@@ -18,6 +18,7 @@ const ISH_SOAT = 11, SESHANBA = 2;                                    // 0 = yak
 function nishon(now) {                                               // eng yaqin O'TGAN seshanba (bugun seshanba bo'lsa — bugun), soat 11:00 — Date (mahalliy vaqt)
   const r = new Date(now == null ? Date.now() : now); r.setHours(ISH_SOAT, 0, 0, 0);
   while (r.getDay() !== SESHANBA) r.setDate(r.getDate() - 1);
+  if (r.getTime() > (now == null ? Date.now() : now)) r.setDate(r.getDate() - 7);          // seshanba soat 11:00 dan OLDIN — nishon kelajakda bo'lmasin (aks holda «Date.now() - yozilgan vaqt» kabi tekshiruvlar yiqiladi)
   return r;
 }
 function parse(v) {
