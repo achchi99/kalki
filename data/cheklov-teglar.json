@@ -625,6 +625,10 @@
   "goja-oshi": [
    "sut"
   ],
+  "golubtsi": [],
+  "golubtsi-yalqov": [
+   "tuxum"
+  ],
   "gorilla": [],
   "gorox-shurva": [],
   "gosht-dimlangan-konserva": [
@@ -655,6 +659,7 @@
    "glyuten"
   ],
   "grechka-sutli": [],
+  "grechka-tovuq": [],
   "grechka-xom": [],
   "grenki": [
    "tuxum",
@@ -689,6 +694,7 @@
   "guruch-jigarrang-xom": [],
   "guruch-lapsha": [],
   "guruch-qovurilgan": [],
+  "guruch-sabzavot": [],
   "guruch-shurva": [],
   "guruch-xlebets": [],
   "guruch-xom": [],
@@ -746,6 +752,7 @@
    "sut"
   ],
   "j7-apelsin": [],
+  "jarkoe": [],
   "jarkop": [],
   "jasmin-choy": [],
   "jele-konfet": [],
@@ -834,6 +841,7 @@
   "kapuchino-shakar": [
    "sut"
   ],
+  "kapusta-tushyonaya": [],
   "karam": [],
   "karam-qaynatilgan": [],
   "karam-salat": [],
@@ -866,6 +874,7 @@
   "kartoshka-qov": [],
   "kartoshka-qovurma": [],
   "kartoshka-shurva-uy": [],
+  "kartoshka-tovuq": [],
   "kartoshka-xom": [],
   "kartoshka-yosh": [
    "sut"
@@ -3571,10 +3580,14 @@
   ],
   "tovuq-butun-xom": [],
   "tovuq-grill": [],
+  "tovuq-guruch": [],
   "tovuq-guruch-shurva": [
    "glyuten"
   ],
   "tovuq-jigar": [],
+  "tovuq-jigar-dimlama": [
+   "sut"
+  ],
   "tovuq-jigar-qov": [],
   "tovuq-jigar-xom": [],
   "tovuq-kanat-xom": [],
@@ -3619,7 +3632,13 @@
    "tuxum",
    "glyuten"
   ],
+  "tovuq-makaron": [
+   "glyuten"
+  ],
   "tovuq-oshqozon": [],
+  "tovuq-oshqozon-dimlama": [
+   "sut"
+  ],
   "tovuq-oshqozon-xom": [],
   "tovuq-otbivnoy": [
    "tuxum",
@@ -3638,13 +3657,20 @@
   "tovuq-qov": [
    "glyuten"
   ],
+  "tovuq-qoziqorin": [
+   "sut"
+  ],
   "tovuq-rulet": [
    "sut"
   ],
+  "tovuq-sabzavot": [],
   "tovuq-shirin-nordon": [
    "glyuten"
   ],
   "tovuq-shurva": [],
+  "tovuq-smetana": [
+   "sut"
+  ],
   "tovuq-son": [],
   "tovuq-son#aerogril": [],
   "tovuq-son#duxovka": [],
@@ -3657,10 +3683,16 @@
   "tovuq-soya": [
    "glyuten"
   ],
+  "tovuq-tefteli": [
+   "tuxum"
+  ],
   "tovuq-teriyaki": [
    "glyuten"
   ],
   "tovuq-yurak": [],
+  "tovuq-yurak-dimlama": [
+   "sut"
+  ],
   "tovuq-yurak-xom": [],
   "toy-oshi": [],
   "tr-adana-kabob": [],
@@ -4001,6 +4033,16 @@
    "tuxum",
    "glyuten"
   ],
+  "vareniki-olcha": [
+   "tuxum",
+   "sut",
+   "glyuten"
+  ],
+  "vareniki-tvorog": [
+   "tuxum",
+   "sut",
+   "glyuten"
+  ],
   "vasabi": [],
   "vatrushka": [
    "tuxum",
@@ -4049,6 +4091,8 @@
   "xek#tova": [
    "baliq"
   ],
+  "xolodets-mol": [],
+  "xolodets-tovuq": [],
   "xonim": [
    "glyuten"
   ],
@@ -4145,6 +4189,9 @@
   ],
   "yupqa": [
    "glyuten"
+  ],
+  "zalivnoe-baliq": [
+   "baliq"
   ],
   "zanjabil": [],
   "zanjabil-limon-asal": [],

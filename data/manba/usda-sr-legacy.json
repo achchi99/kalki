@@ -621,7 +621,8 @@
     "168710"
    ]
   },
-  "kletchatka": "fib — Fiber, total dietary (nutrient 1079), g/100 g; yo'q bo'lsa — USDA da qiymat yo'q (noma'lum)"
+  "kletchatka": "fib — Fiber, total dietary (nutrient 1079), g/100 g; yo'q bo'lsa — USDA da qiymat yo'q (noma'lum)",
+  "v109": "v109: 169599, 170017, 168399, 170001, 167769 — 2026-12-01, rasmiy CSV arxivdan (sha256 yuqorida) qo'shildi"
  },
  "foods": {
   "167587": {
@@ -12765,6 +12766,56 @@
     }
    ],
    "fib": 0.0
+  },
+  "169599": {
+   "d": "Gelatins, dry powder, unsweetened",
+   "suv": 13.0,
+   "f": 0.1,
+   "p": 85.6,
+   "c": 0.0,
+   "kcal": 335.0,
+   "o": [],
+   "fib": 0.0
+  },
+  "170017": {
+   "d": "Peas, green, frozen, cooked, boiled, drained, without salt",
+   "suv": 79.52,
+   "f": 0.27,
+   "p": 5.15,
+   "c": 14.26,
+   "kcal": 78.0,
+   "o": [],
+   "fib": 4.5
+  },
+  "168399": {
+   "d": "Corn, sweet, yellow, frozen, kernels cut off cob, boiled, drained, without salt",
+   "suv": 77.03,
+   "f": 0.67,
+   "p": 2.55,
+   "c": 19.3,
+   "kcal": 81.0,
+   "o": [],
+   "fib": 2.4
+  },
+  "170001": {
+   "d": "Onions, cooked, boiled, drained, without salt",
+   "suv": 87.86,
+   "f": 0.19,
+   "p": 1.36,
+   "c": 10.15,
+   "kcal": 44.0,
+   "o": [],
+   "fib": 1.4
+  },
+  "167769": {
+   "d": "Cherries, sour, canned, water pack, drained",
+   "suv": 88.31,
+   "f": 0.21,
+   "p": 0.69,
+   "c": 10.45,
+   "kcal": 42.0,
+   "o": [],
+   "fib": 1.2
   }
  }
 }

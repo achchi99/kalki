@@ -2,6 +2,24 @@
  "app": "kalkifit",
  "items": [
   {
+   "v": 116,
+   "d": "2026-12-01",
+   "bn": {
+    "uz": "Yangi taomlar",
+    "ru": "Новые блюда"
+   },
+   "items": [
+    {
+     "uz": "Bazaga 20 dan ortiq taom qo'shildi: tovuq (jigar, yurak, oshqozon), rus oshxonasi — xolodets, golubtsi, vareniki, jarkoye va «guruch sabzavot bilan»",
+     "ru": "Добавили 20+ блюд: курица (печень, сердечки, желудки), русская кухня — холодец, голубцы, вареники, жаркое и «рис с овощами»"
+    },
+    {
+     "uz": "Qidiruv aniqroq: taom bazada bo'lmasa avval «Topilmadi», o'xshashlari esa «O'xshashlari:» ostida",
+     "ru": "Поиск точнее: если блюда нет, сначала «Не нашли», а похожие — ниже, под «Похожие:»"
+    }
+   ]
+  },
+  {
    "v": 115,
    "d": "2026-11-29",
    "bn": {

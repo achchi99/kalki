@@ -631,7 +631,7 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
       var q = qt[i], ok = false, bd = 9;
       for (var j = 0; j < words.length; j++) { var w = words[j];
         if (w === q) { ok = true; bd = 0; break; } if (w.indexOf(q) === 0) { ok = true; if (bd > 0.1) bd = 0.1; continue; }          // butun so'z > so'z boshi
-        if (fuzzy && q.length >= 5) { var tol = q.length >= 6 ? 2 : 1, dd = osa(q, w.slice(0, q.length), tol); if (dd > tol) dd = osa(q, w, tol); if (dd <= tol && dd < bd) { ok = true; bd = dd; } }
+        if (fuzzy && q.length >= 5) { var tol = q.length >= 7 ? 2 : 1, dd = Math.abs(q.length - w.length) > tol ? tol + 1 : osa(q, w, tol); if (dd > tol && w.length > q.length && w.length - q.length <= 1) { var pd = osa(q, w.slice(0, q.length), 1); if (pd <= 1) dd = pd; } if (dd <= tol && dd < bd) { ok = true; bd = dd; } }          // v117: BUTUN so'z 1–2 harf xato; so'z BOSHIGA — faqat 1 harf va 1 harf qo'shimcha oxiri («курица» ~ «куриная»); «холодец» ≠ «холодный» (2 harf farq — boshqa so'z)
       }
       if (!ok) return null; d += bd;
     }
@@ -696,9 +696,14 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     if (!out.length && !o._loose) {                    // v73: «-li/-lik» qo'shimchasi («sasiskali», «ovsyankali»); qidiruv oynasida (o.loose) ko'p so'zli yozuv — har so'zning eng yaqin taomi
       var dl = function (w) { return w.length > 5 ? w.replace(/(lik|li)$/, '') : w; }, lt = qt.map(dl);
       if (lt.join(' ') !== whole) { var rl = search(foods, lt.join(' '), Object.assign({}, o, { _loose: 1 })); if (rl.length) return rl; }
+      if (o.simDrop && !o._drop && qt.length > 1 && qt.length <= 4) {          // v117: qidiruv oynasi — to'liq so'rov topilmadi, lekin bir so'zsiz topiladi («куриные сердечки жареные» → «куриные сердечки»): «O'xshash» (sim)
+        var dr = null; [qt.slice(0, -1), qt.slice(1)].forEach(function (a2) { if (dr) return; var main = a2.filter(function (w) { return w.length >= 4 && !STOP[w] && !SOFT[w] && !UNITW[w] && WORDS[w] == null; }); if (!main.length) return;
+          var r3 = search(foods, a2.join(' '), Object.assign({}, o, { _drop: 1, _nofz: 1, simDrop: 0, loose: false })); if (r3.length && !r3.fuzzy) dr = r3; });
+        if (dr) { dr = dr.slice(); dr.fuzzy = true; dr.sim = true; return dr; }
+      }
       if (o.loose && qt.length > 1) {
         var ws = qt.filter(function (w) { return w.length > 2 && !SOFT[w] && !STOP[w] && WORDS[w] == null && !UNITW[w] && qtyNum(w) == null; }), seen = {}, acc = [];
-        if (ws.length > 1) { var all = ws.every(function (w) { var r = search(foods, dl(w), Object.assign({}, o, { _loose: 1, _nofz: 1, limit: 2 })); r.forEach(function (f) { if (!seen[f.id]) { seen[f.id] = 1; acc.push(f); } }); return r.length > 0; }); if (all && acc.length) return acc.slice(0, o.limit || 30); }
+        if (ws.length > 1) { var all = ws.every(function (w) { var r = search(foods, dl(w), Object.assign({}, o, { _loose: 1, _nofz: 1, limit: 2 })); r.forEach(function (f) { if (!seen[f.id]) { seen[f.id] = 1; acc.push(f); } }); return r.length > 0; }); if (all && acc.length) { var ra = acc.slice(0, o.limit || 30); if (o.simDrop) { ra.fuzzy = true; ra.sim = true; } return ra; } }
       }
     }
     if (!out.length && !o._ph && !o._sv && !o._soft && !o._kb && !o._loose && !o._nofz && o.ph !== false) { var pr = phonSearch(foods, qt, o); if (pr.length) return pr; }          // v100: imlo xatosiga chidamli (fonetik) — FAQAT hech narsa topilmaganda
@@ -738,7 +743,7 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
       if (ok) res.push({ f: f, s: score, pop: popOf(f), nl: f._nl, ix: ix });
     });
     res.sort(function (a, b) { return a.s - b.s || b.pop - a.pop || a.nl - b.nl || a.ix - b.ix; });
-    var out = res.slice(0, o.limit || 30).map(function (x) { return x.f; }); if (out.length) out.fuzzy = true; return out;
+    var out = res.slice(0, o.limit || 30).map(function (x) { return x.f; }); if (out.length) { out.fuzzy = true; out.sim = true; } return out;          // v117: sim — «O'xshash» (aniq/prefiks/1–2 harf xato moslik YO'Q): ilova «Не нашли «…»» ni birinchi, bularni «Похожие:» ostida ko'rsatadi
   }
   var WORDS = { bir: 1, bitta: 1, ikki: 2, ikkita: 2, uch: 3, uchta: 3, tort: 4, tortta: 4, besh: 5, beshta: 5, olti: 6, yetti: 7, sakkiz: 8, tokkiz: 9, on: 10, yarim: 0.5, yarmi: 0.5, yarimta: 0.5, yarimtasi: 0.5, polovinka: 0.5, polovinu: 0.5, odin: 1, one: 1, dva: 2, tri: 3, chetire: 4, pyat: 5, pol: 0.5, polovina: 0.5 };
   var UNITW = { kosa: 'kosa', kosada: 'kosa', miska: 'kosa', miski: 'kosa', kosani: 'kosa', kosadan: 'kosa', likop: 'likop', likopda: 'likop', tarelka: 'likop', tarelkada: 'likop', tarelkadan: 'likop', tarelkasi: 'likop', lagan: 'likop', lagani: 'likop', laganda: 'likop', lagandan: 'likop', laganlik: 'likop', tarelki: 'likop', tarelku: 'likop', dona: 'dona', ta: 'dona', sht: 'dona', shtuk: 'dona', shtuki: 'dona', bolak: 'bolak', kusok: 'bolak', stakan: 'stakan', stakana: 'stakan', qoshiq: 'qoshiq', lojka: 'qoshiq', piyola: 'piyola', pialo: 'piyola', chashka: 'chashka', chashki: 'chashka', chashku: 'chashka', chashkada: 'chashka', chashkani: 'chashka', chashkalik: 'chashka', chashek: 'chashka', chaska: 'chashka', porsiya: 'porsiya', porsii: 'porsiya', portsiya: 'porsiya', portsiyu: 'porsiya', portsii: 'porsiya', portsiyasi: 'porsiya', porsiy: 'porsiya', portsiy: 'porsiya', hovuch: 'hovuch', gorst: 'hovuch', tilim: 'tilim', lomtik: 'tilim', set: 'set', seta: 'set', setlar: 'set', setni: 'set', сет: 'set', сета: 'set', сетов: 'set', сеты: 'set', сету: 'set', куска: 'bolak', кусочек: 'bolak', кусочка: 'bolak', кусочков: 'bolak', кусков: 'bolak',          /* v108: sushi «set» (8 dona) */ shisha: 'shisha', butilka: 'shisha', skup: 'skup', skupa: 'skup', skuplar: 'skup', skoop: 'skup', scoop: 'skup', shar: 'shar', shari: 'shar', sharik: 'shar', sharikov: 'shar', banka: 'banka', banki: 'banka', bankasi: 'banka', plitka: 'plitka', plitki: 'plitka', paket: 'paket', paketcha: 'paket', pachka: 'paket', g: 'g100', gr: 'g100', gramm: 'g100', gram: 'g100', gramma: 'g100', grammov: 'g100', ml: 'ml', millilitr: 'ml', mililitr: 'ml', pml: 'ml', qoshiqda: 'qoshiq', qoshiqdan: 'qoshiq', oshqoshiq: 'qoshiq', oshqoshiqda: 'qoshiq', piyolada: 'piyola', stakanda: 'stakan', bolagi: 'bolak', bulak: 'bolak', bulakcha: 'bolak', bolakcha: 'bolak', bulagi: 'bolak', bolaq: 'bolak', bulaq: 'bolak', kesak: 'bolak' };          // v100: «bulak» (bo'lak) — telefonda o/u xatosi          // v52: «30pml» (telefonda xato), «1 qoshiqda» («kesim non» — nom: oq non tilimi)

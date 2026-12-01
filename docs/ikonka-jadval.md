@@ -2,8 +2,8 @@
 
 `node tools/ikonka-toplam.js` — `data/ikonka-reja.txt` dan hali rasmi yo'q ikonkalar to'plamlari (`docs/ikonka-toplam-N.txt`) va shu jadval. Rasm: to'rni yarating → `node tools/ikonka-kes.js ~/toplam-N.jpg --quru` (kontakt-varaqni ko'ring) → `node tools/ikonka-kes.js ~/toplam-N.jpg` (oxirgi to'plam 7 qatordan kam bo'lsa: `--qator <qatorlar>`).
 
-- Generic (tur ikonkasi) taom: **361** (bekon — cho'chqa go'shti, ikonkasiz, sanalmaydi)
-- Yangi ikonka: **347**; to'plam: **8** (№12 — 42 ta, 6×7; №13 — 42 ta, 6×7; №14 — 42 ta, 6×7; №15 — 42 ta, 6×7; №16 — 42 ta, 6×7; №17 — 42 ta, 6×7; №18 — 42 ta, 6×7; №19 — 53 ta, 6×9)
+- Generic (tur ikonkasi) taom: **382** (bekon — cho'chqa go'shti, ikonkasiz, sanalmaydi)
+- Yangi ikonka: **366**; to'plam: **9** (№12 — 42 ta, 6×7; №13 — 42 ta, 6×7; №14 — 42 ta, 6×7; №15 — 42 ta, 6×7; №16 — 42 ta, 6×7; №17 — 42 ta, 6×7; №18 — 42 ta, 6×7; №19 — 42 ta, 6×7; №20 — 30 ta, 6×5)
 
 ## To'plam 12 (42)
 
@@ -334,7 +334,7 @@
 | 41 | `v100-chizkeyk-san-sebastyan` | undefined | San-Sebastyan chizkeyki (basklarcha) (`chizkeyk-san-sebastyan`) |
 | 42 | `v100-labne` | undefined | Labne (suzilgan qatiq pishlog'i) (`labne`) |
 
-## To'plam 19 (53)
+## To'plam 19 (42)
 
 | № | slug | guruh | ishlatadigan taomlar |
 |---|---|---|---|
@@ -380,15 +380,39 @@
 | 40 | `v100-onigiri-tovuq` | undefined | Onigiri (tovuq, teriyaki) (`onigiri-tovuq`) |
 | 41 | `v100-onigiri-oddiy` | undefined | Onigiri (oddiy, guruch va nori) (`onigiri-oddiy`) |
 | 42 | `v108-roll-maki-losos` | undefined | Maki roll (losos bilan) (`roll-maki-losos`) |
-| 43 | `v108-roll-ugor` | undefined | Roll Ugor (ilonbaliq, unagi) (`roll-ugor`) |
-| 44 | `v108-roll-pishirilgan` | undefined | Pishirilgan roll (zapechonniy, losos va pishloq bilan) (`roll-pishirilgan`) |
-| 45 | `v108-nigiri-tunets` | undefined | Sushi (nigiri, tunets) (`nigiri-tunets`) |
-| 46 | `v108-nigiri-ugor` | undefined | Sushi (nigiri, ugor) (`nigiri-ugor`) |
-| 47 | `v108-sashimi-losos` | undefined | Sashimi (losos) (`sashimi-losos`) |
-| 48 | `v108-imbir-marinad` | undefined | Imbir marinadi (sushi uchun) (`imbir-marinad`) |
-| 49 | `v108-vasabi` | undefined | Vasabi (`vasabi`) |
-| 50 | `v108-kimbap-klassik` | undefined | Kimbap (klassik: sabzavot, tuxum, kolbasa) (`kimbap-klassik`) |
-| 51 | `v108-kimbap-tunets` | undefined | Kimbap (tunets-mayonez bilan) (`kimbap-tunets`) |
-| 52 | `v108-kimbap-bulgogi` | undefined | Kimbap (mol go'shti, bulgogi) (`kimbap-bulgogi`) |
-| 53 | `v108-beze` | undefined | Beze (oq, quruq) (`beze`) |
+
+## To'plam 20 (30)
+
+| № | slug | guruh | ishlatadigan taomlar |
+|---|---|---|---|
+| 1 | `v108-roll-ugor` | undefined | Roll Ugor (ilonbaliq, unagi) (`roll-ugor`) |
+| 2 | `v108-roll-pishirilgan` | undefined | Pishirilgan roll (zapechonniy, losos va pishloq bilan) (`roll-pishirilgan`) |
+| 3 | `v108-nigiri-tunets` | undefined | Sushi (nigiri, tunets) (`nigiri-tunets`) |
+| 4 | `v108-nigiri-ugor` | undefined | Sushi (nigiri, ugor) (`nigiri-ugor`) |
+| 5 | `v108-sashimi-losos` | undefined | Sashimi (losos) (`sashimi-losos`) |
+| 6 | `v108-imbir-marinad` | undefined | Imbir marinadi (sushi uchun) (`imbir-marinad`) |
+| 7 | `v108-vasabi` | undefined | Vasabi (`vasabi`) |
+| 8 | `v108-kimbap-klassik` | undefined | Kimbap (klassik: sabzavot, tuxum, kolbasa) (`kimbap-klassik`) |
+| 9 | `v108-kimbap-tunets` | undefined | Kimbap (tunets-mayonez bilan) (`kimbap-tunets`) |
+| 10 | `v108-kimbap-bulgogi` | undefined | Kimbap (mol go'shti, bulgogi) (`kimbap-bulgogi`) |
+| 11 | `v108-beze` | undefined | Beze (oq, quruq) (`beze`) |
+| 12 | `v109-tovuq-jigar-dimlama` | undefined | Tovuq jigari (dimlangan, smetana va piyoz bilan) (`tovuq-jigar-dimlama`) |
+| 13 | `v109-tovuq-yurak-dimlama` | undefined | Tovuq yuragi (dimlangan, smetana va piyoz bilan) (`tovuq-yurak-dimlama`) |
+| 14 | `v109-tovuq-oshqozon-dimlama` | undefined | Tovuq oshqozoni (dimlangan, sabzi va piyoz bilan) (`tovuq-oshqozon-dimlama`) |
+| 15 | `v109-tovuq-tefteli` | undefined | Tovuq teftelchalari (guruchli, pomidor sousida) (`tovuq-tefteli`) |
+| 16 | `v109-tovuq-makaron` | undefined | Tovuqli makaron (`tovuq-makaron`) |
+| 17 | `v109-tovuq-guruch` | undefined | Tovuqli guruch (osh emas) (`tovuq-guruch`) |
+| 18 | `v109-kartoshka-tovuq` | undefined | Kartoshka tovuq bilan (dimlangan) (`kartoshka-tovuq`) |
+| 19 | `v109-grechka-tovuq` | undefined | Grechka tovuq bilan (`grechka-tovuq`) |
+| 20 | `v109-tovuq-sabzavot` | undefined | Tovuq sabzavot bilan (dimlangan) (`tovuq-sabzavot`) |
+| 21 | `v109-tovuq-smetana` | undefined | Tovuq smetanali sousda (`tovuq-smetana`) |
+| 22 | `v109-tovuq-qoziqorin` | undefined | Tovuq qo'ziqorin bilan (smetanali sous) (`tovuq-qoziqorin`) |
+| 23 | `v109-guruch-sabzavot` | undefined | Guruch sabzavot bilan (ko'k no'xat, sabzi, makkajo'xori) (`guruch-sabzavot`) |
+| 24 | `v109-golubtsi` | undefined | Golubtsi (karam dolmasi, go'sht va guruch bilan) (`golubtsi`), Golubtsi (dangasa) (`golubtsi-yalqov`) |
+| 25 | `v109-jarkoe` | undefined | Jarkoye (go'shtli kartoshka, rus uslubida) (`jarkoe`) |
+| 26 | `v109-vareniki-tvorog` | undefined | Vareniki (suzma bilan) (`vareniki-tvorog`) |
+| 27 | `v109-vareniki-olcha` | undefined | Vareniki (olcha bilan) (`vareniki-olcha`) |
+| 28 | `v109-xolodets` | undefined | Xolodets (mol go'shtidan) (`xolodets-mol`), Xolodets (tovuq go'shtidan) (`xolodets-tovuq`) |
+| 29 | `v109-zalivnoe-baliq` | undefined | Zalivnoe (baliqli jele) (`zalivnoe-baliq`) |
+| 30 | `v109-kapusta-tushyonaya` | undefined | Dimlangan karam (tushonaya kapusta) (`kapusta-tushyonaya`) |
 
