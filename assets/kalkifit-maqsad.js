@@ -300,7 +300,7 @@
       var wk = A.oqWeek ? A.oqWeek(false) : '';
       return '<div class="rj-hero" id="rjHero"><svg class="rj-hv" viewBox="0 0 120 56" aria-hidden="true"><path class="pl" d="M6 10 L114 46"/><path class="tr" pathLength="100" d="M6 12 C26 14 38 20 52 24 S78 31 86 33"/><circle class="cp" cx="42" cy="21.6" r="3.2"/><circle class="cp" cx="78" cy="33.6" r="3.2"/><path class="fl" d="M114 46 V30 h8 l-3 3.5 3 3.5 h-8"/></svg>'
         + '<h3 class="rj-ht">' + esc(T('rj_heroT')) + '</h3><p class="rj-hx"><b>' + esc(T('rj_heroEx')) + '</b><span>' + esc(T('rj_heroH')) + '</span></p>'
-        + '<button type="button" class="rz-btn primary rj-hb ta-tap" data-act="rjsetopen" data-src="yolim" id="rjYolSet">' + esc(T('rj_heroBtn')) + '</button>' + wk + '</div>'; }
+        + '<button type="button" class="rz-btn rj-hb ta-tap" data-act="rjsetopen" data-src="yolim" id="rjYolSet">' + esc(T('rj_heroBtn')) + '</button>' + wk + '</div>'; }
     var hl = RJ.holat(rj, trendNow(), t, Dx), cls = rj.keep ? 'ok' : hl.st === 'orqada' ? 'bh' : 'ok', nx = RJ.nextCp(rj, Dx), o = '<div class="rj-yol ' + cls + '" id="rjYol">';
     o += '<div class="rj-yh"><span class="rj-chip ' + cls + '">' + esc(rj.keep ? T('rj_keepOn', { k: A.fmt(A.planNow().target) }) : T(hl.st === 'oldinda' ? 'rj_ahead' : hl.st === 'orqada' ? 'rj_behind' : 'rj_onplan', { x: dec(Math.abs(hl.gap)) })) + '</span></div>';
     o += '<button type="button" class="rj-chb ta-tap" data-act="rjplan" aria-label="' + esc(T('rj_open')) + '">' + chartFor(rj, 'yol') + '</button>';

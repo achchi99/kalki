@@ -53,7 +53,7 @@ try {
     assert.notEqual(w1, w0, tag + ': oldingi hafta'); assert.match(w1, /O'tgan hafta/);
     /* 4. Tarkib, Yo'lim */
     assert.equal(await p.locator('#taTk .ta-m').count(), 4, tag + ': 4 ko\'rsatkich'); assert.equal(await p.locator('#taTk .ta-rec').count(), 1, tag + ': bitta tavsiya');
-    assert.ok(/\d/.test(await p.locator('#taYl .ta-stk b').innerText()), tag + ': seriya'); { const nb = await p.locator('#taYl .ta-bdg .yt-b').count(); assert.ok(nb >= 1 && nb <= 3, tag + ': ixcham qatorda 1–3 nishon (' + nb + ')'); assert.match(await p.locator('#taYl .ta-bdg .ta-bn').innerText(), new RegExp('^\\d/' + G.YUTUQ.length + '$')); }
+    assert.ok(/\d/.test(await p.locator('#taYl .ta-stk b').innerText()), tag + ': seriya'); { const nb = await p.locator('#taYl .ta-bdg .yt-b').count(); assert.ok(nb >= 1 && nb <= 2, tag + ': ixcham qatorda 1–2 nishon (' + nb + ')'); assert.match(await p.locator('#taYl .ta-bdg .ta-bn').innerText(), new RegExp('^\\d/' + G.YUTUQ.length + '$')); }
     await p.click('#taYl [data-act=tabudget]'); await settle(p, 500); assert.ok(await p.locator('#rzSheet .bd-card').count(), tag + ': byudjet tafsiloti varaqda'); await p.click('#rzSheet [data-act=sheetclose]'); await settle(p, 400);
     assert.deepEqual(p.errs, []); await p.context().close(); ok(tag + ': Haftam (holatlar = node, sanoq, tugamagan kun), kun varag\'i, 7↔30, oldingi hafta, Tarkib, Yo\'lim, reduced-motion');
   }

@@ -3229,7 +3229,7 @@
     if (!hero) { var ws = (st.weights || []).length ? S.weightSeries(st.weights) : [], from = Dt.addDays(t0, -56), pts = ws.filter(function (w) { return w.d >= from; }).map(function (w) { return [Dt.daysBetween(from, w.d), w.avg || w.kg]; });          // maqsad qo'yib bo'lmaydi (emizish va h.k.) — asosiy element vazn trendi
       if (tr && tr.dw != null) { var dw0 = Math.round(tr.dw * 10) / 10; hero = '<div class="ta-w"><div class="ta-big"><b>' + (dw0 > 0 ? '+' : dw0 < 0 ? '−' : '') + dec(Math.abs(dw0), 1) + '</b><small>' + esc(T('yg_kg') + ' · ' + T('ta_w4')) + '</small></div>' + KTA.spark(pts, { id: 'taw' }) + '</div>'; } }
     h += hero;
-    var ym = ytModel(), on = {}; ym.got.forEach(function (g) { on[g.k] = 1; }); var sk = S.streak(st, t0), got = GR.YUTUQ.filter(function (k) { return on[k]; }), show = (got.length ? got.slice(-3) : GR.YUTUQ.slice(0, 1));
+    var ym = ytModel(), on = {}; ym.got.forEach(function (g) { on[g.k] = 1; }); var sk = S.streak(st, t0), got = GR.YUTUQ.filter(function (k) { return on[k]; }), show = (got.length ? got.slice(-2) : GR.YUTUQ.slice(0, 1));
     h += '<div class="ta-yc">';
     if (tr && tr.dw != null) { var dw = Math.round(tr.dw * 10) / 10; h += '<div class="ta-yi ta-ywt"><span class="ta-yv"><b>' + (dw > 0 ? '+' : dw < 0 ? '−' : '') + dec(Math.abs(dw), 1) + '<small> ' + esc(T('yg_kg')) + '</small></b></span><span class="ta-yl2">' + esc(T('ta_w4')) + '</span></div>'; }
     else h += '<div class="ta-yi ta-ywn"><span class="ta-yv"><b>' + Math.min(nw, 4) + '<small>/4</small></b></span><span class="ta-wd" aria-hidden="true">' + [0, 1, 2, 3].map(function (i) { return '<i' + (i < nw ? ' class="on"' : '') + '></i>'; }).join('') + '</span><span class="ta-yl2">' + esc(T('ta_wsm')) + '</span></div>';
