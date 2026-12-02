@@ -13,7 +13,22 @@ const OVER = bugun([['somsa', 'b', 900, 20, 70, 90], ['osh', 'l', 1000, 25, 50, 
 let hist = []; for (let i = 1; i <= 6; i++) hist = hist.concat(day(i, [['osh', 'l', 900, 25, 35, 110], ['kola', 'l', 300, 0, 0, 75], ['somsa', 'd', 900, 25, 50, 80]]));
 const click = async (p, sel) => { await p.click(sel); await p.waitForTimeout(450); };
 const closeSh = async (p) => { await p.evaluate(() => { const x = document.querySelector('#rzSheet [data-act=sheetclose], #rzSheet .rz-x'); if (x) x.click(); }); await p.waitForTimeout(250); };
-/* senariy: {n, st, hour, w? (faqat shu kengliklar), act(p) -> scope, scope} */
+/* «Мой путь» (v118): 31 kun to'liq yozuv, 2 ta tortish, yutuqlar; gap — kartalar orasidagi bo'shliq (tegib turish ham xato, hammasi bir xil qadam) */
+const YB = '#taYl .ta-yb > *', YLS = { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) };
+function maqsadsiz() { const food = []; for (let i = 0; i < 31; i++) { const d = D.addDays(T0, -i); food.push([d, null, 'b', 600, 40, 15, 60], [d, null, 'l', 700, 45, 20, 70], [d, null, 'd', 600, 40, 15, 60]); } const st = seed({ age: 40, food }); st.prefs.rjOff = 'ha'; return st; }
+const GAP_MIN = 8;
+const BADGE = () => [...document.querySelectorAll('.yt-b')].filter((e) => e.getClientRects().length).map((e) => {          // yutuq nishoni: raqam shakl ichiga sig'adi (yulduz — matn diagonali ichki doiradan ≤ 46 %, doira/olti burchak ~78 %)
+  const r = e.getBoundingClientRect(), t = e.querySelector('b'), q = document.createRange(); q.selectNodeContents(t); const tr = q.getBoundingClientRect(), k = e.classList.contains('yt-s') ? 0.52 : 0.78;
+  const cx = r.left + r.width / 2, cy = r.top + r.height * (e.classList.contains('yt-s') ? 0.53 : 0.5), ok = (e.classList.contains('yt-s') ? Math.hypot(tr.width, tr.height) <= r.width * 0.46 : tr.width <= r.width * k && tr.height <= r.height * k) && Math.abs(tr.left + tr.width / 2 - cx) < r.width * 0.12 && Math.abs(tr.top + tr.height / 2 - cy) < r.height * 0.14;
+  return ok ? null : '«' + t.textContent + '» ' + Math.round(tr.width) + '×' + Math.round(tr.height) + ' shakl ' + Math.round(r.width) + ' px dan chiqdi'; }).filter(Boolean);
+const GAP = (sel, min) => {          // ketma-ket (ustma-ust joylashgan) kartalar: bo'shliq ≥ min va hammasi bir xil (±1 px)
+  const L = [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => [e, e.getBoundingClientRect()]); const out = []; let g0 = null;
+  for (let i = 1; i < L.length; i++) { const a = L[i - 1][1], b = L[i][1], g = Math.round((b.top - a.bottom) * 10) / 10, nm = (e) => (e.id ? '#' + e.id : '.' + String(e.className).split(' ')[0]);
+    if (g < min) out.push(nm(L[i - 1][0]) + '→' + nm(L[i][0]) + ' ' + g + 'px' + (g <= 0 ? ' (tegib/ustma-ust)' : ''));
+    else if (g0 == null) g0 = g; else if (Math.abs(g - g0) > 1) out.push(nm(L[i - 1][0]) + '→' + nm(L[i][0]) + ' ' + g + 'px ≠ ' + g0 + 'px (bir xil qadam emas)'); }
+  return L.length < 2 ? ['kartalar topilmadi: ' + sel] : out;
+};
+/* senariy: {n, st, hour, w? (faqat shu kengliklar), act(p) -> scope, scope, gap? (kartalar selektori — bo'shliq tekshiruvi)} */
 const SC = [
   { n: 'bugun-bosh', st: () => seed({}), scope: '#rzMain' },
   { n: 'bugun-to\'la', st: () => seed({ food: FULL, steps: 12000, ex: 90, water: 6 }), scope: '#rzMain' },
@@ -59,7 +74,7 @@ const SC = [
   /* v112: haftalik byudjet, yutuqlar, maktub; halqa «+N» */
   { n: 'yangi-bugun-byudjet', ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), act: async (p) => { await p.evaluate(() => document.getElementById('bdCard').scrollIntoView({ block: 'center' })); await p.waitForTimeout(300); return '#bdCard'; } },
   { n: 'yangi-halqa-ortiq', ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), scope: '.sl-big' },
-  { n: 'yangi-yutuqlar', ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await click(p, '[data-act=ytopen]'); return '#rzSheet'; } },
+  { n: 'yangi-yutuqlar', badge: true, ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await click(p, '[data-act=ytopen]'); return '#rzSheet'; } },
   { n: 'yangi-maktub', mut: true, ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, q: 'maktub=1', st: () => boyNamuna(), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await click(p, '#mkCard'); return '#rzSheet'; } },
   { n: 'yangi-byudjet-izoh', ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), act: async (p) => { await click(p, '[data-act=bdinfo]'); return '#rzSheet'; } },
   /* v115: Tahlil 3 blokda (HAFTAM · TARKIB · YO'LIM); C — Bugun/Maslahat qisqa matn */
@@ -73,7 +88,9 @@ const SC = [
   { n: 'maqsad-karta', st: () => planState({ eat: 1760, tdee: 2620 }), act: async () => '#rjCard' },
   { n: 'maqsad-nazorat-orqada', st: () => planState({ eat: 1760, tdee: 2620, miss: [16, 17, 18, 22, 23], missEat: 3800 }), act: async (p) => { await click(p, '#rjCard [data-act=rjnzopen]'); await p.fill('#rjNzW', '88,2'); await click(p, '[data-act=rjnzgo]'); await click(p, '[data-act=rjans][data-v=unutdim]'); return '#rzSheet'; } },
   { n: 'maqsad-nazorat-faollik', st: () => planState({ eat: 1760, tdee: 2150 }), act: async (p) => { await click(p, '#rjCard [data-act=rjnzopen]'); await p.fill('#rjNzW', '88,6'); await click(p, '[data-act=rjnzgo]'); return '#rzSheet'; } },
-  { n: 'maqsad-yolim', st: () => planState({ eat: 2000, tdee: 2620, cp: [{ d: D.addDays(T0, -7), w: 88.8, exp: 88.5, t: 88.7, st: 'rejada', k: 1756 }] }), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); return '#taYl'; } },
+  { n: 'maqsad-yolim', gap: YB, ls: YLS, st: () => planState({ eat: 2000, tdee: 2620, cp: [{ d: D.addDays(T0, -7), w: 88.8, exp: 88.5, t: 88.7, st: 'rejada', k: 1756 }] }), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); return '#taYl'; } },
+  /* v118: «Мой путь» maqsadsiz — markazda bitta «Aniq maqsad» kartasi (+ haftalik maqsad qatori), ostida ixcham qator (2/4 tortish · seriya 31 · yutuqlar), byudjet; kartalar orasida bir xil bo'shliq */
+  { n: 'yolim-maqsadsiz', gap: YB, ls: YLS, st: () => { const st = maqsadsiz(); st.profile.mq = { p: 5 }; return st; }, need: '#taYl #rjHero', act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); return '#taYl'; } },
   { n: 'oqibat-varaq', ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => { const st = boyNamuna(); st.prefs = Object.assign({}, st.prefs, { mslMode: 'qattiq' }); return st; }, act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await click(p, '[data-act=oqopen]'); return '#rzSheet'; } },          // v118: «Bu menga nima qiladi?» (bashorat, ikki ustun, shox, oqibat, maqsad)
   { n: 'oqibat-maqsad-tahrir', ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await click(p, '[data-act=oqopen]'); await click(p, '[data-act=oqgoals]'); return '#rzSheet'; } },
   { n: 'oqibat-haftam-chiziq', ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) }, st: () => boyNamuna(), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); return '#taHero'; } },
@@ -96,6 +113,12 @@ const { srv, BASE } = await server(); const B = await brauzerlar(); if (!B.webki
 { const p = await open(B.chromium, BASE, { w: 390, lang: 'ru', st: seed({}), reduced: true, settle: 200 });
   const r3 = await p.evaluate((chk) => { document.getElementById('rzMain').insertAdjacentHTML('afterbegin', '<div id="xc" style="height:22px;overflow:hidden;width:150px;font-size:16px"><span>Добавить тренировку сегодня вечером</span></div><div id="xd" style="position:relative;height:90px"><button style="display:block;width:100%;height:40px;position:sticky;bottom:0">Введите шаги</button><button id="xe" style="position:absolute;top:10px;left:0;width:60px;height:30px">0 минут</button></div>'); return [(0, eval)('(' + chk + ')')('#xc'), (0, eval)('(' + chk + ')')('#xd')]; }, CHECK.toString());
   assert.ok(r3[0].cut.length > 0, 'kalibrlash: ota overflow:hidden kesgan matn topilmadi'); assert.ok(r3[1].blk.length > 0, 'kalibrlash: ustma-ust tugmalar (blk) topilmadi'); await p.context().close(); }
+{ const p = await open(B.chromium, BASE, { w: 390, lang: 'ru', st: seed({}), reduced: true, settle: 200 });          // kalibrlash: bo'shliq tekshiruvi tegib turgan va har xil oraliqli kartalarni topadi
+  const r4 = await p.evaluate(([fn, min]) => { document.getElementById('rzMain').insertAdjacentHTML('afterbegin', '<div id="xg"><div style="height:30px"></div><div style="height:30px"></div></div><div id="xh" style="display:flex;flex-direction:column"><div style="height:30px;margin-bottom:12px"></div><div style="height:30px;margin-bottom:24px"></div><div style="height:30px"></div></div><div id="xi" style="display:flex;flex-direction:column;gap:12px"><div style="height:30px"></div><div style="height:30px"></div><div style="height:30px"></div></div>'); const f = (0, eval)('(' + fn + ')'); return [f('#xg > *', min), f('#xh > *', min), f('#xi > *', min)]; }, [GAP.toString(), GAP_MIN]);
+  assert.ok(r4[0].length && /tegib/.test(r4[0][0]), 'kalibrlash: tegib turgan kartalar topilmadi'); assert.ok(r4[1].length && /bir xil/.test(r4[1][0]), 'kalibrlash: har xil oraliq topilmadi'); assert.deepEqual(r4[2], [], 'kalibrlash: to\'g\'ri oraliq xato deb topildi'); await p.context().close(); }
+{ const p = await open(B.chromium, BASE, { w: 390, lang: 'ru', st: seed({}), reduced: true, settle: 200 });          // kalibrlash: v117 dagi «80» (34 px yulduz, 13 px shrift) — chiqib ketgan deb topiladi
+  const r5 = await p.evaluate((fn) => { document.getElementById('rzMain').insertAdjacentHTML('afterbegin', '<span class="yt-b yt-s on" style="width:34px;height:34px;font-size:13px"><svg viewBox="0 0 48 48"><path d="M24 3l5.6 12.7 13.8 1.3-10.4 9.2 3.1 13.6L24 32.6l-12.1 7.2 3.1-13.6L4.6 17l13.8-1.3z"/></svg><b style="font-size:13px;line-height:normal">80</b></span>'); return (0, eval)('(' + fn + ')')(); }, BADGE.toString());
+  assert.ok(r5.some((x) => /«80»/.test(x)), 'kalibrlash: yulduzdan chiqqan «80» topilmadi'); await p.context().close(); }
 const fails = []; let n = 0;
 const [BI, BN] = String(process.env.TEST_BOLAK || '1/1').split('/').map(Number);          // runner (bolak: 3) — birliklarning har BN-chisi shu jarayonga: kritik yo'l qisqaradi, CPU o'zgarmaydi
 await pool(units.filter((u) => B[u.eng]).filter((_, k) => k % BN === BI - 1), 4, (u) => birlik(B[u.eng], BASE, u, async (sc, p) => {          // attempt: tekshiradi, hech narsa yozmaydi
@@ -105,6 +128,8 @@ await pool(units.filter((u) => B[u.eng]).filter((_, k) => k % BN === BI - 1), 4,
     if (sc.act) scope = await sc.act(p); if (sc.need) { await p.waitForTimeout(900); if (!(await p.locator(sc.need).count())) { res.fail = true; res.lines.push([...pre, 'z' + j.z, 'kutilgan karta yo\'q: ' + sc.need].join(' ')); return res; } }
     const r = await p.evaluate(CHECK, scope); const t = r.err || nat(r); res.n = 1;
     if (t) { res.fail = true; res.lines.push([...pre, 'z' + j.z, t.slice(0, 260)].join(' ')); res.shot = true; }
+    if (sc.gap || sc.badge) { const bq = await p.evaluate(BADGE); if (bq.length) { res.fail = true; res.lines.push([...pre, 'z' + j.z, 'nishon: ' + bq.slice(0, 3).join(' | ')].join(' ')); res.shot = true; } }
+    if (sc.gap) { const g = await p.evaluate(([fn, sel, min]) => (0, eval)('(' + fn + ')')(sel, min), [GAP.toString(), sc.gap, GAP_MIN]); if (g.length) { res.fail = true; res.lines.push([...pre, 'z' + j.z, 'bo\'shliq: ' + g.slice(0, 3).join(' | ')].join(' ')); res.shot = true; } }
     if (p.errs.length) { res.fail = true; res.lines.push([...pre, 'JS xato: ' + p.errs[0].slice(0, 120)].join(' ')); }
     if (res.shot && OUT) { fs.mkdirSync(OUT, { recursive: true }); await p.screenshot({ path: path.join(OUT, ['xato', j.eng, sc.n, j.w, j.lang, 'z' + j.z].join('-').replace(/[^\w.-]/g, '_') + '.png'), fullPage: false }).catch(() => {}); }
   } catch (e) { res.fail = true; res.broke = true; res.lines.push([...pre, 'z' + j.z, 'ISTISNO ' + String(e.message).split('\n')[0].slice(0, 160)].join(' ')); }

@@ -15,7 +15,9 @@ try {
   /* 1. Chek-list: Profil → «Aniq maqsad» → 6 qadam → reja */
   { const st = seed({ age: 30, profile: { sex: 'm', age: 32, height: 178, weight: 90, act: 2, goal: 'lose', goalWeight: 85 } }); st.weights = []; S.addWeight(st, T0, 90); st.prefs.rjOff = 'ha';
     const p = await open(br, BASE, { w: 390, lang: 'ru', st, ls: LS, settle: 700 });
-    await p.click('[data-act=tab][data-v=history]'); await settle(p, 900); await p.click('#rjYolSet'); await p.waitForSelector('#rzSheet[data-kind=rjset]');
+    await p.click('[data-act=tab][data-v=history]'); await settle(p, 900);
+    assert.equal(await p.locator('#taYl #rjHero').count(), 1, 'v118: Yo\'lim markazida bitta «Aniq maqsad» kartasi'); assert.equal(await p.locator('#taYl .ta-yb > #oqYol, #taYl .ta-yb > .ta-oq, #taYl .ta-w').count(), 0, 'alohida «Мои цели» / vazn kartasi yo\'q (maqsad qatori faqat karta ichida)'); assert.equal(await p.locator('#taYl .ta-yc .ta-yi').count(), 3, 'ixcham qator: tortish · seriya · yutuqlar');
+    await p.click('#rjYolSet'); await p.waitForSelector('#rzSheet[data-kind=rjset]');
     assert.equal(await p.locator('.rj-steps li').count(), 6, '6 qadam'); await shot(p, '01-ru-qadam1');
     await p.fill('#rjW', '90'); await p.click('[data-act=rjnext]'); await settle(p);
     await p.fill('#rjG', '55'); await settle(p); let t = await p.textContent('#rjInfo'); assert.ok(/слишком низкий/.test(t) && /Минимум — 59 кг/.test(t), 'TVI blok: ' + t); assert.ok(await p.locator('[data-act=rjnext]').isDisabled(), 'keyingisi yopiq');
@@ -63,7 +65,10 @@ try {
     assert.equal(await p.locator('#rjCard').count(), 0, 'nazorat hali emas'); await p.click('[data-act=tab][data-v=history]'); await settle(p, 1400);
     const t = await p.textContent('#rjYol'); assert.ok(/orqadasiz|oldindasiz|Rejadasiz/.test(t) && /Keyingi nazorat/.test(t), 'Yo\'lim UZ: ' + t); await shot(p, '10-uz-yolim', '#taYl');
     const stroke = await p.$$eval('#rjYol .rj-tr', (L) => L.map((e) => getComputedStyle(e).stroke)); assert.ok(stroke.length >= 1, 'trend chizig\'i');
-    await p.click('#rjYol [data-act=rjplan]'); await p.waitForSelector('#rzSheet[data-kind=rjplan]'); assert.ok(/Rejani o'zgartirish/.test(await p.textContent('#rzSheet'))); await p.click('#rzSheet [data-act=rjsetopen]'); await p.waitForSelector('#rzSheet[data-kind=rjset]');
+    await p.click('#rjYol [data-act=rjplan]'); await p.waitForSelector('#rzSheet[data-kind=rjplan]'); assert.ok(/Rejani o'zgartirish/.test(await p.textContent('#rzSheet')));
+    assert.ok(/Haftalik maqsadlar/.test(await p.textContent('#rzSheet')), 'v118: haftalik maqsadlar reja varag\'ida'); await p.click('#rzSheet [data-act=oqgoals]'); await p.waitForSelector('#rzSheet[data-kind=oqge]'); assert.equal(await p.locator('#oqW, #oqD').count(), 0, 'reja bo\'lsa vazn/sana maydoni yo\'q (rejaniki)');
+    await p.selectOption('#oqp', '5'); await p.click('[data-act=oqsave]'); await p.waitForSelector('#rzSheet[data-kind=rjplan]'); await settle(p, 400); { const s2 = await lsGet(p); assert.equal(s2.profile.goalWeight, 80, 'maqsad vazn saqlanib qoldi'); assert.equal(s2.profile.mq.p, 5); assert.equal(s2.profile.mq.date, s2.profile.reja.d, 'maqsad sanasi = reja sanasi'); assert.ok(s2.profile.reja.on); }
+    assert.ok(/Oqsil/.test(await p.textContent('#rzSheet .oq-gl')), 'haftalik oqsil maqsadi ko\'rinadi'); await p.click('#rzSheet [data-act=rjsetopen]'); await p.waitForSelector('#rzSheet[data-kind=rjset]');
     assert.ok(await p.locator('[data-act=rjstop]').count(), 'to\'xtatish tugmasi'); assert.deepEqual(p.errs, []); await p.context().close(); ok('UZ: Yo\'lim — holat chipi, grafik, keyingi nazorat; reja oynasi → o\'zgartirish'); }
 
   /* 6. Xavfsizlik UI: emizish — ozish rejimi yo'q; 18 yoshgacha */

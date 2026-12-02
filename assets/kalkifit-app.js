@@ -260,7 +260,7 @@
     ta_30h: 'Oxirgi 5 hafta', ta_okD: "kun me'yorda", ta_s30: "{l} kun yozildi — har kuni bitta katak", ta_s30stk: "{n} kun ketma-ket — zanjirni uzmang!", ta_calA: 'Odatlar kalendari: oxirgi 5 hafta', ta_lv0: 'yozilmagan', ta_lv1: 'yozilgan', ta_lv2: "me'yorda", ta_lv3: "me'yor + sifat",
     ta_mkH: "7 kun o'rtachasi", ta_mk_few: "Tarkib uchun kamida 2 kun to'liq yozing", ta_m_p: 'Oqsil', ta_m_f: "Yog'", ta_m_c: 'Uglevod', ta_m_b: 'Kletchatka', ta_mst_ok: "me'yorda", ta_mst_kam: 'kam', ta_mst_kop: "ko'p",
     ta_rec_p: "Oqsil kuniga ~{n} g kam. Qo'shing: {x}", ta_rec_pg: "tvorog yoki tovuq go'shti", ta_rec_b: "Kletchatka kuniga ~{n} g kam. Qo'shing: {x}", ta_rec_bg: 'sabzavot salati yoki olma', ta_rec_f: "Yog' kuniga ~{n} g ko'p: qovurilgan o'rniga dimlama yoki qaynatma tanlang", ta_rec_c: "Uglevod kam — energiya uchun qo'shing: {x}", ta_rec_cg: "yorma bo'tqa", ta_rec_ok: 'Tarkib muvozanatli — shu tanlovlarni takrorlang',
-    ta_w4: '4 hafta trendi', ta_wneed: "Trend uchun 2 haftada 4 marta tortiling", ta_stk: 'kun ketma-ket', ta_stkB: 'rekord {n}', ta_bdfix: "Keyingi {k} kun: kuniga −{p} kkal", ta_bdwalk: '~{m} daqiqa piyoda kifoya', ta_bdlow: "Kam yeyilgan kunlar bor — me'yorga yaqin yeying", ta_bdok: 'Hafta reja ichida',
+    ta_w4: '4 hafta trendi', ta_wneed: "Trend uchun 2 haftada 4 marta tortiling", ta_stk: 'kun ketma-ket', ta_wsm: 'tortish', ta_bdgL: 'yutuqlar', ta_stkB: 'rekord {n}', ta_bdfix: "Keyingi {k} kun: kuniga −{p} kkal", ta_bdwalk: '~{m} daqiqa piyoda kifoya', ta_bdlow: "Kam yeyilgan kunlar bor — me'yorga yaqin yeying", ta_bdok: 'Hafta reja ichida',
     ta_story: 'Hafta hikoyasi', ta_letter: 'Maktub', ta_best: 'Eng foydali taom', ta_heavy: "Eng og'ir taom",
     ta_infoT: 'Qanday o\'qiladi', ta_info1: "Halqa (kapsula) — kunlik kaloriya rejasining to'lishi. Shaftoli rangli yoy — rejadan ko'pi.", ta_info2: "Rang va shakl — ovqat sifati: doira 80+, kvadrat 50–79, uchburchak 50 dan kam. Tugamagan kun ball olmaydi.", ta_info3: "Me'yorda — reja ±10 %. Kam yeyilgan kun «tejam» hisoblanmaydi.", ta_info4: 'Katta raqam — haftaning sifat bali (to\'liq kunlar bo\'yicha).' });
   Object.assign(D.ru, { ta_haftam: 'Моя неделя', ta_tarkib: 'Состав', ta_yol: 'Мой путь', ta_r7: '7 дней', ta_r30: '30 дней', ta_q: 'качество', ta_wk0: 'Эта неделя', ta_wk1: 'Прошлая неделя', ta_okN: '{n}/{t} дн. в норме', ta_swipe: 'Недели: смахните, чтобы увидеть прошлые', ta_prev: 'Прошлая неделя', ta_next: 'Следующая неделя',
@@ -269,7 +269,7 @@
     ta_30h: 'Последние 5 недель', ta_okD: 'дн. в норме', ta_s30: 'Записано {l} дн. — каждый день одна клетка', ta_s30stk: '{n} дн. подряд — не прерывайте цепочку!', ta_calA: 'Календарь привычек: последние 5 недель', ta_lv0: 'не записано', ta_lv1: 'записано', ta_lv2: 'в норме', ta_lv3: 'норма + качество',
     ta_mkH: 'среднее за 7 дней', ta_mk_few: 'Для состава запишите хотя бы 2 дня полностью', ta_m_p: 'Белки', ta_m_f: 'Жиры', ta_m_c: 'Углеводы', ta_m_b: 'Клетчатка', ta_mst_ok: 'в норме', ta_mst_kam: 'мало', ta_mst_kop: 'много',
     ta_rec_p: 'Белка не хватает ~{n} г в день. Добавьте: {x}', ta_rec_pg: 'творог или курицу', ta_rec_b: 'Клетчатки не хватает ~{n} г в день. Добавьте: {x}', ta_rec_bg: 'овощной салат или яблоко', ta_rec_f: 'Жиров ~{n} г в день больше нормы: вместо жареного выбирайте тушёное или варёное', ta_rec_c: 'Углеводов мало — для энергии добавьте: {x}', ta_rec_cg: 'кашу', ta_rec_ok: 'Состав сбалансирован — повторяйте эти блюда',
-    ta_w4: 'тренд за 4 недели', ta_wneed: 'Для тренда — 4 взвешивания за 2 недели', ta_stk: 'дн. подряд', ta_stkB: 'рекорд {n}', ta_bdfix: 'Следующие {k} дн.: по −{p} ккал', ta_bdwalk: 'хватит ~{m} мин пешком', ta_bdlow: 'Были дни недоедания — ешьте ближе к норме', ta_bdok: 'Неделя в рамках плана',
+    ta_w4: 'тренд за 4 недели', ta_wneed: 'Для тренда — 4 взвешивания за 2 недели', ta_stk: 'дн. подряд', ta_wsm: 'на весах', ta_bdgL: 'награды', ta_stkB: 'рекорд {n}', ta_bdfix: 'Следующие {k} дн.: по −{p} ккал', ta_bdwalk: 'хватит ~{m} мин пешком', ta_bdlow: 'Были дни недоедания — ешьте ближе к норме', ta_bdok: 'Неделя в рамках плана',
     ta_story: 'История недели', ta_letter: 'Письмо', ta_best: 'Самое полезное', ta_heavy: 'Самое калорийное',
     ta_infoT: 'Как читать', ta_info1: 'Кольцо (капсула) — заполнение дневного плана калорий. Персиковая дуга — сверх плана.', ta_info2: 'Цвет и форма — качество питания: круг 80+, квадрат 50–79, треугольник ниже 50. Незавершённый день балл не получает.', ta_info3: 'В норме — план ±10 %. День, когда вы ели мало, не считается «экономией».', ta_info4: 'Большое число — балл качества недели (по полным дням).' });
   Object.assign(D.ru, { wrModeOne: "Одна карточка", wrModeWeek: "Вся неделя (одной картинкой)", wrShareTxt: "Моя неделя в KalkiFit 💪 kalki.uz/kalkifit", hwSavedOk: "Сохранено в галерею", hwSavedDl: "Изображение скачано (папка «Загрузки»)", hwSaveShare: "В открывшемся окне выберите «Сохранить в галерею» или «Файлы»", hwSaveIos: "В открывшемся окне выберите «Сохранить изображение»", hwLongPress: "Нажмите и удерживайте изображение, чтобы сохранить", hwSaveFail: "Не удалось сохранить. Отправьте через «Поделиться» или попробуйте снова.", hwShareFail: "Не удалось поделиться. Попробуйте снова." });
@@ -3005,7 +3005,7 @@
     ytCache = { key: key, got: got, best: best, prot: pr, q: wk.reduce(function (a, w) { return Math.max(a, w.q || 0); }, 0) }; return ytCache;
   }
   function ytSeen() { try { return JSON.parse(ygLs('kalki_yutuq') || '{}') || {}; } catch (e) { return {}; } }
-  function ytBadge(k, on) { var n = { stk3: '3', stk7: '7', stk14: '14', stk30: '30', q80: '80', prot5: '5' }[k], sh = /^stk/.test(k) ? 'c' : k === 'q80' ? 's' : 'h'; return '<span class="yt-b yt-' + sh + (on ? ' on' : '') + '" aria-hidden="true"><svg viewBox="0 0 48 48">' + (sh === 'c' ? '<circle cx="24" cy="24" r="21"/>' : sh === 's' ? '<path d="M24 3l5.6 12.7 13.8 1.3-10.4 9.2 3.1 13.6L24 32.6l-12.1 7.2 3.1-13.6L4.6 17l13.8-1.3z"/>' : '<path d="M24 3l18.2 10.5v21L24 45 5.8 34.5v-21z"/>') + '</svg><b>' + n + '</b></span>'; }
+  function ytBadge(k, on) { var n = { stk3: '3', stk7: '7', stk14: '14', stk30: '30', q80: '80', prot5: '5' }[k], sh = /^stk/.test(k) ? 'c' : k === 'q80' ? 's' : 'h'; return '<span class="yt-b yt-' + sh + (on ? ' on' : '') + '" aria-hidden="true"><svg viewBox="0 0 48 48">' + (sh === 'c' ? '<circle cx="24" cy="24" r="21"/>' : sh === 's' ? '<path stroke-linejoin="round" d="M24.0 4.0L31.1 15.8L44.4 18.9L35.4 29.2L36.6 42.9L24.0 37.5L11.4 42.9L12.6 29.2L3.6 18.9L16.9 15.8z"/>' : '<path d="M24 3l18.2 10.5v21L24 45 5.8 34.5v-21z"/>') + '</svg><b>' + n + '</b></span>'; }
   function ytSheet() {
     var m = ytModel(), on = {}; m.got.forEach(function (g) { on[g.k] = 1; });
     var prog = { stk3: [m.best, 3], stk7: [m.best, 7], stk14: [m.best, 14], stk30: [m.best, 30], q80: [m.q, 80], prot5: [m.prot, 5] };
@@ -3130,8 +3130,8 @@
     if (!L.length) return '<p class="rz-p sm rz-mut">' + esc(T('oq_cNone')) + '</p>';
     return L.map(function (s, i) { return '<p class="oq-cs' + (i && q.proof && i === L.length - 1 ? ' pf' : '') + '">' + esc(s) + '</p>'; }).join('');
   }
-  function oqGoalRows(m) {
-    return m.goals.map(function (g) {
+  function oqGoalRows(m, list) {
+    return (list || m.goals).map(function (g) {
       var s, cls = 'ok';
       if (g.k === 'w') { var wk = g.eta ? Math.max(1, Math.round(g.eta.days / 7)) : 0;
         if (g.st === 'done') s = T('oq_w_done'); else if (g.st === 'yaqin') s = oqSay('mq_w_yaqin', { left: oqF(g.left), w: wk, late: g.late || 0 }, 'wy'); else if (g.st === 'uzoq') { s = oqSay('mq_w_uzoq', { left: oqF(g.left) }, 'wu'); cls = 'bad'; } else { s = T('oq_w_hold'); cls = 'mid'; }
@@ -3140,8 +3140,8 @@
       return '<li class="oq-g ' + cls + '"><i aria-hidden="true"></i><span>' + esc(s) + '</span></li>';
     }).join('');
   }
-  function oqStepLine(m) {
-    var k = OQ.qadam(m.goals); if (!k) return ''; var key = { p: 'mq_step_p', b: 'mq_step_b', f: 'mq_step_f', w: 'mq_step_w' }[k]; return key ? oqSay(key, { gp: 30, gb: 10 }, 'st' + k) : '';
+  function oqStepLine(m, list) {
+    var k = OQ.qadam(list || m.goals); if (!k) return ''; var key = { p: 'mq_step_p', b: 'mq_step_b', f: 'mq_step_f', w: 'mq_step_w' }[k]; return key ? oqSay(key, { gp: 30, gb: 10 }, 'st' + k) : '';
   }
   function oqGoalsHtml(m) {
     var h = '<h3 class="oq-h">' + esc(T('oq_gT')) + '</h3>';
@@ -3166,23 +3166,26 @@
   function oqNum(v) { var n = parseFloat(String(v || '').replace(',', '.')); return isFinite(n) ? n : 0; }
   function oqGoalsEdit() {
     var mq = st.profile.mq || {}, gw = num(st.profile.goalWeight), opts = function (id, cur) { var o = '<option value=""' + (!cur ? ' selected' : '') + '>' + esc(T('oq_ge_off')) + '</option>'; for (var i = 1; i <= 7; i++) o += '<option value="' + i + '"' + (cur === i ? ' selected' : '') + '>' + esc(T('oq_ge_pa', { n: i })) + '</option>'; return '<label class="rz-lbl" for="' + id + '">' + esc(T('oq_ge_' + id.slice(2))) + '</label><select class="rz-in" id="' + id + '">' + o + '</select>'; };
-    openSheet('oqge', shHead(T('oq_ge_T')) + '<p class="rz-p sm rz-mut">' + esc(T('oq_ge_h')) + '</p><label class="rz-lbl" for="oqW">' + esc(T('oq_ge_w')) + '</label><input class="rz-in" id="oqW" type="text" inputmode="decimal" autocomplete="off" value="' + (gw ? esc(dec(gw, 1)) : '') + '"><label class="rz-lbl" for="oqD">' + esc(T('oq_ge_d')) + '</label><input class="rz-in" id="oqD" type="date" min="' + todayStr() + '" value="' + esc(mq.date || '') + '">'
+    openSheet('oqge', shHead(T(rjOn() ? 'rj_wkG' : 'oq_ge_T')) + '<p class="rz-p sm rz-mut">' + esc(T('oq_ge_h')) + '</p>' + (rjOn() ? '' : '<label class="rz-lbl" for="oqW">' + esc(T('oq_ge_w')) + '</label><input class="rz-in" id="oqW" type="text" inputmode="decimal" autocomplete="off" value="' + (gw ? esc(dec(gw, 1)) : '') + '"><label class="rz-lbl" for="oqD">' + esc(T('oq_ge_d')) + '</label><input class="rz-in" id="oqD" type="date" min="' + todayStr() + '" value="' + esc(mq.date || '') + '">')
       + opts('oqp', mq.p) + opts('oqb', mq.b) + opts('oqf', mq.f) + '<div class="rz-actions"><button type="button" class="rz-btn primary" data-act="oqsave">' + esc(T('oq_ge_save')) + '</button><button type="button" class="rz-btn" data-act="oqclear">' + esc(T('oq_ge_clear')) + '</button></div>');
   }
   function oqGoalsSave(clear) {
-    var mq = {}, w = clear ? 0 : oqNum(($('#oqW') || {}).value), dt = clear ? '' : (($('#oqD') || {}).value || '');
-    if (!clear) { ['p', 'b', 'f'].forEach(function (k) { var n = parseInt(($('#oq' + k) || {}).value, 10); if (n >= 1 && n <= 7) mq[k] = n; }); if (dt && dt >= todayStr() && /^\d{4}-\d\d-\d\d$/.test(dt)) mq.date = dt; }
+    var rj = rjOn(), mq0 = st.profile.mq || {}, mq = {}, w = rj ? num(st.profile.goalWeight) : clear ? 0 : oqNum(($('#oqW') || {}).value), dt = rj ? (MQ.rjNow().d || mq0.date || '') : clear ? '' : (($('#oqD') || {}).value || '');          // reja bo'lsa vazn va sana — rejaniki (o'zgarmaydi)
+    if (!clear) { ['p', 'b', 'f'].forEach(function (k) { var n = parseInt(($('#oq' + k) || {}).value, 10); if (n >= 1 && n <= 7) mq[k] = n; }); } if (dt && (rj || dt >= todayStr()) && /^\d{4}-\d\d-\d\d$/.test(dt)) mq.date = dt;
     if (w > 0 && (w < 30 || w > 300)) return flashEl($('#oqW'));
     st.profile.goalWeight = w > 0 ? Math.round(w * 10) / 10 : null; if (Object.keys(mq).length) st.profile.mq = mq; else delete st.profile.mq;
-    stEv('oqibat', clear ? 'maqsad_ochirildi' : 'maqsad_saqlandi'); kit.closeSheet(); heroPrev = null; commit(); vib(); setTimeout(oqSheet, 220);
+    stEv('oqibat', clear ? 'maqsad_ochirildi' : 'maqsad_saqlandi'); kit.closeSheet(); heroPrev = null; commit(); vib(); setTimeout(rj ? MQ.planSheet : oqSheet, 220);
   }
   function oqRemind() {          // Maslahat bo'limi: har kuni bitta qadam (qo'yilgan maqsad bo'lsa)
     var m = oqModel(); if (!m || !m.has) return ''; var s = oqStepLine(m) || (m.goals.length ? oqSay('mq_ok', {}, 'ok') : ''); if (!s) return '';
     return '<div class="adv-sec"><h3 class="sl-grp">' + esc(T('oq_gT')) + '</h3><button type="button" class="rz-card oq-rem ta-tap" data-act="oqopen"><span class="oq-rx">' + esc(s) + '</span>' + ico('chev', 'r') + '</button></div>';
   }
-  function oqYolRow() {
-    var m = oqModel(); if (!m) return ''; var s = m.has ? (oqStepLine(m) || (m.goals.length ? oqSay('mq_ok', {}, 'ok') : T('oq_cNeed'))) : T('oq_gSet');
-    return '<button type="button" class="ta-oq ta-oqg ta-tap" data-act="oqopen" id="oqYol"><span class="ta-oqx"><b>' + esc(T('oq_gT')) + '</b><span>' + esc(s) + '</span></span>' + ico('chev', 'r') + '</button>';
+  function rjOn() { return !!(MQ && MQ.rjNow && MQ.rjNow()); }
+  function oqWeek(sheet) {          // haftalik maqsadlar — «Aniq maqsad» bilan BITTA joyda (reja varag'i / maqsadsiz kartada qator); reja bo'lsa vazn maqsadi rejaniki
+    var m = oqModel(); if (!m) return ''; var rj = rjOn(), list = m.goals.filter(function (g) { return !(rj && g.k === 'w'); }), has = !!(m.g.p || m.g.b || m.g.f || (!rj && m.g.kg > 0));
+    if (!sheet) { if (!has) return ''; var s = oqStepLine(m, list) || (list.length ? oqSay('mq_ok', {}, 'ok') : T('oq_cNeed')); return '<button type="button" class="rj-hw ta-tap" data-act="oqopen" id="oqYol"><span class="rj-hwx"><b>' + esc(T('rj_wkG')) + '</b><span>' + esc(s) + '</span></span>' + ico('chev', 'r') + '</button>'; }
+    var step = has ? oqStepLine(m, list) : '';
+    return '<h3 class="oq-h">' + esc(T('rj_wkG')) + '</h3>' + (has && list.length ? '<ul class="oq-gl">' + oqGoalRows(m, list) + '</ul>' : '<p class="rz-p sm rz-mut">' + esc(T('oq_ge_h')) + '</p>') + (step ? '<p class="oq-st"><b>' + esc(T('oq_next')) + '</b> ' + esc(step) + '</p>' : '') + '<div class="rz-actions"><button type="button" class="rz-btn" data-act="oqgoals">' + esc(T(has ? 'oq_gEdit' : 'oq_gSet')) + '</button></div>';
   }
   function oqLetterP() { var m = oqModel(); if (!m || !m.pred.ok) return ''; var s = oqSay(oqPredKey(m), oqPredData(m), 'lt'); return s ? '<p class="mk-oq">' + esc(s) + '</p>' : ''; }
   function oqStory(m) {          // «Ваша неделя» — «Bu sizga nima qiladi» slaydi (goal'dan oldin)
@@ -3220,19 +3223,22 @@
     if (!m) return h + '<p class="ta-one">' + esc(T('ta_mk_few')) + '</p></section>';
     return h + KTA.tarkibHtml(m.rows, { t: T, v: TA }) + '<p class="ta-rec">' + lolaAv(m.rec.k === 'ok' ? 'happy' : 'think') + '<span><b>' + esc(lolaCfg().ism) + '</b> ' + esc(taRecText(m.rec)) + '</span></p></section>';
   }
-  function taYol() {
-    var t0 = todayStr(), tr = Q.trend(st.weights, t0, Dt.addDays), ws = (st.weights || []).length ? S.weightSeries(st.weights) : [], from = Dt.addDays(t0, -56), pts = ws.filter(function (w) { return w.d >= from; }).map(function (w) { return [Dt.daysBetween(from, w.d), w.avg || w.kg]; });
-    var h = '<section class="rz-card ta-blk ta-yl" id="taYl" style="--i:2"><div class="ta-hd"><h2 class="ta-h">' + esc(T('ta_yol')) + '</h2></div>' + (MQ ? MQ.yolHtml() : '') + '<div class="ta-yg">';          // v117: reja chizig'i va haqiqiy trend — asosiy element
-    if (tr && tr.dw != null) { var dw = Math.round(tr.dw * 10) / 10; h += '<div class="ta-w"><div class="ta-big"><b>' + (dw > 0 ? '+' : dw < 0 ? '−' : '') + dec(Math.abs(dw), 1) + '</b><small>' + esc(T('yg_kg') + ' · ' + T('ta_w4')) + '</small></div>' + KTA.spark(pts, { id: 'taw' }) + '</div>'; }
-    else { var nw = tr ? tr.n || 0 : 0; h += '<div class="ta-w ta-wn"><div class="ta-big"><b>' + Math.min(nw, 4) + '<span>/4</span></b><small>' + esc(T('ta_wneed')) + '</small></div><span class="ta-wd" aria-hidden="true">' + [0, 1, 2, 3].map(function (i) { return '<i' + (i < nw ? ' class="on"' : '') + '></i>'; }).join('') + '</span></div>'; }
-    var ym = ytModel(), on = {}; ym.got.forEach(function (g) { on[g.k] = 1; }); var sk = S.streak(st, t0);
-    h += '<button type="button" class="ta-stk ta-tap" id="streakChip" data-act="streakinfo" aria-label="' + esc(T('hStreak', { n: sk }) + '. ' + T('stkQ')) + '"><span class="ta-fl" aria-hidden="true">' + ico('flame') + '</span><span class="ta-big"><b data-cnt="' + sk + '">' + sk + '</b><small>' + esc(T('ta_stk')) + (ym.best > sk ? ' · ' + esc(T('ta_stkB', { n: ym.best })) : '') + '</small></span></button></div>';          // seriya — bosilsa «kun qanday hisoblanadi»
-    h += '<button type="button" class="ta-bdg ta-tap" data-act="ytopen" aria-label="' + esc(T('yt_T') + ': ' + T('yt_n', { n: ym.got.length, t: GR.YUTUQ.length })) + '">' + GR.YUTUQ.map(function (k) { return ytBadge(k, on[k]); }).join('') + '<span class="ta-bn">' + ym.got.length + '/' + GR.YUTUQ.length + '</span></button>';
+  function taYol() {          // v118: markazda BITTA asosiy element (reja grafigi yoki «Aniq maqsad» kartasi), ostida ixcham qator (tortish · seriya · nishonlar), pastda byudjet
+    var t0 = todayStr(), tr = Q.trend(st.weights, t0, Dt.addDays), hero = MQ ? MQ.yolHtml() : '', nw = tr ? tr.n || 0 : 0;
+    var h = '<section class="rz-card ta-blk ta-yl" id="taYl" style="--i:2"><div class="ta-hd"><h2 class="ta-h">' + esc(T('ta_yol')) + '</h2></div><div class="ta-yb">';
+    if (!hero) { var ws = (st.weights || []).length ? S.weightSeries(st.weights) : [], from = Dt.addDays(t0, -56), pts = ws.filter(function (w) { return w.d >= from; }).map(function (w) { return [Dt.daysBetween(from, w.d), w.avg || w.kg]; });          // maqsad qo'yib bo'lmaydi (emizish va h.k.) — asosiy element vazn trendi
+      if (tr && tr.dw != null) { var dw0 = Math.round(tr.dw * 10) / 10; hero = '<div class="ta-w"><div class="ta-big"><b>' + (dw0 > 0 ? '+' : dw0 < 0 ? '−' : '') + dec(Math.abs(dw0), 1) + '</b><small>' + esc(T('yg_kg') + ' · ' + T('ta_w4')) + '</small></div>' + KTA.spark(pts, { id: 'taw' }) + '</div>'; } }
+    h += hero;
+    var ym = ytModel(), on = {}; ym.got.forEach(function (g) { on[g.k] = 1; }); var sk = S.streak(st, t0), got = GR.YUTUQ.filter(function (k) { return on[k]; }), show = (got.length ? got.slice(-3) : GR.YUTUQ.slice(0, 1));
+    h += '<div class="ta-yc">';
+    if (tr && tr.dw != null) { var dw = Math.round(tr.dw * 10) / 10; h += '<div class="ta-yi ta-ywt"><span class="ta-yv"><b>' + (dw > 0 ? '+' : dw < 0 ? '−' : '') + dec(Math.abs(dw), 1) + '<small> ' + esc(T('yg_kg')) + '</small></b></span><span class="ta-yl2">' + esc(T('ta_w4')) + '</span></div>'; }
+    else h += '<div class="ta-yi ta-ywn"><span class="ta-yv"><b>' + Math.min(nw, 4) + '<small>/4</small></b></span><span class="ta-wd" aria-hidden="true">' + [0, 1, 2, 3].map(function (i) { return '<i' + (i < nw ? ' class="on"' : '') + '></i>'; }).join('') + '</span><span class="ta-yl2">' + esc(T('ta_wsm')) + '</span></div>';
+    h += '<button type="button" class="ta-yi ta-stk ta-tap" id="streakChip" data-act="streakinfo" aria-label="' + esc(T('hStreak', { n: sk }) + '. ' + T('stkQ')) + '"><span class="ta-yv"><span class="ta-fl" aria-hidden="true">' + ico('flame') + '</span><b data-cnt="' + sk + '">' + sk + '</b></span><span class="ta-yl2">' + esc(T('ta_stk')) + (ym.best > sk ? ' · ' + esc(T('ta_stkB', { n: ym.best })) : '') + '</span></button>';          // seriya — bosilsa «kun qanday hisoblanadi»
+    h += '<button type="button" class="ta-yi ta-bdg ta-tap" data-act="ytopen" aria-label="' + esc(T('yt_T') + ': ' + T('yt_n', { n: ym.got.length, t: GR.YUTUQ.length })) + '"><span class="ta-yv ta-bdi">' + show.map(function (k) { return ytBadge(k, on[k]); }).join('') + '</span><span class="ta-yl2"><b class="ta-bn">' + ym.got.length + '/' + GR.YUTUQ.length + '</b> ' + esc(T('ta_bdgL')) + '</span></button></div>';          // yutuqlar — bosilsa ro'yxat
     var b = bdModel(t0), share = b.B > 0 ? Math.min(1, b.used / b.B) : 0, exp = b.B > 0 ? Math.min(1, b.sofar / b.B) : 0;
     h += '<button type="button" class="ta-bd ta-tap' + (b.plan ? ' fix' : '') + '" data-act="tabudget" aria-label="' + esc(T('bd_barA', { u: fmt(b.used), b: fmt(b.B), s: fmt(b.sofar) })) + '"><span class="ta-bdl"><b>' + esc(T('bd_T')) + '</b><span>' + fmt(b.used) + ' / ' + fmt(b.B) + ' ' + esc(T('kcal')) + '</span></span><span class="ta-bdb" aria-hidden="true"><i style="--w:' + share.toFixed(3) + '"></i><em style="--x:' + exp.toFixed(3) + '"></em></span>'
       + '<span class="ta-bdc">' + esc(b.plan ? (b.plan.per > 0 ? T('ta_bdfix', { k: b.plan.k, p: fmt(b.plan.per) }) : T('ta_bdwalk', { m: b.plan.walk })) : b.lowN ? T('ta_bdlow') : T('ta_bdok')) + '</span></button>';
-    h += oqYolRow();
-    return h + '</section>';
+    return h + '</div></section>';
   }
   function taMore() {          // grafik emas — avvalgidek ochiq: «Nega ozolmayapman», Haftangiz, Kundalik, Natijalar (vazn, qadam, ulashish)
     return tlCardHtml() + hkCardHtml() + secHead('histDays') + diaryHtml() + secHead('histRes') + histResultsHtml();
@@ -5407,7 +5413,7 @@
       var bar = document.createElement('div'); bar.className = 'rz-about-bar'; bar.id = 'rzAboutBar'; bar.innerHTML = '<button type="button" class="rz-btn sm" id="rzAboutBack"></button>';
       ab.insertBefore(bar, ab.firstChild); bar.firstChild.addEventListener('click', function () { aboutOpen(false); });
     }
-    if (MQ) MQ.init({ D: D, T: T, esc: esc, ico: ico, $: $, S: S, Dt: Dt, kit: kit, dec: dec, fmt: fmt, st: function () { return st; }, todayStr: todayStr, planNow: planNow, ygRow: ygRow, prefs: prefs, save: save, render: render,
+    if (MQ) MQ.init({ oqWeek: oqWeek, D: D, T: T, esc: esc, ico: ico, $: $, S: S, Dt: Dt, kit: kit, dec: dec, fmt: fmt, st: function () { return st; }, todayStr: todayStr, planNow: planNow, ygRow: ygRow, prefs: prefs, save: save, render: render,
       commit: function () { heroPrev = null; commit(); }, dirty: function () { heroPrev = null; }, openSheet: openSheet, setSheet: setSheet, closeSheet: function () { kit.closeSheet(); }, shHead: shHead, toast: toast, vib: vib, flashEl: flashEl, stEv: stEv, lolaB: lolaB,
       pushCan: rjPushCan, pushNz: rjPushNz });
     if (Y) Y.init({ D: D, T: T, esc: esc, ico: ico, catIcon: catIcon, $: $, lang: function () { return lang; }, prefs: prefs, save: save, render: render, S: S, fmt: fmt, unitName: unitName, foodById: foodById, nameOf: nameOf, tileHtml: tileHtml, toast: toast, shHead: shHead,

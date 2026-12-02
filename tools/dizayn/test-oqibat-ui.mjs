@@ -14,7 +14,7 @@ const toTah = async (p) => { await p.click('[data-act=tab][data-v=history]'); aw
 try {
   { const p = await open(br, BASE, { w: 390, lang: 'uz', st: mk('jiddiy'), ls: SEEN, settle: 800, reduced: true }); await toTah(p);
     assert.equal(await p.locator('#taHero #oqStrip').count(), 1, 'Haftam ichida «Bu menga nima qiladi?»'); const line = await p.textContent('#oqStrip'); assert.ok(/4 haftada/.test(line) && /kg/.test(line), 'chiziq: ' + line);
-    assert.ok(await p.locator('#taYl #oqYol').count(), 'Yo\'lim ichida maqsad qatori');
+    assert.equal(await p.locator('#taYl #rjHero').count(), 1, 'Yo\'lim: bitta «Aniq maqsad» kartasi'); assert.ok(!/Maqsadlarim/.test(await p.textContent('#taYl')), 'Yo\'limda alohida «Maqsadlarim» qatori yo\'q (v118: bitta joy)');
     await p.click('#oqStrip'); await p.waitForSelector('#rzSheet[data-kind=oqibat]'); await settle(p, 400);
     const t = await p.textContent('#rzSheet'); assert.ok(/Shunday davom etsang, 4 haftada/.test(t), 'bashorat sarlavhasi'); assert.ok(/Taxminiy oraliq/.test(t), 'diapazon'); assert.ok(!FORB.test(t), 'taqiqlangan da\'vo yo\'q: ' + t.slice(0, 300));
     assert.equal(await p.locator('.oq-cols .oq-col').count(), 2, 'ikki ustun'); assert.ok(/Hozirgidek/.test(t) && /Oqsil me'yorda bo'lsa/.test(t) && /taxminan|~/.test(t));

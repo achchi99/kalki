@@ -7,7 +7,7 @@
   var RJ = window.KalkiReja; if (!RJ) return;
   var STR = {
     uz: {
-      rj_T: 'Aniq maqsad', rj_sub: 'Maqsad vazn, muddat va faollik — reja shundan', rj_open: "Rejani ko'rish", rj_set: "Aniq maqsad qo'yish", rj_setH: 'Masalan: 90 kg → 3 oyda 80 kg. Har 2 haftada nazorat.',
+      rj_T: 'Aniq maqsad', rj_sub: 'Maqsad vazn, muddat va faollik — reja shundan', rj_open: "Rejani ko'rish", rj_set: "Aniq maqsad qo'yish", rj_setH: 'Masalan: 90 kg → 3 oyda 80 kg. Har 2 haftada nazorat.', rj_heroT: "Aniq maqsad qo'ying", rj_heroEx: '90 kg → 80 kg · 3 oyda', rj_heroH: "Kunlik me'yor va oqsilni hisoblayman, har 2 haftada yo'lni tekshiramiz.", rj_heroBtn: "Maqsad qo'yish", rj_wkG: 'Haftalik maqsadlar',
       rj_s1: 'Men', rj_s2: 'Maqsad', rj_s3: 'Kundalik faollik', rj_s4: "Mashg'ulotlar", rj_s5: 'Nazorat', rj_s6: 'Hisob', rj_s3s: 'Faollik', rj_s4s: 'Mashq', rj_step: '{n}-qadam / 6',
       rj_next: 'Keyingisi', rj_back: 'Orqaga', rj_start: 'Rejani boshlash', rj_saveEd: 'Saqlash',
       rj_sex: 'Jins', rj_m: 'Erkak', rj_f: 'Ayol', rj_age: 'Yosh', rj_h: "Bo'y, sm", rj_w: 'Hozirgi vazn, kg', rj_preg: 'Homiladorman', rj_emiz: 'Emizyapman',
@@ -42,7 +42,7 @@
       rj_kcalD: '{k} kkal/kun', rj_kg: 'kg', rj_perDay: 'kkal/kun'
     },
     ru: {
-      rj_T: 'Точная цель', rj_sub: 'Целевой вес, срок и активность — из них план', rj_open: 'Открыть план', rj_set: 'Поставить точную цель', rj_setH: 'Например: 90 кг → 80 кг за 3 месяца. Контроль каждые 2 недели.',
+      rj_T: 'Точная цель', rj_sub: 'Целевой вес, срок и активность — из них план', rj_open: 'Открыть план', rj_set: 'Поставить точную цель', rj_setH: 'Например: 90 кг → 80 кг за 3 месяца. Контроль каждые 2 недели.', rj_heroT: 'Поставьте точную цель', rj_heroEx: '90 кг → 80 кг · за 3 месяца', rj_heroH: 'Посчитаю норму калорий и белка, каждые 2 недели сверим путь.', rj_heroBtn: 'Поставить цель', rj_wkG: 'Недельные цели',
       rj_s1: 'Я', rj_s2: 'Цель', rj_s3: 'Активность днём', rj_s4: 'Тренировки', rj_s5: 'Контроль', rj_s6: 'Расчёт', rj_s3s: 'Движение', rj_s4s: 'Спорт', rj_step: 'Шаг {n} из 6',
       rj_next: 'Дальше', rj_back: 'Назад', rj_start: 'Начать план', rj_saveEd: 'Сохранить',
       rj_sex: 'Пол', rj_m: 'Мужской', rj_f: 'Женский', rj_age: 'Возраст', rj_h: 'Рост, см', rj_w: 'Вес сейчас, кг', rj_preg: 'Беременна', rj_emiz: 'Кормлю грудью',
@@ -296,7 +296,11 @@
   /* ---------- Tahlil «Yo'lim»: asosiy element ---------- */
   function yolHtml() {
     var rj = rjNow(), t = A.todayStr(), Dx = D();
-    if (!rj) { var s = st(); if (A.S.restrictions(s.profile).keepOnly) return ''; return '<button type="button" class="ta-oq ta-oqg ta-tap rj-yset" data-act="rjsetopen" data-src="yolim" id="rjYolSet"><span class="ta-oqx"><b>' + esc(T('rj_set')) + '</b><span>' + esc(T('rj_setH')) + '</span></span>' + A.ico('chev', 'r') + '</button>'; }
+    if (!rj) { var s = st(); if (A.S.restrictions(s.profile).keepOnly) return '';          // maqsadsiz — blok markazida bitta katta karta: misol + bitta tugma
+      var wk = A.oqWeek ? A.oqWeek(false) : '';
+      return '<div class="rj-hero" id="rjHero"><svg class="rj-hv" viewBox="0 0 120 56" aria-hidden="true"><path class="pl" d="M6 10 L114 46"/><path class="tr" pathLength="100" d="M6 12 C26 14 38 20 52 24 S78 31 86 33"/><circle class="cp" cx="42" cy="21.6" r="3.2"/><circle class="cp" cx="78" cy="33.6" r="3.2"/><path class="fl" d="M114 46 V30 h8 l-3 3.5 3 3.5 h-8"/></svg>'
+        + '<h3 class="rj-ht">' + esc(T('rj_heroT')) + '</h3><p class="rj-hx"><b>' + esc(T('rj_heroEx')) + '</b><span>' + esc(T('rj_heroH')) + '</span></p>'
+        + '<button type="button" class="rz-btn primary rj-hb ta-tap" data-act="rjsetopen" data-src="yolim" id="rjYolSet">' + esc(T('rj_heroBtn')) + '</button>' + wk + '</div>'; }
     var hl = RJ.holat(rj, trendNow(), t, Dx), cls = rj.keep ? 'ok' : hl.st === 'orqada' ? 'bh' : 'ok', nx = RJ.nextCp(rj, Dx), o = '<div class="rj-yol ' + cls + '" id="rjYol">';
     o += '<div class="rj-yh"><span class="rj-chip ' + cls + '">' + esc(rj.keep ? T('rj_keepOn', { k: A.fmt(A.planNow().target) }) : T(hl.st === 'oldinda' ? 'rj_ahead' : hl.st === 'orqada' ? 'rj_behind' : 'rj_onplan', { x: dec(Math.abs(hl.gap)) })) + '</span></div>';
     o += '<button type="button" class="rj-chb ta-tap" data-act="rjplan" aria-label="' + esc(T('rj_open')) + '">' + chartFor(rj, 'yol') + '</button>';
@@ -309,6 +313,7 @@
     o += '<figure class="rj-fig">' + chartFor(rj, 'pl') + '</figure>';
     if (!rj.keep) o += '<p class="rj-kv"><span>' + esc(T('rj_planKg', { e: dec(hl.exp) })) + '</span><span>' + esc(T('rj_trendKg', { t: dec(hl.cur), w: dec(curW()) })) + '</span></p>';
     if (rj.cp && rj.cp.length) o += '<h3 class="oq-h">' + esc(T('rj_cps')) + '</h3><ul class="rj-cpl done">' + rj.cp.slice(-6).map(function (c, i) { return '<li style="--i:' + i + '" class="' + (c.st === 'orqada' ? 'bh' : 'ok') + '"><i aria-hidden="true"></i>' + esc(lbl(c.d) + ' — ' + dec(c.t || c.w) + ' / ' + dec(c.exp) + ' kg') + '</li>'; }).join('') + '</ul>';
+    if (A.oqWeek) o += A.oqWeek(true);          // haftalik maqsadlar (oqsil/kletchatka/yog' kunlari) — shu bitta joyda
     o += '<div class="rz-actions">' + (RJ.due(rj, t, D()) ? '<button type="button" class="rz-btn primary" data-act="rjnzopen">' + esc(T('rj_cardGo')) + '</button>' : '') + '<button type="button" class="rz-btn" data-act="rjsetopen" data-src="reja">' + esc(T('rj_edit')) + '</button></div>';
     A.openSheet('rjplan', o + '<p class="rz-p sm rz-mut">' + esc(T('rj_dis')) + '</p>');
   }
