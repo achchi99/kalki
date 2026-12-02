@@ -46,6 +46,16 @@ export async function promote(db, h, kod, kun) {
   await db.prepare("INSERT OR IGNORE INTO shtrix_mahsulot (kod, nom, brend, kcal, oqsil, yog, uglevod, qadoq, porsiya, birlik, manba, tasdiqlangan, yaratildi, yangilandi) VALUES (?, ?, '', ?, ?, ?, ?, ?, 0, ?, 'yorliq', 0, ?, ?)").bind(kod, nom, r.kcal, r1(r.o_sum / j), r1(r.y_sum / j), r1(r.u_sum / j), r.g || 0, r.birlik === 'ml' ? 'ml' : 'g', kun, kun).run();
   return true;
 }
+/* v118: SHTRIX-KODSIZ taom («O'z taomim», uy/kafe taomi): bir xil (nom + kkal) taklif ≥ 2 HAR XIL Google akkauntdan kelsa va qiymatlar izchil bo'lsa (kkal ↔ 4/9/4 ±15 %, chegaralar) —
+ * holat 'kutadi': admin «Tasdiq kutayotgan taomlar» ro'yxatida tasdiqlaydi (→ 'qoshildi' = umumiy baza, «Jamoatchilik» belgisi) yoki rad etadi. Mehmon / email-kod akkaunt / takroriy ovoz — hisoblanmaydi.
+ * Avtomatik umumiy bazaga O'TMAYDI (admin tasdig'i shart). 'rad' va 'qoshildi' qatorlar o'zgarmaydi. Jadval/ustun yo'q bo'lsa (migrations/taom-umumiy*.sql) — jim o'tadi. */
+export async function promoteTaom(db, h, kun) {
+  const r = await db.prepare('SELECT * FROM yorliq_taklif WHERE h = ?').bind(h).first(); if (!r || r.holat !== 'yangi' || r.kod || !(r.jami >= 1)) return false;
+  const n = await db.prepare('SELECT COUNT(DISTINCT akkaunt_id) AS n FROM taom_taklif_akk WHERE h = ?').bind(h).first(); if (!n || n.n < 2) return false;
+  const j = r.jami, o = r.o_sum / j, y = r.y_sum / j, u = r.u_sum / j, k = r.kcal;
+  if (!(k >= 1 && k <= 900) || [o, y, u].some((x) => x < 0 || x > 100) || o + y + u > 105 || Math.abs(4 * o + 9 * y + 4 * u - k) > Math.max(10, k * 0.15)) return false;          // jamoat tasdig'i uchun qat'iyroq izchillik (±15 %)
+  const w = await db.prepare("UPDATE yorliq_taklif SET holat = 'kutadi', kutadi_kun = ? WHERE h = ? AND holat = 'yangi'").bind(kun, h).run(); return !!(w && w.meta && w.meta.changes);
+}
 const E = { 400: "Ma'lumot noto'g'ri.", 403: "Ruxsat yo'q.", 405: 'GET yoki POST.', 415: 'JSON yuboring.', 429: 'Limit tugadi.', 503: 'Xizmat vaqtincha ishlamayapti.' };
 const fail = (s) => json(s, { xato: E[s] || 'Xato.' });
 
@@ -69,6 +79,7 @@ export async function onRequest({ request, env }) {
     if (v.kod) { try { await db.prepare("INSERT OR IGNORE INTO yorliq_taklif (h, kalit, nom, til, kcal, birlik, holat, birinchi, oxirgi, kod) VALUES (?, ?, ?, ?, ?, ?, 'yangi', ?, ?, ?)").bind(h, v.key, v.nom, v.til, v.kcal, v.birlik, kun, kun, v.kod).run(); } catch (e) { await db.prepare("INSERT OR IGNORE INTO yorliq_taklif (h, kalit, nom, til, kcal, birlik, holat, birinchi, oxirgi) VALUES (?, ?, ?, ?, ?, ?, 'yangi', ?, ?)").bind(h, v.key, v.nom, v.til, v.kcal, v.birlik, kun, kun).run(); } }          // kod ustuni yo'q bo'lsa (migratsiya hali qo'llanmagan) — oddiy taklif
     else await db.prepare("INSERT OR IGNORE INTO yorliq_taklif (h, kalit, nom, til, kcal, birlik, holat, birinchi, oxirgi) VALUES (?, ?, ?, ?, ?, ?, 'yangi', ?, ?)").bind(h, v.key, v.nom, v.til, v.kcal, v.birlik, kun, kun).run();
     await db.prepare('UPDATE yorliq_taklif SET jami = jami + 1, rasm = rasm + ?, o_sum = o_sum + ?, y_sum = y_sum + ?, u_sum = u_sum + ?, g = CASE WHEN ? > 0 THEN ? ELSE g END, oxirgi = ? WHERE h = ?').bind(v.rasm, v.o, v.y, v.u, v.g, v.g, kun, h).run();
+    if (!v.kod) { try { const ak = await sessiyaGoogle(env, request); if (ak) { await db.prepare('INSERT OR IGNORE INTO taom_taklif_akk (h, akkaunt_id, kun) VALUES (?, ?, ?)').bind(h, ak, kun).run(); await promoteTaom(db, h, kun); } } catch (e) { /* taom_taklif_akk / kutadi_kun yo'q — migrations/taom-umumiy*.sql */ } }
     if (v.kod) { try { const ak = await sessiyaGoogle(env, request); if (ak) { await db.prepare('INSERT OR IGNORE INTO shtrix_taklif_akk (h, akkaunt_id, kun) VALUES (?, ?, ?)').bind(h, ak, kun).run(); await promote(db, h, v.kod, kun); } } catch (e) { /* shtrix jadvali yo'q — keyin */ } }          // ≥2 bir xil taklif (bir xil kod + nom + kkal) → shtrix_mahsulot (hamma uchun)
   } catch (e) { console.error('yorliq db xato'); return fail(503); }
   return json(200, { ok: true });

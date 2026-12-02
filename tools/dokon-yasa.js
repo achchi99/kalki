@@ -20,7 +20,7 @@ function tilOk(s) {
   if (/[^\u0000-ɏЀ-ӿ‐-‧°-¿№]/.test(s)) return false;
   return s.split(/[\s,.;:()\/-]+/).every((w) => !(CYR.test(w) && LAT.test(w)));
 }
-function brendOf(b) { return clean(String(b || '').split(',')[0]).slice(0, 40); }
+function brendOf(b) { const p = []; for (const x of String(b || '').split(',')) { const c = clean(x); if (c && !p.some((y) => y.toLowerCase() === c.toLowerCase())) p.push(c); if (p.length >= 2) break; } return p.join(', ').slice(0, 40); }          // «Бунге-СНГ, Олейна»: ikkala brend nomi qidiruvda ishlaydi
 /* 100 g uchun qiymat + Atwater (±15 %; < 60 kkal — ±8 kkal) */
 function makro(o) {
   let k = fin(o['energy-kcal_100g']); const kj = fin(o['energy-kj_100g']) ?? fin(o['energy_100g']);
@@ -52,8 +52,14 @@ function nomzod(o) {
   const tola = ['proteins_100g', 'fat_100g', 'carbohydrates_100g'].every((c) => fin(o[c]) != null) && (fin(o['energy-kcal_100g']) != null || fin(o['energy-kj_100g']) != null || fin(o['energy_100g']) != null);
   const m = makro(o); if (!m) return { x: tola ? 'atwater' : 'kbju' };
   const q = qadoqOf(o), pop = Math.max(0, Math.round(fin(o.unique_scans_n) || 0)), tam = fin(o.completeness) || 0;
-  return { r: { kod, nom, brend, ...m, ...q, pop, tam, t: +o.last_modified_t || 0 } };
+  return { r: { kod, nom, brend, ...m, ...q, pop, tam, fam: famOf(o), t: +o.last_modified_t || 0 } };
 }
+/* mahsulot TURI (bitta harf) — «brend bo'yicha» qidiruvda («Фруктовый сад сок» → shu brendning ICHIMLIGI, sousi emas): OFF toifalari + nom so'zlaridan.
+   d ichimlik · t choy/qahva · m sut mahsuloti · s shirinlik/pechenye/muzqaymoq · b non · o yog'/moy · n lapsha/makaron · r tayyor (pelmen, vareniki) · e go'sht/kolbasa · c yorma/xlopya · z sous · '' noma'lum */
+const FAM = [['o', /\b(oil|fats?|butter|margarine)\b|масл|маргарин/], ['t', /\b(teas?|coffees?|чай|чаи|кофе|tea)\b|en:(teas?|coffees?)|чай|кофе|\bchoy\b|qahva/], ['d', /en:(beverages|juices|nectars|sodas|waters|fruit-juices|fruit-nectars|carbonated-drinks|non-alcoholic-beverages|sweetened-beverages|unsweetened-beverages|fruit-based-beverages)(,|\s|$)|sweetened beverages|fruit juices|waters and|напит|\bсок|нектар|лимонад|квас|\bкола|минерал|питьева/], ['s', /confection|chocolate|candy|sweet|biscuit|cookie|cake|wafer|ice-cream|dessert|snack|конфет|шоколад|печень|вафл|морожен|торт|пряник|зефир|мармелад|батончик|халв|пирожн|крекер|cracker|мёд|мед\b|honey|варень|джем|\bjam|moroj|muzqaym|ice cream|shokolad|pechen/],
+  ['m', /dairy|milk|yogh?urt|cheese|kefir|cream|curd|молок|кефир|йогурт|творог|сыр|сливк|сметан|ряженк|простокваш|айран|\bsut\b|qatiq|qaymoq/], ['b', /bread|\bbun|loaf|хлеб|батон|лаваш|булк|сушки/],
+  ['n', /pasta|noodle|макарон|лапш|спагетти|вермишел/], ['r', /dumpling|ravioli|пельмен|вареник|manti/], ['e', /meat|sausage|ham|fish|колбас|сосис|мясо|ветчин|рыб|тушен|консерв|котлет|наггетс/], ['c', /cereal|grain|flour|rice|buckwheat|oat|крупа|каша|хлопья|гречк|рис\b|мука|овсян/], ['z', /sauce|ketchup|mayonnaise|dressing|соус|кетчуп|майонез|заправк|горчиц/]];
+function famOf(o) { const t = String(o.categories_tags || '') + ' ' + String(o.pnns_groups_2 || '') + ' ' + String(o.pnns_groups_1 || '') + ' ' + String(o.product_name || '') + ' ' + String(o.main_category || ''); const l = t.toLowerCase(); for (const [c, re] of FAM) if (re.test(l)) return c; return ''; }
 /* tartib: ko'proq skanerlangan › to'liqroq › yangiroq */
 const better = (a, b) => (b.pop - a.pop) || ((b.brend ? 1 : 0) - (a.brend ? 1 : 0)) || (b.tam - a.tam) || (b.t - a.t);
 function tokens(r) { return S.key(r.nom + ' ' + r.brend).split(' ').filter((w) => w.length >= 2 && /^[a-z]/.test(w)); }
@@ -70,7 +76,7 @@ function yasa(xom) {
   return { items, sabab, xom: xom.length };
 }
 /* pop — skanerlar sonining log2 darajasi (haftalik yangilanishda bo'laklar keraksiz o'zgarmasin) */
-const row = (r) => [r.kod, r.nom, r.brend, r.k, r.p, r.f, r.c, r.qadoq, r.porsiya, r.birlik === 'ml' ? 1 : 0, r.pop > 0 ? Math.round(Math.log2(r.pop + 1)) : 0];
+const row = (r) => [r.kod, r.nom, r.brend, r.k, r.p, r.f, r.c, r.qadoq, r.porsiya, r.birlik === 'ml' ? 1 : 0, r.pop > 0 ? Math.round(Math.log2(r.pop + 1)) : 0, r.fam || ''];
 function bolakla(items) {
   const sh = new Map(), add = (p, i) => { if (!sh.has(p)) sh.set(p, new Set()); sh.get(p).add(i); };
   items.forEach((r, i) => { tokens(r).forEach((w) => add(w.slice(0, 2), i)); });

@@ -2,6 +2,29 @@
  "app": "kalkifit",
  "items": [
   {
+   "v": 119,
+   "d": "2026-12-02",
+   "bn": {
+    "uz": "Qidiruv aniqroq",
+    "ru": "Поиск точнее"
+   },
+   "items": [
+    {
+     "uz": "Do'kon mahsulotlari endi brend nomi bilan ham topiladi: Heinz, Lipton, Greenfield — rus yoki lotin yozuvida",
+     "ru": "Товары из магазинов находятся и по названию бренда: Хайнц, Липтон, Гринфилд — русскими или латинскими буквами",
+     "show": "search",
+     "btn": {
+      "uz": "Qidiruvni ochish",
+      "ru": "Открыть поиск"
+     }
+    },
+    {
+     "uz": "«Manba» oynasida do'kon mahsuloti uchun aniq matn: ma'lumot qayerdan olingani va qanchalik ishonchli ekani",
+     "ru": "В окне «Источник» для товара из магазина — понятный текст: откуда данные и насколько им можно доверять"
+    }
+   ]
+  },
+  {
    "v": 118,
    "d": "2026-12-02",
    "bn": {

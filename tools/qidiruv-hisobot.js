@@ -37,4 +37,4 @@ async function main(argv) {
   console.log(hisobot(j, kun, top)); return j;
 }
 if (require.main === module) main(process.argv.slice(2)).catch((e) => { console.error('XATO:', e.message); process.exit(1); });
-module.exports = { hisobot, tgMatn };
+module.exports = { hisobot, tgMatn, telegram, envget };

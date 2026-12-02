@@ -60,11 +60,23 @@ const ix = JSON.parse(fs.readFileSync(path.join(DIR, 'idx.json'), 'utf8'));
   assert.deepEqual(D.match(L, 'x'), []); assert.deepEqual(D.match(L, 'фуагра'), []);
   ok('qidiruv: hamma so\'z mos bo\'lishi shart, aniq so\'z › prefiks, brend mosligi, teng holatda mashhuri; «sut» → «молоко»');
 }
+/* 3b. v118: brend yozuvi (ruscha ↔ lotin) va «tur so'zi» tashlanadigan 2-o'tish — tur mos bo'lsagina */
+{
+  const it = (kod, nom, brend, fam) => D.itemOf([kod, nom, brend, 60, 3, 3, 5, 0, 0, 0, 1, fam || '']);
+  const L = [it('1', 'Томатный кетчуп', 'Heinz', 'z'), it('2', 'Соус Моя семья к мясу', '', 'z'), it('3', 'Персик-Яблоко', 'Фруктовый Сад', 'd'), it('4', 'Йогурт клубника', 'Фруктовый Сад', 'm'), it('5', 'Cornetto', 'Massimo', ''), it('6', 'Каша овсяная с яблоком', 'Ясно солнышко', 'c'), it('7', 'Мёд майский', '', 's'), it('8', 'Чёрный чай Lipton Лимон', 'Lipton', 't')];
+  assert.equal(D.match(L, 'Кетчуп Хайнц')[0].kod, '1', 'Хайнц ↔ Heinz'); assert.equal(D.match(L, 'heinz кетчуп')[0].kod, '1');
+  let r = D.match(L, 'Фруктовый сад сок'); assert.deepEqual(r.map((x) => x.kod), ['3'], 'brend + ichimlik (yogurt emas)'); assert.equal(r.brand, true, 'brend bo\'yicha belgisi');
+  assert.deepEqual(D.match(L, 'Моя семья сок'), [], 'sous «сок» so\'roviga javob emas'); assert.deepEqual(D.match(L, 'Майский чай'), [], 'asal choy so\'roviga javob emas');
+  assert.deepEqual(D.match(L, 'Мороженое Корнетто'), [], 'turi noma\'lum mahsulot brend bo\'yicha natijaga kirmaydi');
+  assert.equal(D.match(L, 'Овсянка Ясно солнышко')[0].kod, '6', '6 harfli o\'zak: овсянка ≈ овсяная'); assert.equal(D.match(L, 'Липтон холодный чай')[0].kod, '8');
+  assert.equal(D.match(L, 'Хайнц').brand, undefined, 'aniq natija — brend belgisisiz');
+  ok('v118: Хайнц ↔ Heinz; «Фруктовый сад сок» → shu brendning ichimligi (yogurt/sous/asal emas); turi noma\'lum — kirmaydi; 6 harfli o\'zak; «brend» belgisi');
+}
 /* 4. ilova hajmi: qatlam talab bo'yicha */
 {
   for (const f of ['kalkifit.html', 'ru/kalkifit.html', 'sw.js', 'assets/kalkifit-app.js']) assert.ok(!/data\/dokon\/[a-z0-9_]+\.json/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f + ' do\'kon bo\'lagini oldindan yuklamasin');
   assert.ok(!/'\/data\/dokon/.test(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8')), 'SW precache ro\'yxatida data/dokon yo\'q');
-  const sz = fs.statSync(path.join(ROOT, 'assets/kalkifit-dokon.js')).size; assert.ok(sz <= 9 * 1024, 'modul ' + sz + ' B');
+  const sz = fs.statSync(path.join(ROOT, 'assets/kalkifit-dokon.js')).size; assert.ok(sz <= 16 * 1024, 'modul ' + sz + ' B');
   assert.ok(fs.statSync(path.join(DIR, 'idx.json')).size <= 12 * 1024, 'idx.json kichik');
   ok('hajm: qatlam ilova/SW bilan yuklanmaydi (faqat so\'rovga bitta bo\'lak), modul ' + Math.round(sz / 102.4) / 10 + ' KB, idx ' + Math.round(fs.statSync(path.join(DIR, 'idx.json')).size / 102.4) / 10 + ' KB');
 }
@@ -74,6 +86,6 @@ const ix = JSON.parse(fs.readFileSync(path.join(DIR, 'idx.json'), 'utf8'));
   ok('litsenziya: data/dokon/LICENSE.txt (ODbL 1.0 + atributsiya), asosiy bazada OFF yo\'q'); }
 /* 6. natijasiz qidiruv (200 ta real nom) */
 { const o = require('./dokon-natijasiz.js').olch(); assert.equal(o.n, 200);
-  assert.ok(o.natijasizKeyin * 2 <= o.natijasizOldin && o.natijasizKeyin <= 40, 'natijasiz: oldin ' + o.natijasizOldin + ', keyin ' + o.natijasizKeyin);
+  assert.ok(o.natijasizKeyin * 2 <= o.natijasizOldin && o.natijasizKeyin <= 24, 'natijasiz: oldin ' + o.natijasizOldin + ', keyin ' + o.natijasizKeyin);
   ok('natijasiz qidiruv (200 nom): oldin ' + o.natijasizOldin + ' (' + o.natijasizOldin / 2 + ' %) → keyin ' + o.natijasizKeyin + ' (' + o.natijasizKeyin / 2 + ' %)'); }
 console.log('dokon: ' + n + ' guruh OK');

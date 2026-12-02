@@ -17,7 +17,7 @@ function olch(opts) {
   const db = foods(), dk = dokonSync(path.join(ROOT, 'data/dokon')), res = [];
   for (const q of names) {
     const r = S.search(db, q, { limit: 5, loose: true, simDrop: 1 }), main = r.length && !r.sim && !r.fuzzy ? 'aniq' : (r.length ? 'balki' : 'yoq');
-    const d = dk(q); res.push({ q, main, dokon: d.length, top: d[0] ? (d[0].brend ? d[0].brend + ' — ' : '') + d[0].nom : '', mtop: r[0] ? r[0].n : '' });
+    const d = dk(q); res.push({ q, main, dokon: d.length, brand: !!d.brand, top: d[0] ? (d[0].brend ? d[0].brend + ' — ' : '') + d[0].nom : '', mtop: r[0] ? r[0].n : '' });
   }
   const n = res.length, c = (f) => res.filter(f).length;
   const oldin = { yoq: c((x) => x.main === 'yoq'), balki: c((x) => x.main === 'balki') };
@@ -29,6 +29,6 @@ if (require.main === module) {
   console.log('Sinov: ' + o.n + ' ta nom');
   console.log('OLDIN (faqat asosiy baza): aniq natija yo\'q — ' + o.natijasizOldin + ' (' + pct(o.natijasizOldin) + '; shundan butunlay bo\'sh ' + o.oldin.yoq + ', faqat «Balki» ' + o.oldin.balki + ')');
   console.log('KEYIN (+ do\'kon qatlami):  aniq natija yo\'q — ' + o.natijasizKeyin + ' (' + pct(o.natijasizKeyin) + '; bo\'sh ' + o.keyin.yoq + ', faqat «Balki» ' + o.keyin.balki + ')');
-  if (process.argv.includes('--batafsil')) o.res.forEach((x) => console.log((x.main === 'aniq' ? 'A' : x.dokon ? 'D' : '-') + ' ' + x.q.padEnd(36) + ' | ' + (x.main === 'aniq' ? x.mtop : x.top)));
+  if (process.argv.includes('--batafsil')) o.res.forEach((x) => console.log((x.main === 'aniq' ? 'A' : x.dokon ? (x.brand ? 'B' : 'D') : '-') + ' ' + x.q.padEnd(36) + ' | ' + (x.main === 'aniq' ? x.mtop : x.top)));
 }
 module.exports = { olch };
