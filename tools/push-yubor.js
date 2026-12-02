@@ -64,13 +64,36 @@ async function eslatmaYubor(q, vp, send, now, dry, deps) {
   if (ok || xato || Object.keys(stat).length) console.log(new Date(now).toISOString(), 'eslatma', JSON.stringify({ obuna: rows.length, yuborildi: ok, xato, stat }));
   return { yuborildi: ok, xato, stat };
 }
+/* v117 «Aniq maqsad»: nazorat tortish kuni — har obunaga bitta push (push_holat 'nz:<id>' = { sana, tz, kg, matn }). Mahalliy sana ≥ sana va soat ≥ 9 bo'lsa yuboriladi,
+   yuborilgach (yoki obuna o'chgan bo'lsa) qator o'chiriladi; 3 kundan eski (cron to'xtab qolgan) — yuborilmaydi, o'chiriladi. Matn — ilovadan (UZ/ЎЗ/RU). */
+async function nazoratYubor(q, vp, send, now, dry) {
+  let rows; try { rows = await q("SELECT h.kalit, h.qiymat, o.endpoint, o.p256dh, o.auth, o.til, o.xato AS oxato FROM push_holat h JOIN push_obuna o ON o.id = substr(h.kalit, 4) WHERE h.kalit LIKE 'nz:%'", []); } catch (e) { console.log('nazorat:', e.message); return { yuborildi: 0 }; }
+  let ok = 0, xato = 0, eski = 0;
+  for (const r of rows) {
+    let v; try { v = JSON.parse(r.qiymat); } catch (e) { v = null; } if (!v || !v.sana) continue;
+    const loc = new Date(now + (Number.isFinite(+v.tz) ? +v.tz : 300) * 60000), kun = loc.toISOString().slice(0, 10), soat = loc.getUTCHours();
+    if (kun < v.sana || (kun === v.sana && soat < 9)) continue;
+    const kech = Math.round((Date.parse(kun) - Date.parse(v.sana)) / 864e5); if (kech > 3) { eski++; if (!dry) await q('DELETE FROM push_holat WHERE kalit = ?', [r.kalit]); continue; }
+    const p = { t: 'KalkiFit', b: String(v.matn || '').slice(0, 160), u: (r.til === 'ru' ? '/ru/kalkifit' : '/kalkifit') + '?nazorat=1', tag: 'nazorat' };
+    if (dry) { console.log(' nazorat', r.til, p.b); continue; }
+    try {
+      const res = await send({ endpoint: r.endpoint, p256dh: r.p256dh, auth: r.auth }, p, vp);
+      if (res.ok) { ok++; await q('DELETE FROM push_holat WHERE kalit = ?', [r.kalit]); }
+      else if (res.gone) { await q('DELETE FROM push_holat WHERE kalit = ?', [r.kalit]); }
+      else xato++;
+    } catch (e) { xato++; }
+  }
+  if (!dry && (ok || xato)) { try { await q("INSERT INTO stat_kun (kun, hodisa, kalit, platforma, son) VALUES (?, 'eslatma', ?, 'veb', ?) ON CONFLICT(kun, hodisa, kalit, platforma) DO UPDATE SET son = son + excluded.son", [new Date(now + TZ_MS).toISOString().slice(0, 10), 'nazorat.yuborildi', ok]); } catch (e) {} }
+  if (ok || xato || eski) console.log(new Date(now).toISOString(), 'nazorat', JSON.stringify({ navbat: rows.length, yuborildi: ok, xato, eski }));
+  return { yuborildi: ok, xato: xato, eski: eski };
+}
 async function main(argv, deps) {
   deps = deps || {};
   const arg = (k) => { const i = argv.indexOf(k); return i < 0 ? null : (argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : true); };
   const muhit = arg('--muhit') || 'production', test = arg('--test'), dry = !!arg('--dry'), kuch = !!arg('--kuch'), now = deps.now || Date.now(), hf = hafta(now);
   if (!DB[muhit]) throw new Error('--muhit production|preview'); if (test === true) throw new Error('--test <email>');
   const one = arg('--obuna'), roy = !!arg('--royxat'), xul = !!arg('--xulosa');
-  if (arg('--eslatma')) return eslatmaYubor(deps.q || d1(muhit), deps.vapid || vapid(), deps.send || W.yubor, now, dry, deps);
+  if (arg('--eslatma')) { const q0 = deps.q || d1(muhit), v0 = deps.vapid || vapid(), s0 = deps.send || W.yubor, r0 = await eslatmaYubor(q0, v0, s0, now, dry, deps); r0.nazorat = await nazoratYubor(q0, v0, s0, now, dry); return r0; }
   if (roy) { const r0 = await (deps.q || d1(muhit))('SELECT id, til, akkaunt_id IS NOT NULL AS akk, yaratilgan FROM push_obuna ORDER BY yaratilgan DESC LIMIT 20'); r0.forEach((r) => console.log(r.id.slice(0, 10), r.til, r.akk ? 'akkaunt' : '-', new Date(r.yaratilgan).toISOString())); return { yuborildi: 0 }; }
   const q = deps.q || d1(muhit), vp = deps.vapid || vapid(), send = deps.send || W.yubor; let rows;
   try {
@@ -103,4 +126,4 @@ async function main(argv, deps) {
   console.log(JSON.stringify(natija)); return natija;
 }
 if (require.main === module) main(process.argv.slice(2)).catch((e) => { console.error('XATO:', e.message); process.exit(1); });
-module.exports = { hafta, matn, payload, payloadX, main, HOST, eslatmaYubor };
+module.exports = { hafta, matn, payload, payloadX, main, HOST, eslatmaYubor, nazoratYubor };

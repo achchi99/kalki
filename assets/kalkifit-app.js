@@ -937,6 +937,7 @@
     akkaunt: function (n) { return goTab('profile', function () { akk.load(true, function () { if (akk.enabled()) akk.act('akk'); }); }); },
     daychip: function (n) { return goTab('today', function () { n.highlight($('.sl-infob') || $('#kcalBtn')); }); },
     stepcalc: function (n) { return goTab('today', function () { n.highlight($('#kcalBtn')); }); },
+    maqsad: function (n) { return goTab('history', function () { var b = $('#rjYol') || $('#rjYolSet'); if (b) { try { b.scrollIntoView({ block: 'center' }); } catch (e) {} n.highlight(b); } }); },          // v117 «Aniq maqsad»
     qadam: function (n) { return goTab('today', function () { n.highlight($('.sl-s') || $('#kcalBtn')); }); },
     search: function (n) { return goTab('today', function () { openAdd(); setTimeout(function () { n.highlight($('#fdQ')); }, 450); }); },
     portion: function (n) { return goTab('today', function () { openAdd(); pickFood('olma'); setTimeout(function () { n.highlight($('.sl-qty')); }, 500); }); },
@@ -1665,6 +1666,7 @@
   }
   function slotHtml(t, x) {
     var u = updCardHtml(); if (u) return u; if (inst.isTop()) return '';
+    var rjc = MQ ? MQ.cardHtml(t) : ''; if (rjc) return rjc;          // v117: «Nazorat tortish» kuni — eng muhim (rejaga ko'ra ~88,0 kg — hozir nechada?)
     var bc = bxCardHtml(t); if (bc) return bc;
     var rl = remLostCardHtml(); if (rl) return rl;          // v88: ovqat eslatmalari ruxsati yo'qolgan          // v87: bir xillik maslahati — qo'shilgandan keyin, boshqa kartalar o'rnida (almashadi)
     var lm = limChgHtml(t); if (lm) return lm;          // ichki brauzer (Telegram va h.k.): o'rnatish kartasi ekran TEPASIDA (renderToday)
@@ -1675,11 +1677,12 @@
     var wc = webAppCard(); if (wc) return wc;          // v52: veb → ilova / bosh ekran (o'rnatish kartasidan oldin: Android'da APK)
     var cr0 = prefs().crd || {}, ic = cr0.ekran || cr0.ilova ? '' : inst.cardHtml(); if (ic) return ic;          // v52: yangi karta ko'rilgan bo'lsa — eski o'rnatish kartasi takror so'ramaydi
     var kc = oneTimeOk() ? akkCard() : ''; if (kc) return kc;          // v52: akkauntsizlarga 5+ kun          // ilovani o'rnatish taklifi (bir martalik, rad etilsa qaytmaydi)
-    var ac = oneTimeOk() ? adCardHtml() : ''; if (ac) return ac;          // v51: adaptiv me'yor taklifi
+    var ac = oneTimeOk() && !(MQ && MQ.rjNow()) ? adCardHtml() : ''; if (ac) return ac;          // v51: adaptiv me'yor taklifi
     var jc = oneTimeOk() ? jobCardHtml() : ''; if (jc) return jc;          // v51: Android — ish turi (ikki marta hisoblamaslik)
     var yq = Y && oneTimeOk() ? Y.yemayCard() : ''; if (yq) return yq;
     var tq = oneTimeOk() ? ttCardHtml() : ''; if (tq) return tq;          // «Qanday ovqatlanasiz?» — mavjud foydalanuvchiga bir marta
     var pf0 = prefs(); if (MS && pf0.tlSeen !== tlWeek() && !(pf0.h_tahlil && Date.now() - pf0.h_tahlil < 7 * DAY_MS) && tlReady()) return nudgeHtml({ k: 'tahlil', msg: T('tlReady'), btn: T('tlOpen2'), act: 'tahlil' });          // «Tahlilingiz tayyor» — haftada bir marta (kamida 4 to'liq kun)          // Maslahatchi — bir martalik muhim kartalardan keyin, birinchi hafta maslahatidan oldin; boshqa kartalar bilan almashadi (bittasi)
+    var rjo = MQ && oneTimeOk() && st.created && Date.now() - st.created >= 7 * DAY_MS && (st.weights || []).length >= 2 ? MQ.offerHtml() : ''; if (rjo) return rjo;          // v117: «Aniq maqsad qo'yamizmi?» — mavjud foydalanuvchiga bir marta (birinchi haftadan keyin, vazn yozgan; boshqa kartalar o'rnini olmaydi)
     return fwHtml(t) || afTeaser();          // v54: «Kunning savoli» — eng past ustuvorlik
   }
   /* ---------- BIRINCHI HAFTA MASLAHATLARI: kuniga bitta, «Sinab ko'rish» bilan; yopilsa yoki funksiya ishlatilsa — qaytmaydi, keyingisi ertaga ---------- */
@@ -2354,6 +2357,7 @@
     cloud: 'M7 18h10a4 4 0 0 0 .5-7.970A6 6 0 0 0 6.100 9.100 4.500 4.500 0 0 0 7 18z',
     cal2: 'M7 5h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z M8 3v4 M16 3v4 M4 10h16', trash: 'M5 7h14 M9 7V4h6v3 M7 7l1 13h8l1-13', warn: 'M12 3l10 18H2z M12 10v5 M12 18h.01'
   });
+  var MQ = window.KalkiMaqsadUI || null;          // v117 «Aniq maqsad» (assets/kalkifit-maqsad.js)
   var Y = window.KalkiYeymizUI, R = window.KalkiRetseptUI, IN = window.KalkiIntroUI, KD = window.KalkiDemo || { on: false, mark: function () {} }, G = window.KalkiFitGaplar, masofa = null, masofaState = 0, supp = null, suppState = 0;
   /* ---------- O'RNIGA (oqsilga boy o'rinbosar) va «Oqsil manbalari» ---------- */
   var OR = window.KalkiOrinbosar, orState = 0, orTable = null, orTags = null, orBy = null, orWait = [];
@@ -2558,6 +2562,7 @@
     if (!st || !st.setup || !window.caches) return;
     caches.open('kalkifit-pending').then(function (c) { return c.match('/__pending/baliq').then(function (r) { if (!r) return; return c.delete('/__pending/baliq').then(function () { return r.text(); }).then(function (t) { if (Date.now() - (+t || 0) < 600000) openFish(); }); }); }).catch(function () {});
     caches.open('kalkifit-pending').then(function (c) { return c.match('/__pending/hafta').then(function (r) { if (!r) return; return c.delete('/__pending/hafta').then(function () { return r.text(); }).then(function (t) { if (Date.now() - (+t || 0) < 600000) openWeek(); }); }); }).catch(function () {});          // «Haftalik xulosa» eslatmasi
+    if (MQ) caches.open('kalkifit-pending').then(function (c) { return c.match('/__pending/nazorat').then(function (r) { if (!r) return; return c.delete('/__pending/nazorat').then(function () { return r.text(); }).then(function (t) { if (Date.now() - (+t || 0) < 600000) MQ.nzOpen('push'); }); }); }).catch(function () {});          // v117 «Nazorat tortish» eslatmasi
   }
   function openFish() { if (Y) { if (kit.sheetKind() !== 'fish') Y.openFish(); return; } openAdd(); }
   var ORB_TAGS = ['qizil', 'tovuq', 'baliq', 'sut', 'dukkak'];
@@ -3024,7 +3029,7 @@
   function mkText(m) { var nm = akk.name ? akk.name() : '', b = m.best; return [nm ? T('mk_hi', { n: nm }) : T('mk_hi0'), T('mk_days', { n: m.n, o: m.ok }), T('mk_best', { d: kit.dLabel(b.d) + ', ' + ygWd(b.d), k: fmt(b.kcal) }) + (b.q != null ? ' · ' + T('yg_dayQ', { q: b.q }) : ''), T('mk_goalL') + ' ' + T('mk_g_' + m.goal)]; }
   function mkSheet() {
     var e = mkEnd() || Dt.addDays(ygMon(todayStr()), -1), m = mkModel(e); if (!m) return; ygLs('kalki_maktub', e); var L = mkText(m), c = lolaCfg(), mw = KTA ? KTA.hafta(m.rows.map(function (r) { return Object.assign({}, r, { lbl: ygWd(r.d) }); }), { holat: GR.holat }) : null;          // maktubdagi hafta — Tahlil kapsulalari
-    openSheet('maktub', shHead(T('mk_T')) + '<article class="mk-letter"><p class="mk-hi">' + esc(L[0]) + '</p><p>' + esc(L[1]) + '</p>' + (mw ? '<div class="ta-days mk-days" role="img" aria-label="' + esc(T('mk_T')) + '">' + mw.days.map(function (x) { return KTA.capsB(x, { t: T, id: 'mkc' }).replace('<button type="button"', '<span').replace(/ data-act="taday" data-d="[^"]*"/, '').replace(' disabled', '').replace('</button>', '</span>'); }).join('') + '</div>' : '') + '<p>' + esc(L[2]) + '</p>' + oqLetterP() + '<p class="mk-goal"><b>' + esc(T('mk_goalL')) + '</b> ' + esc(T('mk_g_' + m.goal)) + '</p>' + (mslMode() !== 'off' ? '<p class="mk-lola">' + lolaAv('happy') + '<span>' + esc(say('mk_lola', {}, 'mk' + e) || '') + '</span></p>' : '') + '<p class="mk-sign">— ' + esc(T('mk_sign', { a: c.ism })) + '</p></article>' +
+    openSheet('maktub', shHead(T('mk_T')) + '<article class="mk-letter"><p class="mk-hi">' + esc(L[0]) + '</p><p>' + esc(L[1]) + '</p>' + (mw ? '<div class="ta-days mk-days" role="img" aria-label="' + esc(T('mk_T')) + '">' + mw.days.map(function (x) { return KTA.capsB(x, { t: T, id: 'mkc' }).replace('<button type="button"', '<span').replace(/ data-act="taday" data-d="[^"]*"/, '').replace(' disabled', '').replace('</button>', '</span>'); }).join('') + '</div>' : '') + '<p>' + esc(L[2]) + '</p>' + oqLetterP() + (function () { var wl = MQ ? MQ.weekLine(e) : null; return wl ? '<p class="mk-rj ' + wl.st + '">' + esc(wl.text) + '</p>' : ''; })() + '<p class="mk-goal"><b>' + esc(T('mk_goalL')) + '</b> ' + esc(T('mk_g_' + m.goal)) + '</p>' + (mslMode() !== 'off' ? '<p class="mk-lola">' + lolaAv('happy') + '<span>' + esc(say('mk_lola', {}, 'mk' + e) || '') + '</span></p>' : '') + '<p class="mk-sign">— ' + esc(T('mk_sign', { a: c.ism })) + '</p></article>' +
       '<div class="rz-actions"><button type="button" class="rz-btn primary" data-act="ygshare">' + esc(T('mk_share')) + '</button><button type="button" class="rz-btn ghost" data-act="sheetclose">' + esc(T('close')) + '</button></div>');
     var cd = $('#mkCard'); if (cd) cd.classList.remove('new');
   }
@@ -3217,7 +3222,7 @@
   }
   function taYol() {
     var t0 = todayStr(), tr = Q.trend(st.weights, t0, Dt.addDays), ws = (st.weights || []).length ? S.weightSeries(st.weights) : [], from = Dt.addDays(t0, -56), pts = ws.filter(function (w) { return w.d >= from; }).map(function (w) { return [Dt.daysBetween(from, w.d), w.avg || w.kg]; });
-    var h = '<section class="rz-card ta-blk ta-yl" id="taYl" style="--i:2"><div class="ta-hd"><h2 class="ta-h">' + esc(T('ta_yol')) + '</h2></div><div class="ta-yg">';
+    var h = '<section class="rz-card ta-blk ta-yl" id="taYl" style="--i:2"><div class="ta-hd"><h2 class="ta-h">' + esc(T('ta_yol')) + '</h2></div>' + (MQ ? MQ.yolHtml() : '') + '<div class="ta-yg">';          // v117: reja chizig'i va haqiqiy trend — asosiy element
     if (tr && tr.dw != null) { var dw = Math.round(tr.dw * 10) / 10; h += '<div class="ta-w"><div class="ta-big"><b>' + (dw > 0 ? '+' : dw < 0 ? '−' : '') + dec(Math.abs(dw), 1) + '</b><small>' + esc(T('yg_kg') + ' · ' + T('ta_w4')) + '</small></div>' + KTA.spark(pts, { id: 'taw' }) + '</div>'; }
     else { var nw = tr ? tr.n || 0 : 0; h += '<div class="ta-w ta-wn"><div class="ta-big"><b>' + Math.min(nw, 4) + '<span>/4</span></b><small>' + esc(T('ta_wneed')) + '</small></div><span class="ta-wd" aria-hidden="true">' + [0, 1, 2, 3].map(function (i) { return '<i' + (i < nw ? ' class="on"' : '') + '></i>'; }).join('') + '</span></div>'; }
     var ym = ytModel(), on = {}; ym.got.forEach(function (g) { on[g.k] = 1; }); var sk = S.streak(st, t0);
@@ -4414,7 +4419,7 @@
   /* ---------- profil tahriri ---------- */
   var pe = null;
   function openProfile() {
-    var p = st.profile; pe = { sex: p.sex, preg: p.preg, act: p.act, goal: p.goal, job: p.job || null };
+    var p = st.profile; pe = { sex: p.sex, preg: p.preg, emiz: !!p.emiz, act: p.act, goal: p.goal, job: p.job || null };
     openSheet('prof', profHtml(p));
   }
   function peSlider(id, f, v) {                          // Profil tahriri ham slayder: chegaralar mavjud qiymatni o'z ichiga oladi (eski qiymat o'zgarib ketmasin)
@@ -4422,19 +4427,22 @@
     return '<div class="rz-fl">' + esc(T(lb)) + '</div><div class="sl-pe-sld">' + SL.html({ id: id, min: mn, max: mx, step: lm.step, value: x, unit: unit, label: T(lb), minus: T('sldMinus'), plus: T('sldPlus'), edit: T('sldEdit') }) + '</div>';
   }
   function profHtml(p) {
-    var lock = S.restrictions({ age: num(p.age), sex: pe.sex, preg: pe.preg, weight: num(p.weight), height: num(p.height) }).keepOnly;
+    var lock = S.restrictions({ age: num(p.age), sex: pe.sex, preg: pe.preg, emiz: pe.emiz, weight: num(p.weight), height: num(p.height) }).keepOnly, rjOn = !!(MQ && MQ.rjNow());
     return shHead(T('meEdit')) + '<div class="rz-fl">' + esc(T('pfSex')) + '</div>' + segHtml(T('pfSex'), [{ attrs: 'data-act="pesex" data-v="m"', on: pe.sex === 'm', text: T('male') }, { attrs: 'data-act="pesex" data-v="f"', on: pe.sex === 'f', text: T('female') }]) + '' +
-      (pe.sex === 'f' ? '<label class="rz-chk"><input type="checkbox" id="peP"' + (pe.preg ? ' checked' : '') + '><span>' + esc(T('preg')) + '</span></label>' : '') +
-      peSlider('peA', 'age', p.age) + peSlider('peH', 'height', p.height) + peSlider('peW', 'weight', p.weight) + numFld('peG', T('meGoalW'), p.goalWeight ? dec(p.goalWeight, 1) : '', '') +
+      (pe.sex === 'f' ? '<label class="rz-chk"><input type="checkbox" id="peP"' + (pe.preg ? ' checked' : '') + '><span>' + esc(T('preg')) + '</span></label><label class="rz-chk"><input type="checkbox" id="peE"' + (pe.emiz ? ' checked' : '') + '><span>' + esc(T('rj_emiz')) + '</span></label>' : '') +
+      peSlider('peA', 'age', p.age) + peSlider('peH', 'height', p.height) + peSlider('peW', 'weight', p.weight) + (rjOn ? '' : numFld('peG', T('meGoalW'), p.goalWeight ? dec(p.goalWeight, 1) : '', '')) +
+      (rjOn ? '<div class="rz-fl">' + esc(T('rj_T')) + '</div><button type="button" class="rz-card rj-prow ta-tap" data-act="rjsetopen" data-src="profil"><span><b>' + esc(MQ.profRow()) + '</b><small>' + esc(T('rj_actInPlan')) + '</small></span>' + ico('chev', 'r') + '</button>' :
       '<div class="rz-fl">' + esc(T('pfAct')) + '</div><div class="rz-chips">' + [1, 2, 3, 4, 5].map(function (a) { return '<button type="button" class="rz-chip' + (pe.act === a ? ' on' : '') + '" data-act="peact" data-v="' + a + '">' + esc(T('a' + a)) + '</button>'; }).join('') + '</div>' +
       '<div class="rz-fl">' + esc(T('pfGoal')) + '</div><div class="rz-chips">' + ['keep', 'slow', 'lose', 'gain'].map(function (g) { var off = lock && g !== 'keep'; return '<button type="button" class="rz-chip' + (pe.goal === g ? ' on' : '') + (off ? ' off' : '') + '" data-act="pegoal" data-v="' + g + '"' + (off ? ' aria-disabled="true"' : '') + '>' + esc(T('g' + g)) + '</button>'; }).join('') + '</div>' + (lock ? '<p class="rz-p warn">' + esc(T('gLocked')) + '</p>' : '') +
+      (MQ && !lock ? '<button type="button" class="rz-btn ghost sm rj-pset" data-act="rjsetopen" data-src="profil">' + esc(T('rj_profSet')) + '</button>' : '')) +
       (jobUi() ? '<div class="rz-fl">' + esc(T('jobRow')) + '</div><div class="rz-chips">' + JOBS.map(function (j) { return '<button type="button" class="rz-chip' + (pe.job === j ? ' on' : '') + '" data-act="pejob" data-v="' + j + '">' + esc(T('job_' + j)) + '</button>'; }).join('') + '</div>' : '') +
       '<div class="rz-actions"><button type="button" class="rz-btn primary" data-act="pesave">' + esc(T('save')) + '</button></div>';
   }
-  function peRead() { var p = {}; var e = $('#peA'); if (!e) return null; p.age = num($('#peA').value); p.height = num($('#peH').value); p.weight = num($('#peW').value); p.goalWeight = num($('#peG').value) || null; if ($('#peP')) pe.preg = $('#peP').checked; return p; }
+  function peRead() { var p = {}; var e = $('#peA'); if (!e) return null; p.age = num($('#peA').value); p.height = num($('#peH').value); p.weight = num($('#peW').value); p.goalWeight = $('#peG') ? num($('#peG').value) || null : (st.profile.goalWeight || null); if ($('#peP')) pe.preg = $('#peP').checked; if ($('#peE')) pe.emiz = $('#peE').checked; return p; }
   function peRepaint() { var cur = peRead() || {}; var p = Object.assign({}, st.profile, cur); var sh = $('#rzSheet'); var keep = sh.scrollTop; setSheet(profHtml(p)); sh.scrollTop = keep; }
   function peSave() {
-    var r = peRead(), np = { sex: pe.sex, preg: pe.sex === 'f' && pe.preg, age: r.age, height: r.height, weight: r.weight, act: pe.act, goal: pe.goal, goalWeight: r.goalWeight };
+    var r = peRead(), rjOn = !!(MQ && MQ.rjNow()), np = { sex: pe.sex, preg: pe.sex === 'f' && pe.preg, age: r.age, height: r.height, weight: r.weight, act: pe.act, goal: rjOn ? st.profile.goal : pe.goal, goalWeight: r.goalWeight };
+    if (pe.sex === 'f' && pe.emiz) np.emiz = true; if (rjOn) np.reja = st.profile.reja;          // v117: emizish va «Aniq maqsad» rejasi tahrirda o'chib ketmasin
     if (st.profile.tartib) np.tartib = st.profile.tartib; if (st.profile.protG) np.protG = st.profile.protG; if (pe.job || st.profile.job) np.job = pe.job || st.profile.job; if (st.profile.corr) np.corr = st.profile.corr; if (st.profile.mq) np.mq = st.profile.mq;          // v50/v51: tahrirlashda «Kun tartibi» va qo'lda oqsil maqsadi o'chib ketmasin
     var er = S.validate(np); if (er.age) return flashEl($('#peA')); if (er.height) return flashEl($('#peH')); if (er.weight) return flashEl($('#peW'));
     st.profile = np; var d = todayStr(); if (st.weights.length === 0 || Math.abs(S.currentWeight(st) - np.weight) > 0.04) S.addWeight(st, d, np.weight);
@@ -4569,7 +4577,7 @@
   function openWeek(end) {                             // «Haftangiz» — to'liq ekranli hikoya; Tarix kartasi, Dushanba chipi, Imkoniyatlar, eslatma va ?hafta=1 shu yerni ochadi
     var H = window.KalkiHafta, KH = window.KalkiHikoya; if (!H || !KH || HK) return; end = end || hwDue() || todayStr(); prefs().hwSeen = end; save(); stEv('haftalik_ochildi'); stEv('haftangiz', 'ochildi'); var nd = $('[data-nudge=hafta]'); if (nd) nd.remove();
     if (kit.sheetKind()) kit.closeSheet(); chipHide();
-    var m = H.model(S, st, end, hkCtx(end)); oqStory(m); HK = KH.open(hkOpts(end, m));
+    var m = H.model(S, st, end, hkCtx(end)); oqStory(m); if (m && MQ) { var wl = MQ.weekLine(); if (wl) m.reja = wl; } HK = KH.open(hkOpts(end, m));          // v117: rejaga nisbatan (maqsad slaydida)
     try { history.pushState({ hk: 1 }, '', location.href); HK_PUSHED = true; } catch (e) { HK_PUSHED = false; }          // Android «orqaga» tugmasi — qatlamni yopadi (ilovadan chiqarmaydi)
   }
   window.addEventListener('popstate', function () { if (HK) { HK_PUSHED = false; HK.close(true); } });
@@ -4629,6 +4637,24 @@
       NAT.notif.cancel(ids).then(function () { return NAT.notif.at(list); }).catch(function () {});
       void base;
     });
+  }
+  /* v117 «Aniq maqsad»: nazorat kuni eslatmasi. Android — lokal bildirishnoma (bir martalik, 09:00); veb — push (server: /api/push/nazorat, yuborish — tools/push-yubor.js --eslatma).
+     Veb obuna yo'q bo'lsa — faqat foydalanuvchi bosganda (chek-list «Rejani boshlash») ruxsat so'raladi; «Baliq kuni» yoqilmaydi (baliqsiz). */
+  var NZ_ID = 7003;
+  function rjPushCan() { if (NAT) return NS.perm !== 'denied'; return !!(PS.state === 2 && PS.on && pushSupported() && !(isIOS() && !standalone()) && Notification.permission !== 'denied'); }
+  function rjPushNz(x, ask) {
+    if (NAT) {
+      NAT.notif.cancel([NZ_ID]).catch(function () {}); if (!x) return;
+      var go = function () { var p = Dt.parse(x.d), at = new Date(p.y, p.m - 1, p.d, 9, 0, 0).getTime(); if (at < Date.now()) at = Date.now() + 60000; NAT.notif.at([{ id: NZ_ID, at: at, title: 'KalkiFit', body: natTr(x.text), extra: { u: (lang === 'ru' ? '/ru/kalkifit' : '/kalkifit') + '?nazorat=1' } }]).catch(function () {}); };
+      if (NS.perm === 'granted') go(); else if (ask) NAT.notif.askPerm().then(function (p) { NS.perm = p === 'granted' ? 'granted' : 'denied'; NS.loaded = true; if (p === 'granted') go(); });
+      return;
+    }
+    if (!pushSupported() || !PS.on) return;
+    var body = x ? { sana: x.d, kg: x.kg, tz: -new Date().getTimezoneOffset(), matn: natTr(x.text).slice(0, 160) } : { ochir: true };
+    navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription().then(function (sub) {
+      if (sub || !x || !ask || Notification.permission === 'denied') return sub;
+      return Notification.requestPermission().then(function (perm) { if (perm !== 'granted') return null; return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64(PS.key) }).then(function (s2) { return pushPost(s2).then(function () { return s2; }); }); });
+    }); }).then(function (sub) { if (!sub) return; body.endpoint = sub.endpoint; return fetch('/api/push/nazorat', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }).catch(function () {});
   }
   function remWebPost(path, body) {                     // veb: push obunasi endpoint'i bilan (faqat belgi/vaqtlar)
     if (!pushSupported()) return Promise.resolve(null);
@@ -5054,6 +5080,7 @@
     var UA = { fmic: 'ovoz', fphoto: 'rasm', mnopen: 'menyu', yedoor: 'yeymiz', hafta: 'hafta', daycard: 'kunkarta' }; if (UA[a] && st && st.setup) used(UA[a]);          // birinchi hafta maslahati: o'zi ishlatgan funksiya o'tkazib yuboriladi
     if (kit.act(a, el)) return;
     if (Y && Y.act(a, el, e)) return;
+    if (MQ && /^rj/.test(a || '') && MQ.act(a, el)) return;
     if (R && R.act(a, el, e)) return;
     if (IN && IN.act(a)) return;
     switch (a) {
@@ -5350,6 +5377,7 @@
   root.addEventListener('keydown', function (e) { var t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('data-act') === 'ygday') { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
   root.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.id === 'fdQty') { e.preventDefault(); e.target.blur(); } });
   if (window.visualViewport) { var vv = window.visualViewport, vvf = function () { var kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); root.style.setProperty('--kb', (kb > 80 ? kb : 0) + 'px'); }; vv.addEventListener('resize', vvf); vv.addEventListener('scroll', vvf); }
+  root.addEventListener('input', function (e) { if (MQ && MQ.input(e.target)) return; });
   root.addEventListener('input', function (e) { var t = e.target; if (xq && t.id === 'xqN') { xq.n = t.value.replace(/[^\d]/g, '').slice(0, 5); if (t.value !== xq.n) t.value = xq.n; xqUpd(); return; } if (xc && /^xc(Min|Hr|Hx|Kr|Date|Kc)$/.test(t.id) && xcRead(t.id, t.value)) xcApply(); });          // v82: skrinshot tasdiqlash oynasi — joyida yangilanadi (fokus yo'qolmaydi)
   root.addEventListener('input', function (e) { var t = e.target; if (fd && fd.vc && /^vc(Name|Full|Empty|Direct)$/.test(t.id)) { fd.vc[{ vcName: 'name', vcFull: 'full', vcEmpty: 'empty', vcDirect: 'direct' }[t.id]] = t.value; var rs = $('#vcRes'); if (rs) rs.textContent = vcResTxt(); } else if (t.id === 'fdQty') { var v = parseFloat(String(t.value).replace(',', '.')); if (v > 0) { var o4 = pwO(); o4.aq = false; o4.qty = Math.min(pwMax(o4), Math.round(v * 100) / 100); pwUpdate(true); } } else if (/^cu[KPFC]$/.test(t.id) && fd && fd.mode === 'lbl') lbPaint(); else if (t.id === 'fdQ') { fd.q = t.value; clearTimeout(qTimer); qTimer = setTimeout(refreshRes, 120); } else if (t.id === 'ydQ') { yd.q = t.value; clearTimeout(qTimer); qTimer = setTimeout(yRefresh, 120); } else if (t.id === 'rcQ') { rc.q = t.value; var rr = $('#rcRes'); if (rr) rr.innerHTML = rcResults(); } else if (t.id === 'spQ') { spQ = t.value; var sr = $('#spRes'); if (sr) sr.innerHTML = spRows(); } else if (t.id === 'rcName') rc.name = t.value; });
   root.addEventListener('change', function (e) {
@@ -5379,6 +5407,9 @@
       var bar = document.createElement('div'); bar.className = 'rz-about-bar'; bar.id = 'rzAboutBar'; bar.innerHTML = '<button type="button" class="rz-btn sm" id="rzAboutBack"></button>';
       ab.insertBefore(bar, ab.firstChild); bar.firstChild.addEventListener('click', function () { aboutOpen(false); });
     }
+    if (MQ) MQ.init({ D: D, T: T, esc: esc, ico: ico, $: $, S: S, Dt: Dt, kit: kit, dec: dec, fmt: fmt, st: function () { return st; }, todayStr: todayStr, planNow: planNow, ygRow: ygRow, prefs: prefs, save: save, render: render,
+      commit: function () { heroPrev = null; commit(); }, dirty: function () { heroPrev = null; }, openSheet: openSheet, setSheet: setSheet, closeSheet: function () { kit.closeSheet(); }, shHead: shHead, toast: toast, vib: vib, flashEl: flashEl, stEv: stEv, lolaB: lolaB,
+      pushCan: rjPushCan, pushNz: rjPushNz });
     if (Y) Y.init({ D: D, T: T, esc: esc, ico: ico, catIcon: catIcon, $: $, lang: function () { return lang; }, prefs: prefs, save: save, render: render, S: S, fmt: fmt, unitName: unitName, foodById: foodById, nameOf: nameOf, tileHtml: tileHtml, toast: toast, shHead: shHead,
       openSheet: openSheet, setSheet: setSheet, closeSheet: function () { kit.closeSheet(); }, today: todayStr, addDays: function (d, n) { return Dt.addDays(d, n); }, mealNow: mealNow, remFull: yzRemFull, logRecipe: ppLog, saveTpl: ppSaveTpl, tileFile: tileFile, quickRecipe: yzQuickRecipe, quickKey: yzQuickKey, added: function (k) { return !!yzAdded[k]; }, addedReset: function () { yzAdded = {}; }, reduce: function () { return !!reduce; }, openAdd: openAdd, by: orIndex, tags: function () { return orTags; }, table: function () { return orTable; }, remaining: yzRemaining, orSrc: function () { return orSrc(fd); }, orDesc: orDesc, orApply: orApply, portionHtml: portionHtml,
       sheetKind: function () { return kit.sheetKind(); }, addIcons: kit.addIcons, withDb: function (cb) { loadDb(function (err) { if (err) return; loadOr(cb); }); }, pickKey: yzPick, logKey: yzLog, logMenu: menuLog, imgPrep: imgPrep, aiNetErr: aiNetErr, pushResync: pushResync, matchFood: menuMatch, cid: cid, aiPlat: aiPlat, aiqSet: aiqSet, isCyr: isCyr, openExternal: openExternal, infoTitle: infoTitle,
@@ -5398,13 +5429,15 @@
     if (location.hash === '#qoshish' && st.setup) openAdd({});
     statBoot(); qaBoot(); if (!QA && isNativeApp()) [800, 2500, 6000].forEach(function (ms) { setTimeout(function () { if (qaDetect() && qaView()) render(); }, ms); }); vHoldBoot(); updCheck();          // ko'prik kech tayyor bo'lsa — plagin keyinroq topiladi
     setTimeout(pendingFish, 700); document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') pendingFish(); });
-    if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) navigator.serviceWorker.addEventListener('message', function (ev) { if (ev.data && ev.data.t === 'eslatma' && st && st.setup) { try { caches.open('kalkifit-pending').then(function (c) { c.delete('/__pending/eslatma'); }); } catch (e) {} remTap(ev.data.m); } if (ev.data && ev.data.t === 'baliq' && st && st.setup) { try { caches.open('kalkifit-pending').then(function (c) { c.delete('/__pending/baliq'); }); } catch (e) {} openFish(); } if (ev.data && ev.data.t === 'hafta' && st && st.setup) { try { caches.open('kalkifit-pending').then(function (c) { c.delete('/__pending/hafta'); }); } catch (e) {} openWeek(); } });
+    if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) navigator.serviceWorker.addEventListener('message', function (ev) { if (ev.data && ev.data.t === 'eslatma' && st && st.setup) { try { caches.open('kalkifit-pending').then(function (c) { c.delete('/__pending/eslatma'); }); } catch (e) {} remTap(ev.data.m); } if (ev.data && ev.data.t === 'baliq' && st && st.setup) { try { caches.open('kalkifit-pending').then(function (c) { c.delete('/__pending/baliq'); }); } catch (e) {} openFish(); } if (ev.data && ev.data.t === 'hafta' && st && st.setup) { try { caches.open('kalkifit-pending').then(function (c) { c.delete('/__pending/hafta'); }); } catch (e) {} openWeek(); } if (ev.data && ev.data.t === 'nazorat' && st && st.setup && MQ) { try { caches.open('kalkifit-pending').then(function (c) { c.delete('/__pending/nazorat'); }); } catch (e) {} MQ.nzOpen('push'); } });
     if (window.KalkiNative) KalkiNative.setBack(nativeBack);
     if (NAT) { NAT.notif.onTap(function () { stEv('push_bosildi', 'hafta'); if (st && st.setup) openWeek(); }, HW_ID); }
     if (NAT) { NAT.notif.onTap(function () { stEv('qadam_soat', 'eslatma_bosildi'); if (st && st.setup) setTimeout(function () { openStepIn(todayStr(), 'eslatma'); }, 300); }, SW_ID); }
     if (NAT) document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'visible') return; NAT.notif.perm().then(function (p) { var was = NS.perm; NS.perm = p; NS.loaded = true; pushWatch(); if (p === 'granted' && was !== 'granted') { natResched(); hwResched(); plResched(); } if (p !== was && view === 'profile' && !kit.sheetKind()) render(); }); });
     if (NAT) { NAT.notif.onTap(function () { stEv('push_bosildi'); if (st && st.setup) openFish(); }); NAT.notif.perm().then(function (p) { NS.perm = p; NS.loaded = true; pushWatch(); if (p === 'granted') { natResched(); hwResched(); plResched(); } if (view === 'profile' && !kit.sheetKind()) render(); }); }
     if (/[?&]baliq=1\b/.test(location.search) && st.setup) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} setTimeout(openFish, 500); }          // eslatma bosildi: baliq guruhi ochiladi
+    if (/[?&]nazorat=1\b/.test(location.search) && st.setup && MQ) { stEv('push_bosildi', 'nazorat'); try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} setTimeout(function () { MQ.nzOpen('push'); }, 500); }          // v117: nazorat kuni eslatmasi
+    if (NAT && MQ) NAT.notif.onTap(function () { stEv('push_bosildi', 'nazorat'); if (st && st.setup) setTimeout(function () { MQ.nzOpen('push'); }, 300); }, NZ_ID);
     if (/[?&]hafta=1\b/.test(location.search) && st.setup) { stEv('push_bosildi', 'hafta'); try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} setTimeout(function () { openWeek(); }, 500); }          // «Haftangiz xulosasi tayyor» bosildi
     (function () { var tq = /[?&]taom=([a-z0-9-]{1,40})(?:&|#|$)/.exec(location.search); if (!tq) return; try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])taom=[^&#]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}          // kalki.uz/kaloriya/<taom> → «KalkiFit'da yozish»: shu taomning qo'shish oynasi
       if (st.setup) setTimeout(function () { taomOch(tq[1]); }, 500); else try { sessionStorage.setItem('kf_taom', tq[1]); } catch (e) {} })();

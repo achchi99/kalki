@@ -18,17 +18,19 @@
   function bmrRaw(sex, weight, height, age) { return 10 * weight + 6.25 * height - 5 * age + (sex === 'f' ? -161 : 5); }       // Mifflin–St Jeor
   function bmi(weight, height) { return height > 0 ? weight / Math.pow(height / 100, 2) : 0; }
   function restrictions(p) {                        // dieta hisoblanmaydigan holatlar: faqat saqlash rejimi + shifokor izohi
-    var age = num(p.age), r = { under18: age < 18, preg: !!(p.preg && p.sex === 'f'), lowBmi: bmi(num(p.weight), num(p.height)) < 18.5 };
-    r.keepOnly = r.under18 || r.preg || r.lowBmi; return r;
+    var age = num(p.age), r = { under18: age < 18, preg: !!(p.preg && p.sex === 'f'), emiz: !!(p.emiz && p.sex === 'f'), lowBmi: bmi(num(p.weight), num(p.height)) < 18.5 };
+    r.keepOnly = r.under18 || r.preg || r.emiz || r.lowBmi; return r;          // v117: emizish (emiz) — homiladorlik kabi: ozish rejimi taklif qilinmaydi
   }
-  /* kunlik me'yor: p = { sex, age, height, weight, act (1–5), goal, preg }, o = { kk (faollik koef. o'rniga, masalan ish turi), corr (kkal tuzatish) } */
+  /* kunlik me'yor: p = { sex, age, height, weight, act (1–5), goal, preg }, o = { kk (faollik koef. o'rniga, masalan ish turi), corr (kkal tuzatish),
+     add (v117 «Aniq maqsad»: rejadagi mashg'ulotlarning kunlik o'rtacha sarfi), delta (v117: maqsad deltasi o'rniga — rejadagi defitsit/profitsit, kkal/kun) } */
   function meyor(p, o) {
     o = o || {}; var w = num(p.weight), h = num(p.height), a = num(p.age), sex = p.sex === 'f' ? 'f' : 'm';
     var r = restrictions(p), goal = r.keepOnly ? 'keep' : (GOAL_DELTA[p.goal] != null ? p.goal : 'keep');
-    var kk = o.kk || ACT[p.act] || ACT[1], corr = Math.round(num(o.corr)), bmr = bmrRaw(sex, w, h, a), base0 = Math.round(bmr * kk), tdee = base0 + corr;
-    var delta = GOAL_DELTA[goal], raw = tdee + delta, floorMin = FLOOR[sex], target = raw, floorApplied = false;
+    var kk = o.kk || ACT[p.act] || ACT[1], corr = Math.round(num(o.corr)), add = Math.max(0, Math.round(num(o.add))), bmr = bmrRaw(sex, w, h, a), base0 = Math.round(bmr * kk), tdee = base0 + corr + add;
+    var delta = o.delta != null && !r.keepOnly ? Math.round(num(o.delta)) : GOAL_DELTA[goal], raw = tdee + delta, floorMin = FLOOR[sex], target = raw, floorApplied = false;
+    if (o.delta != null && !r.keepOnly) goal = delta < 0 ? (goal === 'slow' ? 'slow' : 'lose') : delta > 0 ? 'gain' : 'keep';
     if (delta < 0 && raw < floorMin) { target = floorMin; floorApplied = true; }
-    return { sex: sex, bmrRaw: bmr, bmr: Math.round(bmr), actK: kk, base0: base0, corr: corr, tdee: tdee, goal: goal, goalAsked: p.goal, goalOverridden: goal !== p.goal,
+    return { sex: sex, bmrRaw: bmr, bmr: Math.round(bmr), actK: kk, base0: base0, corr: corr, add: add, tdee: tdee, goal: goal, goalAsked: p.goal, goalOverridden: goal !== p.goal,
       delta: delta, rawTarget: raw, target: target, floorApplied: floorApplied, floorMin: floorMin, kgPerWeek: Math.round((target - tdee) * 7 / KCAL_PER_KG * 100) / 100, bmi: round1(bmi(w, h)), restrictions: r };
   }
   /* suv: 33 ml × kg → butun stakan (250 ml) — maqsad hamma ekranda shu */

@@ -4,6 +4,8 @@
  *   POST /api/push/ochir  { endpoint } → { ok }   (ovqat eslatmalari qatori ham o'chadi)
  *   v88 «Ovqat eslatmalari» (migrations/push-eslatma.sql): POST /api/push/eslatma { endpoint, tz, jadval | ochir: true, toliq?: true (siyrakdan qaytarish) } → { ok, siyrak };
  *     POST /api/push/yozildi { endpoint, kun, ovqat: b|l|s|d } → { ok } (faqat belgi — taom yo'q); POST /api/push/bosildi { endpoint, kun } → { ok }
+ *   v117 «Aniq maqsad»: POST /api/push/nazorat { endpoint, sana: YYYY-MM-DD, kg, tz, matn | ochir: true } → { ok } — keyingi nazorat tortish kuni (09:00 mahalliy) bitta push;
+ *     saqlash — push_holat (kalit 'nz:' + obuna id; yangi jadval/ustun shart emas), yuborish — tools/push-yubor.js --eslatma (har 5 daqiqa). Matn — foydalanuvchining o'z ilovasidan (faqat o'ziga keladi).
  *   GET  /api/push/holat (X-Admin-Password) → { obunalar, akkaunt_bilan, til: {uz,cyr,ru}, oxirgi }   (admin: obuna soni va oxirgi yuborish natijasi)
  * Xavfsizlik: POST faqat Origin tekshiruvi + application/json; endpoint faqat ma'lum push xizmatlari (SSRF yo'q); IP boshiga soatiga 20 ta obuna (KV). Secret'lar: VAPID_PUBLIC_KEY (ochiq),
  * VAPID_PRIVATE_KEY/VAPID_SUBJECT (shu yerda ishlatilmaydi), KALKIFIT_ADMIN_PASSWORD. Migratsiya: migrations/push.sql. */
@@ -11,7 +13,7 @@ import { originOk, json } from '../ariza.js';
 import { adminAuth } from '../../_lib/admin-auth.js';
 import { BIT, jadvalTekshir, mahalliy, yangiKun } from '../../_lib/eslatma-qoida.js';
 
-const METOD = { kalit: 'GET', obuna: 'POST', ochir: 'POST', holat: 'GET', eslatma: 'POST', yozildi: 'POST', bosildi: 'POST' };
+const METOD = { kalit: 'GET', obuna: 'POST', ochir: 'POST', holat: 'GET', nazorat: 'POST', eslatma: 'POST', yozildi: 'POST', bosildi: 'POST' };
 const E = { 400: "So'rov noto'g'ri.", 401: "Parol noto'g'ri.", 403: "Ruxsat yo'q.", 404: 'Topilmadi.', 405: "Usul noto'g'ri.", 415: 'JSON yuboring.', 429: "Juda ko'p urinish. Keyinroq.", 503: 'Sozlanmagan.' };
 const NC = { 'Cache-Control': 'no-store' };
 const fail = (s) => json(s, { xato: E[s] || 'Xato.' }, NC);
@@ -69,6 +71,18 @@ export async function onRequest({ request, env, params }) {
     if (typeof b.hafta === 'boolean') { try { await db.prepare('UPDATE push_obuna SET hafta = ? WHERE id = ?').bind(b.hafta ? 1 : 0, id).run(); } catch (e) { /* ustun yo'q (migrations/push-hafta.sql yurgizilmagan) — e'tiborsiz */ } }          // «Haftalik xulosa» eslatmasi (Profil)
     return json(200, { ok: true, akkaunt: !!akk }, NC);
   }
+  if (amal === 'nazorat') {
+    if (typeof b.endpoint !== 'string' || !ENDPOINT_RE.test(b.endpoint)) return fail(400);
+    const id = await sha(b.endpoint), now = Date.now();
+    try {
+      if (!(await db.prepare('SELECT id FROM push_obuna WHERE id = ?').bind(id).first())) return fail(404);
+      if (b.ochir === true) { await db.prepare('DELETE FROM push_holat WHERE kalit = ?').bind('nz:' + id).run(); return json(200, { ok: true }, NC); }
+      const sana = typeof b.sana === 'string' && /^\d{4}-\d\d-\d\d$/.test(b.sana) ? b.sana : null, tz = Math.round(+b.tz), kg = Math.round(+b.kg * 10) / 10, matn = String(b.matn || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 160);
+      if (!sana || !Number.isFinite(tz) || tz < -720 || tz > 840 || !(kg >= 30 && kg <= 300) || !matn) return fail(400);
+      await db.prepare('INSERT INTO push_holat (kalit, qiymat, yangilangan) VALUES (?, ?, ?) ON CONFLICT(kalit) DO UPDATE SET qiymat = excluded.qiymat, yangilangan = excluded.yangilangan').bind('nz:' + id, JSON.stringify({ sana: sana, tz: tz, kg: kg, matn: matn }), now).run();
+      return json(200, { ok: true }, NC);
+    } catch (e) { return fail(503); }
+  }
   if (amal === 'eslatma' || amal === 'yozildi' || amal === 'bosildi') {          // v88: obuna egasi (endpoint'ni biladigan brauzer) o'z eslatmasini boshqaradi
     if (typeof b.endpoint !== 'string' || !ENDPOINT_RE.test(b.endpoint)) return fail(400);
     const id = await sha(b.endpoint), now = Date.now();
@@ -94,6 +108,6 @@ export async function onRequest({ request, env, params }) {
   }
   /* ochir */
   if (typeof b.endpoint !== 'string' || !ENDPOINT_RE.test(b.endpoint)) return fail(400);
-  try { const oid = await sha(b.endpoint); await db.prepare('DELETE FROM push_obuna WHERE id = ?').bind(oid).run(); try { await db.prepare('DELETE FROM push_eslatma WHERE id = ?').bind(oid).run(); } catch (e2) { /* jadval yo'q */ } } catch (e) { return fail(503); }
+  try { const oid = await sha(b.endpoint); await db.prepare('DELETE FROM push_obuna WHERE id = ?').bind(oid).run(); try { await db.prepare('DELETE FROM push_eslatma WHERE id = ?').bind(oid).run(); } catch (e2) { /* jadval yo'q */ } try { await db.prepare('DELETE FROM push_holat WHERE kalit = ?').bind('nz:' + oid).run(); } catch (e3) { /* */ } } catch (e) { return fail(503); }
   return json(200, { ok: true }, NC);
 }

@@ -43,9 +43,29 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
   /* ---------- oqsil maqsadi (v48): ozish/vazn olish 1,6 g/kg, saqlash 1,2 g/kg; kg — BMI > 27 bo'lsa bo'ydan tavsiya vazni (BMI 25), aks holda joriy (trend) vazn.
      Yuqori chegara 2,2 g/kg, 10 g ga yaxlitlanadi; qo'lda (profile.protG) 60–250 g. Plato tahlili ham AYNAN shu funksiyadan foydalanadi. Manbalar: docs/tartib.md */
   var PROT_K = { lose: 1.6, slow: 1.6, gain: 1.6, keep: 1.2 }, PROT_MAX = 2.2, PROT_MIN_G = 60, PROT_MAX_G = 250, REF_BMI = 27, REF_TO = 25;
+  /* ---------- v117: «ANIQ MAQSAD» rejasi (profile.reja) — kunlik faollik (NEAT) va rejadagi mashg'ulotlar ALOHIDA (docs/aniq-maqsad.md; hisob/xavfsizlik/nazorat — assets/kalkifit-reja.js).
+     reja = { on, s (boshlanish sanasi), w0 (boshlang'ich kg), wg (maqsad kg), d (maqsad sanasi), neat: sit|stand|heavy (LIM.JOB koeffitsienti), ex: { t: kuch|hiit|kardio|sport, n (haftada), min },
+              def (kkal/kun: + defitsit / − profitsit), nz (nazorat oralig'i: 14|7 kun), cp: [nazoratlar], q: { sana: bayram|kasal|unutdim }, keep (maqsadga yetilgan sana — saqlash rejimi) }
+     Mashg'ulot MET — 2024 Adult Compendium (Herrmann va boshq.): kuch 5,0 (02052, zal «og'ir» bilan bir xil), HIIT 8,0 (02040 aylanma, yuqori intensiv), kardio 7,0 (12020 yugurish, umumiy), sport o'yini 7,0 (15605 futbol, havaskor).
+     Kunlik o'rtacha = n × min/60 × (MET − 1) × kg / 7 × 0,7 (ilovadagi mashg'ulot krediti bilan bir xil ehtiyot koeffitsienti). Rejadagi mashg'ulot limitda bor — yozilgan mashg'ulot krediti ikki marta qo'shilmaydi. */
+  var REJA_MET = { kuch: 5.0, hiit: 8.0, kardio: 7.0, sport: 7.0 }, REJA_NZ = { 7: 1, 14: 1 }, REJA_Q = { bayram: 1, kasal: 1, unutdim: 1 }, PROT_KUCH = 2.0, PROT_KUCH_KEEP = 1.6;
+  function rejaOn(p) { var r = p && p.reja; return r && r.on && r.w0 > 0 && r.wg > 0 && LIM.JOB[r.neat] ? r : null; }
+  function rejaKuch(r) { return !!(r && r.ex && (r.ex.t === 'kuch' || r.ex.t === 'hiit') && r.ex.n >= 2); }
+  function rejaEx(ex, kg) { if (!ex || !REJA_MET[ex.t] || !(ex.n > 0) || !(ex.min > 0)) return 0; return Math.round(num(ex.n) * num(ex.min) / 60 * (REJA_MET[ex.t] - 1) * num(kg) / 7 * LIM.CRED_K); }
+  function cleanReja(x) {
+    if (!x || typeof x !== 'object') return undefined; var o = { on: x.on ? 1 : 0 }, dt = function (v) { return typeof v === 'string' && D.parse(v) ? v : null; }, kg = function (v) { var n = Math.round(num(v) * 10) / 10; return n >= 30 && n <= 300 ? n : 0; };
+    o.s = dt(x.s); o.d = dt(x.d); o.w0 = kg(x.w0); o.wg = kg(x.wg); if (!o.s || !o.d || !o.w0 || !o.wg) return undefined;
+    o.neat = LIM.JOB[x.neat] ? x.neat : 'sit'; o.def = Math.max(-600, Math.min(1100, Math.round(num(x.def)))); o.nz = REJA_NZ[x.nz] ? +x.nz : 14;
+    if (x.ex && REJA_MET[x.ex.t] && num(x.ex.n) > 0) o.ex = { t: x.ex.t, n: Math.max(1, Math.min(7, Math.round(num(x.ex.n)))), min: Math.max(10, Math.min(180, Math.round(num(x.ex.min)) || 45)) };
+    if (dt(x.keep)) o.keep = x.keep; if (dt(x.d0)) o.d0 = x.d0;
+    o.cp = (Array.isArray(x.cp) ? x.cp : []).filter(function (c) { return c && dt(c.d); }).slice(-26).map(function (c) { var y = { d: c.d, w: kg(c.w), exp: kg(c.exp), t: kg(c.t) }; ['st', 'r'].forEach(function (k) { if (typeof c[k] === 'string') y[k] = c[k].slice(0, 16); }); if (isFinite(num(c.k)) && num(c.k) > 0) y.k = Math.round(num(c.k)); return y; });
+    o.q = {}; if (x.q && typeof x.q === 'object') Object.keys(x.q).forEach(function (k) { if (dt(k) && REJA_Q[x.q[k]]) o.q[k] = x.q[k]; });
+    return o;
+  }
   function refWeight(p, kg) { var h = num(p && p.height) / 100, w = num(kg) || num(p && p.weight); return h > 0 && w / (h * h) > REF_BMI ? Math.round(REF_TO * h * h * 10) / 10 : w; }
   function protein(p, kg) {
-    var ref = refWeight(p, kg), goal = (restrictions(p).keepOnly ? 'keep' : p && p.goal) || 'keep', k = PROT_K[goal] || PROT_K.keep;
+    var ref = refWeight(p, kg), goal = (restrictions(p).keepOnly ? 'keep' : p && p.goal) || 'keep', k = PROT_K[goal] || PROT_K.keep, rj = rejaOn(p);
+    if (rj && rejaKuch(rj)) k = goal === 'keep' ? PROT_KUCH_KEEP : PROT_KUCH;          // v117: rejada kuch/HIIT (haftada ≥ 2) — mushakni saqlash uchun yuqoriroq (ISSN 2017: 1,6–2,2 g/kg)
     var auto = Math.round(Math.min(k, PROT_MAX) * ref / 10) * 10, man = num(p && p.protG), g = man >= PROT_MIN_G ? Math.min(PROT_MAX_G, Math.round(man)) : auto;
     return { g: g, auto: auto, manual: man >= PROT_MIN_G, ref: ref, perKg: k };
   }
@@ -104,7 +124,7 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     CORR_MAX: 1000,
     JOB_V61: { sit: { k: 1.40, base: 5000 }, stand: { k: 1.60, base: 7500 }, heavy: { k: 1.85, base: 10000 } }          // v62 gacha (limShift: eski foydalanuvchiga bir martalik izoh)
   };
-  function jobOn(st) { var p = st && st.profile, q = st && st.prefs; return !!(p && LIM.JOB[p.job] && q && (q.qa === 'on' || q.qm === 'on')); }          // ish turi modeli: tasdiqlangan ish turi + qadam manbasi (Android avtomatik «qa» yoki v55: iPhone/veb qo'lda «qm»)
+  function jobOn(st) { var p = st && st.profile, q = st && st.prefs; return !!(p && (LIM.JOB[p.job] || rejaOn(p)) && q && (q.qa === 'on' || q.qm === 'on')); }          // v117: «Aniq maqsad» rejasidagi kundalik faollik ham ish turi kabi          // ish turi modeli: tasdiqlangan ish turi + qadam manbasi (Android avtomatik «qa» yoki v55: iPhone/veb qo'lda «qm»)
   /* v55: MASHG'ULOT — 2024 Adult Compendium of Physical Activities (Herrmann va boshq., J Sport Health Sci 2024; pacompendium.com), MET: [yengil, o'rtacha, og'ir] (kodlar — docs/limit.md).
      spm — mashg'ulotda taxminiy qadam/daqiqa (qadam hosil qiladigan turlar; qadam bilan ikki marta hisoblamaslik uchun). Kkal (NET) = (MET − 1) × vazn × soat (tinch holat BMR'da bor). */
   var EX = {
@@ -123,12 +143,13 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     return Math.min(LIM.CRED_MAX, Math.round(walkNet(lo, height, weight) * LIM.CRED_K + walkNet(hi, height, weight) * LIM.TAPER_K));
   }
   function plan(p, o) {          // kunlik me'yor — assets/meyor-core.js meyor() (sayt kalkulyatori bilan BITTA formula) + ish turi, oqsil, makrolar, suv
-    var w = num(p.weight), job = !!(o && o.job) && LIM.JOB[p.job] ? p.job : null, jt = (o && o.jobT) || LIM.JOB;
-    var kk = job ? jt[job].k : (ACT[p.act] || ACT[1]), corr = Math.max(-LIM.CORR_MAX, Math.min(LIM.CORR_MAX, Math.round(num(p.corr)))), m = M.meyor(p, { kk: kk, corr: corr }), r = m.restrictions;
+    var w = num(p.weight), rj = rejaOn(p), jt = (o && o.jobT) || LIM.JOB, jk = rj ? rj.neat : p.job, job = !!(o && o.job) && LIM.JOB[jk] ? jk : null;
+    var kk = job ? jt[job].k : rj ? jt[rj.neat].k : (ACT[p.act] || ACT[1]), corr = Math.max(-LIM.CORR_MAX, Math.min(LIM.CORR_MAX, Math.round(num(p.corr))));
+    var rk = rj && !restrictions(p).keepOnly, exAdd = rk ? rejaEx(rj.ex, w) : 0, m = M.meyor(p, rk ? { kk: kk, corr: corr, add: exAdd, delta: rj.keep ? 0 : -rj.def } : { kk: kk, corr: corr }), r = m.restrictions;          // v117: reja — NEAT koeffitsienti + mashg'ulot + defitsit
     var out = { sex: m.sex, bmrRaw: m.bmrRaw, bmr: m.bmr, act: p.act, actK: kk, job: job, jobBase: job ? LIM.JOB[job].base : 0, base0: m.base0, corr: m.corr, tdee: m.tdee, goal: m.goal, goalAsked: p.goal, goalOverridden: m.goalOverridden, delta: m.delta, rawTarget: m.rawTarget,
-      target: m.target, floorApplied: m.floorApplied, floorMin: m.floorMin, kgPerWeek: m.kgPerWeek, bmi: m.bmi, restrictions: r, doctor: r.keepOnly, notes: [] };
+      target: m.target, floorApplied: m.floorApplied, floorMin: m.floorMin, kgPerWeek: m.kgPerWeek, bmi: m.bmi, restrictions: r, doctor: r.keepOnly, notes: [], reja: !!rk, exPlan: exAdd };
     out.protein = protein(p, w); out.macros = macros(m.target, w, m.goal, out.protein.g); out.water = water(w);
-    if (r.under18) out.notes.push('under18'); if (r.preg) out.notes.push('preg'); if (r.lowBmi) out.notes.push('lowBmi'); if (m.floorApplied) out.notes.push('floor');
+    if (r.under18) out.notes.push('under18'); if (r.preg) out.notes.push('preg'); if (r.emiz) out.notes.push('emiz'); if (r.lowBmi) out.notes.push('lowBmi'); if (m.floorApplied) out.notes.push('floor');
     return out;
   }
 
@@ -283,6 +304,7 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     var exs = x && Array.isArray(x.ex) ? x.ex : [], exRaw = 0, exMin = 0, exSteps = 0; exs.forEach(function (e) { exRaw += exNet(e, w, exT); exMin += Math.max(0, num(e.min)); exSteps += num(e.stp) > 0 ? Math.round(num(e.stp)) : Math.max(0, num(e.min)) * ((EX[e.t] || {}).spm || 0); });
     var okSteps = pl.job && !suspect, extra = okSteps ? Math.max(0, Math.round(steps) - pl.jobBase) : 0, overlap = okSteps ? Math.min(Math.min(exSteps, steps), extra) : 0;
     var overKcal = Math.round(walkNet(overlap, h, w)), exNetV = Math.max(0, exRaw - overKcal), stepNet = Math.round(walkNet(extra, h, w));
+    var exIn = pl.exPlan > 0; if (exIn) exNetV = 0;          // v117: rejadagi mashg'ulot limitda bor (kunlik o'rtacha) — yozilgan mashg'ulot ikki marta qo'shilmaydi
     var stepCredit = okSteps ? creditOf(steps, h, w, pl.jobBase, o && o.taper) : 0, exCredit = Math.round(exNetV * LIM.CRED_K), credit = Math.min(LIM.SUM_MAX, stepCredit + exCredit);
     if (stepCredit + exCredit > LIM.SUM_MAX) exCredit = Math.max(0, LIM.SUM_MAX - stepCredit);
     var ae = x && num(x.ae) > 0 && pl.job && !(o && o.noAe) ? Math.round(num(x.ae)) : 0, aeB = ae ? aeBase(pl.bmrRaw, pl.actK) : 0, aeNet = ae ? Math.max(0, ae - aeB) : 0, aeCredit = 0;
@@ -294,7 +316,7 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     var sarf = dev ? dev.total : ae ? pl.tdee + aeNet : pl.tdee + (pl.job ? stepNet : 0) + exNetV;
     return { plan: pl, bmr: pl.bmr, k: pl.actK, life: pl.base0 - pl.bmr, corr: pl.corr, job: pl.job, base: pl.jobBase, steps: steps, extra: extra, suspect: suspect, stepCredit: stepCredit, stepNet: pl.job && !ae ? stepNet : 0,
       ae: ae, aeBase: aeB, aeNet: aeNet, aeCredit: aeCredit, dev: dev,
-      ex: exs, exMin: exMin, exRaw: exRaw, exOverlap: overKcal, exNet: exNetV, exCredit: exCredit, credit: credit, spend: spend, sarf: sarf, delta: pl.delta, floorAdd: floorAdd, limit: limit, target: pl.target };
+      ex: exs, exMin: exMin, exRaw: exRaw, exOverlap: overKcal, exNet: exNetV, exIn: exIn, exCredit: exCredit, credit: credit, spend: spend, sarf: sarf, delta: pl.delta, floorAdd: floorAdd, limit: limit, target: pl.target };
   }
   /* v56: balans — HOZIRGACHA. Bugun uchun kun ulushi f = (mahalliy soat + daqiqa/60) / 24 (00:00 dan, chiziqli; uyqu alohida emas); o'tgan kunlar — f = 1.
      hozirgacha sarf = (BMR × k + tuzatish) × f + qadam NET + mashg'ulot NET (to'liq — ular haqiqatda bo'lgan); balans = iste'mol − hozirgacha sarf; reja ulushi = delta × f.
@@ -481,6 +503,8 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     if (s.profile && TARTIB.hasOwnProperty(raw.profile.tartib)) s.profile.tartib = raw.profile.tartib;          // v48: «Mening tartibim» va qo'lda oqsil maqsadi (yo'q bo'lsa — standart, avtomatik)
     if (s.profile && num(raw.profile.protG) >= PROT_MIN_G) s.profile.protG = Math.min(PROT_MAX_G, Math.round(num(raw.profile.protG)));
     if (s.profile && raw.profile.mq && typeof raw.profile.mq === 'object') { var mq = raw.profile.mq, mo = {}; if (typeof mq.date === 'string' && D.parse(mq.date)) mo.date = mq.date; ['p', 'b', 'f'].forEach(function (k) { var n = Math.round(num(mq[k])); if (n >= 1 && n <= 7) mo[k] = n; }); if (Object.keys(mo).length) s.profile.mq = mo; }          // v118: «Maqsadlarim» — vazn (kg — profile.goalWeight; bu yerda faqat sana), oqsil / kletchatka / yog' me'yori: haftada N kun (mergeStates: profil yangi nusxadan)
+    if (s.profile && raw.profile.emiz && s.profile.sex === 'f') s.profile.emiz = true;          // v117: emizish — ozish rejimi taklif qilinmaydi
+    if (s.profile && raw.profile.reja) { var rj0 = cleanReja(raw.profile.reja); if (rj0) s.profile.reja = rj0; }          // v117: «Aniq maqsad» (profil bilan birga birlashadi — yangi nusxadan)
     if (s.profile && LIM.JOB[raw.profile.job]) s.profile.job = raw.profile.job;          // v51: Android ish turi (tasdiqlangan) va shaxsiy tuzatish (adaptiv me'yor)
     if (s.profile && num(raw.profile.corr) && Math.abs(num(raw.profile.corr)) <= LIM.CORR_MAX) s.profile.corr = Math.round(num(raw.profile.corr));
     if (raw.days && typeof raw.days === 'object') Object.keys(raw.days).forEach(function (d) { if (!D.parse(d)) return; var x = raw.days[d] || {}; s.days[d] = { food: Array.isArray(x.food) ? x.food.filter(function (e) { return e && typeof e === 'object'; }) : [], water: Math.max(0, Math.round(num(x.water))), steps: Math.max(0, Math.round(num(x.steps))) }; if (Array.isArray(x.ex) && x.ex.length) { var cx = cleanEx(x.ex); if (cx.length) s.days[d].ex = cx; } if (num(x.sa) > 0) s.days[d].sa = Math.min(s.days[d].steps, Math.round(num(x.sa))); if (x.sw != null && num(x.sw) >= 0) { s.days[d].sw = Math.min(200000, Math.round(num(x.sw))); if (s.days[d].sw > s.days[d].steps) s.days[d].steps = s.days[d].sw; }          /* v98: soat (qo'lda) */ var dd = s.days[d]; if (dd.sa >= 500 && Math.abs(dd.steps - 2 * dd.sa) <= dd.sa * 0.02) dd.steps = dd.sa;          /* v52: eski xato (qo'lda yozilgan + sensor yig'ilgan) — ANIQ ikki barobar bo'lsa tuzatiladi */ if (num(x.ae) > 0) s.days[d].ae = Math.min(AE_MAX, Math.round(num(x.ae))); var dv0 = cleanDev(x.dev); if (dv0) s.days[d].dev = dv0; if (x.party) s.days[d].party = true; if (x.done) s.days[d].done = true; });
@@ -1164,7 +1188,7 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     addFood: addFood, ambOpts: ambOpts, AMB_KCAL: AMB_KCAL, OB_DEF_W: OB_DEF_W, removeFood: removeFood, restoreFood: restoreFood, setWater: setWater, setSteps: setSteps, setAutoSteps: setAutoSteps, setWatchSteps: setWatchSteps, stepSrc: stepSrc, setManualSteps: setManualSteps, manualSteps: manualSteps, toggleFav: toggleFav, addCustom: addCustom, addScanned: addScanned, normKod: normKod,
     addWeight: addWeight, removeWeight: removeWeight, avg7: avg7, weightInfo: weightInfo, weightSeries: weightSeries, currentWeight: currentWeight, goalProgress: goalProgress,
     stepsSeries: stepsSeries, stepsStats: stepsStats, stepsTotal: stepsTotal, monthSteps: monthSteps, weekdayIdx: weekdayIdx, weekSummary: weekSummary,
-    dayLimit: dayLimit, dayPlan: dayPlan, bestStreak: bestStreak, streakWeek: streakWeek, monthSummary: monthSummary, limShift: limShift, setAe: setAe, setDev: setDev, aeBase: aeBase, devTotal: devTotal, AE_MAX: AE_MAX, STEPS_SANE: STEPS_SANE, dayBal: dayBal, dayFrac: dayFrac, parseEx: parseEx, EX: EX, EX_ORDER: EX_ORDER, exNet: exNet, walkNet: walkNet, addEx: addEx, shotKcal: shotKcal, restKcal: restKcal, exDup: exDup, exExtra: exExtra, EX_XK: EX_XK, updEx: updEx, removeEx: removeEx, restoreEx: restoreEx, planSt: planSt, jobOn: jobOn, creditOf: creditOf, LIM: LIM, dayStatus: dayStatus, isComplete: isComplete, avgDay: avgDay, goalKind: goalKind, finishDay: finishDay, trackStart: trackStart, streak: streak, monthGrid: monthGrid, minutesToBurn: minutesToBurn, recipe: recipe, saveRecipe: saveRecipe, removeCustom: removeCustom,
+    dayLimit: dayLimit, dayPlan: dayPlan, REJA_MET: REJA_MET, rejaOn: rejaOn, rejaKuch: rejaKuch, rejaEx: rejaEx, cleanReja: cleanReja, PROT_KUCH: PROT_KUCH, bestStreak: bestStreak, streakWeek: streakWeek, monthSummary: monthSummary, limShift: limShift, setAe: setAe, setDev: setDev, aeBase: aeBase, devTotal: devTotal, AE_MAX: AE_MAX, STEPS_SANE: STEPS_SANE, dayBal: dayBal, dayFrac: dayFrac, parseEx: parseEx, EX: EX, EX_ORDER: EX_ORDER, exNet: exNet, walkNet: walkNet, addEx: addEx, shotKcal: shotKcal, restKcal: restKcal, exDup: exDup, exExtra: exExtra, EX_XK: EX_XK, updEx: updEx, removeEx: removeEx, restoreEx: restoreEx, planSt: planSt, jobOn: jobOn, creditOf: creditOf, LIM: LIM, dayStatus: dayStatus, isComplete: isComplete, avgDay: avgDay, goalKind: goalKind, finishDay: finishDay, trackStart: trackStart, streak: streak, monthGrid: monthGrid, minutesToBurn: minutesToBurn, recipe: recipe, saveRecipe: saveRecipe, removeCustom: removeCustom,
     migrate: migrate, fiberGoal: fiberGoal, tefBonus: tefBonus, fiberOf: fiberOf, fiberDay: fiberDay, famKey: famKey, setUsul: setUsul, usulQ: usulQ, usulPick: usulPick, usulAx: usulAx, exactName: exactName, sameState: sameState, stamp: stamp, stampReset: stampReset, mergeStates: mergeStates, countState: countState, ptSplit: ptSplit, respace: respace, kbVariants: kbVariants, exportState: exportState, importState: importState, key: key, normFoods: normFoods, buildIndex: buildIndex, freqMap: freqMap, osa: osa, search: search, parseText: parseText, splitQty: splitQty, splitParts: splitParts, parseFragment: parseFragment, splitText: splitText, unitGrams: unitGrams, VESSEL_MAX: VESSEL_MAX, VKINDS: VKINDS, FILL: FILL, SCALE: SCALE, VUNIT: VUNIT, vesselById: vesselById, vesselsFor: vesselsFor, addVessel: addVessel, linkVessel: linkVessel, removeVessel: removeVessel, vessGrams: vessGrams, cleanVessels: cleanVessels, aliasMap: aliasMap, famDef: famDef, famKey: famKey, famSelOf: famSelOf, famDefault: famDefault, famVariant: famVariant, famLabel: famLabel, ADDON: ADDON, ADDON_K: ADDON_K, adOk: adOk, adClean: adClean, adCalc: adCalc, adText: adText, bixil: bixil, REM_MEALS: REM_MEALS, REM_DEF: REM_DEF, remCfg: remCfg, remLogged: remLogged, remMiss: remMiss, remDay: remDay, remPlan: remPlan, remSparseDue: remSparseDue, remText: remText, BX_SKIP: BX_SKIP, famPick: famPick, TPL_MAX: TPL_MAX, cleanTpls: cleanTpls, addTemplate: addTemplate, tplById: tplById, renameTemplate: renameTemplate, removeTemplate: removeTemplate, moveTemplate: moveTemplate, tplKcal: tplKcal, yesterdayEntries: yesterdayEntries, kechagidekOk: kechagidekOk, suggestTemplate: suggestTemplate,
     dates: D, num: num };
 });

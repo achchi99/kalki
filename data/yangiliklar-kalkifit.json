@@ -2,6 +2,29 @@
  "app": "kalkifit",
  "items": [
   {
+   "v": 117,
+   "d": "2026-12-02",
+   "bn": {
+    "uz": "Aniq maqsad",
+    "ru": "Точная цель"
+   },
+   "items": [
+    {
+     "uz": "Aniq maqsad: «3 oyda 90 dan 80 kg» — faollik va mashg'ulotlarga qarab kunlik me'yor, haftalik sur'at va prognoz chizig'i",
+     "ru": "Точная цель: «с 90 до 80 кг за 3 месяца» — норма по вашей активности и тренировкам, темп в неделю и график прогноза",
+     "show": "maqsad"
+    },
+    {
+     "uz": "Har 2 haftada nazorat tortish: rejadan oldinda yoki orqadasiz — sababi va yangi me'yor bilan",
+     "ru": "Контрольное взвешивание раз в 2 недели: опережаете или отстаёте — с причиной и новой нормой"
+    },
+    {
+     "uz": "Xavfsiz chegaralar: haftasiga 1 % dan tez emas, sog'lom vazndan past maqsad qo'yilmaydi, maqsadga yetganda — saqlash rejimi",
+     "ru": "Безопасно: не быстрее 1 % веса в неделю, цель не ниже здорового веса, у цели — режим поддержания"
+    }
+   ]
+  },
+  {
    "v": 116,
    "d": "2026-12-01",
    "bn": {

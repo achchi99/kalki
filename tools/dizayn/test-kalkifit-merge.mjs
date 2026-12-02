@@ -61,4 +61,10 @@ T('12 v118: profile.mq (maqsadlar) — migrate saqlaydi, yaroqsizini tashlaydi; 
   const a = base(); S.stamp(a, 1000); a.profile.mq = { date: '2027-01-15', p: 5, b: 9, f: 'x', z: 1 }; S.stamp(a, 1001); const s1 = sync(a); assert.deepEqual(s1.profile.mq, { date: '2027-01-15', p: 5 }, 'yaroqlilari qoldi, bo\'lmaganlari tashlandi'); S.stampReset();
   const b = sync(s1); S.stamp(b, 5000); b.profile.mq.p = 6; S.stamp(b, 5001); S.stampReset(); assert.equal(S.mergeStates(s1, b).profile.mq.p, 6, 'yangi qurilma maqsadi'); assert.equal(S.mergeStates(b, s1).profile.mq.p, 6, 'tartibga bog\'liq emas');
   const c = base(); S.stamp(c, 100); const e = sync(c); assert.equal(e.profile.mq, undefined, 'maqsad yo\'q — maydon yo\'q'); });
-console.log('OK ' + n + '/12 kalkifit-merge');
+T('13 v117: profile.reja («Aniq maqsad») va emiz — migrate tozalaydi, birlashmada yangi nusxadan, nazorat tarixi yo\'qolmaydi', () => {
+  const a = base(); S.stamp(a, 1000); a.profile.reja = { on: 1, s: '2026-11-04', d: '2027-02-03', w0: 90, wg: 80, neat: 'sit', def: 860, nz: 14, ex: { t: 'kuch', n: 3, min: 60 }, cp: [{ d: '2026-11-18', w: 88.6, exp: 88.5, t: 88.7, st: 'rejada', k: 1760 }], q: { '2026-11-10': 'bayram', x: 'y' } }; a.profile.sex = 'f'; a.profile.emiz = true; S.stamp(a, 1001);
+  const s1 = sync(a); assert.equal(s1.profile.reja.def, 860); assert.equal(s1.profile.reja.cp.length, 1); assert.deepEqual(s1.profile.reja.q, { '2026-11-10': 'bayram' }); assert.equal(s1.profile.emiz, true); S.stampReset();
+  const b = sync(s1); S.stamp(b, 5000); b.profile.reja.cp.push({ d: '2026-12-02', w: 87, exp: 86.9, t: 87.1, st: 'rejada', k: 1750 }); b.profile.reja.def = 820; S.stamp(b, 5001); S.stampReset();
+  const m1 = S.mergeStates(s1, b), m2 = S.mergeStates(b, s1); assert.equal(m1.profile.reja.cp.length, 2, 'yangi nazorat saqlandi'); assert.equal(m2.profile.reja.def, 820, 'tartibga bog\'liq emas');
+  const c = base(); S.stamp(c, 100); c.profile.reja = { on: 1, s: 'x' }; const e = sync(c); assert.equal(e.profile.reja, undefined, 'yaroqsiz reja tashlanadi'); });
+console.log('OK ' + n + '/13 kalkifit-merge');

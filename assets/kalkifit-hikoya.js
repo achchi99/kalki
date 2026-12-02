@@ -99,7 +99,7 @@
   }
   function sGoal(m, o) {
     var g = m.goal, t = o.t, gp = m.goalPrev;
-    return '<p class="hk-k">' + esc(t('wrGoalK')) + '</p>' + (gp ? '<p class="hk-pill ' + (gp.ok ? '' : 'alt') + '">' + svgI(gp.ok ? 'check' : 'target') + '<span>' + esc(t(gp.ok ? 'wrGoalOk' : 'wrGoalNo')) + '</span></p>' : '') + '<h2 class="hk-big sm">' + esc(t('wrGoal_' + g.id, { n: g.n })) + '</h2><p class="hk-sub">' + esc(t('wrGoalD_' + g.id, { n: g.n })) + '</p>' +
+    return '<p class="hk-k">' + esc(t('wrGoalK')) + '</p>' + (gp ? '<p class="hk-pill ' + (gp.ok ? '' : 'alt') + '">' + svgI(gp.ok ? 'check' : 'target') + '<span>' + esc(t(gp.ok ? 'wrGoalOk' : 'wrGoalNo')) + '</span></p>' : '') + (m.reja ? '<p class="hk-pill rj-hk ' + (m.reja.st === 'orqada' ? 'alt' : '') + '">' + svgI(m.reja.st === 'orqada' ? 'target' : 'check') + '<span>' + esc(m.reja.text) + '</span></p>' : '') + '<h2 class="hk-big sm">' + esc(t('wrGoal_' + g.id, { n: g.n })) + '</h2><p class="hk-sub">' + esc(t('wrGoalD_' + g.id, { n: g.n })) + '</p>' +
       (o.plato ? '<p class="hk-foot hk-pl">' + esc(o.plato.t) + '</p>' : '') + '<div class="hk-act"><button type="button" class="hk-btn pri" data-hk="goal">' + esc(t('wrAccept')) + '</button>' + (o.plato ? '<button type="button" class="hk-btn" data-hk="plato">' + esc(o.plato.b) + '</button>' : '') + '</div><p class="hk-foot ok" hidden>' + esc(t('wrAccepted')) + '</p>';
   }
   function sFinal(m, o) {
