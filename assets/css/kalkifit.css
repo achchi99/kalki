@@ -2718,3 +2718,9 @@ html[data-theme=dark] .bd-cut{color:var(--yg-hi)}@media (prefers-color-scheme:da
 @keyframes rjFade{from{opacity:0}}
 @keyframes rjPulse{0%,100%{r:5}50%{r:6.5}}
 @media (prefers-reduced-motion:reduce){.rj-body,.rj-pl,.rj-tr,.rj-now,.rj-cp,.rj-cpl li,.rj-verd,.rj-r,.rj-new,.rj-reach{animation:none!important}.rj-tr{stroke-dasharray:none}.rj-steps i,.rj-opt{transition:none}}
+/* «Do'kon mahsulotlari» / «Restoranlar» bo'limi sarlavhasi va «yorliq» belgisi (assets/kalkifit-dokon.js) */
+.rz .kq-sec{margin:var(--ta-gap,12px) 0 2px;font-size:var(--t-lbl);font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--mut)}
+.rz .sl-kb.sl-dk{background:var(--soft);color:var(--mut)}
+.rz .kq-dkl{margin:8px 0 0}
+.rz .sl-is b{font-weight:700}
+.rz .sl-rr[data-act=dkpick] .nm{-webkit-line-clamp:2;overflow:hidden}

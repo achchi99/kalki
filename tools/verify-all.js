@@ -1067,7 +1067,7 @@ function runTool(args) {
       }
       // 4) Premium olib tashlangan: saytda Premium/pullik-kod/to'lov izi qolmasin, hisob siyosati hamma uchun bepul
       const siteFiles = require('child_process').execFileSync('git', ['ls-files', '*.html', '*.js', '*.json', '*.css'], { cwd: ROOT, encoding: 'utf8' }).split('\n')
-        .filter((f) => f && !/^(tools|docs|node_modules|cyr)\//.test(f) && !/(^|\/)(html2canvas|jspdf|docx)[^/]*\.js$/.test(f) && !/package(-lock)?\.json$/.test(f));
+        .filter((f) => f && !/^(tools|docs|node_modules|cyr|data\/dokon)\//.test(f)          /* data/dokon — Open Food Facts mahsulot NOMLARI («… Premium» brendi), sayt matni emas */ && !/(^|\/)(html2canvas|jspdf|docx)[^/]*\.js$/.test(f) && !/package(-lock)?\.json$/.test(f));
       const TRACE = /[Pp]remium|Премиум|PREMIUM|KALKI-[A-Z0-9]|Paynet|oplata_bot|premium-qr|premium-lock|"pullik"/;
       for (const f of siteFiles) {
         const h = rd(f);

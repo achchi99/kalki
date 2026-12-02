@@ -1,0 +1,4 @@
+KalkiFit «Do'kon mahsulotlari» qatlami — Open Food Facts (https://world.openfoodfacts.org) ma'lumotlaridan filtrlangan qism.
+Ma'lumotlar bazasi Open Database License (ODbL) 1.0 asosida tarqatiladi: https://opendatacommons.org/licenses/odbl/1-0/
+Alohida mazmun (individual contents) — Database Contents License (DbCL) 1.0: https://opendatacommons.org/licenses/dbcl/1-0/
+Filtr va o'zgartirishlar: tools/dokon-yasa.js (kalki.uz). Sana: 2026-12-02. Mahsulotlar soni: 15294.

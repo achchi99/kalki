@@ -18,10 +18,10 @@ try {
     assert.deepEqual(p.errs, []); await p.context().close(); ok('ru: «холодец», «студень» → Холодец 1-o\'rinda (холодный чай / Кукси yo\'q, «Не нашли» yo\'q); «плов», «котлета», «грчка» (xato), «рис с овощами», «куриная печёнка», «котлета по киевски» — to\'g\'ri taom 1-o\'rinda'); }
   /* 2. ru: bazada yo'q so'z — «Не нашли» birinchi + AI + o'z taomi; o'xshashi yo'q; admin «topilmagan»ga yuboriladi */
   { const p = await open(br, BASE, { w: 390, lang: 'ru', st: seed(), hour: 13, settle: 500 });
-    const sent = await posts(p, 'фуагра'); assert.equal(await nfText(p), 'Не нашли «фуагра»'); assert.equal((await rows(p)).length, 0, 'foagra: yolg\'on natija yo\'q: ' + (await rows(p)).join('|'));
+    const sent = await posts(p, 'зюзюкля'); assert.equal(await nfText(p), 'Не нашли «зюзюкля»'); assert.equal((await rows(p)).length, 0, 'foagra: yolg\'on natija yo\'q: ' + (await rows(p)).join('|'));
     assert.equal(await p.locator('#fdRes [data-act=qnai]').count(), 1, 'AI tugmasi'); assert.ok(await p.locator('#fdRes [data-act=lbman], #fdRes [data-act=fcustom]').count() >= 1, 'o\'z taomi tugmasi');
-    assert.ok(sent.includes('фуагра'), '«topilmagan» ro\'yxatiga yuborildi: ' + JSON.stringify(sent));
-    if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT }); assert.deepEqual(p.errs, []); await p.context().close(); ok('ru: «фуагра» → «Не нашли «фуагра»» + «Оценить с помощью ИИ» + «Добавить своё блюдо», natija ro\'yxati bo\'sh; admin «topilmagan» (/api/qidiruv) ga yuboriladi'); }
+    assert.ok(sent.includes('зюзюкля'), '«topilmagan» ro\'yxatiga yuborildi: ' + JSON.stringify(sent));
+    if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT }); assert.deepEqual(p.errs, []); await p.context().close(); ok('ru: «зюзюкля» → «Не нашли «зюзюкля»» + «Оценить с помощью ИИ» + «Добавить своё блюдо», natija ro\'yxati bo\'sh; admin «topilmagan» (/api/qidiruv) ga yuboriladi'); }
   /* 3. ru: qisman — «холодец рыбный»: «Не нашли» BIRINCHI, «Похожие:» undan keyin, keyin o'xshash taomlar; «куриные сердечки жареные» */
   { const p = await open(br, BASE, { w: 390, lang: 'ru', st: seed(), hour: 13, settle: 500 });
     const sent = await posts(p, 'холодец из свинины'); const o = await order(p); assert.ok(o.nf === 0 && o.sim > o.nf && o.row > o.sim, 'tartib: «Не нашли» → «Похожие:» → natijalar: ' + JSON.stringify(o));

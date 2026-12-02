@@ -2,6 +2,33 @@
  "app": "kalkifit",
  "items": [
   {
+   "v": 118,
+   "d": "2026-12-02",
+   "bn": {
+    "uz": "Do'kon mahsulotlari",
+    "ru": "Товары из магазинов"
+   },
+   "items": [
+    {
+     "uz": "Qidiruvda 10 mingdan ortiq do'kon mahsuloti: Prostokvashino, Agusha, Makfa… — brend, og'irlik va 100 g dagi kaloriya bilan",
+     "ru": "В поиске больше 10 тысяч товаров из магазинов: Простоквашино, Агуша, Макфа… — с брендом, весом и калориями на 100 г",
+     "show": "search",
+     "btn": {
+      "uz": "Qidiruvni ochish",
+      "ru": "Открыть поиск"
+     }
+    },
+    {
+     "uz": "Natijalar ishonch tartibida: avval tekshirilgan taomlar, keyin do'kon mahsulotlari, keyin restoranlar",
+     "ru": "Результаты по надёжности: сначала проверенные блюда, потом товары из магазинов, потом рестораны"
+    },
+    {
+     "uz": "«Manba» oynasida har taomning ishonch darajasi: tekshirilgan, yorliq, jamoatchilik yoki taxmin",
+     "ru": "В окне «Источник» — надёжность каждого блюда: проверено, этикетка, сообщество или оценка"
+    }
+   ]
+  },
+  {
    "v": 117,
    "d": "2026-12-02",
    "bn": {

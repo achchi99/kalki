@@ -255,7 +255,7 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     return (10 - (sum % 10)) % 10 === +k[k.length - 1] ? k : null;
   }
   function addScanned(st, m) {
-    var kod = m && normKod(m.kod); if (!kod || !m.nom || !(num(m.k) >= 0)) return null;
+    var kod = m && (normKod(m.kod) || (m.dk && m.manba === 'off' && /^\d{8,14}$/.test(String(m.kod)) ? String(m.kod) : null)); if (!kod || !m.nom || !(num(m.k) >= 0)) return null;          // dk: «Do'kon mahsulotlari» qatlami — OFF kodi GS1 bo'lmasligi mumkin (do'kon ichki kodi)
     var ex = st.customFoods.filter(function (x) { return x.bc === kod; })[0]; if (ex) return ex;
     var off = m.manba === 'off', ml = m.birlik === 'ml', pack = Math.round(num(m.qadoq)), sv = Math.round(num(m.porsiya));
     var f = { id: 'c' + st.seq++, n: String(m.nom).slice(0, 60), k: Math.round(num(m.k)), p: round1(num(m.p)), f: round1(num(m.f)), c: round1(num(m.c)), u: [], e: off ? 1 : 0, t: ml ? 'i' : 'x', custom: 1, src: 'shtrix', bc: kod };
