@@ -58,7 +58,7 @@ Qo'shimcha qoidalar:
   - **Oqsil:** 60 % ga qolgan kaloriya ichida ham yetib bo'lmasa (eng yog'siz oqsil ≈ 0,2 g/kkal). Masalan, 16:00 da 1 950 kkal va 49 g oqsil.
   - **Shakar:** reja kaloriyasiga nisbatan hisoblanadi, shuning uchun ertalab faqat haqiqatan oshganda chiqadi.
   - **Kletchatka va yog'li kunlar:** faqat to'liq kun bo'yicha.
-- **Seriya:** shu signal bugun va oldingi 2 to'liq kunda ham bo'lsa (≥ 3 kun) — jiddiyroq ohang (`ex_*_3` kalitlari). Hazil uslubida ham jiddiy matn chiqadi, emojisiz.
+- **Seriya:** shu signal bugun va oldingi 2 to'liq kunda ham bo'lsa (≥ 3 kun) — jiddiyroq ohang (`ex_*_3` kalitlari). Hazil uslubida ham alohida `_3` matnlar bor: emojisiz va jiddiyroq.
 - **Spam yo'q:**
   - Bugun ko'pi bilan bitta karta (eng muhimi: bo'sh kaloriya › oqsil › shakar › yog' › kletchatka).
   - ✕ bosilsa, shu tur bugun qaytmaydi (`prefs.ex = { d, s, x }`).
