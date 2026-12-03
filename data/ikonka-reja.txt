@@ -851,3 +851,4 @@
 9|v109-xolodets|Russian meat aspic: Холодец (Xolodets), a clear pale amber jelly slice with embedded meat pieces and carrot rounds, a small dab of horseradish on the side, on a white plate, realistic, top-down three-quarter view, no text.|xolodets-mol xolodets-tovuq
 9|v109-zalivnoe-baliq|Jellied fish: Заливная рыба (Zalivnoe), a clear jelly slice with pieces of white fish, carrot rounds and a lemon slice and dill on a white plate, realistic, top-down three-quarter view, no text.|zalivnoe-baliq
 9|v109-kapusta-tushyonaya|Braised cabbage: Капуста тушёная (Dimlangan karam), soft golden-beige shredded cabbage with orange carrot strips in a light tomato glaze on a white plate, realistic single serving, top-down three-quarter view, no text.|kapusta-tushyonaya
+9|kompleks-tushlik|business lunch set on a tray: a bowl of soup, a plate with a meat cutlet and rice, a small vegetable salad and a slice of bread, top-down three-quarter view, no text.|kompleks-tushlik

@@ -12,7 +12,7 @@ const UA = 'KalkiFit/1.0 (+https://kalki.uz/biz-haqimizda)';
 const MAML = /(^|[,\t])en:(russia|uzbekistan|kazakhstan)(?=[,\t]|$)/;
 const COLS = ['code', 'product_name', 'generic_name', 'quantity', 'brands', 'categories_tags', 'countries_tags', 'serving_quantity', 'pnns_groups_2',
   'states_tags', 'product_quantity', 'unique_scans_n', 'completeness', 'main_category', 'energy-kj_100g', 'energy-kcal_100g', 'energy_100g', 'fat_100g',
-  'carbohydrates_100g', 'sugars_100g', 'fiber_100g', 'proteins_100g', 'salt_100g', 'alcohol_100g', 'last_modified_t', 'no_nutrition_data', 'data_quality_errors_tags'];
+  'carbohydrates_100g', 'sugars_100g', 'fiber_100g', 'proteins_100g', 'salt_100g', 'alcohol_100g', 'nova_group', 'saturated-fat_100g', 'pnns_groups_1', 'last_modified_t', 'no_nutrition_data', 'data_quality_errors_tags'];
 function main(argv) {
   const arg = (k, d) => { const i = argv.indexOf(k); return i < 0 ? d : argv[i + 1]; };
   const url = arg('--url', URL0), out = arg('--out', path.join(os.homedir(), '.cache/kalkifit-off/off-mdh.jsonl.gz')), tmp = out + '.tmp';

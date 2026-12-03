@@ -8,6 +8,7 @@
  *   (har mahsulot nomi/brendining har so'zi boshidagi 2 harf bo'yicha; katta bo'lak 3 harfga bo'linadi). Mijoz faqat so'rovga kerakli bitta bo'lakni yuklaydi.
  * Litsenziya: Open Food Facts — ODbL 1.0; bu qatlam ham ODbL (docs/dokon-qatlam.md). Asosiy bazaga (data/ovqatlar.json) ARALASHTIRILMAYDI. */
 'use strict';
+const TF = require('../assets/kalkifit-toifa.js');
 const fs = require('fs'), os = require('os'), path = require('path'), zlib = require('zlib');
 const S = require('../assets/kalkifit-core.js');
 const SPLIT = 900;                                         // bo'lakdagi mahsulot soni bundan oshsa — 3 harfga bo'linadi
@@ -52,7 +53,8 @@ function nomzod(o) {
   const tola = ['proteins_100g', 'fat_100g', 'carbohydrates_100g'].every((c) => fin(o[c]) != null) && (fin(o['energy-kcal_100g']) != null || fin(o['energy-kj_100g']) != null || fin(o['energy_100g']) != null);
   const m = makro(o); if (!m) return { x: tola ? 'atwater' : 'kbju' };
   const q = qadoqOf(o), pop = Math.max(0, Math.round(fin(o.unique_scans_n) || 0)), tam = fin(o.completeness) || 0;
-  return { r: { kod, nom, brend, ...m, ...q, pop, tam, fam: famOf(o), t: +o.last_modified_t || 0 } };
+  const fam0 = famOf(o), tf = TF.ofOff(Object.assign({}, o, { fam: fam0 })), sug = fin(o.sugars_100g), fbr = fin(o.fiber_100g), sh = tf ? TF.shakar({ i: '', n: nom, r: nom, c: m.c }, tf, sug != null && sug <= m.c + 0.5 ? sug : null) : 0;          // v120: toifa (OFF categories/pnns/nova_group), qo'shilgan shakar taxmini, kletchatka
+  return { r: { kod, nom, brend, ...m, ...q, pop, tam, fam: fam0, tf, sh, fb: fbr != null && fbr >= 0 && fbr <= 60 ? Math.round(fbr * 10) / 10 : null, nova: +o.nova_group || 0, t: +o.last_modified_t || 0 } };
 }
 /* mahsulot TURI (bitta harf) — «brend bo'yicha» qidiruvda («Фруктовый сад сок» → shu brendning ICHIMLIGI, sousi emas): OFF toifalari + nom so'zlaridan.
    d ichimlik · t choy/qahva · m sut mahsuloti · s shirinlik/pechenye/muzqaymoq · b non · o yog'/moy · n lapsha/makaron · r tayyor (pelmen, vareniki) · e go'sht/kolbasa · c yorma/xlopya · z sous · '' noma'lum */
@@ -76,7 +78,7 @@ function yasa(xom) {
   return { items, sabab, xom: xom.length };
 }
 /* pop — skanerlar sonining log2 darajasi (haftalik yangilanishda bo'laklar keraksiz o'zgarmasin) */
-const row = (r) => [r.kod, r.nom, r.brend, r.k, r.p, r.f, r.c, r.qadoq, r.porsiya, r.birlik === 'ml' ? 1 : 0, r.pop > 0 ? Math.round(Math.log2(r.pop + 1)) : 0, r.fam || ''];
+const row = (r) => [r.kod, r.nom, r.brend, r.k, r.p, r.f, r.c, r.qadoq, r.porsiya, r.birlik === 'ml' ? 1 : 0, r.pop > 0 ? Math.round(Math.log2(r.pop + 1)) : 0, r.fam || '', r.tf || '', r.sh || 0, r.fb == null ? '' : r.fb];          // 13–15: toifa, qo'shilgan shakar (g/100), kletchatka (g/100, '' — noma'lum)
 function bolakla(items) {
   const sh = new Map(), add = (p, i) => { if (!sh.has(p)) sh.set(p, new Set()); sh.get(p).add(i); };
   items.forEach((r, i) => { tokens(r).forEach((w) => add(w.slice(0, 2), i)); });
@@ -93,7 +95,8 @@ async function main(argv) {
   const inp = arg('--in', path.join(os.homedir(), '.cache/kalkifit-off/off-mdh.jsonl.gz')), outDir = path.resolve(arg('--out', path.join(__dirname, '../data/dokon')));
   const { items, sabab, xom } = yasa(await oqi(inp));
   const { out, split } = bolakla(items);
-  const stat = { xom, qabul: items.length, rad: sabab };
+  const tfc = {}; items.forEach((r) => { tfc[r.tf || '-'] = (tfc[r.tf || '-'] || 0) + 1; });
+  const stat = { xom, qabul: items.length, rad: sabab, toifa: tfc, toifasiz: Math.round((tfc['-'] || 0) / items.length * 1000) / 10 };
   console.log(JSON.stringify(stat));
   if (argv.includes('--quruq')) return stat;
   if (items.length < 1000) throw new Error('Juda kam mahsulot (' + items.length + ') — dump buzilganmi? Fayllar yozilmadi.');
@@ -101,7 +104,7 @@ async function main(argv) {
   const names = Object.keys(out).sort();
   for (const p of names) fs.writeFileSync(path.join(tmp, p + '.json'), JSON.stringify(out[p].sort((a, b) => a - b).map((i) => row(items[i]))));
   const d = new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10);
-  fs.writeFileSync(path.join(tmp, 'idx.json'), JSON.stringify({ v: d, n: items.length, b: names, s: split, manba: 'Open Food Facts', lic: 'ODbL 1.0', url: 'https://world.openfoodfacts.org', f: ['kod', 'nom', 'brend', 'k', 'p', 'f', 'c', 'qadoq', 'porsiya', 'ml', 'pop'] }));
+  fs.writeFileSync(path.join(tmp, 'idx.json'), JSON.stringify({ v: d, n: items.length, b: names, s: split, manba: 'Open Food Facts', lic: 'ODbL 1.0', url: 'https://world.openfoodfacts.org', f: ['kod', 'nom', 'brend', 'k', 'p', 'f', 'c', 'qadoq', 'porsiya', 'ml', 'pop', 'fam', 'tf', 'sh', 'fb'] }));
   fs.writeFileSync(path.join(tmp, 'LICENSE.txt'), 'KalkiFit «Do\'kon mahsulotlari» qatlami — Open Food Facts (https://world.openfoodfacts.org) ma\'lumotlaridan filtrlangan qism.\n' +
     'Ma\'lumotlar bazasi Open Database License (ODbL) 1.0 asosida tarqatiladi: https://opendatacommons.org/licenses/odbl/1-0/\n' +
     'Alohida mazmun (individual contents) — Database Contents License (DbCL) 1.0: https://opendatacommons.org/licenses/dbcl/1-0/\n' +

@@ -91,7 +91,7 @@ try {
   /* 8. kun xulosasi */
   { const p = await open({ hour: 20, st: seed({ food: [[T0, 'non', 'b', 300, 8, 2, 60], [T0, 'somsa', 'l', 700, 22, 52, 70], [T0, 'osh', 'd', 700, 25, 25, 90]] }) });
     await p.evaluate(() => { const K = window.__kalkifit; }); await p.waitForTimeout(1200); if (!(await p.locator('#kxList').count())) { await p.click('#dayEnd'); await p.waitForSelector('#kxList', { timeout: 5000 }); }
-    const li = await p.locator('#kxList li').allInnerTexts(); assert.equal(li.length, 3); assert.match(li[1], /Og'di[\s\S]*\d/); assert.equal(await p.locator('#kxRings .kx-r').count(), 3); assert.deepEqual(p.errs, []); await p.context().close(); }
+    const li = await p.locator('#kxList li:not(.ex)').allInnerTexts(); assert.equal(li.length, 3);          /* v120: ekstremal qatorlar (li.ex) — alohida */ assert.match(li[1], /Og'di[\s\S]*\d/); assert.equal(await p.locator('#kxRings .kx-r').count(), 3); assert.deepEqual(p.errs, []); await p.context().close(); }
   log('Kun xulosasi: 21:00 dan keyin bir marta (yoki «Kunni yakunlash») — 3 qator (yaxshi / og\'di raqam + sabab / ertaga) va 3 makro halqasi');
 
   /* 9. Tahlil */

@@ -71,6 +71,66 @@
     "Hisob me'yorda, faqat yog' ulushi {sh}% — sariyog' bilan qaymoq ko'proq tushgan 🙂",
     "{sh}% yog' — bugun dasturxon biroz yog'liroq bo'ldi 🙂"
    ],
+   "ex_bosh": [
+    "Chips paketi ochilsa, to'qlik tez tugaydi 😄 Keyingi tamaddiga {opK1} — u bilan kechgacha bemalol yurasiz.",
+    "Bunday ovqat kaloriyani tez beradi-yu, to'qlikni bermaydi 🙂 Keyingi safar {opK1} — ham mazali, ham to'yimli.",
+    "Do'kon peshtaxtasi bugun g'olib chiqdi 😄 Keyingi tamaddida {opK1} oling — ochlik kechgacha jim turadi."
+   ],
+   "ex_bosh_3": [
+    "{sd} kun ketma-ket do'kon peshtaxtasi yutyapti. Endi navbat bizda: har kuni bitta tamaddini {opK1} bilan almashtiramiz.",
+    "{sd} kundan beri chips va shirinlik ustun — bu endi odatga o'xshab qoldi. Bugun bitta tamaddi o'rniga {opK1} oling.",
+    "Bu {sd}-kun shunday o'tyapti. Kichik qadam bilan to'xtatamiz: bugungi tamaddi — {opK1}."
+   ],
+   "ex_bosh_p": [
+    "Kaloriya to'ldi, oqsil esa {p} g — kerak ~{pg} g 😄 Shunday ketsa, mushak ham ketishi mumkin. Keyingi tamaddiga {opK1}.",
+    "Oqsil bugun mehmonga kelmadi: {p} g, kerak ~{pg} g 🙂 Ochlik tez qaytadi — {opK1} qo'shing.",
+    "Bunday ovqat oqsilni kam beradi: bugun {p} g, sizga ~{pg} g kerak 💪 Keyingi tamaddi — {opK1}, mushaklar xursand bo'ladi."
+   ],
+   "ex_bosh_p_3": [
+    "{sd} kun ketma-ket kaloriya bor, oqsil esa {p} g (kerak ~{pg} g). Mushaklarni ehtiyot qilaylik: har tamaddiga {opK1}.",
+    "Oqsil {sd} kundan beri kam: bugun {p} g, kerak ~{pg} g. Bugundan tamaddi — {opK1}, shunda mushak ham saqlanadi.",
+    "{sd}-kun bir xil manzara: to'yg'izmaydigan ovqat va oqsil kam. Bittadan boshlaymiz — {opK1}."
+   ],
+   "ex_oqsil": [
+    "Oqsil bugun orqada qoldi: {p} g, kerak ~{pg} g 🙂 Keyingi ovqatga {opP1} — tez yetib olasiz.",
+    "Mushaklar oqsil so'rayapti 💪 Hozircha {p} g, kerak ~{pg} g — {opP1} qo'shing.",
+    "Oqsil kam kunda ochlik tez qaytadi 😄 Kechki ovqatga {opP1} — uzoqroq to'q yurasiz."
+   ],
+   "ex_oqsil_3": [
+    "{sd} kun ketma-ket oqsil kam bo'ldi. Endi har asosiy ovqatda oqsil bo'lsin, masalan {opP1}.",
+    "Oqsil {sd} kundan beri yetishmayapti — mushaklar buni sezadi. Kechki ovqatga {opP1} qo'shing.",
+    "{sd}-kun oqsil orqada qolyapti. Nonushtadan boshlaymiz: {opP1}."
+   ],
+   "ex_shakar": [
+    "Shakar bugun rejadan o'tib ketdi 😄 Keyingi shirinlik o'rniga {opL1} — shirin, lekin yengilroq.",
+    "Choy va shirinlik davrasi bugun cho'zildi 🍵 Navbatdagisini {opL1} bilan almashtiring.",
+    "Qand tez ko'tarilib tez tushadi — keyin yana shirinlik so'raysiz 🙂 Keyingi safar {opL1} oling."
+   ],
+   "ex_shakar_3": [
+    "{sd} kun ketma-ket shakar me'yordan oshdi. Ichimlikdan boshlaymiz: shirin ichimlik o'rniga suv, shirinlik o'rniga {opL1}.",
+    "Shirinlik {sd} kundan beri ustun keldi. Bugun desert o'rniga {opL1} tanlang.",
+    "{sd}-kun shakar ko'p. Choyni shakarsiz ichib ko'ring, tamaddiga — {opL1}."
+   ],
+   "ex_tola": [
+    "Sabzavot bugun dasturxonga chiqmadi 🙂 Ertaga bitta ovqatga {opB1} qo'shing — to'qlik uzoqroq.",
+    "Tola kam — to'qlik qisqa 😄 Tushlikka {opB1}, ichak ham rahmat aytadi.",
+    "Kletchatka bugun ozroq bo'ldi 🥗 Ertaga {opB1} bilan to'ldiramiz."
+   ],
+   "ex_tola_3": [
+    "{sd} kun ketma-ket kletchatka kam. Har kuni tushlikka {opB1} qo'shamiz.",
+    "Sabzavot va dukkakli {sd} kundan beri kam. Bugun {opB1} bilan boshlang.",
+    "{sd}-kun tola yetmayapti. Ertangi tushlikka {opB1}."
+   ],
+   "ex_yog": [
+    "Qozon bir necha kundan beri dam olmayapti 😄 Bugun bitta taomni qaynatib pishiring — masalan, {opS1}.",
+    "Qovurma bilan do'stlik uzoq cho'zildi 🙂 Bugun {opS1} va sabzavot — kaloriya ham yengilroq.",
+    "Yog'li kunlar ketma-ket kelyapti 🍳 Bitta ovqatni dimlamaga almashtiring: {opS1}."
+   ],
+   "ex_yog_3": [
+    "{n} kun ketma-ket qovurilgan ovqat ko'p bo'ldi. Bugun qozonga dam bering: kechki ovqatga {opS1} va sabzavot.",
+    "Yog'li ovqat {n} kundan beri davom etyapti. Bitta taomni qaynatma bilan almashtiring: {opS1}.",
+    "{n}-kun yog'li. Bugun bitta qovurilgan taom o'rniga {opS1}."
+   ],
    "fx_carb": [
     "Kechga oqsil kerak: {fix} — ham to'q, ham yengil 👍",
     "Keyingi ovqatda non o'rniga {fix} bo'lsin 🙂",
@@ -818,6 +878,66 @@
     "Yog' ulushi {sh}% — bu ko'p; bunday kunlarda to'qlik pastroq bo'ladi.",
     "Umumiy kaloriya yaxshi, lekin yog' {sh}% ni tashkil qildi: oqsil va tolali ovqat kamroq bo'lgan."
    ],
+   "ex_bosh": [
+    "Bunday ovqatda oqsil va tola kam — to'qlik tez o'tadi, yana yegingiz keladi. Keyingi tamaddiga {opK1} oling.",
+    "Kaloriyaning ko'pi {cats}dan: u kaloriyani tez to'ldiradi, lekin to'yg'izmaydi. Keyingi safar shu joyga {opK1} qo'ying.",
+    "Kaloriyaning katta qismi to'yg'izmaydigan ovqatdan kelyapti, shuning uchun ochlik tez qaytadi. Keyingi tamaddi — {opK1}."
+   ],
+   "ex_bosh_3": [
+    "{sd} kun ketma-ket kaloriyaning katta qismi to'yg'izmaydigan ovqatdan. Bu odatga aylanmasin: har kuni bitta tamaddini {opK1} bilan almashtiring.",
+    "{sd} kundan beri asosiy kaloriya shirinlik, sneklar yoki fastfuddan keladi, oqsil esa kam qoladi. Eng oson qadam — tamaddi o'rniga {opK1}.",
+    "Bu {sd} kun ketma-ket takrorlanyapti. Kichikdan boshlang: bugun bitta tamaddi — {opK1}."
+   ],
+   "ex_bosh_p": [
+    "Oqsil {p} g, sizga ~{pg} g kerak: shunday davom etsa, ozish ko'proq mushak hisobidan bo'lishi mumkin, ochlik ham tez qaytadi. Keyingi tamaddida — {opK1}.",
+    "Oqsil bor-yo'g'i {p} g (me'yor ~{pg} g) — to'qlik tez o'tadi, mushak uchun ham kam. Keyingi tamaddiga {opK1} oling.",
+    "Kaloriya yetarli, oqsil esa {p} g, sizga ~{pg} g kerak. Bunday kunlar ko'paysa, vazn mushak hisobidan ketishi mumkin — keyingi ovqatga {opK1} qo'shing."
+   ],
+   "ex_bosh_p_3": [
+    "{sd} kun ketma-ket: kaloriya bo'sh ovqatdan, oqsil {p} g (kerak ~{pg} g). Shu tarzda vazn mushak hisobidan ketishi mumkin — bugundan har tamaddini {opK1} bilan almashtiring.",
+    "{sd} kundan beri oqsil kam ({p} g, kerak ~{pg} g), kaloriya esa shirinlik va sneklardan. Kuniga kamida bitta tamaddini {opK1} bilan almashtiring.",
+    "Bu {sd} kun ketma-ket takrorlanyapti. Mushakni saqlash uchun oqsil kerak: tamaddidan boshlang — {opK1}."
+   ],
+   "ex_oqsil": [
+    "Kerak ~{pg} g, hozir {p} g. Oqsil kam kunlarda vazn ko'proq mushak hisobidan ketishi mumkin — keyingi ovqatga {opP1} qo'shing.",
+    "Oqsil kam bo'lsa, ochlik tez qaytadi va mushakni saqlash qiyinlashadi. Bitta qadam: {opP1}.",
+    "Oqsil me'yorigacha hali ancha bor: {p} g, kerak ~{pg} g. Kechki ovqatga {opP1} — eng oddiy yo'l."
+   ],
+   "ex_oqsil_3": [
+    "{sd} kun ketma-ket oqsil me'yordan ancha kam. Bu davom etsa, mushak yo'qotilishi mumkin — har asosiy ovqatga {opP1} kabi oqsil qo'shing.",
+    "{sd} kundan beri oqsil kam. Uni tushlik va kechki ovqatning majburiy qismi qiling: masalan, {opP1}.",
+    "Bu {sd} kun ketma-ket. Nonushta yoki kechki ovqatni oqsildan boshlang — {opP1}."
+   ],
+   "ex_shakar": [
+    "Bu JSST tavsiya qilgan chegaradan ancha ko'p. Qand tez ko'tarilib tez tushadi, keyin yana shirinlik istaysiz — keyingi safar {opL1} tanlang.",
+    "Shirin ichimlik va shirinlikdagi shakar to'yg'izmaydi, faqat kaloriya qo'shadi. Navbatdagi shirinlik o'rniga {opL1}.",
+    "Shakar ko'p bo'lgan kunda energiya tebranib turadi. Choyni shakarsiz iching, shirinlik o'rniga — {opL1}."
+   ],
+   "ex_shakar_3": [
+    "{sd} kun ketma-ket qo'shilgan shakar me'yordan oshdi. Eng katta manba odatda ichimlik — shirin ichimlikni suv yoki shakarsiz choyga almashtiring, shirinlik o'rniga {opL1}.",
+    "{sd} kundan beri shakar me'yordan yuqori. Kuniga kamida bitta shirin ichimlikdan voz keching, desert o'rniga {opL1}.",
+    "Bu {sd} kun ketma-ket takrorlanyapti. Ichimlikdan boshlang: suv yoki shakarsiz choy, tamaddiga {opL1}."
+   ],
+   "ex_tola": [
+    "Tola kam bo'lsa, to'qlik qisqa bo'ladi, ichak ishi ham sekinlashishi mumkin. Ertaga bitta ovqatga {opB1} qo'shing.",
+    "Sabzavot, dukkakli va don kam bo'ldi. Ertangi tushlikka {opB1} qo'shsangiz, me'yorga yaqinlashasiz.",
+    "Kletchatka me'yorning yarmidan ham kam. Eng oson yo'l — {opB1}."
+   ],
+   "ex_tola_3": [
+    "{sd} kun ketma-ket kletchatka juda kam. Har kuni bitta ovqatga {opB1} qo'shing — to'qlik uzoqroq saqlanadi.",
+    "{sd} kundan beri kletchatka kam. Tushlikda doim sabzavot yoki dukkakli bo'lsin, masalan {opB1}.",
+    "Bu {sd} kun ketma-ket takrorlanyapti. Bittadan boshlang: tushlikka {opB1}."
+   ],
+   "ex_yog": [
+    "Kaloriyaning katta qismi yog'dan: 1 g yog' — 9 kkal, porsiya kichik ko'rinsa ham kaloriya tez yig'iladi. Bugun bitta taomni qovurmasdan pishiring: {opS1}.",
+    "Qovurilgan va fastfud ketma-ket kunlarda to'yingan yog' ko'payadi. Kechki ovqatga qaynatilgan yoki bug'da pishgan oqsil oling: {opS1}.",
+    "Yog'li kunlar zanjirini uzing: bugun bitta ovqatni dimlama yoki qaynatma qiling. Masalan, {opS1} va sabzavot."
+   ],
+   "ex_yog_3": [
+    "{n} kun ketma-ket yog' me'yordan yuqori — bu endi odat. Har kuni bitta qovurilgan taomni qaynatilgani bilan almashtiring: {opS1}.",
+    "{n} kundan beri yog'li ovqat. Kechki ovqatdan boshlang: qovurilgan o'rniga {opS1} va sabzavot.",
+    "{n} kun ketma-ket yog' ko'p. Bugun birorta qovurilgan taom yemang, kechki ovqatga {opS1}."
+   ],
    "fx_carb": [
     "Kunning qolgan qismiga oqsil va sabzavot tanlang, masalan {fix}.",
     "Keyingi ovqatda uglevodni kamaytiring: {fix} mos keladi.",
@@ -1495,6 +1615,66 @@
    ]
   },
   "qattiq": {
+   "ex_bosh": [
+    "Bu kaloriya to'yg'izmaydi. Keyingi tamaddi — {opK1}, boshqasi emas.",
+    "Kaloriyaning katta qismi bo'sh ovqatdan. Keyingi tamaddini {opK1} bilan almashtir.",
+    "Bo'sh kaloriya — reja emas. Keyingi safar faqat {opK1}."
+   ],
+   "ex_bosh_3": [
+    "{sd} kun ketma-ket bir xil xato. Bugundan har tamaddi — {opK1}, istisnosiz.",
+    "{sd} kundan beri bo'sh kaloriya. Odatni hozir to'xtat: tamaddi — {opK1}.",
+    "{sd} kun shu holat — endi qat'iy qoida: har tamaddida oqsil, masalan {opK1}."
+   ],
+   "ex_bosh_p": [
+    "Oqsil {p} g, kerak ~{pg} g. Bunday kunlarda mushak ketishi mumkin — keyingi tamaddi {opK1}.",
+    "Oqsil juda kam: {p} g, kerak ~{pg} g. Keyingi tamaddi — {opK1}, bo'sh kaloriya emas.",
+    "{p} g oqsil — bu kam, senga ~{pg} g kerak. Bo'sh kaloriyani {opK1} bilan almashtir."
+   ],
+   "ex_bosh_p_3": [
+    "{sd} kun: kaloriya bo'sh ovqatdan, oqsil {p} g (kerak ~{pg} g). Mushakni saqlash uchun har tamaddi — {opK1}.",
+    "{sd} kundan beri oqsil kam, kaloriya esa yetarli. Bugun o'zgartir: tamaddi — {opK1}.",
+    "{sd} kun ketma-ket bir xil. Har tamaddida oqsil: {opK1}."
+   ],
+   "ex_oqsil": [
+    "Oqsil {p} g, kerak ~{pg} g. To'ldir: {opP1}.",
+    "Oqsil kam — mushakka material yetmaydi. Keyingi ovqat: {opP1}.",
+    "Oqsil me'yoridan hali uzoq. Kechki ovqat oqsilsiz hisob emas: {opP1}."
+   ],
+   "ex_oqsil_3": [
+    "{sd} kun ketma-ket oqsil me'yordan past. Yetar: har asosiy ovqatga oqsil, masalan {opP1}.",
+    "{sd} kundan beri oqsil kam. Bugun murosasiz — {opP1}.",
+    "{sd} kun ketma-ket oqsil yetmayapti. Har ovqatni oqsildan boshla: {opP1}."
+   ],
+   "ex_shakar": [
+    "Shakar me'yordan oshdi. Navbatdagi shirinlik bekor — {opL1}.",
+    "Shakar juda ko'p. Shirin ichimlik o'rniga suv, shirinlik o'rniga {opL1}.",
+    "Shakar JSST chegarasidan oshdi. Bundan keyin — faqat {opL1} yoki shakarsiz choy."
+   ],
+   "ex_shakar_3": [
+    "{sd} kun ketma-ket shakar ortiqcha. Shirin ichimlikni olib tashla, shirinlik o'rniga {opL1}.",
+    "{sd} kundan beri shakar me'yordan yuqori. Bugundan: suv, shakarsiz choy, tamaddiga {opL1}.",
+    "{sd} kun bir xil holat. Shirinlik o'rniga {opL1}, muhokama qilmaymiz."
+   ],
+   "ex_tola": [
+    "Kletchatka kam. Ertaga tushlikka — {opB1}.",
+    "Sabzavot va don juda oz bo'ldi. Ertaga to'g'irla: {opB1}.",
+    "Kletchatka me'yorning yarmidan past. Qo'sh: {opB1}."
+   ],
+   "ex_tola_3": [
+    "{sd} kun ketma-ket kletchatka kam. Har kuni tushlikka {opB1}.",
+    "{sd} kundan beri kletchatka me'yorda emas. Bugun — {opB1}.",
+    "{sd} kun ketma-ket tola yetmayapti. Har tushlikda sabzavot yoki dukkakli, masalan {opB1}."
+   ],
+   "ex_yog": [
+    "Bir necha kun ketma-ket yog'li. Bugun qovurilgan taom yemaysan: {opS1} va sabzavot.",
+    "Yog' juda ko'p. Kechki ovqat — qaynatilgan, {opS1}.",
+    "Har kuni qovurilgan. Bugun buni to'xtatamiz: {opS1}."
+   ],
+   "ex_yog_3": [
+    "{n} kun ketma-ket yog' ortiqcha. Bugun va ertaga — faqat qaynatma va dimlama, masalan {opS1}.",
+    "{n} kundan beri yog'li. Qovurilganni olib tashla, kechki ovqat: {opS1}.",
+    "{n} kun ketma-ket bir xil. Qoida: kuniga ko'pi bilan bitta qovurilgan taom, qolgani — {opS1}."
+   ],
    "mq_g_kam": [
     "{m} bo'yicha {n} kun qarzdorsan. Bugundan boshla.",
     "{m}: maqsaddan {n} kun orqada. Bahona qabul qilinmaydi.",
@@ -1698,6 +1878,66 @@
     "Калории в норме, но {sh}% из них — жиры. Видимо, плова было побольше 😄",
     "Всё в норме, только жиров {sh}% — сливочное масло и каймак постарались 🙂",
     "{sh}% энергии из жиров — сегодня стол вышел жирноватым 🙂"
+   ],
+   "ex_bosh": [
+    "Открыли пачку чипсов — и сытость закончилась 😄 На следующий перекус {opK1}, с ним продержитесь дольше.",
+    "Такая еда даёт калории, но не сытость 🙂 В следующий раз — {opK1}: и вкусно, и надолго.",
+    "Сегодня витрина магазина победила 😄 Следующий перекус — {opK1}, и до вечера будет спокойно."
+   ],
+   "ex_bosh_3": [
+    "{sd} дней подряд побеждает витрина магазина. Теперь наша очередь: каждый день меняем один перекус на {opK1}.",
+    "Уже {sd} дней чипсы и сладкое впереди — похоже на привычку. Сегодня вместо одного перекуса возьмите {opK1}.",
+    "Так проходит уже {sd}-й день. Остановим маленьким шагом: сегодняшний перекус — {opK1}."
+   ],
+   "ex_bosh_p": [
+    "Калории набраны, а белка {p} г при норме ~{pg} г 😄 Так могут уходить и мышцы. На перекус — {opK1}.",
+    "Белок сегодня не пришёл в гости: {p} г, а нужно ~{pg} г 🙂 Есть захочется быстро — добавьте {opK1}.",
+    "В такой еде белка мало: сегодня {p} г, а нужно ~{pg} г 💪 Следующий перекус — {opK1}, мышцы будут рады."
+   ],
+   "ex_bosh_p_3": [
+    "{sd} дней подряд калорий хватает, а белка {p} г (нужно ~{pg} г). Побережём мышцы: в каждый перекус {opK1}.",
+    "Белка мало уже {sd} дней: сегодня {p} г, нужно ~{pg} г. С сегодняшнего дня перекус — {opK1}, и мышцам будет легче.",
+    "{sd}-й день одна картина: еда не насыщает, белка мало. Начнём с одного — {opK1}."
+   ],
+   "ex_oqsil": [
+    "Белок сегодня отстаёт: {p} г, а нужно ~{pg} г 🙂 Добавьте к следующей еде {opP1} — быстро догоните.",
+    "Мышцы просят белка 💪 Пока {p} г, нужно ~{pg} г — добавьте {opP1}.",
+    "Без белка сытость заканчивается быстро 😄 На ужин {opP1} — и сытости хватит надолго."
+   ],
+   "ex_oqsil_3": [
+    "{sd} дней подряд белка мало. Пусть теперь в каждой основной еде будет белок, например {opP1}.",
+    "Белка не хватает уже {sd} дней — мышцы это чувствуют. Добавьте к ужину {opP1}.",
+    "{sd}-й день белок отстаёт. Начнём с завтрака: {opP1}."
+   ],
+   "ex_shakar": [
+    "Сахар сегодня вышел за рамки 😄 Вместо следующей сладости — {opL1}: тоже сладко, но легче.",
+    "Чай со сладостями сегодня затянулся 🍵 Следующую порцию замените на {opL1}.",
+    "Сахар быстро поднимает и быстро роняет — потом снова тянет на сладкое 🙂 В следующий раз возьмите {opL1}."
+   ],
+   "ex_shakar_3": [
+    "{sd} дней подряд сахара больше нормы. Начнём с напитков: вместо сладких — вода, вместо сладкого — {opL1}.",
+    "Сладкое побеждает уже {sd} дней. Сегодня вместо десерта выберите {opL1}.",
+    "{sd}-й день много сахара. Попробуйте чай без сахара, а на перекус — {opL1}."
+   ],
+   "ex_tola": [
+    "Овощи сегодня до стола не дошли 🙂 Завтра добавьте к одной еде {opB1} — сытость будет дольше.",
+    "Клетчатки мало — сытость короткая 😄 На обед {opB1}, кишечник скажет спасибо.",
+    "Клетчатки сегодня маловато 🥗 Завтра доберём: {opB1}."
+   ],
+   "ex_tola_3": [
+    "{sd} дней подряд мало клетчатки. Каждый день добавляем к обеду {opB1}.",
+    "Овощей и бобовых мало уже {sd} дней. Начните сегодня с {opB1}.",
+    "{sd}-й день клетчатки не хватает. Завтра к обеду — {opB1}."
+   ],
+   "ex_yog": [
+    "Сковородка уже несколько дней без выходных 😄 Сегодня одно блюдо — варёное, например {opS1}.",
+    "Дружба с жареным затянулась 🙂 Сегодня {opS1} и овощи — и калорий меньше.",
+    "Жирные дни идут друг за другом 🍳 Одно блюдо замените на тушёное: {opS1}."
+   ],
+   "ex_yog_3": [
+    "{n} дней подряд много жареного. Дайте сковородке отдохнуть: на ужин {opS1} и овощи.",
+    "Жирная еда уже {n} дней. Замените одно блюдо на варёное: {opS1}.",
+    "{n}-й день жирно. Сегодня вместо одного жареного блюда — {opS1}."
    ],
    "fx_carb": [
     "На вечер нужен белок: {fix} — и сытно, и легко 👍",
@@ -2446,6 +2686,66 @@
     "Доля жиров {sh}% — это много; в такие дни сытость обычно ниже.",
     "Калорий в целом нормально, но жиры заняли {sh}%: белка и клетчатки было меньше."
    ],
+   "ex_bosh": [
+    "В такой еде мало белка и клетчатки — сытость быстро проходит, и снова хочется есть. На следующий перекус возьмите {opK1}.",
+    "Такие продукты быстро набирают калории, но не насыщают. В следующий раз замените перекус на {opK1}.",
+    "Большая часть калорий — из еды, которая не насыщает, поэтому есть хочется снова очень скоро. Следующий перекус — {opK1}."
+   ],
+   "ex_bosh_3": [
+    "{sd} дней подряд основная часть калорий — из пустой еды. Пусть это не станет привычкой: каждый день меняйте один перекус на {opK1}.",
+    "Уже {sd} дней подряд калории в основном из сладкого, снеков или фастфуда, а белка мало. Проще всего начать с перекуса: {opK1}.",
+    "Это повторяется {sd} дней подряд. Начните с малого: сегодня один перекус — {opK1}."
+   ],
+   "ex_bosh_p": [
+    "Белка {p} г, а нужно ~{pg} г: при таком рационе вес может уходить больше за счёт мышц, и есть снова захочется быстро. Следующий перекус — {opK1}.",
+    "Белка всего {p} г при норме ~{pg} г — сытость короткая, мышцам тоже мало. Добавьте на перекус {opK1}.",
+    "Калорий достаточно, а белка {p} г из ~{pg} г. Если таких дней будет много, вес может уходить за счёт мышц — добавьте к следующей еде {opK1}."
+   ],
+   "ex_bosh_p_3": [
+    "{sd} дней подряд: калории из пустой еды, белка {p} г при норме ~{pg} г. Так вес может уходить за счёт мышц — с сегодняшнего дня каждый перекус: {opK1}.",
+    "Уже {sd} дней белка мало ({p} г из ~{pg} г), а калории — из сладкого и снеков. Замените хотя бы один перекус в день на {opK1}.",
+    "Это повторяется {sd} дней подряд. Чтобы сохранить мышцы, нужен белок: начните с перекуса — {opK1}."
+   ],
+   "ex_oqsil": [
+    "Нужно ~{pg} г, сейчас {p} г. В дни с малым количеством белка вес может уходить больше за счёт мышц — добавьте к следующей еде {opP1}.",
+    "Когда белка мало, есть хочется снова быстро, а мышцы сохранять труднее. Один шаг: {opP1}.",
+    "До нормы белка ещё далеко: {p} г из ~{pg} г. На ужин — {opP1}, это самый простой путь."
+   ],
+   "ex_oqsil_3": [
+    "{sd} дней подряд белка намного меньше нормы. Если так продолжится, можно терять мышцы — добавляйте к каждой основной еде {opP1}.",
+    "Белка мало уже {sd} дней подряд. Сделайте его обязательной частью обеда и ужина: например, {opP1}.",
+    "Это уже {sd} дней подряд. Начинайте завтрак или ужин с белка — {opP1}."
+   ],
+   "ex_shakar": [
+    "Это заметно больше предела, который советует ВОЗ. Сахар быстро поднимает энергию и так же быстро её роняет — в следующий раз выберите {opL1}.",
+    "Сахар из напитков и сладкого не насыщает, а только добавляет калории. Вместо следующей сладости — {opL1}.",
+    "В дни с большим количеством сахара энергия скачет. Пейте чай без сахара, а вместо сладкого — {opL1}."
+   ],
+   "ex_shakar_3": [
+    "{sd} дней подряд добавленный сахар выше нормы. Чаще всего главный источник — напитки: замените сладкие на воду или чай без сахара, а сладкое — на {opL1}.",
+    "Сахар выше нормы уже {sd} дней подряд. Уберите хотя бы один сладкий напиток в день, вместо десерта — {opL1}.",
+    "Это повторяется {sd} дней подряд. Начните с напитков: вода или чай без сахара, на перекус — {opL1}."
+   ],
+   "ex_tola": [
+    "Когда клетчатки мало, сытость короче, а кишечник может работать медленнее. Завтра добавьте к одной еде {opB1}.",
+    "Овощей, бобовых и круп сегодня было мало. Добавьте завтра к обеду {opB1} — и будете ближе к норме.",
+    "Клетчатки меньше половины нормы. Самый простой путь — {opB1}."
+   ],
+   "ex_tola_3": [
+    "{sd} дней подряд клетчатки очень мало. Каждый день добавляйте к одной еде {opB1} — сытость дольше.",
+    "Клетчатки мало уже {sd} дней. Пусть в обеде всегда будут овощи или бобовые, например {opB1}.",
+    "Это повторяется {sd} дней подряд. Начните с одного: {opB1} к обеду."
+   ],
+   "ex_yog": [
+    "Большая часть калорий — из жира: в 1 г жира 9 ккал, поэтому калории набираются быстро даже при небольших порциях. Сегодня приготовьте одно блюдо без жарки: {opS1}.",
+    "Жареное и фастфуд несколько дней подряд — это много насыщенных жиров. На ужин возьмите варёный или приготовленный на пару белок: {opS1}.",
+    "Прервите серию жирных дней: одно блюдо сегодня — тушёное или варёное. Например, {opS1} и овощи."
+   ],
+   "ex_yog_3": [
+    "{n} дней подряд жиров больше нормы — это уже привычка. Каждый день меняйте одно жареное блюдо на варёное: {opS1}.",
+    "Жирно уже {n} дней подряд. Начните с ужина: {opS1} и овощи вместо жареного.",
+    "{n} дней подряд много жира. Сегодня обойдитесь без жареного, на ужин — {opS1}."
+   ],
    "fx_carb": [
     "На остаток дня выберите белок и овощи, например: {fix}.",
     "В следующий приём пищи сократите углеводы — подойдёт {fix}.",
@@ -3123,6 +3423,66 @@
    ]
   },
   "qattiq": {
+   "ex_bosh": [
+    "Эти калории не насыщают. Следующий перекус — {opK1}, без вариантов.",
+    "Большая часть калорий — из пустой еды. Следующий перекус замени на {opK1}.",
+    "Пустые калории — это не план. В следующий раз — {opK1}."
+   ],
+   "ex_bosh_3": [
+    "{sd} дней подряд одна и та же ошибка. С сегодняшнего дня каждый перекус — {opK1}, без исключений.",
+    "Уже {sd} дней пустые калории. Привычку останавливаем сейчас: перекус — {opK1}.",
+    "{sd} дней одно и то же — теперь жёсткое правило: в каждом перекусе белок, например {opK1}."
+   ],
+   "ex_bosh_p": [
+    "Белка {p} г, нужно ~{pg} г. В такие дни могут уходить мышцы — следующий перекус {opK1}.",
+    "Белка слишком мало: {p} г при норме ~{pg} г. Следующий перекус — {opK1}, а не пустые калории.",
+    "{p} г белка — это мало, нужно ~{pg} г. Пустые калории замени на {opK1}."
+   ],
+   "ex_bosh_p_3": [
+    "{sd} дней: калории из пустой еды, белка {p} г (нужно ~{pg} г). Чтобы не терять мышцы, каждый перекус — {opK1}.",
+    "Уже {sd} дней белка мало, а калорий хватает. Меняем сегодня: перекус — {opK1}.",
+    "{sd} дней подряд одно и то же. Белок в каждый перекус: {opK1}."
+   ],
+   "ex_oqsil": [
+    "Белка {p} г, нужно ~{pg} г. Добери: {opP1}.",
+    "Мало белка — мышцам не хватает материала. Следующая еда: {opP1}.",
+    "До нормы белка далеко. Ужин без белка не засчитывается: {opP1}."
+   ],
+   "ex_oqsil_3": [
+    "{sd} дней подряд белок ниже нормы. Хватит: белок в каждую основную еду, например {opP1}.",
+    "Уже {sd} дней мало белка. Сегодня без компромиссов — {opP1}.",
+    "{sd} дней подряд недобор белка. Начинай каждую еду с белка: {opP1}."
+   ],
+   "ex_shakar": [
+    "Сахар выше нормы. Следующая сладость отменяется — {opL1}.",
+    "Слишком много сахара. Сладкие напитки — на воду, десерт — на {opL1}.",
+    "Сахар за пределом ВОЗ. Дальше — только {opL1} или чай без сахара."
+   ],
+   "ex_shakar_3": [
+    "{sd} дней подряд перебор сахара. Сладкие напитки — убрать, вместо десерта {opL1}.",
+    "Уже {sd} дней сахар выше нормы. С сегодняшнего дня: вода, чай без сахара, на перекус {opL1}.",
+    "{sd} дней одно и то же. Сладкое заменить на {opL1}, без обсуждений."
+   ],
+   "ex_tola": [
+    "Клетчатки мало. Завтра к обеду — {opB1}.",
+    "Овощей и круп было слишком мало. Исправь завтра: {opB1}.",
+    "Клетчатка ниже половины нормы. Добавь {opB1}."
+   ],
+   "ex_tola_3": [
+    "{sd} дней подряд мало клетчатки. Каждый день: {opB1} к обеду.",
+    "Уже {sd} дней клетчатки не хватает. Сегодня — {opB1}.",
+    "{sd} дней подряд недобор клетчатки. Овощи или бобовые в каждый обед, например {opB1}."
+   ],
+   "ex_yog": [
+    "Несколько дней подряд жирно. Сегодня никакого жареного: {opS1} и овощи.",
+    "Жира слишком много. Ужин — варёный, {opS1}.",
+    "Жареное — каждый день. Сегодня это прекращаем: {opS1}."
+   ],
+   "ex_yog_3": [
+    "{n} дней подряд перебор жира. Сегодня и завтра — только варёное и тушёное, например {opS1}.",
+    "Уже {n} дней жирно. Жареное убрать, ужин: {opS1}.",
+    "{n} дней подряд одно и то же. Правило: максимум одно жареное блюдо в день, остальное — {opS1}."
+   ],
    "mq_g_kam": [
     "По цели «{m}» за тобой долг: {n} дн. Начни сегодня.",
     "{m}: отставание {n} дн. Отговорки не принимаются.",

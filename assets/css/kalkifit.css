@@ -2724,3 +2724,13 @@ html[data-theme=dark] .bd-cut{color:var(--yg-hi)}@media (prefers-color-scheme:da
 .rz .kq-dkl{margin:8px 0 0}
 .rz .sl-is b{font-weight:700}
 .rz .sl-rr[data-act=dkpick] .nm{-webkit-line-clamp:2;overflow:hidden}
+/* v120: ekstremal holatlar — kun xulosasi qatori va Tahlil → Tarkib «Eng ko'p kkal bergan toifalar» */
+.rz .kx-list li.ex{background:color-mix(in srgb,var(--acc) 9%,var(--soft))}.rz .kx-list li.ex b{color:var(--ink);font-size:var(--t-s);margin-bottom:4px;overflow-wrap:anywhere}
+.ex-wk{margin:16px 0 0}.ex-wh{margin:0 0 8px;font-size:var(--t-s);font-weight:700;color:var(--ink)}
+.ex-wl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ex-wl li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "b b" "s s";gap:2px 10px;font-size:var(--t-s);line-height:1.3}
+.ex-wn{grid-area:n;overflow-wrap:anywhere;color:var(--ink)}.ex-wl li>b{grid-area:v;font-variant-numeric:tabular-nums}.ex-wl li>small{grid-area:s;color:var(--mut);font-size:var(--t-xs)}
+.ex-wb{grid-area:b;display:block;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.ex-wb i{display:block;height:100%;width:100%;border-radius:3px;background:var(--mut);transform:scaleX(var(--w,0));transform-origin:left center;transition:transform var(--mo-slow,.5s) var(--mo-ease,ease)}
+.ex-wl li.bosh .ex-wb i{background:var(--acc)}.ex-wl li.bosh .ex-wn{font-weight:700}
+.ex-wf{margin:10px 0 0;font-size:var(--t-xs);color:var(--mut);line-height:1.4}
+@media (prefers-reduced-motion:reduce){.ex-wb i{transition:none}}

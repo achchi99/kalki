@@ -10,7 +10,8 @@ const R = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', p), 'utf8
 const TEGLAR = ['qizil', 'tovuq', 'baliq', 'tuxum', 'sut', 'dukkak', 'aralash', 'yoq'];
 const MASALLIQ_TEG = { mol: 'qizil', mol_yogsiz: 'qizil', qoy: 'qizil', qoy_yogsiz: 'qizil', dumba: 'qizil', tovuq_kokrak: 'tovuq', tovuq_son: 'tovuq', tovuq_son_teriz: 'tovuq', sazan: 'baliq', losos: 'baliq', qoy_pishgan: 'qizil', mol_pishgan: 'qizil', jigar: 'qizil', qoy_qovurga: 'qizil', tovuq_qanot: 'tovuq', tovuq_teri: 'tovuq', sosiska_mol: 'qizil', kolbasa_mol: 'qizil', tushonka_mol: 'qizil', sosiska_tovuq: 'tovuq', tuxum: 'tuxum', qatiq: 'sut', sut: 'sut', suzma: 'sut', sut_0: 'sut', sut_1: 'sut', sut_2: 'sut', qaymoq_yarim: 'sut', qaymoq_yengil: 'sut', smetana_20: 'sut', smetana_12: 'sut', kefir_1: 'sut', protein_whey: 'sut', mosh: 'dukkak', noxat: 'dukkak', loviya_oq: 'dukkak', yasmiq: 'dukkak' };
 /* Retseptsiz taomlar (id → teg). Qolgani: tur bo'yicha (pastda TUR). */
-const QOLDA = {
+const QOLDA = { 'kompleks-tushlik': 'aralash',          /* v120: tovuqli sho'rva + mol go'shti kotleti */
+ 
   'yengil-osh': 'tovuq', 'somsa-qat': 'qizil', 'somsa-qovoq': 'yoq', 'chuchvara-sho': 'qizil', 'lagmon-qov': 'qizil', shashlik: 'qizil', 'shashlik-tovuq': 'tovuq', 'jigar-kabob': 'qizil', lyulya: 'qizil', 'tandir-gosht': 'qizil', qazi: 'qizil',
   sumalak: 'yoq', halim: 'aralash', xonim: 'aralash', 'tuxum-qov': 'tuxum', omlet: 'tuxum', olivye: 'aralash', 'dolma-uzum': 'qizil', jiz: 'qizil', beshbarmoq: 'qizil', 'tovuq-shurva': 'tovuq', borsch: 'aralash', 'qaynatma-baliq': 'baliq',
   'tushonka': 'aralash', kolbasa: 'aralash', sosiska: 'aralash', bekon: 'aralash', 'mol-gosht': 'qizil', 'mol-qiyma': 'qizil', 'qoy-gosht': 'qizil', 'ot-gosht': 'qizil', jigar: 'qizil', steyk: 'qizil', kotlet: 'qizil',

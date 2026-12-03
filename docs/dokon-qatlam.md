@@ -44,3 +44,6 @@ Cheklov: «≥ 2 tasdiq → umumiy baza» qoidasi hozir shtrix-kodli mahsulotlar
 
 ## Testlar
 `dokon` (`tools/test-dokon.js`: import sifati, filtr, qidiruv tartibi, hajm, litsenziya, natijasiz o'lchov), `dokon-ui` (`tools/dizayn/test-dokon-ui.mjs`: talab bo'yicha yuklash, tartib, sinonim, 320 px, tarmoq xatosi, «≈», tezlik CPU ×4), `sigmaslik` senariysi `qidiruv-dokon`.
+
+## v120: toifa, qo'shilgan shakar, kletchatka
+Qatorga 13–15-ustunlar qo'shildi: `tf` (toifa — `assets/kalkifit-toifa.js` `ofOff`: OFF categories/pnns, `nova_group`, nom o'zaklari, `fam`), `sh` (qo'shilgan shakar taxmini, g/100 g), `fb` (kletchatka, g/100 g yoki bo'sh). `dokon-off-yukla.js` endi `nova_group`, `saturated-fat_100g`, `pnns_groups_1` ustunlarini ham oladi. Toifasiz ulushi — `dokon-yasa.js` natijasida (`toifasiz`, v120: 12,5 %). Batafsil: `docs/ekstremal.md`.

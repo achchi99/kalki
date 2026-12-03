@@ -42,7 +42,7 @@
     var t = toks(q); if (!t.length) return []; var w = t.slice().sort(function (a, b) { return (SOFTW[a] ? 1 : 0) - (SOFTW[b] ? 1 : 0) || (SYN[a] ? 1 : 0) - (SYN[b] ? 1 : 0) || b.length - a.length; })[0];
     var out = []; alts(w).forEach(function (a) { var s = shardOf(a, ix); if (s && out.indexOf(s) < 0) out.push(s); }); return out.slice(0, 4);
   }
-  function itemOf(a) { return { kod: a[0], nom: a[1], brend: a[2], k: a[3], p: a[4], f: a[5], c: a[6], qadoq: a[7], porsiya: a[8], birlik: a[9] ? 'ml' : 'g', pop: a[10] || 0, fam: a[11] || '', manba: 'off' }; }
+  function itemOf(a) { return { kod: a[0], nom: a[1], brend: a[2], k: a[3], p: a[4], f: a[5], c: a[6], qadoq: a[7], porsiya: a[8], birlik: a[9] ? 'ml' : 'g', pop: a[10] || 0, fam: a[11] || '', tf: a[12] || '', sh: +a[13] || 0, fb: a[14] === '' || a[14] == null ? null : +a[14], manba: 'off' }; }
   function itKeys(it) { if (!it._t) { it._t = S.key(it.nom).split(' ').filter(Boolean); it._bt = S.key(it.brend).split(' ').filter(Boolean); } return it; }
   /* sof qidiruv (testda ham): items — itemOf() natijalari. 1-o'tish: HAMMA so'z mos (aniq so'z › prefiks ≥ 4 harf); natija yo'q bo'lsa — 2-o'tish: tur so'zlari («сок», «чай»…) tashlanadi, qolgan
      (brend) so'zlari mos bo'lsa («Фруктовый сад сок» → Фруктовый Сад) — natijada .brand = true; 5 harfli o'zak ham mos («овсянка» ≈ «овсяная») */

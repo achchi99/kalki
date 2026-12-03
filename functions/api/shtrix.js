@@ -8,7 +8,7 @@ import { originOk, json, num } from './ariza.js';
 import { takeKfQuota } from './kalkifit-quota.js';
 
 export const OFF_URL = 'https://world.openfoodfacts.org/api/v2/product/', OFF_UA = 'KalkiFit/1.0 (+https://kalki.uz/biz-haqimizda)';
-export const OFF_FIELDS = 'code,product_name,product_name_ru,product_name_uz,generic_name,brands,quantity,product_quantity,product_quantity_unit,serving_size,serving_quantity,nutriments';
+export const OFF_FIELDS = 'code,product_name,product_name_ru,product_name_uz,generic_name,brands,quantity,product_quantity,product_quantity_unit,serving_size,serving_quantity,nutriments,categories_tags,pnns_groups_2,nova_group';
 const TTL_BOR = 30 * 86400, TTL_YOQ = 3 * 86400, OFF_TIMEOUT = 4500;
 const r1 = (x) => Math.round(x * 10) / 10;
 /* shtrix-kod: 8 (EAN-8), 12 (UPC-A → oldiga 0), 13 (EAN-13); GS1 nazorat raqami to'g'ri bo'lishi shart. Yaroqsiz — null */
@@ -38,10 +38,11 @@ export function offDan(j, kod) {
   if (!(qty > 0)) { const m = /(\d+(?:[.,]\d+)?)\s*(kg|кг|g|gr|г|гр|ml|мл|cl|сл|l|л)\b/i.exec(String(p.quantity || '')); if (m) { const v = parseFloat(m[1].replace(',', '.')), u = m[2].toLowerCase(); unit = /^(ml|мл|cl|сл|l|л)$/.test(u) ? 'ml' : 'g'; qty = /^(kg|кг|l|л)$/.test(u) ? v * 1000 : (/^(cl|сл)$/.test(u) ? v * 10 : v); } }
   const birlik = unit === 'ml' || unit === 'l' || unit === 'cl' ? 'ml' : 'g', qadoq = qty > 0 && qty <= 5000 ? Math.round(qty) : 0;
   const sv = fin(p.serving_quantity), porsiya = sv > 0 && sv <= 1000 ? Math.round(sv) : 0;
-  return { kod, nom: names.n, nom_ru: names.ru, nom_uz: names.uz, brend: nm(String(p.brands || '').split(',')[0]), k: q.k, p: q.p, f: q.f, c: q.c, qadoq, porsiya, birlik };
+  return { kod, nom: names.n, nom_ru: names.ru, nom_uz: names.uz, brend: nm(String(p.brands || '').split(',')[0]), k: q.k, p: q.p, f: q.f, c: q.c, qadoq, porsiya, birlik,
+    kt: (Array.isArray(p.categories_tags) ? p.categories_tags.join(',') : String(p.categories_tags || '')).slice(0, 600), pn: String(p.pnns_groups_2 || '').slice(0, 60), nova: +p.nova_group || 0, shk: fin(n.sugars_100g), fb: fin(n.fiber_100g) };          // v120: toifa uchun (ilovada KalkiToifa.ofOff)
 }
 const pick = (m, til) => (til === 'ru' && m.nom_ru) || (til !== 'ru' && m.nom_uz) || m.nom || m.nom_ru || m.nom_uz;
-const outOf = (m, til, manba, tasdiq) => ({ kod: m.kod, nom: pick(m, til), brend: m.brend || '', k: m.k, p: m.p, f: m.f, c: m.c, qadoq: m.qadoq || 0, porsiya: m.porsiya || 0, birlik: m.birlik === 'ml' ? 'ml' : 'g', manba, tasdiqlangan: !!tasdiq });
+const outOf = (m, til, manba, tasdiq) => ({ kod: m.kod, nom: pick(m, til), brend: m.brend || '', k: m.k, p: m.p, f: m.f, c: m.c, qadoq: m.qadoq || 0, porsiya: m.porsiya || 0, birlik: m.birlik === 'ml' ? 'ml' : 'g', manba, tasdiqlangan: !!tasdiq, kt: m.kt || '', pn: m.pn || '', nova: m.nova || 0, shk: m.shk == null ? null : m.shk, fb: m.fb == null ? null : m.fb });
 const fromRow = (r) => ({ kod: r.kod, nom: r.nom, brend: r.brend, k: Math.round(r.kcal), p: r.oqsil, f: r.yog, c: r.uglevod, qadoq: r.qadoq, porsiya: r.porsiya, birlik: r.birlik });
 const tashkentDay = () => new Date(Date.now() + 5 * 3600 * 1000).toISOString().slice(0, 10);
 const E = { 400: "Shtrix-kod noto'g'ri.", 403: "Ruxsat yo'q.", 405: 'GET.', 429: 'Limit tugadi.' };

@@ -264,6 +264,9 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     if (su && pu && pack > 150 && sv < pack * 0.6) f.u.push(su, pu);          // katta banka/paket (masalan 400 g pasta): odatiy porsiya — yorliqdagi 1 porsiya, butun qadoq — keyingi birlik
     else { if (pu) f.u.push(pu); if (su) f.u.push(su); }
     f.u.push(['g100', 100]); if (off) f.off = 1;
+    var TFm = (typeof self !== 'undefined' && self.KalkiToifa) || null, tf = m.tf && /^[a-z_]{3,16}$/.test(m.tf) ? m.tf : (TFm && m.kt != null ? TFm.ofOff({ categories_tags: m.kt, pnns_groups_2: m.pn, nova_group: m.nova, sugars_100g: m.shk, product_name: m.nom, fat_100g: m.f, carbohydrates_100g: m.c }) : '');          // v120: toifa (do'kon qatlami — tayyor; skaner — OFF toifalaridan)
+    if (tf) { f.tf = tf; var sh = num(m.sh) > 0 ? num(m.sh) : (TFm ? TFm.shakar({ i: '', n: f.n, r: f.n, c: f.c }, tf, m.shk != null && num(m.shk) <= f.c + 0.5 ? num(m.shk) : null) : 0); if (sh > 0) f.sh = round1(sh); }
+    if (m.fb != null && m.fb !== '' && isFinite(+m.fb) && +m.fb >= 0 && +m.fb <= 60) f.fb = round1(+m.fb);
     f.ms = off ? { u: "Ma'lumot: Open Food Facts (ODbL litsenziyasi), shtrix-kod " + kod + '. Foydalanuvchilar kiritgan ochiq ma\'lumot — tekshirilmagan, ±15 % farq bo\'lishi mumkin. 100 ' + (ml ? 'ml' : 'g') + ' uchun.', r: 'Данные: Open Food Facts (лицензия ODbL), штрихкод ' + kod + '. Открытые данные, внесённые пользователями — не проверены, возможно отклонение ±15 %. На 100 ' + (ml ? 'мл' : 'г') + '.' }
       : { u: "Ma'lumot: KalkiFit shtrix-kod jadvali (yorliqdan), shtrix-kod " + kod + '. 100 ' + (ml ? 'ml' : 'g') + ' uchun.', r: 'Данные: таблица штрихкодов KalkiFit (по этикетке), штрихкод ' + kod + '. На 100 ' + (ml ? 'мл' : 'г') + '.' };
     st.customFoods.push(f); return f;

@@ -2,6 +2,33 @@
  "app": "kalkifit",
  "items": [
   {
+   "v": 120,
+   "d": "2026-12-03",
+   "bn": {
+    "uz": "Tarkibni ham ko'ramiz",
+    "ru": "Смотрим и на состав"
+   },
+   "items": [
+    {
+     "uz": "Kaloriya me'yorda, lekin kunning ko'pi chips yoki shirinlik bo'lsa — maslahatchi raqam bilan aytadi va bitta almashtirish taklif qiladi",
+     "ru": "Калории в норме, но день почти из чипсов и сладкого — советник скажет об этом с цифрами и предложит одну замену"
+    },
+    {
+     "uz": "Oqsil juda kam, shakar ko'p yoki bir necha kun yog'li ovqat bo'lsa ham ogohlantiradi",
+     "ru": "Также предупредит, если белка очень мало, сахара много или несколько дней подряд жирно"
+    },
+    {
+     "uz": "Tahlil → Tarkib: haftada eng ko'p kaloriya bergan toifalar",
+     "ru": "Анализ → Состав: какие категории еды дали больше всего калорий за неделю",
+     "show": "history",
+     "btn": {
+      "uz": "Tahlilni ochish",
+      "ru": "Открыть анализ"
+     }
+    }
+   ]
+  },
+  {
    "v": 119,
    "d": "2026-12-02",
    "bn": {

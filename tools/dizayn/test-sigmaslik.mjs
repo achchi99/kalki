@@ -39,8 +39,12 @@ const SC = [
   { n: 'iphone-qadam0-mashq0-pastda', w: [390], st: () => seed({ food: FULL, steps: 0, ex: 0 }), scope: '.sl-act' },
   { n: 'iphone-qadam0-mashq0-ekranda', w: [390], st: () => seed({ food: FULL, steps: 0, ex: 0 }), act: async (p) => { await p.evaluate(() => document.querySelector('.sl-act').scrollIntoView({ block: 'center' })); await p.waitForTimeout(300); return '.sl-act'; } },
   { n: 'iphone-qadam0-mashq0-bosh-kun', w: [390], st: () => seed({}), scope: '#rzMain' },
-  { n: 'maslahat-kartasi', st: () => seed({ food: OVER }), hour: 15, scope: '#rzMain', need: '#mslCard' },
+  { n: 'maslahat-kartasi', st: () => seed({ food: OVER, prefs: { ex: { d: T0, s: [], x: ['bosh', 'oqsil', 'shakar', 'yog', 'tola'] } } }), hour: 15,          /* v120: ekstremal karta (oqsil kam) yopilgan — oddiy qoida kartasi tekshiriladi; ekstremal — «ekstremal-karta» */
+    scope: '#rzMain', need: '#mslCard' },
   { n: 'kun-xulosasi', st: () => seed({ food: OVER }), hour: 22, scope: '#rzMain', need: '#kxCard' },
+  /* v120: ekstremal holat — Bugun kartasi (1800 kkal chips) va Tahlil → Tarkib «Eng ko'p kkal bergan toifalar» */
+  { n: 'ekstremal-karta', st: () => seed({ food: bugun([['chips', 'b', 800, 10, 50, 80], ['kola', 'l', 600, 0, 0, 150], ['chips', 's', 500, 6, 30, 50]]) }), hour: 22, scope: '#rzMain', need: '#exCard' },
+  { n: 'ekstremal-tahlil', st: () => seed({ food: [1, 2, 3].flatMap((k) => [[D.addDays(T0, -k), 'chips', 'b', 900, 10, 55, 90], [D.addDays(T0, -k), 'osh', 'l', 800, 25, 35, 110], [D.addDays(T0, -k), 'kola', 'd', 500, 0, 0, 125]]).concat(FULL) }), hour: 22, act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await p.waitForTimeout(600); return '#taTk'; }, need: '#exWk' },
   { n: 'makro-oynasi', st: () => seed({ food: OVER }), act: async (p) => { await click(p, '#bjuCard .mk-row[data-m=f]'); await p.waitForSelector('#mkTop'); return '#rzSheet'; } },
   { n: 'qoshish-oynasi', mut: true, st: () => seed({ food: FULL }), act: async (p) => { await click(p, '#mainAdd'); await p.waitForTimeout(500); return '#rzSheet'; } },
   { n: 'qoshish-natijalar', mut: true, st: () => seed({ food: FULL }), act: async (p) => { await click(p, '#mainAdd'); await p.fill('#fdQ', 'osh'); await p.waitForTimeout(700); return '#rzSheet'; } },
