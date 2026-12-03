@@ -131,6 +131,41 @@
     "Yog'li ovqat {n} kundan beri davom etyapti. Bitta taomni qaynatma bilan almashtiring: {opS1}.",
     "{n}-kun yog'li. Bugun bitta qovurilgan taom o'rniga {opS1}."
    ],
+   "fk_min": [
+    "Me'yorni pasaytirmaymiz 🙂 Eng yaxshi yo'l — kuniga +{q} qadam, ya'ni {m} daqiqa sayr.",
+    "Kaloriya joyida qoladi, oyoqlar ishlaydi 🚶 Har kuni +{q} qadam (≈{m} daqiqa).",
+    "Bu safar likopchaga emas, qadamga e'tibor 😄 Kuniga {m} daqiqa qo'shimcha yurish (+{q} qadam)."
+   ],
+   "fk_min_ex": [
+    "Likopchadagi ovqatga tegmaymiz 🙂 Zalga yana yo'l olamiz — haftasiga {ea} ta.",
+    "Kaloriya joyida, mashg'ulot qaytadi 💪 Haftasiga {ea} ta.",
+    "Likopchaga tegmaymiz 😄 Rejadagi {ea} ta mashg'ulotni qaytaring."
+   ],
+   "fk_past": [
+    "Rejada ~{s} qadam edi, oyoqlar esa {h} da to'xtadi 😄 Ikki yo'l: me'yor −{a} kkal yoki kuniga +{q} qadam (≈{m} daqiqa sayr).",
+    "Marshrutka ko'p, piyoda kam bo'ldi 🙂 Me'yor kuniga ~{x} kkal ortiq: −{a} kkal qilamiz yoki har kuni {m} daqiqa yuramiz.",
+    "Qadamlar rejadan orqada qoldi 🚶 Tanlang: me'yor −{a} kkal yoki kechki {m} daqiqalik sayr (+{q} qadam)."
+   ],
+   "fk_past_ex": [
+    "Mashg'ulot rejada {ea} ta, amalda {eh} ta 😄 Me'yorni −{a} kkal qilamiz yoki zalga yo'lni eslaymiz.",
+    "Sport kiyimlar dam olyapti 🙂 Kuniga ~{x} kkal ortiq hisoblangan: me'yor −{a} kkal yoki mashg'ulotlarga qaytamiz.",
+    "Mashg'ulotlar ikki hafta qochib yurdi 💪 Yo'llar: −{a} kkal yoki haftasiga {ea} ta mashg'ulot."
+   ],
+   "fk_savol": [
+    "Telefon qadamni sanamayapti — o'zingiz aytib bering 🙂 Ikki savol, bir daqiqa.",
+    "Taxmin qilmaymiz, sizdan so'raymiz 😄 Bu hafta qanday harakat qildingiz?",
+    "Qadam sanagich jim 🙂 Bu hafta nechta mashg'ulot bo'ldi va qancha yurdingiz?"
+   ],
+   "fk_tushun": [
+    "Me'yor allaqachon haqiqiy sarfingizga moslashib turibdi 🙂 Faollik farqi — faqat sababi, qayta ayirmaymiz.",
+    "Hisobni ovqat va tarozi ma'lumotingiz boshqaryapti 📊 Faollik o'zgargani u yerda allaqachon bor.",
+    "Ikki marta hisoblamaymiz 🙂 Me'yor 28 kunlik ma'lumotdan moslanadi, faollik — shunchaki sabab."
+   ],
+   "fk_yuqori": [
+    "Siz rejadan ham faolsiz 💪 Sarf kuniga ~{x} kkal ko'p — me'yorni +{a} kkal qilamiz, kuch yetsin.",
+    "Oyoqlar rejadan oldinda 🚶 +{a} kkal qo'shamiz, sur'at xavfsiz qolsin.",
+    "Faollik oshdi, me'yor orqada qoldi 🙂 Taklif: +{a} kkal."
+   ],
    "fx_carb": [
     "Kechga oqsil kerak: {fix} — ham to'q, ham yengil 👍",
     "Keyingi ovqatda non o'rniga {fix} bo'lsin 🙂",
@@ -938,6 +973,41 @@
     "{n} kundan beri yog'li ovqat. Kechki ovqatdan boshlang: qovurilgan o'rniga {opS1} va sabzavot.",
     "{n} kun ketma-ket yog' ko'p. Bugun birorta qovurilgan taom yemang, kechki ovqatga {opS1}."
    ],
+   "fk_min": [
+    "Me'yorni pasaytirmaymiz — u xavfsiz minimumda yoki sizga pasaytirish tavsiya etilmaydi. Natijaga eng yaqin yo'l — kuniga +{q} qadam (≈{m} daqiqa yurish).",
+    "Bu holatda kaloriyani kamaytirmaymiz. Faollikni qaytarish kifoya: har kuni +{q} qadam, taxminan {m} daqiqa.",
+    "Me'yor o'zgarmaydi. Kuniga {m} daqiqa qo'shimcha yurish (+{q} qadam) farqni yopadi."
+   ],
+   "fk_min_ex": [
+    "Me'yorni pasaytirmaymiz. Farqni mashg'ulot yopadi: haftasiga {ea} ta mashg'ulotga qaytish kifoya.",
+    "Kaloriyani kamaytirish shart emas — rejadagi {ea} ta mashg'ulotga qayting.",
+    "Me'yor o'zgarmaydi. Haftalik mashg'ulotlar sonini {ea} taga yetkazing."
+   ],
+   "fk_past": [
+    "Me'yor ~{s} qadamga hisoblangan, shuning uchun hozir u kuniga ~{x} kkal ortiq. Ikki yo'l: me'yorni −{a} kkal qilamiz yoki kuniga +{q} qadam (≈{m} daqiqa yurish).",
+    "Rejadagi faollik bilan haqiqiy o'rtasida farq ~{x} kkal/kun — shu sabab natija sekin. Tanlang: me'yor −{a} kkal yoki har kuni +{q} qadam (taxminan {m} daqiqa).",
+    "Ikki hafta ketma-ket qadam rejadagidan kam ({h} / ~{s}). Me'yorni −{a} kkal moslaymiz yoki kuniga {m} daqiqa qo'shimcha yurasiz (+{q} qadam)."
+   ],
+   "fk_past_ex": [
+    "Me'yorga haftada {ea} ta mashg'ulot kiritilgan, ikki haftada o'rtacha {eh} ta bo'ldi — kuniga ~{x} kkal ortiq. Me'yorni −{a} kkal qilamiz yoki rejadagi mashg'ulotlarga qaytasiz.",
+    "Mashg'ulotlar rejadagidan kam ({eh} / {ea}), me'yor esa ularni hisobga olgan. Yo'llar: me'yor −{a} kkal yoki haftasiga yana mashg'ulot.",
+    "Ikki hafta ketma-ket mashg'ulot kam bo'ldi. Me'yorni −{a} kkal qilish mumkin yoki haftasiga {ea} ta mashg'ulotni qaytaring."
+   ],
+   "fk_savol": [
+    "Qadam ma'lumoti yo'q, taxmin qilmaymiz. Ikki savol — me'yorni haqiqatga moslash uchun.",
+    "Telefoningiz qadamni bermayapti, shuning uchun so'raymiz: bu hafta qanday o'tdi?",
+    "Taxmin emas, sizning javobingiz kerak: bu hafta nechta mashg'ulot bo'ldi va qancha yurdingiz?"
+   ],
+   "fk_tushun": [
+    "Me'yor allaqachon haqiqiy sarfingiz bo'yicha moslanadi (28 kunlik ma'lumot). Faollik farqi — sabablardan biri, uni alohida ayirmaymiz.",
+    "Haqiqiy sarf ovqat va vazn trendidan hisoblanyapti, shuning uchun faollik farqi u yerda allaqachon bor. Bu xabar faqat sababni tushuntiradi.",
+    "Me'yorni ovqat va vazn ma'lumotingiz boshqaradi — faollik ikki marta hisoblanmaydi. Faollikni rejadagidek tutsangiz, natija tezlashadi."
+   ],
+   "fk_yuqori": [
+    "Ikki hafta ketma-ket rejadagidan ko'p harakat qildingiz — sarf kuniga ~{x} kkal ko'p. Me'yorni +{a} kkal ko'taramiz, shunda kuch yetadi va sur'at xavfsiz qoladi.",
+    "Faollik oshdi, me'yor esa eski darajada. +{a} kkal qo'shsak, ozish sur'ati rejadagidek qoladi.",
+    "Haqiqiy faollik rejadan yuqori: kuniga ~{x} kkal qo'shimcha sarf. Taklif — me'yor +{a} kkal."
+   ],
    "fx_carb": [
     "Kunning qolgan qismiga oqsil va sabzavot tanlang, masalan {fix}.",
     "Keyingi ovqatda uglevodni kamaytiring: {fix} mos keladi.",
@@ -1675,6 +1745,36 @@
     "{n} kundan beri yog'li. Qovurilganni olib tashla, kechki ovqat: {opS1}.",
     "{n} kun ketma-ket bir xil. Qoida: kuniga ko'pi bilan bitta qovurilgan taom, qolgani — {opS1}."
    ],
+   "fk_min": [
+    "Me'yor pasaymaydi. Kuniga +{q} qadam — bajarasan.",
+    "Kaloriya o'zgarmaydi. Har kuni {m} daqiqa qo'shimcha yurish (+{q} qadam).",
+    "Me'yorga tegmaymiz. +{q} qadam, har kuni."
+   ],
+   "fk_min_ex": [
+    "Me'yor pasaymaydi. Haftasiga {ea} ta mashg'ulot — bajar.",
+    "Kaloriya o'zgarmaydi. Rejadagi {ea} ta mashg'ulotga qayt.",
+    "Me'yorga tegmaymiz. Mashg'ulot — haftasiga {ea} ta."
+   ],
+   "fk_past": [
+    "Rejada ~{s} qadam, amalda {h}. Me'yor kuniga ~{x} kkal ortiq — yo −{a} kkal, yo kuniga +{q} qadam. Tanla.",
+    "Ikki hafta qadam kam. Ikki yo'l bor: me'yor −{a} kkal yoki har kuni {m} daqiqa yurish (+{q} qadam).",
+    "Faollik va me'yor mos emas. Kuniga +{q} qadam yoki me'yor −{a} kkal — bahonasiz."
+   ],
+   "fk_past_ex": [
+    "Mashg'ulot rejada {ea}, amalda {eh}. Me'yor −{a} kkal yoki mashg'ulotlarga qayt.",
+    "Ikki hafta mashg'ulot kam. Tanla: −{a} kkal yoki haftasiga {ea} ta.",
+    "Reja — haftasiga {ea} ta mashg'ulot. Bajar yoki me'yorni −{a} kkal qil."
+   ],
+   "fk_tushun": [
+    "Me'yor haqiqiy sarf bo'yicha moslanyapti. Faollik farqi — sabab, alohida ayirilmaydi.",
+    "Hisob ovqat va vazn trendidan. Faollikni rejadagidek tut — natija tezlashadi.",
+    "Ikki marta hisoblamaymiz. Faollikni qaytar, qolganini me'yor o'zi hisoblaydi."
+   ],
+   "fk_yuqori": [
+    "Faollik rejadan yuqori. Me'yor +{a} kkal — kuch yetsin.",
+    "Ko'p harakat qilyapsan, sarf ~{x} kkal ko'p. +{a} kkal ol.",
+    "Faollik oshdi. Me'yorni +{a} kkal ko'tar, sur'at xavfsiz qolsin."
+   ],
    "mq_g_kam": [
     "{m} bo'yicha {n} kun qarzdorsan. Bugundan boshla.",
     "{m}: maqsaddan {n} kun orqada. Bahona qabul qilinmaydi.",
@@ -1938,6 +2038,41 @@
     "{n} дней подряд много жареного. Дайте сковородке отдохнуть: на ужин {opS1} и овощи.",
     "Жирная еда уже {n} дней. Замените одно блюдо на варёное: {opS1}.",
     "{n}-й день жирно. Сегодня вместо одного жареного блюда — {opS1}."
+   ],
+   "fk_min": [
+    "Норму не снижаем 🙂 Лучший путь — +{q} шагов в день, то есть {m} минут прогулки.",
+    "Калории на месте, работают ноги 🚶 Каждый день +{q} шагов (≈{m} минут).",
+    "В этот раз смотрим не в тарелку, а на шаги 😄 {m} минут дополнительной ходьбы в день (+{q} шагов)."
+   ],
+   "fk_min_ex": [
+    "Норму не снижаем 🙂 Достаточно вернуть тренировки — {ea} в неделю.",
+    "Калории на месте, тренировки возвращаются 💪 {ea} в неделю.",
+    "Тарелку не трогаем 😄 Верните плановые тренировки — {ea} в неделю."
+   ],
+   "fk_past": [
+    "В плане было ~{s} шагов, а ноги остановились на {h} 😄 Два пути: норма −{a} ккал или +{q} шагов в день (≈{m} минут прогулки).",
+    "Маршруток было много, пешком — мало 🙂 Норма завышена примерно на {x} ккал в день: снизим на {a} ккал или будем гулять по {m} минут.",
+    "Шаги отстали от плана 🚶 Выбирайте: норма −{a} ккал или вечерняя прогулка на {m} минут (+{q} шагов)."
+   ],
+   "fk_past_ex": [
+    "Тренировок в плане {ea}, на деле {eh} 😄 Снизим норму на {a} ккал или вспомним дорогу в зал.",
+    "Спортивная форма отдыхает 🙂 Норма завышена на ~{x} ккал в день: −{a} ккал или возвращаемся к тренировкам.",
+    "Тренировки две недели прятались 💪 Варианты: −{a} ккал или снова {ea} в неделю."
+   ],
+   "fk_savol": [
+    "Телефон не считает шаги — расскажите сами 🙂 Два вопроса, одна минута.",
+    "Гадать не будем, спросим у вас 😄 Как вы двигались на этой неделе?",
+    "Шагомер молчит 🙂 Сколько было тренировок и сколько вы ходили на этой неделе?"
+   ],
+   "fk_tushun": [
+    "Норма уже подстраивается под ваш реальный расход 🙂 Разница в активности — просто причина, второй раз не вычитаем.",
+    "Расчёт ведут ваши данные о еде и весах 📊 Изменение активности там уже учтено.",
+    "Дважды не считаем 🙂 Норма подстраивается по данным за 28 дней, активность — лишь причина."
+   ],
+   "fk_yuqori": [
+    "Вы активнее, чем в плане 💪 Расход больше примерно на {x} ккал в день — поднимем норму на {a} ккал, чтобы хватало сил.",
+    "Ноги обогнали план 🚶 Добавим {a} ккал, чтобы темп оставался безопасным.",
+    "Активность выросла, норма отстала 🙂 Предложение: +{a} ккал."
    ],
    "fx_carb": [
     "На вечер нужен белок: {fix} — и сытно, и легко 👍",
@@ -2746,6 +2881,41 @@
     "Жирно уже {n} дней подряд. Начните с ужина: {opS1} и овощи вместо жареного.",
     "{n} дней подряд много жира. Сегодня обойдитесь без жареного, на ужин — {opS1}."
    ],
+   "fk_min": [
+    "Норму не снижаем — она на безопасном минимуме или снижение вам не рекомендуется. Ближе всего к результату — +{q} шагов в день (≈{m} минут ходьбы).",
+    "В этом случае калории не урезаем. Достаточно вернуть активность: каждый день +{q} шагов, около {m} минут.",
+    "Норма не меняется. {m} минут дополнительной ходьбы в день (+{q} шагов) закроют разницу."
+   ],
+   "fk_min_ex": [
+    "Норму не снижаем. Разницу закроют тренировки — вернитесь к плану ({ea} в неделю).",
+    "Калории урезать не нужно — вернитесь к плану тренировок ({ea} в неделю).",
+    "Норма не меняется. Доведите число тренировок до {ea} в неделю."
+   ],
+   "fk_past": [
+    "Норма рассчитана на ~{s} шагов, поэтому сейчас она выше реальной примерно на {x} ккал в день. Два пути: снизить норму на {a} ккал или добавить {q} шагов в день (≈{m} минут ходьбы).",
+    "Между планом и реальной активностью разница ~{x} ккал в день — поэтому результат медленнее. Выберите: норма −{a} ккал или каждый день +{q} шагов (около {m} минут).",
+    "Две недели подряд шагов меньше плана ({h} из ~{s}). Подстроим норму на −{a} ккал или добавьте {m} минут ходьбы в день (+{q} шагов)."
+   ],
+   "fk_past_ex": [
+    "В норму заложено тренировок в неделю: {ea}, а за две недели в среднем было {eh} — это ~{x} ккал в день лишних. Снизим норму на {a} ккал или вернитесь к плану тренировок.",
+    "Тренировок меньше плана ({eh} из {ea}), а норма их учитывает. Варианты: норма −{a} ккал или ещё тренировка в неделю.",
+    "Две недели подряд тренировок было мало. Можно снизить норму на {a} ккал или вернуть план — {ea} в неделю."
+   ],
+   "fk_savol": [
+    "Данных о шагах нет, гадать не будем. Два вопроса — чтобы подстроить норму под реальность.",
+    "Телефон не передаёт шаги, поэтому спросим: как прошла эта неделя?",
+    "Нужна не догадка, а ваш ответ: сколько было тренировок и сколько вы ходили на этой неделе?"
+   ],
+   "fk_tushun": [
+    "Норма уже подстраивается под ваш реальный расход (данные за 28 дней). Изменение активности — одна из причин, отдельно не вычитаем.",
+    "Реальный расход считается по еде и тренду веса, поэтому разница в активности там уже учтена. Это сообщение только объясняет причину.",
+    "Норму ведут ваши данные о еде и весе — активность дважды не считается. Если вернуть её к плану, результат ускорится."
+   ],
+   "fk_yuqori": [
+    "Две недели подряд вы двигались больше плана — расход выше примерно на {x} ккал в день. Поднимем норму на {a} ккал, чтобы хватало сил и темп оставался безопасным.",
+    "Активность выросла, а норма осталась прежней. Если добавить {a} ккал, темп снижения веса останется как в плане.",
+    "Реальная активность выше плана: ~{x} ккал в день дополнительного расхода. Предложение — норма +{a} ккал."
+   ],
    "fx_carb": [
     "На остаток дня выберите белок и овощи, например: {fix}.",
     "В следующий приём пищи сократите углеводы — подойдёт {fix}.",
@@ -3482,6 +3652,36 @@
     "{n} дней подряд перебор жира. Сегодня и завтра — только варёное и тушёное, например {opS1}.",
     "Уже {n} дней жирно. Жареное убрать, ужин: {opS1}.",
     "{n} дней подряд одно и то же. Правило: максимум одно жареное блюдо в день, остальное — {opS1}."
+   ],
+   "fk_min": [
+    "Норма не снижается. +{q} шагов в день — выполняешь.",
+    "Калории не меняются. Каждый день {m} минут дополнительной ходьбы (+{q} шагов).",
+    "Норму не трогаем. +{q} шагов, каждый день."
+   ],
+   "fk_min_ex": [
+    "Норма не снижается. Тренировок в неделю — {ea}, выполняй.",
+    "Калории не меняются. Возвращайся к плану: {ea} в неделю.",
+    "Норму не трогаем. Тренировки — {ea} в неделю."
+   ],
+   "fk_past": [
+    "В плане ~{s} шагов, на деле {h}. Норма завышена на ~{x} ккал в день — либо −{a} ккал, либо +{q} шагов в день. Выбирай.",
+    "Две недели шагов мало. Два пути: норма −{a} ккал или каждый день {m} минут ходьбы (+{q} шагов).",
+    "Активность и норма не совпадают. +{q} шагов в день или норма −{a} ккал — без отговорок."
+   ],
+   "fk_past_ex": [
+    "Тренировок в плане {ea}, на деле {eh}. Норма −{a} ккал или возвращайся к тренировкам.",
+    "Две недели мало тренировок. Выбирай: −{a} ккал или {ea} в неделю.",
+    "План — {ea} в неделю. Выполняй или снижай норму на {a} ккал."
+   ],
+   "fk_tushun": [
+    "Норма подстраивается под реальный расход. Разница в активности — причина, отдельно не вычитается.",
+    "Расчёт идёт по еде и тренду веса. Держи активность по плану — результат ускорится.",
+    "Дважды не считаем. Верни активность, остальное норма посчитает сама."
+   ],
+   "fk_yuqori": [
+    "Активность выше плана. Норма +{a} ккал — чтобы хватало сил.",
+    "Двигаешься больше, расход выше на ~{x} ккал. Бери +{a} ккал.",
+    "Активность выросла. Подними норму на {a} ккал, темп останется безопасным."
    ],
    "mq_g_kam": [
     "По цели «{m}» за тобой долг: {n} дн. Начни сегодня.",

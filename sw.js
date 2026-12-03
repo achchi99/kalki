@@ -5,7 +5,7 @@
  * Qo'lda oshiriladigan raqam ertami-kechmi unutiladi va shunda foydalanuvchi
  * brauzerida eski kod muzlab qoladi.
  */
-const SW_VERSION = 'ec8f85b1';   /* sw-version:auto */
+const SW_VERSION = 'a78de76f';   /* sw-version:auto */
 
 const STATIC = 'kalki-static-' + SW_VERSION;    // HTML qobiq + assets
 const RUNTIME = 'kalki-runtime-' + SW_VERSION;  // rasm, og, boshqa
@@ -60,6 +60,7 @@ const ASSETS = [
   '/assets/kalkifit-sifat.js',
   '/assets/kalkifit-toifa.js',
   '/assets/kalkifit-ekstremal.js',
+  '/assets/kalkifit-faollik.js',
   '/assets/kalkifit-grafik.js',
   '/assets/kalkifit-oqibat.js',
   '/assets/kalkifit-tahlil.js',

@@ -2,6 +2,28 @@
  "app": "kalkifit",
  "items": [
   {
+   "v": 121,
+   "d": "2026-12-03",
+   "bn": {
+    "uz": "Faollik — haqiqatga mos",
+    "ru": "Активность — по факту"
+   },
+   "items": [
+    {
+     "uz": "Har yakshanba rejadagi qadam va mashg'ulotlar haqiqiy bilan solishtiriladi",
+     "ru": "Каждое воскресенье шаги и тренировки из плана сравниваются с реальными"
+    },
+    {
+     "uz": "Ikki hafta ketma-ket farq bo'lsa — ikki yo'l: me'yorni moslash yoki ko'proq yurish, maqsad sanasi bilan",
+     "ru": "Если две недели подряд есть разница — два пути: подстроить норму или больше ходить, с датой цели"
+    },
+    {
+     "uz": "Qadam sanagich bo'lmasa — haftada bir marta qisqa savol, taxmin qilmaymiz",
+     "ru": "Если шагомера нет — раз в неделю короткий вопрос, без догадок"
+    }
+   ]
+  },
+  {
    "v": 120,
    "d": "2026-12-03",
    "bn": {

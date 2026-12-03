@@ -83,3 +83,6 @@ mediana xato 38 kkal, 90 % holatda ±95 kkal ichida, eng yomoni 178. Bu 28 kunli
 
 `reja` (formulalar, xavfsizlik, adaptive TDEE, nazorat holatlari, shovqin), `maqsad-ui` (chek-list, 3 nazorat holati, Yo'lim, xavfsizlik UI, taklif), `nazorat-push` (API + cron),
 `sigmaslik` (7 yangi senariy `maqsad-*`), `til-aralash` (chek-list 6 qadam, 3 rejim).
+
+## v121: faollik — aytilgan va haqiqiy
+Har yakshanba rejadagi faollik (qadam bandi, mashg'ulotlar) haqiqiy bilan solishtiriladi; 2 hafta ketma-ket ≥ 20 % farq — taklif (≤ 150 kkal yoki faollikni qaytarish). Batafsil: `docs/faollik.md`.

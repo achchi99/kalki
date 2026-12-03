@@ -254,6 +254,18 @@
     mk_g_log: 'записывать хотя бы 2 приёма пищи в день', mk_g_prot: 'добирать норму белка хотя бы 5 дней', mk_g_fat: 'жирные блюда — не чаще 2 дней в неделю', mk_g_fb: 'каждый день добавлять овощ или фрукт', mk_g_keep: 'сохранить этот ритм ещё неделю',
     mk_sign: '{a}, ваш советник', mk_share: 'Поделиться', mk_copied: 'Текст скопирован' });
   /* v114 (?tahlil=a|b): Tahlil 3 blokda */
+  Object.assign(D.uz, { fkT_down: 'Qadam: rejada ~{s}, haqiqiy o\'rtacha {h}', fkT_downEx: "Mashg'ulot: rejada haftasiga {ea}, haqiqiy {eh}", fkT_up: 'Faollik rejadagidan yuqori', fkT_savol: 'Bu hafta qanday harakat qildingiz?', fkQ_h: "Qadam ma'lumoti yo'q — ikki savol.",
+    fkQex: "Mashg'ulotlar soni", fkQst: "O'rtacha kuniga qadam", fkS1: '3 mingdan kam', fkS2: '3–5 ming', fkS3: '5–7 ming', fkS4: '7–10 ming', fkS5: "10 mingdan ko'p", fkQsave: 'Saqlash', fkQok: 'Rahmat! Keyingi haftada solishtiramiz.',
+    fkOptA: "Me'yor −{a} kkal", fkOptUp: "Me'yor +{a} kkal", fkOptQ: 'Kuniga +{q} qadam', fkKeep: 'Hozircha shunday', fkOk: 'Tushunarli', fkNever: 'yetilmaydi',
+    fkDnow: 'Hozirgidek davom etsa — maqsadga {d}', fkDnowUp: 'Hozirgidek — maqsadga {d} (rejadan tezroq)', fkDa: '−{a} kkal bilan — {d}', fkDup: '+{a} kkal bilan — {d} (rejadagidek)', fkDq: '+{q} qadam bilan — {d} (rejadagidek)',
+    fkGaps: "{n} kun qadam yozilmagan yoki 500 dan kam (telefon uyda qolgan bo'lishi mumkin) — hisobga olinmadi.", fkKeepN: "Homiladorlik, emizish yoki 18 yoshgacha — me'yorni pasaytirmaymiz.", fkFloorN: "Me'yor xavfsiz minimumda — faqat faollik orqali.",
+    fkOnA: "Me'yor: {n} kkal", fkOnQ: 'Qadam maqsadi: {n}' });          // v121: faollik — aytilgan va haqiqiy
+  Object.assign(D.ru, { fkT_down: 'Шаги: в плане ~{s}, на деле в среднем {h}', fkT_downEx: 'Тренировки: в плане {ea} в неделю, на деле {eh}', fkT_up: 'Активность выше плана', fkT_savol: 'Как вы двигались на этой неделе?', fkQ_h: 'Данных о шагах нет — два вопроса.',
+    fkQex: 'Сколько было тренировок', fkQst: 'Шагов в день в среднем', fkS1: 'меньше 3 тысяч', fkS2: '3–5 тысяч', fkS3: '5–7 тысяч', fkS4: '7–10 тысяч', fkS5: 'больше 10 тысяч', fkQsave: 'Сохранить', fkQok: 'Спасибо! Сравним через неделю.',
+    fkOptA: 'Норма −{a} ккал', fkOptUp: 'Норма +{a} ккал', fkOptQ: '+{q} шагов в день', fkKeep: 'Пока оставить', fkOk: 'Понятно', fkNever: 'не будет достигнута',
+    fkDnow: 'Если оставить как есть — цель {d}', fkDnowUp: 'Как есть — цель {d} (быстрее плана)', fkDa: 'С −{a} ккал — {d}', fkDup: 'С +{a} ккал — {d} (по плану)', fkDq: 'С +{q} шагов — {d} (по плану)',
+    fkGaps: 'Дней без шагов или меньше 500: {n} (телефон, возможно, оставался дома) — не учитывали.', fkKeepN: 'Беременность, кормление грудью или до 18 лет — норму не снижаем.', fkFloorN: 'Норма на безопасном минимуме — только через активность.',
+    fkOnA: 'Норма: {n} ккал', fkOnQ: 'Цель по шагам: {n}' });
   Object.assign(D.uz, { exToday: 'Bugun', exNow: 'Hozircha', exT_bosh: '{kun} {k} kkal, {b} tasi — {cats}', exT_bosh_p: '{kun} {k} kkal, {b} tasi — {cats}', exT_bosh_all: '{kun} {k} kkal — deyarli hammasi {cats}', exT_oqsil: 'Oqsil {p} g — sizga ~{pg} g kerak', exT_shakar: "Qo'shilgan shakar ~{g} g — chegara ~{lim} g", exT_yog: "{n}-kun ketma-ket yog'li ovqat (yog' — {sh} %)", exT_tola: "Kletchatka {fb} g — me'yor ~{fg} g",
     exWkT: "Eng ko'p kkal bergan toifalar · 7 kun", exWkPer: 'kuniga ~{k} kkal', exWkHi: "Kaloriyaning {sh} foizi — shirinlik, sneklar, shirin ichimlik va fastfuddan. Bu ko'p: 15 foizdan oshmagani ma'qul.", exWkOk: "Shirinlik, sneklar, shirin ichimlik va fastfud — kaloriyaning {sh} foizi.", exWkUnk: '{sh} foiz taomning toifasi aniqlanmadi.' });          // v120: ekstremal holatlar
   Object.assign(D.ru, { exToday: 'Сегодня', exNow: 'Пока', exT_bosh: '{kun} {k} ккал, из них {b} — {cats}', exT_bosh_p: '{kun} {k} ккал, из них {b} — {cats}', exT_bosh_all: '{kun} {k} ккал — почти всё {cats}', exT_oqsil: 'Белок {p} г — вам нужно ~{pg} г', exT_shakar: 'Добавленный сахар ~{g} г — предел ~{lim} г', exT_yog: 'Жирная еда {n}-й день подряд (жир — {sh} %)', exT_tola: 'Клетчатка {fb} г — норма ~{fg} г',
@@ -1673,9 +1685,61 @@
     if (!MS || !st.setup) return ''; var an = tlAn(), sub = an.need ? T('tlNeed', { n: an.need }) : (an.main ? T('tlCardMain', { x: T('tlF_' + an.main) }) : T('tlCardOk'));
     return '<button type="button" class="rz-card tl-card" id="tlCard" data-act="tahlil"><span class="tl-ic" aria-hidden="true">' + ico('bars') + '</span><span class="m"><b>' + esc(T('tlT')) + '</b><span>' + esc(sub) + '</span></span>' + ico('chev', 'r') + '</button>';
   }
+  /* ---- v121: FAOLLIK — aytilgan va haqiqiy (assets/kalkifit-faollik.js; qoida — docs/faollik.md). Yakshanba 18:00 – dushanba (haftalik xulosa bilan birga) Bugun kartasi:
+     qadam manbai yo'q — haftalik savol; 2 hafta ketma-ket ≥ 20 % farq — taklif (avtomatik emas): me'yor ±N kkal (≤ 150, minimumdan past emas) yoki faollikni qaytarish. ---- */
+  var FK = window.KalkiFaollik || null;
+  function fkP() { var p = prefs(), m = p.fk || (p.fk = {}); m.ans = m.ans || {}; return m; }
+  function fkEnd() { return mkEnd(); }
+  function fkWeek(end) { var d = [], i; for (i = 6; i >= 0; i--) { var dd = Dt.addDays(end, -i), x = S.dayOf(st, dd) || {}; d.push({ d: dd, steps: num(x.steps), ex: (x.ex || []).length }); } return d; }
+  function fkCtx(t) {
+    var p = st.profile, pl = planNow(), kg = S.currentWeight(st) || num(p.weight), rj = MQ ? MQ.rjNow() : null, PL = window.KalkiPlato, m = fkP();
+    var since = S.trackStart(st) || t, used = Dt.daysBetween(since, t), rows = []; for (var i = 28; i >= 1; i--) { var d = Dt.addDays(t, -i), x = S.dayOf(st, d), k = x && x.food && x.food.length ? S.sumEntries(x.food).kcal : 0; rows.push({ full: k > 0 && k >= S.dayPlan(st, d).limit * 0.6 }); }
+    var from = Dt.addDays(t, -28), nW = (st.weights || []).filter(function (w) { return w.d >= from && w.d <= t; }).length, rem = null;
+    if (rj && !rj.keep && PL) { var ser = PL.trend(st.weights || [], Dt), tw = ser.length ? ser[ser.length - 1].t : kg; rem = Math.max(0, tw - rj.wg); }
+    return { bmr: pl.bmr, kg: kg, credited: S.jobOn(st), MET: S.REJA_MET, limit: pl.target, floor: pl.floorMin || S.FLOOR[p.sex === 'f' ? 'f' : 'm'], keepOnly: !!S.restrictions(p).keepOnly, adapt: FK.adaptTayyor(rows, used, nW), reja: rj && !rj.keep ? { def: rj.def, remKg: rem } : null, last: m.last ? Dt.daysBetween(m.last, t) : null };
+  }
+  function fkAn(t) {
+    if (!FK || !st || !st.setup) return null; var end = fkEnd(); if (!end) return null; var m = fkP(), hc = prefs().qa === 'on';
+    var s0 = FK.aytilgan(st.profile, { reja: S.rejaOn(st.profile), jobOn: S.jobOn(st), JOB: S.LIM.JOB, ACT: S.ACT, STEP_BASE: S.STEP_BASE }), e1 = Dt.addDays(end, -7); if (!s0) return null;
+    var w2 = FK.hafta(fkWeek(end), { hc: hc, ans: m.ans[end] }), w1 = FK.hafta(fkWeek(e1), { hc: hc, ans: m.ans[e1] }), c = fkCtx(t);
+    return { end: end, s: s0, c: c, r: FK.taklif(s0, w1.src === 'yoq' ? null : w1, w2, c) };
+  }
+  function fkDate(n) { return n == null ? T('fkNever') : kit.dLabel(Dt.addDays(todayStr(), n)); }
+  function fkSay(key, d) { if (!MS || !MS.say) return ''; var c = lolaCfg(), mo = mslMode() === 'off' ? 'jiddiy' : mslMode(); return MS.say(key, d, { lang: lang, mode: mo, g: c.g, ism: c.ism, pick: function (k, n) { return lolaPick(k, n, 'fk' + (fkEnd() || '')); } }); }
+  function fkText(a) {          // → { t, b, key } — sarlavha (raqam), matn (uslubda)
+    var r = a.r, s = a.s, D0 = { s: fmt(s.steps), h: fmt(r.avg || 0), x: fmt(r.x || 0), a: fmt(r.a || 0), q: fmt(r.q || 0), m: r.m || 0, ea: s.ex ? s.ex.n : 0, eh: String(r.exH == null ? 0 : r.exH).replace('.', lang === 'ru' ? ',' : ',') };
+    var key = r.explain ? 'fk_tushun' : r.dir === 'up' ? 'fk_yuqori' : (r.a > 0 ? (r.q ? 'fk_past' : 'fk_past_ex') : 'fk_min');
+    if (key === 'fk_min' && !r.q) key = 'fk_min_ex';
+    var tk = r.dir === 'up' ? 'fkT_up' : r.q ? 'fkT_down' : 'fkT_downEx';
+    return { t: T(tk, D0), b: fkSay(key, D0), key: key };
+  }
+  function fkCardHtml(t) {
+    if (!FK || t !== todayStr()) return ''; var a = fkAn(t); if (!a) return ''; var m = fkP(); if (m.x === a.end) return '';
+    var r = a.r, x = '<button type="button" class="rz-x sl-bxx" data-act="fkx" aria-label="' + esc(T('close')) + '">' + ico('x') + '</button>';
+    if (r.tur === 'savol') { if (m.ans[a.end]) return ''; var ch = function (g, l) { return '<div class="rz-chips fk-ch" role="radiogroup" data-g="' + g + '">' + l.map(function (o) { return '<button type="button" class="rz-chip" role="radio" aria-checked="false" data-act="fkpick" data-g="' + g + '" data-v="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>'; };
+      if (!fkCardHtml.q) { fkCardHtml.q = 1; stEv('faollik', 'savol.korsatildi'); }
+      return '<section class="rz-card fk-card fk-q" id="fkCard" data-fk="savol">' + x + '<b class="fk-t">' + esc(T('fkT_savol')) + '</b><p class="rz-p sm">' + esc(fkSay('fk_savol', {}) || T('fkQ_h')) + '</p><div class="rz-fl">' + esc(T('fkQex')) + '</div>' + ch('ex', [[0, '0'], [1, '1'], [2, '2'], [3, '3'], [4, '4'], [5, '5+']]) + '<div class="rz-fl">' + esc(T('fkQst')) + '</div>' + ch('st', [[2500, T('fkS1')], [4000, T('fkS2')], [6000, T('fkS3')], [8500, T('fkS4')], [11000, T('fkS5')]]) + '<div class="rz-actions"><button type="button" class="rz-btn primary sm" data-act="fkqsave" disabled>' + esc(T('fkQsave')) + '</button></div></section>'; }
+    if (r.tur !== 'taklif') return '';
+    var tx = fkText(a), btn = '', dl = '';
+    if (r.kun) { dl = '<li>' + esc(T(r.dir === 'up' ? 'fkDnowUp' : 'fkDnow', { d: fkDate(r.kun.hozir) })) + '</li>' + (r.a > 0 ? '<li>' + esc(T(r.dir === 'up' ? 'fkDup' : 'fkDa', { a: fmt(r.a), d: fkDate(r.kun.a) })) + '</li>' : '') + (r.dir === 'down' && r.q ? '<li>' + esc(T('fkDq', { q: fmt(r.q), d: fkDate(r.kun.reja) })) + '</li>' : ''); dl = '<ul class="fk-dl" id="fkDl">' + dl + '</ul>'; }
+    if (r.a > 0) btn += '<button type="button" class="rz-btn ' + (r.dir === 'up' || !r.q ? 'primary' : 'ghost') + ' sm" data-act="fka">' + esc(T(r.dir === 'up' ? 'fkOptUp' : 'fkOptA', { a: fmt(r.a) })) + '</button>';
+    if (r.dir === 'down' && r.q) btn += '<button type="button" class="rz-btn primary sm" data-act="fkq">' + esc(T('fkOptQ', { q: fmt(r.q) })) + '</button>';
+    btn += '<button type="button" class="rz-btn ghost sm" data-act="fkx">' + esc(T(r.explain || !(r.a > 0 || r.q) ? 'fkOk' : 'fkKeep')) + '</button>';
+    var note = (r.gaps ? '<p class="rz-p sm rz-mut fk-gap" id="fkGap">' + esc(T('fkGaps', { n: r.gaps })) + '</p>' : '') + (r.keep ? '<p class="rz-p sm rz-mut">' + esc(T('fkKeepN')) + '</p>' : r.floorHit && !(r.a > 0) ? '<p class="rz-p sm rz-mut">' + esc(T('fkFloorN')) + '</p>' : '');
+    if (!fkCardHtml.s) { fkCardHtml.s = 1; stEv('faollik', 'taklif.' + r.dir + (r.explain ? '.adaptiv' : '')); }
+    return '<section class="rz-card fk-card" id="fkCard" data-fk="' + r.dir + '" data-a="' + (r.a || 0) + '" data-q="' + (r.q || 0) + '" data-k="' + tx.key + '">' + x + '<b class="fk-t" id="fkT">' + esc(tx.t) + '</b><p class="rz-p sm" id="fkB">' + esc(tx.b) + '</p>' + dl + note + '<div class="rz-actions fk-act">' + btn + '</div></section>';
+  }
+  function fkDo(kind) {
+    var a = fkAn(todayStr()), m = fkP(); if (!a || a.r.tur !== 'taklif') return; var r = a.r, p = st.profile;
+    if (kind === 'a' && r.a > 0) { var sg = r.dir === 'up' ? 1 : -1; p.corr = Math.max(-S.LIM.CORR_MAX, Math.min(S.LIM.CORR_MAX, Math.round(num(p.corr)) + sg * r.a)); if (!p.corr) delete p.corr; m.last = todayStr(); heroPrev = null; toast(T('fkOnA', { n: fmt(planNow().target) }), null, true); stEv('faollik', 'qabul.kkal.' + r.dir); }
+    if (kind === 'q' && r.q) { st.stepGoal = Math.max(num(st.stepGoal), a.s.steps); toast(T('fkOnQ', { n: fmt(st.stepGoal) }), null, true); stEv('faollik', 'qabul.qadam'); }
+    m.x = a.end; commit(); vib();
+  }
   function slotHtml(t, x) {
     var u = updCardHtml(); if (u) return u; if (inst.isTop()) return '';
-    var rjc = MQ ? MQ.cardHtml(t) : ''; if (rjc) return rjc;          // v117: «Nazorat tortish» kuni — eng muhim (rejaga ko'ra ~88,0 kg — hozir nechada?)
+    var rjc = MQ ? MQ.cardHtml(t) : ''; if (rjc) return rjc;
+    var fkc = fkCardHtml(t); if (fkc) return fkc;          // v121: faollik — aytilgan va haqiqiy (yakshanba kechqurun – dushanba)
+    // v117: «Nazorat tortish» kuni — eng muhim (rejaga ko'ra ~88,0 kg — hozir nechada?)
     var bc = bxCardHtml(t); if (bc) return bc;
     var rl = remLostCardHtml(); if (rl) return rl;          // v88: ovqat eslatmalari ruxsati yo'qolgan          // v87: bir xillik maslahati — qo'shilgandan keyin, boshqa kartalar o'rnida (almashadi)
     var lm = limChgHtml(t); if (lm) return lm;          // ichki brauzer (Telegram va h.k.): o'rnatish kartasi ekran TEPASIDA (renderToday)
@@ -5336,7 +5400,12 @@
       case 'lolaism': { var inp = $('#lolaIsmIn'), r0 = lolaIsmOk(inp ? inp.value : ''), er = $('#lolaIsmErr'); if (r0.e) { if (er) { er.textContent = T('lolaE_' + r0.e); er.hidden = false; } if (inp) inp.setAttribute('aria-invalid', 'true'); break; } lolaSet(null, r0.ok === lolaCfg().def ? null : r0.ok); stEv('lola', 'ism'); toast(T('lolaOk')); if (IN && IN.isOpen && IN.isOpen() && IN.redraw) IN.redraw(); else render(); break; }
       case 'lolaans': { var LQ = lolaSt(), ta = todayStr(); if (LQ.q && LQ.q.d === ta && !LQ.q.a) { var av = el.getAttribute('data-a'); LQ.q.a = av; LQ.q.at = Date.now(); LQ.fx = { d: ta, soft: av === 'bad', full: av === 'yes', hungry: av === 'no' }; lolaSave(); stEv('lola', 'javob.' + LQ.q.id + '.' + av); var mq0 = mslP(); mq0.n = -1; } render(); break; }
       case 'lolaqx': { var LX = lolaSt(); if (LX.q && LX.q.d === todayStr()) { LX.q.a = 'x'; LX.qpause = Dt.addDays(todayStr(), 4); lolaSave(); stEv('lola', 'savol_yopildi'); } render(); break; }
-      case 'exx': { var me = xtP(), ce = $('#exCard'), ie = ce && ce.getAttribute('data-ex'); if (ie && me.x.indexOf(ie) < 0) { me.x.push(ie); stEv('ekstremal', 'yopildi.' + ie); } save(); render(); break; }
+      case 'fkx': { var fkM1 = fkP(), fkE1 = fkEnd(); if (fkE1) fkM1.x = fkE1; stEv('faollik', 'yopildi'); save(); render(); break; }
+      case 'fka': fkDo('a'); break;
+      case 'fkq': fkDo('q'); break;
+      case 'fkpick': { var fkG0 = el.getAttribute('data-g'); [].forEach.call(document.querySelectorAll('#fkCard [data-act=fkpick][data-g=' + fkG0 + ']'), function (b) { b.setAttribute('aria-checked', b === el ? 'true' : 'false'); b.classList.toggle('on', b === el); }); var fkSv = $('#fkCard [data-act=fkqsave]'); if (fkSv) fkSv.disabled = document.querySelectorAll('#fkCard [data-act=fkpick][aria-checked=true]').length < 2; break; }
+      case 'fkqsave': { var fkE2 = fkEnd(), fkM2 = fkP(), fkPe = $('#fkCard [data-g=ex] [aria-checked=true]'), fkPs = $('#fkCard [data-g=st] [aria-checked=true]'); if (fkE2 && fkPe && fkPs) { fkM2.ans[fkE2] = { ex: +fkPe.getAttribute('data-v'), steps: +fkPs.getAttribute('data-v') }; Object.keys(fkM2.ans).sort().slice(0, -6).forEach(function (k) { delete fkM2.ans[k]; }); stEv('faollik', 'savol.javob'); toast(T('fkQok')); save(); render(); } break; }
+      case 'exx': { var xtM1 = xtP(), xtC1 = $('#exCard'), xtI1 = xtC1 && xtC1.getAttribute('data-ex'); if (xtI1 && xtM1.x.indexOf(xtI1) < 0) { xtM1.x.push(xtI1); stEv('ekstremal', 'yopildi.' + xtI1); } save(); render(); break; }
       case 'mslx': { var mq = mslP(); if (mq.cur) { mq.dis.push(mq.cur); stEv('maslahat', 'yopildi.' + mq.cur); mq.cur = null; } save(); render(); break; }
       case 'mslgo': { var mq2 = mslP(); stEv('maslahat', 'chip_bosildi.' + (mq2.cur || '')); openAdd({ grp: el.getAttribute('data-g') }); break; }
       case 'mslmode': { prefs().mslMode = el.getAttribute('data-v'); stEv('maslahat', 'sozlama.' + prefs().mslMode); save(); remWebSync(true); try { remSchedule(); } catch (e) { } render(); break; }
