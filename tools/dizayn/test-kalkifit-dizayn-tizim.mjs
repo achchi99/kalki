@@ -1,6 +1,6 @@
 // KalkiFit v69: DIZAYN TIZIMI. 1) tokenlar bitta joyda (kalkifit.css): tipografiya, karta, tugma; v69 bloklarida qattiq rang (#hex/rgb) va 600 dan og'ir shrift YO'Q;
 // 2) Imkoniyatlar paneli: 4 yo'l (ichidagilari), «Bilim» qatori, tanishtiruv havolasi paneldan chiqdi (Profil → Sozlamalar), pastdan 220–280 ms, doimiy puls yo'q, reduced-motion;
-// 3) kontekstli chiplar (Odatdagilarga saqlash / Kechki ovqat tanlash / Haftangiz tayyor): shartlar va «yopilgach boshqa chiqmaydi»;
+// 3) kontekstli chiplar (Odatdagilarga saqlash / Kechki ovqat tanlash / Hafta xulosasi tayyor): shartlar va «yopilgach boshqa chiqmaydi»;
 // 4) kontrast (axe, WCAG AA) Bugun / panel / yo'l / Profil / Tarix / chip — yorug' va tungi; emoji — faqat hazil/afsona (UI'da chiziqli ikonka).   node tools/dizayn/test-kalkifit-dizayn-tizim.mjs
 import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module'; import { chromium } from 'playwright'; import { track } from '../test-cleanup.cjs';
 const require = createRequire(import.meta.url); const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..'); const S = require(path.join(ROOT, 'assets/kalkifit-core.js')); const D = S.dates; const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -42,7 +42,7 @@ try {
   /* 2. v93: «Yana» bo'limi — hamma imkoniyat bitta ro'yxatda (ikonka + nom + izoh); eski chap panel yo'q */
   await p.click('.rz-tab[data-v=more]'); await p.waitForTimeout(500);
   { const yn = await p.evaluate(() => ({ rows: [...document.querySelectorAll('#rzMain .rz-row.sl-feat')].map((e) => [!!e.querySelector('.sl-ci svg'), !!(e.querySelector('b') || {}).textContent, !!(e.querySelector('.m span') || {}).textContent]), drawer: !!document.getElementById('ftDr') && document.getElementById('ftDr').classList.contains('op'), nav: document.querySelectorAll('.rz-nav .rz-tab').length }));
-    assert.ok(yn.rows.length >= 18 && yn.rows.every((r) => r[0] && r[1] && r[2]), 'Yana: har qator ikonka + nom + izoh'); assert.equal(yn.drawer, false, 'eski panel yo\'q'); assert.equal(yn.nav, 5); }
+    assert.ok(yn.rows.length >= 12 && yn.rows.length <= 14 && yn.rows.every((r) => r[0] && r[1] && r[2]), 'Yana (v123: 12–14 band): har qator ikonka + nom + izoh ' + JSON.stringify(yn.rows)); assert.equal(yn.drawer, false, 'eski panel yo\'q'); assert.equal(yn.nav, 5); }
   await p.click('.hd-av[data-v=profile]'); await p.waitForTimeout(700); assert.equal(await p.locator('[data-act=intro]').count(), 1, 'Profil: Tanishtiruvni qayta ko\'rish');
   ok('«Yana»: hamma imkoniyat bitta ro\'yxatda (ikonka + nom + izoh); eski panel yo\'q; tanishtiruv Profil\'da');
 
@@ -52,12 +52,12 @@ try {
   await p.click('#rzChip .sl-chip-x'); await p.waitForTimeout(300); assert.equal(await chipTxt(p), null, 'yopildi'); await p.reload({ waitUntil: 'networkidle' }); assert.equal(await waitChip(p, 5000), null, 'yopilgach shu kuni qayta chiqmaydi');
   p = await open('/kalkifit', { fakeHour: 10, state: seed({ days: 2 }) }); assert.equal(await waitChip(p, 5000), null, '17:00 dan oldin yo\'q');
   p = await open('/kalkifit', { fakeHour: 19, state: seed({ days: 2, dinner: true }) }); assert.equal(await waitChip(p, 5000), null, 'kechki ovqat bor — yo\'q');
-  const isMon = S.weekdayIdx(TODAY) === 0;          // v76: «Haftangiz tayyor» chipi — DUSHANBA kuni ilk ochilishda (o'tgan Du–Ya haftada 3+ kun yozuv); boshqa kunlari chip yo'q (nudge kartasi yakshanba kechqurun)
-  p = await open('/kalkifit', { fakeHour: 10, state: seed({ days: 4 }) }); if (isMon) assert.equal(await waitChip(p), 'Haftangiz tayyor', 'dushanba: 3+ kun yozuv'); else assert.equal(await waitChip(p, 4000), null, 'dushanba emas — Haftangiz chipi yo\'q');
+  const isMon = S.weekdayIdx(TODAY) === 0;          // v76: «Hafta xulosasi tayyor» chipi — DUSHANBA kuni ilk ochilishda (o'tgan Du–Ya haftada 3+ kun yozuv); boshqa kunlari chip yo'q (nudge kartasi yakshanba kechqurun)
+  p = await open('/kalkifit', { fakeHour: 10, state: seed({ days: 4 }) }); if (isMon) assert.equal(await waitChip(p), 'Hafta xulosasi tayyor', 'dushanba: 3+ kun yozuv'); else assert.equal(await waitChip(p, 4000), null, 'dushanba emas — Haftangiz chipi yo\'q');
   if (isMon) { await p.click('#rzChip .sl-chip-x'); await p.waitForTimeout(300); await p.reload({ waitUntil: 'networkidle' }); assert.equal(await waitChip(p, 5000), null, 'Haftangiz: yopilgach shu haftada qayta chiqmaydi'); }
   p = await open('/kalkifit', { fakeHour: 10, state: seed({ days: 2 }) }); assert.equal(await waitChip(p, 5000), null, '<3 kun — Haftangiz chipi yo\'q');
   if (isMon) { p = await open('/kalkifit', { fakeHour: 10, state: seed({ days: 4 }) }); await waitChip(p); await p.click('#rzChip .sl-chip'); await p.waitForTimeout(900); assert.ok(await p.evaluate(() => document.documentElement.classList.contains('hk-on') || !!document.querySelector('.hk')), 'chip «Haftangiz»ni ochadi'); }
-  ok('chiplar: «Kechki ovqat tanlash» (17:00 dan keyin, kechki bo\'sh; yopilsa shu kuni qayta yo\'q), «Haftangiz tayyor» (faqat dushanba, 3+ kun; yopilsa shu haftada qayta yo\'q; bosilsa ochiladi); shart bajarilmasa chiqmaydi');
+  ok('chiplar: «Kechki ovqat tanlash» (17:00 dan keyin, kechki bo\'sh; yopilsa shu kuni qayta yo\'q), «Hafta xulosasi tayyor» (faqat dushanba, 3+ kun; yopilsa shu haftada qayta yo\'q; bosilsa ochiladi); shart bajarilmasa chiqmaydi');
   /* «Odatdagilarga saqlash»: osh 2+ marta yozilgan, yana qo'shilgach */
   p = await open('/kalkifit', { fakeHour: 10, state: seed({ days: 2 }) });
   await p.click('#mainAdd'); await p.waitForTimeout(700); await p.keyboard.type('osh'); await p.waitForTimeout(800);

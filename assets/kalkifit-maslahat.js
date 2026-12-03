@@ -79,7 +79,26 @@
   /* o = { lang, mode, i | pick(key, n) } */
   function ruN(n, a, b, c) { n = Math.abs(n) % 100; var m = n % 10; return n > 10 && n < 20 ? c : m === 1 ? a : m >= 2 && m <= 4 ? b : c; }
   function plRu(t) { return String(t).replace(/(\d+)(\s+)(дней|дня|день)(?![а-яё])/g, function (x, n, sp) { return n + sp + ruN(+n, 'день', 'дня', 'дней'); }).replace(/(\d+)(\s+)(раз|раза)(?![а-яё])/g, function (x, n, sp) { return n + sp + ruN(+n, 'раз', 'раза', 'раз'); }); }          // v103: «4 дней» → «4 дня»
-  function say(key, data, o) { o = o || {}; var a = list(key, o.lang, o.mode); if (!a.length) return ''; var i = typeof o.i === 'number' ? o.i : (o.pick ? o.pick(key + '.' + uslub(o.mode), a.length) : 0); i = ((num(i) % a.length) + a.length) % a.length; var out = fillD(a[i], withOps(key, a[i], Object.assign({ ism: o.ism || (o.lang === 'ru' ? 'Лола' : 'Lola') }, data), o.lang, i), o.g); return o.lang === 'ru' ? plRu(out) : out; }          // o.g — maslahatchi jinsi (RU fe'l/sifat: {рада|рад}), o.ism — ismi
+  /* v123: MATN–HOLAT MOSLIGI. c = { h: soat (0–23), meals: { b, l, d, s: true — bugun yozilgan } }.
+     Rad etiladi: 1) yozilgan ovqat vaqtini «yozing / unutmang / o'tkazib yubormang» deb eslatish; 2) o'tib ketgan YOKI yozilgan ovqat vaqtiga taklif
+     («Tushlikka non…» kechqurun; «ertaga»/«завтра» bilan — mumkin); 3) vaqtga zid salom («Xayrli tong» kechqurun, «Xayrli kech» ertalab).
+     Ovqat vaqti tugashi (CLAUDE.md, ovqat vaqti chipi): nonushta 10:30, tushlik 15:30, kechki 23:00. Test: tools/test-maslahat-holat.js */
+  var HM = { b: { end: 10.5, uz: 'nonushta', ru: 'завтрак' }, l: { end: 15.5, uz: 'tushlik', ru: 'обед' }, d: { end: 23, uz: '(?:kechki (?:ovqat|taom))', ru: 'ужин' } };
+  function holatOk(s, c) {
+    if (!s || !c) return true; var t = String(s).toLowerCase(), h = num(c.h), m = c.meals || {}, tom = /ertaga|завтра|har kuni|каждый день/.test(t);
+    var rem = /yozishni|yozing|yozib|yozmadingiz|yozilmagan|unutmang|o['’]tkazib|запиш|не забудьте|не пропуска/.test(t);
+    for (var k in HM) {
+      var x = HM[k], passed = h >= x.end || (k === 'l' && h < 4), hit = new RegExp(x.uz + '|' + x.ru).test(t); if (!hit) continue;
+      if (m[k] && rem) return false;          // yozilgan ovqat vaqtini eslatish
+      if (m[k] && /nima bo['’]ladi|bo['’]lsin|o['’]z vaqtida|что будет|что на |пусть/.test(t) && !tom) return false;          // yozilgan ovqat vaqti haqida «nima bo'ladi?», «o'z vaqtida bo'lsin»
+      var sug = new RegExp(x.uz + "(?:ga|ka|da|ni)\\b|(?:на|к|в|за)\\s+" + x.ru).test(t);
+      if ((m[k] || passed) && sug && !rem && !tom) return false;          // o'tgan yoki yozilgan ovqat vaqtiga taklif
+    }
+    if (/xayrli tong|tongingiz xayrli|доброе утро/.test(t) && h >= 12) return false;
+    if (/xayrli kech|добрый вечер/.test(t) && h < 17) return false;
+    return true;
+  }
+  function say(key, data, o) { o = o || {}; var a = list(key, o.lang, o.mode); if (a.length && o.ok) a = a.filter(function (z) { return o.ok(z); }); if (!a.length) return ''; var i = typeof o.i === 'number' ? o.i : (o.pick ? o.pick(key + '.' + uslub(o.mode), a.length) : 0); i = ((num(i) % a.length) + a.length) % a.length; var out = fillD(a[i], withOps(key, a[i], Object.assign({ ism: o.ism || (o.lang === 'ru' ? 'Лола' : 'Lola') }, data), o.lang, i), o.g); return o.lang === 'ru' ? plRu(out) : out; }          // o.g — maslahatchi jinsi (RU fe'l/sifat: {рада|рад}), o.ism — ismi
   /* ---------- matnlar ---------- */
   var TX = {
     uz: {
@@ -94,7 +113,7 @@
         "Kaloriya joyida, lekin yog' ulushi {sh} % — {src} ko'p joy egalladi. Oqsil ham o'z ulushini so'rayapti: u to'qlikni uzoqroq ushlaydi.", "Hisob to'g'ri, ammo yog' {sh} % bilan stolni egallab oldi. Ertaga oqsilga ko'proq joy beramiz — to'qlik uzoqroq bo'ladi.", "Kaloriya — joyida, yog' — {sh} %, biroz ko'p. Oqsil ko'proq bo'lsa, to'qlik uzoqroq saqlanadi."],
       e: ["Bugun me'yordan {x} kkal ko'p bo'ldi — bir kunlik holat, xavotir yo'q. Ertaga kechki ovqatni biroz kichikroq olsak bas.", "Me'yordan {x} kkal oshdi, asosan {src}dan. Hech gap yo'q — ertaga bitta kichik qadam: non porsiyasini yarmiga qisqartiring.", "{x} kkal ortiqcha. Bir kun natijani buzmaydi; ertaga 15 daqiqa piyoda yursangiz, tenglashtirishga yordam beradi.",
         "Bugun dasturxon saxiy bo'ldi: +{x} kkal. Ertaga shirinlikni bir bo'lakka qisqartiramiz — shu yetadi.", "{Src} bugun me'yorni {x} kkal ga ochib yubordi. Ertaga kechki ovqatda kichikroq likopcha — kichik, lekin foydali qadam.", "+{x} kkal — mehmondorchilik kunlari bo'ladi. Ertangi reja: bitta ovqatni sabzavot bilan to'ldiramiz."],
-      f: ["Bugun kaloriya ham, oqsil, yog' va uglevod ham joyida. Zo'r kun!", "Muvozanatli kun: hamma ko'rsatkich maqsad atrofida. Shu tartibni ertaga ham davom ettiramiz.", "Kaloriya va makrolar — hammasi joyida. Bunday kunlar natijani mustahkamlaydi.",
+      f: ["Bugun kaloriya ham, oqsil, yog' va uglevod ham joyida. Zo'r kun!", "Muvozanatli kun: hamma ko'rsatkich maqsad atrofida. Shu tartibni ertaga ham davom ettiramiz.", "Kaloriya, oqsil, yog' va uglevod — hammasi joyida. Bunday kunlar natijani mustahkamlaydi.",
         "Oqsil, yog', uglevod — uchalasi ham kelishib oldi. Bugun stol a'lo baho oldi!", "Bugungi taomlar maqsadga aniq tushdi — likopcha ham, hisob ham chiroyli.", "Hamma ko'rsatkich joyida. Shu ruhda davom!"],
       kam: ["Bugun hozircha {k} kkal — bu xavfsiz chegaradan ({min} kkal) past. Juda kam yeyish sog'liqqa zarar; yana bir to'yimli taom qo'shing."],
       va: ' va ', chipT: 'Muqobil:'
@@ -111,7 +130,7 @@
         'Калории в норме, но доля жиров {sh} % — {src} заняли много места. Белок тоже просит свою долю: он дольше держит сытость.', 'Счёт верный, но жиры заняли {sh} % стола. Завтра дадим больше места белку — сытость будет дольше.', 'Калории — в норме, жиры — {sh} %, многовато. С бо́льшим количеством белка сытость держится дольше.'],
       e: ['Сегодня на {x} ккал больше нормы — это один день, волноваться не о чем. Завтра чуть меньшая порция на ужин — и достаточно.', 'Норма превышена на {x} ккал, в основном {src}. Ничего страшного — завтра один небольшой шаг: половина порции хлеба.', '+{x} ккал. Один день не портит результат; 15 минут пешком завтра помогут выровнять.',
         'Сегодня стол был щедрым: +{x} ккал. Завтра ограничим сладкое одним кусочком — этого хватит.', '{Src} сегодня раздвинули норму на {x} ккал. Завтра на ужин тарелка поменьше — маленький, но полезный шаг.', '+{x} ккал — бывают дни гостей. План на завтра: одну еду дополним овощами.'],
-      f: ['Сегодня и калории, и белки, жиры, углеводы — в норме. Отличный день!', 'Сбалансированный день: все показатели около цели. Продолжим так же завтра.', 'Калории и макросы — всё в норме. Такие дни закрепляют результат.',
+      f: ['Сегодня и калории, и белки, жиры, углеводы — в норме. Отличный день!', 'Сбалансированный день: все показатели около цели. Продолжим так же завтра.', 'Калории, белки, жиры и углеводы — всё в норме. Такие дни закрепляют результат.',
         'Белки, жиры, углеводы — все трое договорились. Сегодня стол получил пятёрку!', 'Сегодняшняя еда точно попала в цель — и тарелка, и счёт красивые.', 'Все показатели в норме. Так держать!'],
       kam: ['Сегодня пока {k} ккал — это ниже безопасной границы ({min} ккал). Слишком мало еды вредно для здоровья; добавьте ещё один сытный приём пищи.'],
       va: ' и ', chipT: 'Вместо этого:'
@@ -140,11 +159,11 @@
   /* c = { tot, goals, limit, floor, foods, nameOf, water (ml), waterGoal, steps, stepGoal } → { yaxshi, ogdi, ertaga, k: 'f'|'c'|'p'|'k'|'low'|'0' } */
   function xulosa(c, lang, mode, pick) {
     var L = lang === 'ru' ? 'ru' : 'uz', X0 = XT[L], X = {}; Object.keys(X0).forEach(function (k) { X[k] = bor('x_' + k) ? { key: 'x_' + k } : X0[k]; });
-    var fill = function (s0, o) { return s0 && s0.key ? say(s0.key, o, { lang: L, mode: mode, pick: pick }) : fillD(s0, o); }; /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
+    var fill = function (s0, o) { return s0 && s0.key ? say(s0.key, o, { lang: L, mode: mode, pick: pick, ok: c.ok }) : fillD(s0, o); }; /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
     var t = c.tot, g = c.goals, k = num(t.kcal), lim = num(c.limit), good = null, off = null, kk = '0';
     var low = c.floor > 0 && k > 0 && k < c.floor;
     if (!low) { if (g.p > 0 && yetdi(holat(t.p, g.p, 'p'))) good = fill(X.okP, { v: r(t.p), g: r(g.p) }); else if (lim > 0 && k >= lim * 0.9 && k <= lim * 1.1) good = fill(X.okK, { v: nf(k), g: nf(lim) }); else if (c.waterGoal > 0 && c.water >= c.waterGoal) good = fill(X.okW, { v: nf(c.water) }); else if (c.stepGoal > 0 && c.steps >= c.stepGoal) good = fill(X.okS, { v: nf(c.steps) }); }
-    if (!good) good = fill(X.okN, { n: (c.foods || []).length });
+    if (!good && !low) good = fill(X.okN, { n: (c.foods || []).length });          // v123: kun minimumdan past bo'lsa «Yaxshi tomoni» umuman chiqmaydi (zid gap bo'lmasin)
     var devs = [];
     if (low) { off = fill(X.offLow, { k: nf(k), min: nf(c.floor) }); kk = 'low'; }
     else {
@@ -180,7 +199,7 @@
     var best = F.slice().sort(function (a, b) { return b.score - a.score; })[0], main = best && best.score > 0 ? best.k : null;
     return { n: n, avg: r(avg), findings: F, main: main };
   }
-  return { OVER: OVER, PROT_EVE: PROT_EVE, EVE_H: EVE_H, LATE_H: LATE_H, FAT_SH: FAT_SH, MAX_DAY: MAX_DAY, MIN_DAYS: MIN_DAYS, WIN: WIN, CHIP: CHIP, ICON: ICON, TX: TX, XT: XT,
+  return { holatOk: holatOk, OVER: OVER, PROT_EVE: PROT_EVE, EVE_H: EVE_H, LATE_H: LATE_H, FAT_SH: FAT_SH, MAX_DAY: MAX_DAY, MIN_DAYS: MIN_DAYS, WIN: WIN, CHIP: CHIP, ICON: ICON, TX: TX, XT: XT,
     STATES: STATES, yetdi: yetdi, belgi: belgi, say: say, list: list, bor: bor, fillD: fillD, withOps: withOps, OPG: OPG, lib: lib, uslub: uslub,
     holat: holat, plRu: plRu, oqsilYuqori: oqsilYuqori, makro: makro, manba: manba, qoida: qoida, variant: variant, matn: matn, srcText: srcText, xulosa: xulosa, tahlil: tahlil };
 });

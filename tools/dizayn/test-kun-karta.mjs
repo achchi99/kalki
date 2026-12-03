@@ -37,7 +37,7 @@ async function open(state, { url = '/kalkifit', hour = 20, native = false, share
 const openCard = async (p) => { if (!(await p.locator('[data-act=feat][data-fk=kunkarta]').count())) { await p.click('.rz-tab[data-v=more]'); await p.waitForTimeout(300); } await p.click('[data-act=feat][data-fk=kunkarta]'); await p.waitForSelector('#kcCv'); await p.waitForTimeout(700); return p.evaluate(() => window.__kd); };
 try {
   /* tugma qachon */
-  let p = await open(mk({ done: true }), { hour: 20 }); assert.equal(await p.locator('#dayCard').count(), 0, 'Bugun\'da tugma yo\'q (ikkinchi qavat)'); await p.click('.rz-tab[data-v=more]'); await p.waitForTimeout(300); assert.match(await p.locator('[data-act=feat][data-fk=kunkarta]').innerText(), /Kun yakuni kartasi/);
+  let p = await open(mk({ done: true }), { hour: 20 }); assert.equal(await p.locator('#dayCard').count(), 0, 'Bugun\'da tugma yo\'q (ikkinchi qavat)'); await p.click('.rz-tab[data-v=more]'); await p.waitForTimeout(300); assert.match(await p.locator('[data-act=feat][data-fk=kunkarta]').innerText(), /Kun xulosasi kartasi/);
   log('«Kun kartasi» — Profil → Imkoniyatlar (Bugun ekrani uzaymaydi)');
   /* karta ma'lumoti + bitta tugma + Web Share */
   const d = await openCard(p); const sheet = p.locator('#rzSheet'); assert.equal(await sheet.locator('button.rz-btn').count(), 1, 'bitta tugma'); assert.match(await sheet.locator('#kcGo').innerText(), /Ulashish/);

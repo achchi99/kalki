@@ -93,7 +93,7 @@ const D2 = (n) => D.addDays(T0, -n);
   const lim = S.plan(seed({}).profile).target;
   { const p = await open({ st: seed({ food: [[T0, 'osh', 'l', 665]] }), hour: 14 }); await p.click('[data-act=tab][data-v=history]'); await p.waitForSelector('#hkCard');
     assert.equal(nb(await txt(p, '#hkCard .m span')), 'Bugun hozircha 665 kkal yozildi'); await p.screenshot({ path: path.join(OUT, 'haftangiz-1kun.png') });
-    assert.match(nb(await txt(p, '#calSum')), /O'rtacha, kkal —/); await p.context().close(); }
+    assert.doesNotMatch(nb(await txt(p, '#calSum')), /O'rtacha, kkal/, 'v123: bo\'sh qiymat («—») ko\'rsatilmaydi'); await p.context().close(); }
   { const k = Math.round(lim * 0.9), st = seed({ food: [[D2(1), 'osh', 'l', k], [D2(2), 'osh', 'l', k], [D2(3), 'osh', 'l', k], [T0, 'osh', 'l', 665]] });
     const w = S.weekSummary(st, T0, T0); assert.equal(w.fullDays, 3); assert.equal(w.avgKcal, k);
     const p = await open({ st, hour: 14 }); await p.click('[data-act=tab][data-v=history]'); await p.waitForSelector('#hkCard');
@@ -106,7 +106,7 @@ const D2 = (n) => D.addDays(T0, -n);
 /* 4. qadam holati — platformaga qarab */
 {
   { const p = await open({ st: seed({}), hour: 10 }); const m = nb(await txt(p, '#sMode')); assert.equal(m, "Qo'lda kiritiladi"); await p.locator('.sl-s').first().screenshot({ path: path.join(OUT, 'qadam-veb.png') }).catch(() => {});
-    await p.click('[data-act=tab][data-v=history]'); await p.waitForTimeout(500); const hs = nb(await p.evaluate(() => document.body.innerText)); assert.doesNotMatch(hs, /Qadam ilovada avtomatik sanaladi/); assert.match(hs, /Qo'lda kiritiladi/);
+    await p.click('[data-act=tab][data-v=history]'); await p.waitForTimeout(500); const hs = nb(await p.evaluate(() => document.body.innerText)); assert.doesNotMatch(hs, /Qadam ilovada avtomatik sanaladi/); assert.doesNotMatch(hs, /Qo'lda kiritiladi/, 'v123: Tahlil\'da sarlavhasiz qadam bloki yo\'q (qadam — Bugun\'da)');
     await p.click('[data-act=tab][data-v=today]'); await p.waitForTimeout(300); await p.click('[data-act=stepin] >> nth=0'); await p.waitForSelector('#siCred'); assert.ok((await txt(p, '#siCred')).length > 20, 'qadam oynasida limit izohi'); await p.context().close(); }
   { const p = await open({ st: seed({}), hour: 10, native: {} }); await p.waitForTimeout(500); const m = nb(await txt(p, '#sMode')); assert.match(m, /^Avtomatik/, 'ilova: ' + m); await p.locator('.sl-s').first().screenshot({ path: path.join(OUT, 'qadam-ilova.png') }).catch(() => {}); await p.context().close(); }
   log("qadam: veb — «Qo'lda kiritiladi» (karta, Tarix, oynada limit izohi); ilova — «Avtomatik…»");
@@ -123,7 +123,7 @@ const D2 = (n) => D.addDays(T0, -n);
   const c = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); await c.addInitScript(() => { try { localStorage.setItem('kalki_intro_v2', '1'); localStorage.setItem('kalki_lang', 'uz'); } catch (e) {} });
   const p = await c.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(String(e))); await p.goto(BASE + '/kalkifit', { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
   if (await p.locator('[data-act=lppick][data-l=uz]').count()) { await p.click('[data-act=lppick][data-l=uz]'); await p.waitForTimeout(600); }
-  await p.waitForSelector('#obUsed'); assert.equal(await p.locator('.sl-ob .bk-rclink').count(), 1, 'faqat bitta havola'); assert.equal((await txt(p, '#obUsed')), 'Avval ishlatganman');
+  await p.waitForSelector('#obUsed'); assert.equal(await p.locator('.sl-ob .bk-rclink').count(), 1, 'faqat bitta havola'); assert.equal((await txt(p, '#obUsed')), "Hisobim bor — ma'lumotni tiklash");
   await p.click('#obUsed'); await p.waitForSelector('[data-act=obusedcode]'); assert.equal(await p.locator('#rzSheet.open').count(), 0, 'oyna ustiga oyna yo\'q'); assert.match(await txt(p, '.sl-ob-in'), /qanday qaytaramiz/);
   await p.click('[data-act=obusedx]'); await p.waitForSelector('#obUsed'); await p.click('#obUsed'); await p.waitForSelector('[data-act=obusedcode]');
   await p.click('[data-act=obusedcode]'); await p.waitForTimeout(700); assert.ok(await p.locator('.bk-ov, .rz-ov, [id^=bkRc], input[placeholder^="KF-"]').count() > 0, 'tiklash kodi oynasi ochildi'); assert.deepEqual(errs, []); await c.close();

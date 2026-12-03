@@ -36,7 +36,7 @@ log('Matnlar: har qoidaga 5 ta (uz/ru × hazil/jiddiy — test-maslahatchi), ham
 const mk = M.makro({ p: 50, f: 69, c: 250 }, G); assert.deepEqual([mk.p.st, mk.f.st, mk.c.st], ['kam', 'oshdi', 'bajarildi']);
 assert.deepEqual(M.manba([{ name: 'Somsa', f: 14 }, { name: 'Qazi', f: 20 }, { name: 'Somsa', f: 14 }, { name: 'Non', f: 1 }, { name: 'Choy', f: 0 }], 'f', nm, 3).map((x) => [x.name, x.g]), [['Somsa', 28], ['Qazi', 20], ['Non', 1]]);
 const xs = M.xulosa(ctx({ tot: { kcal: 2400, p: 110, f: 80, c: 260 }, foods: ctx({}).foods }), 'uz'); assert.ok(/110/.test(xs.yaxshi) && /100/.test(xs.yaxshi), xs.yaxshi); assert.ok(/400/.test(xs.ogdi), xs.ogdi); assert.equal(xs.k, 'k'); assert.ok(xs.ertaga.length > 5);
-const lw = M.xulosa(ctx({ floor: 1500, tot: { kcal: 900, p: 120, f: 20, c: 100 } }), 'uz'); assert.ok(lw.low); assert.doesNotMatch(lw.yaxshi, /bajarildi|me'yorda/, 'kam yeyishda maqtov yo\'q'); assert.ok(/900/.test(lw.ogdi) && /1 ?500/.test(lw.ogdi), lw.ogdi);
+const lw = M.xulosa(ctx({ floor: 1500, tot: { kcal: 900, p: 120, f: 20, c: 100 } }), 'uz'); assert.ok(lw.low); assert.equal(lw.yaxshi, null, 'v123: minimumdan past kunda «Yaxshi tomoni» umuman yo\'q (zid gap bo\'lmasin)'); assert.ok(/900/.test(lw.ogdi) && /1 ?500/.test(lw.ogdi), lw.ogdi);
 assert.equal(M.tahlil([{}, {}, {}], { window: 14 }).need, 1);
 const rows = []; for (let i = 0; i < 8; i++) { const we = i % 7 >= 5; rows.push({ d: 'x' + i, wd: i % 7, kcal: we ? 2600 : 2000, p: i < 2 ? 110 : 60, f: 70, limit: 2000, pgoal: 100, foods: [{ name: 'Osh', kcal: 900, f: 40, meal: 'l' }, { name: 'Kola', kcal: we ? 300 : 200, f: 0, meal: 'l', drink: true }, { name: 'Somsa', kcal: we ? 1400 : 900, f: 30, meal: 'd' }] }); }
 const an = M.tahlil(rows, { window: 14 }), F = Object.fromEntries(an.findings.map((f) => [f.k, f]));
@@ -66,7 +66,8 @@ const txt = async (p, s) => (await p.locator(s).first().innerText()).replace(/\s
 try {
   /* 5. makro paneli + oynasi */
   { const st = seed({ food: [[T0, 'somsa', 'l', 600, 20, 40, 60], [T0, 'non', 'b', 500, 15, 2, 100], [T0, 'qazi', 'l', 300, 10, 28, 0]] }); const pl = S.plan(st.profile).macros;
-    const p = await open({ st }); const rows = await p.locator('#bjuCard .mk-row').evaluateAll((e) => e.map((x) => [x.getAttribute('data-m'), x.className.match(/mk-(kam|deyarli|bajarildi|oshdi)/)[1], x.getAttribute('aria-label')]));
+    const p = await open({ st, hour: 21 }); const rows = await p.locator('#bjuCard .mk-row').evaluateAll(          /* v123: kun davomida (20:00 gacha) «kam» neytral — holat kechqurun */
+(e) => e.map((x) => [x.getAttribute('data-m'), x.className.match(/mk-(kam|deyarli|bajarildi|oshdi)/)[1], x.getAttribute('aria-label')]));
     assert.deepEqual(rows.map((r) => r[0]), ['p', 'f', 'c']); const exp = (v, g) => M.holat(v, g); assert.deepEqual(rows.map((r) => r[1]), [exp(45, pl.p), exp(70, pl.f), exp(160, pl.c)]);
     const fOver = await p.locator('#bjuCard .mk-row[data-m=f]').evaluate((e) => [getComputedStyle(e.querySelector('.mk-f')).backgroundColor, parseFloat(e.querySelector('.mk-g').style.left)]); assert.ok(fOver[1] < 100, 'maqsad belgisi chiziq ichida');
     await p.click('#bjuCard .mk-row[data-m=f]'); await p.waitForSelector('#mkTop'); const top = await p.locator('#mkTop .rz-row').allInnerTexts(); assert.equal(top.length, 3); assert.match(top[0], /^1\. Somsa[\s\S]*40 g$/); assert.match(top[1], /^2\. Qazi[\s\S]*28 g$/); assert.ok((await txt(p, '#mkTip')).length > 10);
@@ -91,14 +92,14 @@ try {
   /* 8. kun xulosasi */
   { const p = await open({ hour: 20, st: seed({ food: [[T0, 'non', 'b', 300, 8, 2, 60], [T0, 'somsa', 'l', 700, 22, 52, 70], [T0, 'osh', 'd', 700, 25, 25, 90]] }) });
     await p.evaluate(() => { const K = window.__kalkifit; }); await p.waitForTimeout(1200); if (!(await p.locator('#kxList').count())) { await p.click('#dayEnd'); await p.waitForSelector('#kxList', { timeout: 5000 }); }
-    const li = await p.locator('#kxList li:not(.ex)').allInnerTexts(); assert.equal(li.length, 3);          /* v120: ekstremal qatorlar (li.ex) — alohida */ assert.match(li[1], /Og'di[\s\S]*\d/); assert.equal(await p.locator('#kxRings .kx-r').count(), 3); assert.deepEqual(p.errs, []); await p.context().close(); }
+    const li = await p.locator('#kxList li:not(.ex)').allInnerTexts(); assert.equal(li.length, 3);          /* v120: ekstremal qatorlar (li.ex) — alohida */ assert.match(li[1], /E'tibor bering[\s\S]*\d/); assert.equal(await p.locator('#kxRings .kx-r').count(), 3); assert.deepEqual(p.errs, []); await p.context().close(); }
   log('Kun xulosasi: 21:00 dan keyin bir marta (yoki «Kunni yakunlash») — 3 qator (yaxshi / og\'di raqam + sabab / ertaga) va 3 makro halqasi');
 
   /* 9. Tahlil */
   { const food = []; for (let i = 1; i <= 6; i++) { const d = D.addDays(T0, -i); food.push([d, 'osh', 'l', 900, 25, 35, 110], [d, 'kola', 'l', 300, 0, 0, 75], [d, 'somsa', 'd', 900, 25, 50, 80]); }
-    const st = seed({ food }); let p = await open({ st }); await p.click('[data-act=tab][data-v=history]'); await p.waitForSelector('#tlCard'); assert.match(await txt(p, '#tlCard'), /^Tahlil/);
+    const st = seed({ food }); let p = await open({ st }); await p.click('[data-act=tab][data-v=history]'); await p.waitForSelector('#tlCard'); assert.match(await txt(p, '#tlCard'), /^Nega vazn tushmayapti\?/);
     const tops = await p.evaluate(() => [document.getElementById('tlCard').getBoundingClientRect().top, (document.getElementById('hkCard') || document.body).getBoundingClientRect().top]); assert.ok(tops[0] <= tops[1], 'Tarix — eng tepada');
     await p.click('#tlCard'); await p.waitForSelector('.tl-main'); assert.match(await txt(p, '.tl-main'), /asosiy sababi/); assert.ok(await p.locator('.tl-f').count() >= 6); assert.match(await txt(p, '.tl-f[data-k=ichimlik]'), /300 kkal/); assert.deepEqual(p.errs, []); await p.context().close();
-    p = await open({ st: seed({ food: food.slice(0, 6) }) }); await p.click('[data-act=tab][data-v=history]'); await p.waitForSelector('#tlCard'); assert.match(await txt(p, '#tlCard'), /yana 2 kun/i); await p.context().close(); }
-  log('Tahlil: Tarix\'da eng tepada; asosiy sabab katta, topilmalar (ichimlik 300 kkal/kun …); 2 kun bo\'lsa — «yana 2 kun»');
+    p = await open({ st: seed({ food: food.slice(0, 6) }) }); await p.click('[data-act=tab][data-v=history]'); await p.waitForSelector('#taGate'); assert.match(await txt(p, '#taGate'), /3 kundan 2 kun/i); assert.equal(await p.locator('#tlCard').count(), 0, 'v123: ma\'lumot yetmasa karta yashirin — tepada bitta progress'); await p.context().close(); }
+  log('Tahlil: Tarix\'da eng tepada; asosiy sabab katta, topilmalar (ichimlik 300 kkal/kun …); 2 kun bo\'lsa — karta yashirin, tepada bitta progress «3 kundan 2 kun» (v123)');
 } catch (e) { console.error(e); process.exitCode = 1; } finally { await b.close(); srv.close(); }

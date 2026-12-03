@@ -2,6 +2,28 @@
  "app": "kalkifit",
  "items": [
   {
+   "v": 123,
+   "d": "2026-12-03",
+   "bn": {
+    "uz": "Ilova soddaroq va tushunarliroq",
+    "ru": "Приложение проще и понятнее"
+   },
+   "items": [
+    {
+     "uz": "Har bir narsa endi bitta nom bilan: «Rasmga olish», «Aytib berish», «Kafe menyusi», «Hafta xulosasi»",
+     "ru": "У каждой вещи теперь одно название: «Сфотографировать», «Сказать голосом», «Меню кафе», «Итоги недели»"
+    },
+    {
+     "uz": "Tahlil tepasida bitta yo'l-ko'rsatkich: yana nechta kun yozish kerakligi; bo'sh kartalar yashirildi",
+     "ru": "Вверху «Анализа» один ориентир: сколько дней ещё записать; пустые карточки скрыты"
+    },
+    {
+     "uz": "Maslahatlar vaqtga mos: yozilgan ovqat eslatilmaydi, kun xulosasi kechqurun chiqadi",
+     "ru": "Советы по времени: записанная еда не напоминается, итог дня — вечером"
+    }
+   ]
+  },
+  {
    "v": 122,
    "d": "2026-12-03",
    "bn": {

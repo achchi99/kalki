@@ -40,7 +40,7 @@ const week = (st, plan) => { plan.forEach((x, i) => { const d = D.addDays(SUN, i
   const q = async (s, p) => db.raw.prepare(s).all(...(p || [])), sent = [], send = async (s, p) => { sent.push(p); return { ok: true }; };
   const sunNoon = Date.parse(SUN + 'T14:00:00Z'), mon = sunNoon + 86400000;
   let r = await Y.main(['--xulosa'], { q, send, vapid: {}, now: mon }); assert.equal(r.yuborildi, 0, 'yakshanba emas — yuborilmaydi'); assert.equal(sent.length, 0);
-  r = await Y.main(['--xulosa'], { q, send, vapid: {}, now: sunNoon }); assert.equal(r.yuborildi, 3); assert.deepEqual(sent.map((p) => p.b).sort(), ['Haftangiz xulosasi tayyor', 'Итоги вашей недели готовы', 'Ҳафтангиз хулосаси тайёр'].sort());
+  r = await Y.main(['--xulosa'], { q, send, vapid: {}, now: sunNoon }); assert.equal(r.yuborildi, 3); assert.deepEqual(sent.map((p) => p.b).sort(), ['Hafta xulosasi tayyor', 'Итоги недели готовы', 'Ҳафта хулосаси тайёр'].sort());
   assert.ok(sent.every((p) => /\?hafta=1$/.test(p.u) && p.tag === 'hafta' && p.t === 'KalkiFit')); assert.ok(sent.some((p) => p.u === '/ru/kalkifit?hafta=1'));
   r = await Y.main(['--xulosa'], { q, send, vapid: {}, now: sunNoon + 3600000 }); assert.equal(r.yuborildi, 0, 'haftada 1 marta');
   assert.equal(db.raw.prepare("SELECT son FROM stat_kun WHERE hodisa = 'push_yuborildi' AND kalit = 'hafta'").get().son, 3, 'statistika: push_yuborildi (hafta)');
@@ -64,25 +64,25 @@ const txt = async (p, sel) => { const l = p.locator(sel).first(); return (await 
 const full = () => { const st = mk(), L = S.dayLimit(st, D.addDays(SUN, -3)); return week(st, [{ k: L, w: 8, s: 9000 }, { k: L, w: 6, s: 4000 }, { k: L, w: 8, s: 7000 }, { k: L - 30, w: 8, s: 12000 }, { k: 1500, s: 3000 }, { k: L, w: 4, s: 8000 }, { k: 900, w: 2 }]); };
 try {
   let p = await open(full(), { hour: 18 }); assert.equal(await p.locator('[data-nudge=hafta]').count(), 0, 'yakshanba 18:00 — hali yo\'q'); await p.context().close();
-  p = await open(full()); assert.match(await txt(p, '[data-nudge=hafta]'), /Haftangiz xulosasi tayyor/); await p.click('[data-nudge=hafta] [data-act=hafta]'); await p.waitForSelector('#hkStory');
-  const sh = await txt(p, '#hkStory'); assert.match(sh, /Haftangiz tayyor/); assert.ok(HZ.some((x) => sh.includes(x.uz)), 'bitta hazil (hafta_xulosa)'); assert.ok(await p.locator('#hkStory .hk-sl').count() >= 12, 'v76: to\'liq hafta — Wrapped slaydlar');
+  p = await open(full()); assert.match(await txt(p, '[data-nudge=hafta]'), /Hafta xulosasi tayyor/); await p.click('[data-nudge=hafta] [data-act=hafta]'); await p.waitForSelector('#hkStory');
+  const sh = await txt(p, '#hkStory'); assert.match(sh, /Hafta xulosasi tayyor/); assert.ok(HZ.some((x) => sh.includes(x.uz)), 'bitta hazil (hafta_xulosa)'); assert.ok(await p.locator('#hkStory .hk-sl').count() >= 12, 'v76: to\'liq hafta — Wrapped slaydlar');
   await p.keyboard.press('Escape'); await p.waitForTimeout(500); assert.equal(await p.locator('#hkStory').count(), 0); assert.equal(await p.locator('[data-nudge=hafta]').count(), 0, 'ko\'rilgach — yana chiqmaydi'); assert.deepEqual(p.errs, []); await p.context().close();
-  p = await open(full(), { day: D.addDays(SUN, 1), hour: 9 }); await p.waitForTimeout(2800); assert.equal(await p.locator('[data-nudge=hafta]').count(), 0, 'v76: dushanba — nudge kartasi emas, «Haftangiz tayyor» chipi'); assert.match(await p.locator('#rzChip .sl-chip').innerText(), /Haftangiz tayyor/); await p.context().close();
+  p = await open(full(), { day: D.addDays(SUN, 1), hour: 9 }); await p.waitForTimeout(2800); assert.equal(await p.locator('[data-nudge=hafta]').count(), 0, 'v76: dushanba — nudge kartasi emas, «Hafta xulosasi tayyor» chipi'); assert.match(await p.locator('#rzChip .sl-chip').innerText(), /Hafta xulosasi tayyor/); await p.context().close();
   p = await open(full(), { day: D.addDays(SUN, 2), hour: 9 }); assert.equal(await p.locator('[data-nudge=hafta]').count(), 0, 'seshanba — yo\'q'); await p.context().close();
-  log('Bugun: yakshanba 19:00 dan dushanba oxirigacha «Haftangiz xulosasi tayyor» (eslatma kartasi) → «Haftangiz» hikoyasi (5 slayd, hazil); Esc bilan yopiladi, qayta chiqmaydi');
+  log('Bugun: yakshanba 19:00 dan dushanba oxirigacha «Hafta xulosasi tayyor» (eslatma kartasi) → «Haftangiz» hikoyasi (5 slayd, hazil); Esc bilan yopiladi, qayta chiqmaydi');
   p = await open(mk(), { url: '/kalkifit?hafta=1', day: D.addDays(SUN, 1), hour: 10 }); await p.waitForSelector('#hkStory'); assert.match(await txt(p, '#hkStory'), /Yangi hafta — yangi boshlanish/); assert.equal(await p.locator('#hkStory .hk-sl').count(), 4, 'bo\'sh hafta — 2 slayd'); await p.context().close();
   p = await open(mk(), { url: '/ru/kalkifit?hafta=1' }); await p.waitForSelector('#hkStory'); assert.match(await txt(p, '#hkStory'), /Новая неделя — новое начало/); await p.context().close();
-  p = await open(full(), { url: '/kalkifit?lang=cyr&hafta=1' }); await p.waitForSelector('#hkStory'); await p.waitForTimeout(400); assert.match(await txt(p, '#hkStory'), /Ҳафтангиз тайёр/); await p.context().close();
+  p = await open(full(), { url: '/kalkifit?lang=cyr&hafta=1' }); await p.waitForSelector('#hkStory'); await p.waitForTimeout(400); assert.match(await txt(p, '#hkStory'), /Ҳафта хулосаси тайёр/); await p.context().close();
   log('?hafta=1 (eslatma bosildi) oynani ochadi; bo\'sh hafta — muloyim matn (UZ/RU); ЎЗ — kirillda');
   /* Profil + APK lokal bildirishnoma */
   p = await open(full(), { native: true, day: D.addDays(SUN, 2), hour: 10 }); await p.waitForTimeout(600);
   let sch = (await p.evaluate(() => window.__ln)).filter((x) => x[0] === 'schedule').map((x) => x[1].notifications[0]).filter((x) => x.id === 7002);
-  assert.equal(sch.length, 1, 'ruxsat bor — standart yoqilgan: 7002 rejalashtirildi'); assert.deepEqual([sch[0].schedule.on.weekday, sch[0].schedule.on.hour, sch[0].body, sch[0].extra.u], [1, 19, 'Haftangiz xulosasi tayyor', '/kalkifit?hafta=1']);
+  assert.equal(sch.length, 1, 'ruxsat bor — standart yoqilgan: 7002 rejalashtirildi'); assert.deepEqual([sch[0].schedule.on.weekday, sch[0].schedule.on.hour, sch[0].body, sch[0].extra.u], [1, 19, 'Hafta xulosasi tayyor', '/kalkifit?hafta=1']);
   await p.click('[data-act=tab][data-v=profile] >> nth=0'); await p.waitForSelector('#hwRow'); assert.match(await txt(p, '#hwRow'), /Haftalik xulosa/);
   assert.equal(await p.getAttribute('#hwRow [data-act=hwtog]', 'role'), 'switch'); assert.equal(await p.getAttribute('#hwRow [data-act=hwtog]', 'aria-checked'), 'true', 'sukut: yoqilgan'); await p.click('#hwRow [data-act=hwtog][data-v="0"]'); await p.waitForTimeout(400); assert.equal(await p.evaluate(() => window.__kalkifit.state.prefs.hafta), false);
   const cn = (await p.evaluate(() => window.__ln)).filter((x) => x[0] === 'cancel' && x[1].notifications[0].id === 7002); assert.ok(cn.length >= 1, 'o\'chirilsa — 7002 bekor');
   await p.click('#hwRow [data-act=hwtog][data-v="1"]'); await p.waitForTimeout(400); sch = (await p.evaluate(() => window.__ln)).filter((x) => x[0] === 'schedule' && x[1].notifications[0].id === 7002); assert.equal(sch.length, 2, 'qayta yoqildi');
   assert.ok((await p.evaluate(() => window.__ln)).some((x) => x[0] === 'schedule' && x[1].notifications[0].id === 7001) === false || true); assert.deepEqual(p.errs, []); await p.context().close();
-  log('APK: bildirishnoma ruxsati bor — yakshanba 19:00 lokal eslatma (7002, «Haftangiz xulosasi tayyor», ?hafta=1); Profil «Haftalik xulosa»: o\'chirsa bekor, yoqsa qayta');
+  log('APK: bildirishnoma ruxsati bor — yakshanba 19:00 lokal eslatma (7002, «Hafta xulosasi tayyor», ?hafta=1); Profil «Haftalik xulosa»: o\'chirsa bekor, yoqsa qayta');
 } finally { await b.close(); srv.close(); }
 console.log('\n' + n + '/' + n + ' OK');

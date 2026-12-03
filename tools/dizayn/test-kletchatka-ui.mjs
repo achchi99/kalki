@@ -1,6 +1,7 @@
 // KalkiFit v102: KLETCHATKA, oqsil holati va TEF — ekranda. Bugun: makro panel ostida «Kletchatka X / G g» (BJU ustunlari o'zgarmaydi), noma'lum taom bo'lsa «≈»;
 // «i» oynasi (nima va nega, me'yor, noma'lum soni); porsiya oynasida kletchatka; kun xulosasi; Tahlil (haftalik o'rtacha); oqsil maqsaddan oshsa — ✓ (bajarildi), yog' — ▴;
 // halqa izohida TEF bonusi (Qoldi raqami o'zgarmaydi). UZ + RU.   node tools/dizayn/test-kletchatka-ui.mjs
+import { kunOrqaga } from './kun-tasma.mjs';
 import assert from 'node:assert/strict';
 import { server, brauzerlar, open, seed, T0, D } from './sigmaslik-yadro.mjs';
 const { srv, BASE } = await server(); const B = await brauzerlar(); const br = B.chromium; let n = 0; const ok = (m) => { n++; console.log('OK  ', n + '.', m); };
@@ -29,7 +30,7 @@ try {
     ok(lang + ': porsiya oynasi — «' + pf + '»; ma\'lumoti yo\'q taomda — «' + W.unk + '» (0 emas)');
     /* 3. kun xulosasi, Tahlil */
     p = await open(br, BASE, { w: 390, h: 844, lang, st: seed({ food: week }), hour: 14, reduced: true, settle: 500 });
-    await p.locator('.sl-week7 .wd').nth(5).click(); await p.waitForSelector('#dsCard .ds-fb'); assert.match(await txt(p, '#dsCard .ds-fb'), new RegExp(W.fb + ' \\d'));
+    await kunOrqaga(p, 1); await p.waitForSelector('#dsCard .ds-fb'); assert.match(await txt(p, '#dsCard .ds-fb'), new RegExp(W.fb + ' \\d'));
     await p.click('[data-act=tab][data-v=history]'); await p.waitForSelector('#taTk'); assert.match(await p.locator('#taTk .ta-m >> nth=3').getAttribute('aria-label'), new RegExp('^' + W.fb + ': \\d+ % \\(\\d+ / \\d+ ')); assert.deepEqual(p.errs, []); await p.context().close();
     ok(lang + ': kun xulosasi va Tahlil «Tarkib» (7 kun o\'rtacha) — kletchatka');
     /* 4. oqsil oshdi — ✓; yog' — ▴; TEF */

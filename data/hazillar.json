@@ -891,8 +891,8 @@
   {
    "id": "streak7-6",
    "holat": "streak7",
-   "uz": "Bir haftalik seriya. Divan buni sezib, taslim bo'lyapti.",
-   "ru": "Недельная серия. Диван это чувствует и потихоньку сдаётся."
+   "uz": "Bir hafta ketma-ket. Divan buni sezib, taslim bo'lyapti.",
+   "ru": "Неделя подряд. Диван это чувствует и потихоньку сдаётся."
   },
   {
    "id": "streak7-7",
@@ -903,8 +903,8 @@
   {
    "id": "streak7-8",
    "holat": "streak7",
-   "uz": "Seriya 7 kunga yetdi. Shu ruhda davom!",
-   "ru": "Серия — 7 дней. Так держать!"
+   "uz": "7 kun ketma-ket! Shu ruhda davom!",
+   "ru": "7 дней подряд. Так держать!"
   },
   {
    "id": "empty_day-1",
@@ -1817,14 +1817,14 @@
    "id": "streak-y1",
    "holat": "streak",
    "uz": "{days} kun ketma-ket. Bahonalar ishsiz qoldi.",
-   "ru": "Серия — {days}. Отговорки остались без работы.",
+   "ru": "Дней подряд: {days}. Отговорки остались без работы.",
    "yangi": true
   },
   {
    "id": "streak-y2",
    "holat": "streak",
    "uz": "{days} kun ketma-ket. Kalendarda bo'sh katak qolmadi.",
-   "ru": "Серия — {days}. В календаре не осталось пустых клеток.",
+   "ru": "Дней подряд: {days}. В календаре не осталось пустых клеток.",
    "yangi": true
   },
   {
@@ -1844,8 +1844,8 @@
   {
    "id": "streak-y5",
    "holat": "streak",
-   "uz": "Seriya: {days} kun. Endi odat o'zi eslatadi.",
-   "ru": "Серия: {days}. Привычка уже напоминает сама.",
+   "uz": "{days} kun ketma-ket. Endi odat o'zi eslatadi.",
+   "ru": "Дней подряд: {days}. Привычка уже напоминает сама.",
    "yangi": true
   },
   {

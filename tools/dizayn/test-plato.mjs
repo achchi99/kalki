@@ -58,8 +58,8 @@ try {
   assert.match(nb(await p.locator('#rzToast').innerText()), /^Bu hafta: Kechki ovqatni ham yozing/, 'keyingi ochilishda eslatma — birinchi belgilanmagan ish'); await p.context().close();
   ok('Sinab ko\'ring: belgi saqlanadi (qayta ochish, qayta yuklash); «Eslatib turilsin» → keyingi ochilishda «Bu hafta: …» (kuniga 1); tortib yopish ishlaydi; stat hodisalari anonim');
   /* ---- 3. holatlar ---- */
-  p = await open(PD.build('kam', S)); await hist(p); assert.match(nb(await p.locator('#plCta').innerText()), /yana \d+ (kun|marta)/i, 'ma\'lumot kam: nima yetmasligi'); assert.ok(await p.locator('#plCta.need').count());
-  await p.click('#plCta'); await p.waitForTimeout(600); assert.match(nb(await p.locator('#rzSheet').innerText()), /Tahlil uchun ma'lumot yetarli emas[\s\S]*yana \d+/i); assert.equal(await p.locator('#rzSheet .pl-cs').count(), 0); await p.context().close();
+  p = await open(PD.build('kam', S)); await hist(p); assert.equal(await p.locator('#plCta').count(), 0, 'v123: ma\'lumot kam — Tahlil\'da bo\'sh «yana N …» kartasi yashirin (keyingi qadam tepada bitta)');
+  await p.context().close();          // v123: «yana N …» kartasi Tahlil'da yashirin (oyna — Maslahat → «Tahlil va maslahatlar» orqali)
   p = await open(PD.build('tez', S)); await hist(p); await p.click('#plCta'); await p.waitForTimeout(600); let tx = nb(await p.locator('#rzSheet').innerText());
   assert.match(tx, /Juda tez ketyapsiz/); assert.match(tx, /mushak va kuchingizga zarar/); assert.equal(await p.locator('#rzSheet .pl-cs').count(), 0, 'tez ozishda sabablar o\'rniga ogohlantirish');
   await p.click('#rzSheet [data-act=plgoal]'); await p.waitForTimeout(700); assert.equal(await sheet(p), 'prof', 'Limitni oshirish → Profil (maqsad)'); await p.context().close();
@@ -69,11 +69,11 @@ try {
   for (const k of ['saqlash', 'olish']) { p = await open(PD.build(k, S)); await hist(p); assert.equal(await p.locator('#plCta').count(), 0, k + ': karta yo\'q'); assert.ok(await p.locator('.pl-w').count(), 'trend kartasi baribir bor'); await p.click('.rz-tab[data-v=more]'); await p.waitForTimeout(600); assert.equal(await p.locator('[data-act=feat][data-fk=plato]').count(), 0, k + ': Imkoniyatlar qatori yo\'q'); await p.context().close(); }
   ok('Holatlar: ma\'lumot kam — «Yana N …»; juda tez — ogohlantirish + «Limitni oshirish» (Profil); qadamsiz — qadam sababi ham, bu haqda gap ham yo\'q; joyida — «Hammasi to\'g\'ri»; saqlash / vazn olish — karta va qator yo\'q');
   /* ---- 4. Imkoniyatlar → Natijalar; «Haftangiz» ichida bir marta ---- */
-  p = await open(PD.build('demo', S)); await p.click('.rz-tab[data-v=more]'); await p.waitForTimeout(600);
+  p = await open(PD.build('demo', S)); await p.click('.rz-tab[data-v=advice]'); await p.waitForTimeout(600);          // v123: «omillar» — Maslahat → «Tahlil va maslahatlar» (Yana'da takrorlanmaydi)
   const fr = p.locator('.sl-feats [data-act=feat][data-fk=plato]'); assert.equal(await fr.count(), 1); assert.match(nb(await fr.innerText()), /Natijaga ta'sir qilishi mumkin bo'lgan omillar\s+Vazn sekin o'zgarsa — sabablarini ko'ring/);
   await fr.click(); await p.waitForTimeout(600); assert.equal(await sheet(p), 'plato'); await p.keyboard.press('Escape'); await p.waitForTimeout(400);
   await p.click('[data-act=tab][data-v=today]'); await p.waitForTimeout(500); await p.click('.rz-tab[data-v=more]'); await p.waitForTimeout(500);
-  assert.ok((await p.locator('#rzMain .sl-feat').count()) > 8, '«Yana» bo\'limi ochildi'); { const g = await p.evaluate(() => { const bt = document.querySelector('#ftDr [data-act=ftpath][data-p=natija]'); if (bt) bt.click(); const el = document.querySelector('#rzMain [data-fk=plato]'); return el ? 'Natijalar' : null; }); assert.equal(g, 'Natijalar', 'panel: Natijalarim yo\'lida'); await p.keyboard.press('Escape'); await p.waitForTimeout(400); }
+  /* v123: Yana'da «omillar» qatori yo'q (Tahlil'dagi vazn kartasida va Maslahat'da) */ assert.equal(await p.locator('#rzMain [data-fk=plato]').count(), 0, 'Yana: omillar takrorlanmaydi');
   await p.context().close(); p = await open(PD.build('ios', S)); await hist(p); await p.click('#hkCard'); await p.waitForTimeout(600); for (let i = 0; i < 20 && (await p.evaluate(() => { const e = document.querySelector('#hkStory .hk-sl.on:not(.out)'); return e && e.getAttribute('data-k'); })) !== 'goal'; i++) { await p.keyboard.press('ArrowRight'); await p.waitForTimeout(450); }          /* v76: «Nega sekin?» — maqsad slaydida */
   assert.equal(await p.locator('.hk-pl:not(.hk-pr)').count(), 1, 'Haftangiz: eslatma matni'); assert.match(nb(await p.locator('.hk-pl:not(.hk-pr)').textContent()), /kutilganidan sekin tushyapti/);
   await p.click('[data-hk=plato]'); await p.waitForTimeout(800); assert.equal(await sheet(p), 'plato', 'Haftangiz → tahlil'); await p.keyboard.press('Escape'); await p.waitForTimeout(400);

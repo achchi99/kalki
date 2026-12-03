@@ -60,7 +60,7 @@ try {
     const p = await open(br, BASE, { w: 390, lang: 'ru', st: mk(FAT, { past: [[1, FAT], [2, FAT]] }), hour: 22, settle: 900, reduced: true }); const c = await card(p);
     assert.ok(c, 'karta bor'); let c2 = c; for (let i = 0; i < 3 && c2 && c2.id !== 'yog'; i++) { await p.click('#exCard [data-act=exx]'); await p.waitForTimeout(400); c2 = await card(p); } /* oldingi turlar (bo'sh kkal, oqsil) yopilgach */ assert.ok(c2 && c2.id === 'yog' && /3-й день подряд/.test(c2.t), 'yog\': ' + JSON.stringify(c2)); MSG['yog.ru'] = c2.t + '. ' + c2.b; await p.context().close(); ok('3 kun yog\'li: «Жирная еда 3-й день подряд (жир — … %)» (oldingi turlar yopilgach — navbatdagi tur)'); }
   /* 8. Tahlil → Tarkib: eng ko'p kkal bergan toifalar */
-  for (const lang of ['uz', 'ru']) { const p = await open(br, BASE, { w: 390, lang, st: mk(BAL, { past: [[1, CHIPS], [2, BAL], [3, CHIPS]] }), hour: 22, settle: 900, reduced: true });
+  for (const lang of ['uz', 'ru']) { const p = await open(br, BASE, { w: 390, lang, st: mk(BAL, { past: [[1, CHIPS], [2, BAL], [3, CHIPS], [4, BAL], [5, BAL]] }), hour: 22, settle: 900, reduced: true });
     await p.click('[data-act=tab][data-v=history]'); await p.waitForTimeout(900); await p.waitForSelector('#exWk', { timeout: 4000 });
     const rows = await p.$$eval('#exWk li', (L) => L.map((e) => e.querySelector('.ex-wn').textContent + ' ' + e.querySelector('b').textContent)); assert.ok(rows.length >= 3 && rows.length <= 4, rows);
     assert.ok(await p.locator('#exWk li.bosh').count() >= 1, 'bo\'sh kaloriya toifasi ajratilgan'); const f = await p.textContent('.ex-wf'); assert.ok(/\d/.test(f), f);
@@ -68,7 +68,7 @@ try {
     MSG['tahlil.' + lang] = rows.join(' · ') + ' — ' + f; assert.deepEqual(p.errs, []); await p.context().close(); }
   ok('Tahlil → Tarkib: «Eng ko\'p kkal bergan toifalar · 7 kun» (3–4 qator, foiz, bo\'sh kaloriya ajratilgan) — uz, ru');
   /* 9. sig'dirish: 320 px, katta shrift, uz/ЎЗ/ru — karta va Tahlil bloki toshmaydi */
-  for (const lang of ['uz', 'cyr', 'ru']) { const p = await open(br, BASE, { w: 320, lang, st: mk(CHIPS, { past: [[1, CHIPS], [2, BAL]] }), hour: 22, settle: 900, reduced: true, big: true });
+  for (const lang of ['uz', 'cyr', 'ru']) { const p = await open(br, BASE, { w: 320, lang, st: mk(CHIPS, { past: [[1, CHIPS], [2, BAL], [3, BAL]] }), hour: 22, settle: 900, reduced: true, big: true });
     const fit = async (sel) => { const bad = await p.evaluate((s) => { const out = []; document.querySelectorAll(s + ', ' + s + ' *').forEach((e) => { const b = e.getBoundingClientRect(); if (b.width > 0 && (b.right > innerWidth + 1 || b.left < -1)) out.push((e.id || e.className) + ':' + Math.round(b.right)); if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflowX !== 'visible' && e.clientWidth) out.push('scroll:' + (e.id || e.className)); }); return out; }, sel); assert.deepEqual(bad, [], lang + ' ' + sel); };
     await fit('#exCard'); await p.click('[data-act=tab][data-v=history]'); await p.waitForTimeout(900); await p.waitForSelector('#exWk'); await fit('#exWk'); assert.deepEqual(p.errs, []); await p.context().close(); }
   ok('320 px + katta shrift, uz/ЎЗ/ru: karta va toifalar bloki toshmaydi');

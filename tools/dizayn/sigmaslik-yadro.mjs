@@ -85,3 +85,5 @@ export const CHECK = (scope) => {
   return { bad: [...new Set(bad)], over: [...new Set(over)], esc: [...new Set(esc)], clip: [...new Set(clip)], hscroll, cut: [...new Set(cut)], blk: [...new Set(blkBad)], grow: [...new Set(grow)].slice(0, 6), n: boxes.length };
 };
 export const nat = (r) => ['bad', 'over', 'esc', 'clip', 'hscroll', 'cut', 'blk', 'grow'].filter((k) => r[k] && r[k].length).map((k) => k + ': ' + r[k].slice(0, 4).join(' | ')).join(' ;; ');
+/* v123: Bugun kun tasmasi — dushanba…yakshanba (Tahlil haftasi bilan bir xil). Sana bo'yicha kunni bosish: kerak bo'lsa ‹ bilan oldingi haftaga o'tadi */
+export async function kunBos(p, d) { for (let i = 0; i < 6 && !(await p.locator('#wkStrip [data-d="' + d + '"]').count()); i++) { await p.click('[data-act=wkprev]'); await p.waitForTimeout(350); } await p.click('#wkStrip [data-d="' + d + '"]'); }

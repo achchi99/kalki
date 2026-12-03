@@ -28,7 +28,7 @@
   }
   /* bitta jumla — holatlardan (matn grafikka zid bo'lolmaydi: o'sha sanoqlar) */
   function jumla(m, o) {
-    o = o || {}; if (m.full < 2) return { k: 'ta_s_few', d: { n: Math.max(1, 2 - m.full) } };
+    o = o || {}; if (m.full < 2) return { k: 'ta_s_new', d: {} };          // v123: hafta boshida «yana N kun» emas — umumiy keyingi qadam Tahlil tepasida (bitta joyda)
     var t = m.okN + m.loN + m.hiN + m.kamN;
     if (o.qDown) return { k: 'ta_s_qdown', d: {} };
     if (m.okN >= Math.ceil(t * 0.7)) return { k: m.score != null && m.score >= 80 ? 'ta_s_star' : 'ta_s_ok', d: { n: m.okN, t: t } };
@@ -89,8 +89,8 @@
   }
   /* bitta hafta sahifasi */
   function page(m, o) {
-    var j = o.jumla, goal = m.score != null && m.score >= 80 && m.okN >= 5;
-    return '<div class="ta-pg' + (goal ? ' ta-goal' : '') + '" data-w="' + esc(o.w) + '"><div class="ta-top">' + scoreB(m, o) + '<div class="ta-tx"><span class="ta-wk">' + esc(o.wl) + '</span><b class="ta-j">' + esc(j) + '</b><span class="ta-cnt">' + esc(o.t('ta_okN', { n: m.okN, t: m.okN + m.loN + m.hiN + m.kamN })) + '</span></div></div>'
+    var j = o.jumla, goal = m.score != null && m.score >= 80 && m.okN >= 5, tt = m.okN + m.loN + m.hiN + m.kamN;          // v123: bo'sh qiymatlar («0/0 kun me'yorda», «— sifat») ko'rsatilmaydi
+    return '<div class="ta-pg' + (goal ? ' ta-goal' : '') + '" data-w="' + esc(o.w) + '"><div class="ta-top">' + (m.score == null ? '' : scoreB(m, o)) + '<div class="ta-tx"><span class="ta-wk">' + esc(o.wl) + '</span><b class="ta-j">' + esc(j) + '</b>' + (tt > 0 ? '<span class="ta-cnt">' + esc(o.t('ta_okN', { n: m.okN, t: tt })) + '</span>' : '') + '</div></div>'
       + '<div class="ta-days">' + m.days.map(function (x) { return capsB(x, o); }).join('') + '</div></div>';
   }
   /* 30 kun — kalendar (a: doiralar, b: kapsulalar); daraja: 0 yozilmagan · 1 yozilgan · 2 me'yorda · 3 me'yorda + sifat 70+ */

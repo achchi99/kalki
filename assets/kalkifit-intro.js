@@ -1,6 +1,9 @@
-/* kalki.uz — KalkiFit: TANISHTIRUV — 3 ekran, har birida bitta katta jonli rasm (CSS animatsiya) va bitta jumla.
+/* kalki.uz — KalkiFit: TANISHTIRUV (v123) — 2 ekran, har birida bitta rasm (CSS) va bitta jumla.
  * Birinchi ochilishda til tanlangandan KEYIN, profil savollaridan OLDIN (bir marta: localStorage kalki_intro_v2); Profil → «Tanishtiruvni qayta ko'rish»; ?demo=1&intro=1.
- *   1) ayting yoki suratga oling (ovoz · rasm · menyu)  2) qadam va suv o'zi hisoblanadi  3) har yakshanba — «Haftangiz» (hikoya kadri)
+ *   1) ilova nima beradi — bitta jumla + Bugun ekranining kichik nusxasi (halqa, oqsil/yog'/uglevod, ovqat qatori)
+ *   2) ovqatni qanday yozish — yozing · ayting · suratga oling
+ * v123: «Choy suvga qo'shiladi» va «Hamma imkoniyat Yana'da» slaydlari olib tashlandi — ular kerakli joyda bir martalik maslahat (kalkifit-app.js hintOnce);
+ *   maslahatchi tanlash ham kirishda YO'Q (standart maslahatchi; birinchi maslahat kartasida «Maslahatchini o'zgartirish»). Test: test-kalkifit-tanishtiruv (≤ 2 ekran).
  * Hech qachon qotib qolmaydi: «O'tkazib yuborish» doim ko'rinadi, Escape va tugmalar yopadi; prefers-reduced-motion — animatsiyasiz.
  * kalkifit-app.js dan OLDIN yuklanadi: window.KalkiIntroUI = { init, show, isOpen, act }. */
 (function () {
@@ -8,33 +11,30 @@
   var A = null, open = false, idx = 0, fin = null, last = null;
   var D = {
     uz: {
-      inT1: "Markazdagi «+»: yozing, ayting yoki suratga oling", inT2: "Qadamlar va suv o'zi hisoblanadi", inT2w: "Choy, sharbat va sho'rva ham suvga o'zi qo'shiladi", inT3: "Hamma imkoniyat «Yana»da, Profil — tepada o'ngda",
+      inT0: "Kuniga qancha yeyish kerakligini hisoblaydi va har bir ovqatni sanab boradi", inT1: "Markazdagi «+»: yozing, ayting yoki suratga oling", inLeft: 'kkal qoldi', inP: 'Oqsil', inF: "Yog'", inC: 'Uglevod',
       inNext: 'Keyingi', inGo: 'Boshlash', inSkip: "O'tkazib yuborish", inOf: '{i}-ekran, {n} tadan',
-      inM1: 'Osh · 1 kosa', inM1b: "Sho'rva · 1 kosa", inSay: "«bir kosa sho'rva va non»", inSt: 'qadam', inWt: 'Suv', inTea: '+ choy', inWk: 'Haftangiz', inWkA: "o'rtacha kkal/kun", inWkB: 'maqsadga yaqin kun'
+      inM1: 'Osh · 1 kosa', inM1b: "Sho'rva · 1 kosa", inSay: "«bir kosa sho'rva va non»"
     },
     ru: {
-      inT1: 'Центральная «+»: напишите, скажите или сфотографируйте', inT2: 'Шаги и вода считаются сами', inT2w: 'Чай, сок и суп сами добавляются к воде', inT3: 'Все возможности — в «Ещё», Профиль — справа вверху',
+      inT0: 'Считает, сколько вам нужно есть в день, и учитывает каждый приём пищи', inT1: 'Центральная «+»: напишите, скажите или сфотографируйте', inLeft: 'ккал осталось', inP: 'Белки', inF: 'Жиры', inC: 'Углеводы',
       inNext: 'Дальше', inGo: 'Начать', inSkip: 'Пропустить', inOf: 'Экран {i} из {n}',
-      inM1: 'Плов · 1 тарелка', inM1b: 'Суп · 1 тарелка', inSay: '«тарелка супа и хлеб»', inSt: 'шагов', inWt: 'Вода', inTea: '+ чай', inWk: 'Ваша неделя', inWkA: 'ккал/день в среднем', inWkB: 'дней близко к цели'
+      inM1: 'Плов · 1 тарелка', inM1b: 'Суп · 1 тарелка', inSay: '«тарелка супа и хлеб»'
     }
   };
   function T(k, o) { return A.T(k, o); }
   function esc(s) { return A.esc(s); }
-  var N = 3;          // v97: + 4-qadam «Maslahatchingizni tanlang» (qiyofa va ism; o'tkazib yuborilsa — standart Lola)
-  function nn() { return A && A.lolaPick && A.lolaPick() ? 4 : 3; }
-  function android() { try { var K = window.KalkiNative; return !!(K && K.isApp && K.isApp() && K.qadam && K.qadam.ok && K.qadam.ok()); } catch (e) { return false; } }
+  var N = 2;          // v123: 2 ekran (ilova nima beradi · ovqatni qanday yozish); maslahatchi tanlash kirishda yo'q
   function art(i) {
-    if (i === 3) return '<div class="in-a in-a4">' + A.lolaPick() + '</div>';
-    if (i === 0) return '<div class="in-a in-a1"><div class="in-trio"><span class="in-c mic">' + A.ico('mic') + '</span><span class="in-c">' + A.ico('cam') + '</span><span class="in-c">' + A.ico('img') + '</span></div>' +
+    if (i === 0) return '<div class="in-a in-a0" aria-hidden="true"><div class="in-scr"><div class="in-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" pathLength="100"/></svg><b>1 240</b><small>' + esc(T('inLeft')) + '</small></div>' +
+      '<div class="in-mac">' + [['inP', 0.62], ['inF', 0.48], ['inC', 0.55]].map(function (m) { return '<span><small>' + esc(T(m[0])) + '</small><i><em style="--w:' + m[1] + '"></em></i></span>'; }).join('') + '</div>' +
+      '<div class="in-r r2"><b>' + esc(T('inM1')) + '</b><span>475 ' + esc(A.T('kcal')) + '</span></div></div></div>';
+    return '<div class="in-a in-a1"><div class="in-trio"><span class="in-c">' + A.ico('pen') + '</span><span class="in-c mic">' + A.ico('mic') + '</span><span class="in-c">' + A.ico('cam') + '</span></div>' +
       '<div class="in-say"><span class="in-wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>' + esc(T('inSay')) + '</span></div>' +
-      '<div class="in-rows"><div class="in-r r1"><b>' + esc(T('inM1b')) + '</b><span>180 ' + esc(A.T('kcal')) + '</span></div><div class="in-r r2"><b>' + esc(T('inM1')) + '</b><span>475 ' + esc(A.T('kcal')) + '</span></div></div></div>';
-    if (i === 1) return '<div class="in-a in-a2">' + (android() ? '<div class="in-st"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" pathLength="100"/></svg><b>6 482</b><small>' + esc(T('inSt')) + '</small></div>' : '') +
-      '<div class="in-gl"><div class="in-glass"><i class="wv"></i></div><b>' + esc(T('inWt')) + '</b><span class="in-tea">' + esc(T('inTea')) + '</span></div></div>';
-    return '<div class="in-a in-a3"><div class="in-story"><div class="in-bars"><i class="on"></i><i></i><i></i><i></i></div><small>' + esc(T('inWk')) + '</small><b class="n">1 864</b><span>' + esc(T('inWkA')) + '</span><b class="n2">5 / 7</b><span>' + esc(T('inWkB')) + '</span></div></div>';
+      '<div class="in-rows"><div class="in-r r1"><b>' + esc(T('inM1b')) + '</b><span>180 ' + esc(A.T('kcal')) + '</span></div></div></div>';
   }
-  function title(i) { return i === 3 ? A.T('inT4') : i === 1 && !android() ? T('inT2w') : T('inT' + (i + 1)); }
+  function title(i) { return T('inT' + i); }
   function html() {
-    N = nn(); var dots = ''; for (var i = 0; i < N; i++) dots += '<i' + (i === idx ? ' class="on"' : '') + '></i>';
+    var dots = ''; for (var i = 0; i < N; i++) dots += '<i' + (i === idx ? ' class="on"' : '') + '></i>';
     var lastS = idx === N - 1;
     return '<div class="in-top"><button type="button" class="sl-txtbtn" data-act="inskip">' + esc(T('inSkip')) + '</button></div>' +
       '<div class="in-body" key="' + idx + '"><div class="in-art">' + art(idx) + '</div><h2 class="in-h" id="inH">' + esc(title(idx)) + '</h2></div>' +

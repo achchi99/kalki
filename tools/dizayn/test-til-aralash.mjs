@@ -5,7 +5,7 @@
 //   node tools/dizayn/test-til-aralash.mjs            (SHOW=1 — topilganlarni chiqarish)
 import assert from 'node:assert/strict';
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
-import { server, brauzerlar, seed, T0, D, ROOT } from './sigmaslik-yadro.mjs';
+import { server, brauzerlar, seed, T0, D, ROOT, kunBos } from './sigmaslik-yadro.mjs';
 const require = createRequire(import.meta.url); const TR = require(path.join(ROOT, 'assets/translit.js')), MS = require(path.join(ROOT, 'assets/kalkifit-maslahat.js')), M = require(path.join(ROOT, 'assets/kalkifit-maslahat-matn.js')), KI = require(path.join(ROOT, 'assets/kalkifit-ism.js'));
 let n = 0; const ok = (m) => { n++; console.log('OK  ', n + '.', m); };
 /* brend/birlik — har rejimda lotincha qolishi mumkin */
@@ -67,7 +67,7 @@ try {
     /* v107: porsiya oynasi — tayyorlash usuli chiplari (Tovada qovurilgan · Duxovkada · Aerogrilda · Bug'da) */
     { await p.click('#mainAdd'); await p.waitForSelector('#fdQ'); await p.fill('#fdQ', mode === 'ru' ? 'котлета куриная' : 'tovuq kotleti'); await settle(700);
       await p.locator('#fdRes .sl-rw [data-act=pickfood]').first().click(); await p.waitForSelector('#fdUsul'); await p.click('#fdUsul [data-o=aerogril]'); await settle(); await scan('Porsiya oynasi (usul chiplari)'); await close(); await close(); }
-    if (await p.locator('.sl-week7 .wd').count()) { await p.locator('.sl-week7 .wd').nth(5).click(); await settle(); await scan('Kecha (kun xulosasi)'); await p.click('.wk-back').catch(() => {}); await settle(); }
+    if (await p.locator('.sl-week7 .wd').count()) { await kunBos(p, D.addDays(T0, -1)); await settle(); await scan('Kecha (kun xulosasi)'); await p.click('.wk-back').catch(() => {}); await settle(); }
     await p.click('[data-act=tab][data-v=history]'); await settle(700); await scan('Tahlil');
     /* v115: Tahlil 3 blokda — kun varag'i, 30 kun, izoh, byudjet, yutuqlar, maktub, «Batafsil» */
     for (const [sel, w, sh] of [['#taHero .ta-day:not([disabled]) >> nth=0', 'Tahlil: kun varag\'i', 1], ['[data-act=tarange][data-n="30"]', 'Tahlil: 30 kun', 0], ['[data-act=tainfo]', 'Tahlil: izoh', 1], ['[data-act=tabudget]', 'Tahlil: byudjet', 1], ['[data-act=ytopen]', 'Yutuqlarim', 1], ['#mkCard', 'Haftalik maktub', 1]]) {

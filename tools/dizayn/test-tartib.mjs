@@ -52,7 +52,7 @@ try {
   s1 = await stOf(p); assert.equal(s1.profile.tartib, 'nobf'); assert.equal(await p.locator('#ttCard').count(), 0);
   await p.click('[data-act=tab][data-v=profile]'); await p.waitForTimeout(600); assert.match(nb(await p.locator('.pf-grp').innerText()), /Kun tartibi Nonushta qilmayman Oqsil maqsadi \d+ g/);
   assert.equal(await p.locator('#rzMain .sl-feats').count(), 0, 'v94: Profilda Imkoniyatlar takrori yo\'q');
-  await p.click('[data-act=tab][data-v=today]'); await p.waitForTimeout(400); await p.click('.rz-tab[data-v=more]'); await p.waitForTimeout(500);  assert.equal(await p.locator('#rzMain [data-fk=tartib]').count(), 1, 'panel: «Mening taomlarim» yo\'lida'); await p.keyboard.press('Escape'); await p.context().close();
+  await p.click('[data-act=tab][data-v=today]'); await p.waitForTimeout(400); await p.click('.sl-hd2 .hd-av'); await p.waitForTimeout(500);  assert.ok(/Kun tartibi/.test(await p.locator('#rzMain').innerText()), 'v123: «Kun tartibi» — Profil → Ovqatlanish (Yana\'da takrorlanmaydi)'); await p.keyboard.press('Escape'); await p.context().close();
   ok('Kun tartibi: bir martalik karta faqat 5+ kun va ≥ 3 kun ovqat yozganlarga (yopsa qaytmaydi); oynada foiz/chiziq yo\'q — real kkal plitkalari (yig\'indi = me\'yor), nonushtasizda «—»; Profil → «Ovqatlanish»; Imkoniyatlar → «Mening»');
   /* ---- 3. Bugun: ovqat budjetlari va qoldiq o'tkazish (kechqurun ko'p, 19:05) ---- */
   let st = seed({ tartib: 'kech', food: [['b', 200, 18], ['l', 500, 22]] }); p = await open(st); let eb = expBud(st, '19:05'); assert.ok(eb.note && eb.note.k >= 50, 'sinov holati: tejalgan ≥ 50');

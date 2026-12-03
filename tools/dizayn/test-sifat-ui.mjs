@@ -33,14 +33,14 @@ try {
     const st = seed({ food: food.concat([[T0, 'qozon-kabob', 'l', 1100, 40, 80, 50]]) }); st.weights = wts.concat(st.weights.filter((w) => !wts.some((x) => x.d === w.d))).sort((a, b) => (a.d < b.d ? -1 : 1)); st.prefs.mslMode = 'jiddiy';
     let p = await open(br, BASE, { w: 390, h: 844, lang, st, hour: 20, reduced: true, settle: 600 });
     /* 1. halqa yonidagi bal va «i» */
-    const ch = await txt(p, '#sqChip b'); assert.match(await txt(p, '#sqChip small'), lang === 'ru' ? /^Качество$/ : /^Sifat$/); assert.match(ch, /^\d{1,3}$/, 'bal: ' + ch); await p.click('#sqChip'); await p.waitForSelector('#sqRows');
+    const ch = await txt(p, '#sqChip b'); assert.match(await txt(p, '#sqChip small'), lang === 'ru' ? /^Качество еды \d{1,3}\/100$/ : /^Ovqat sifati \d{1,3}\/100$/);          /* v123: «Ovqat sifati N/100» */ assert.match(ch, /^\d{1,3}$/, 'bal: ' + ch); await p.click('#sqChip'); await p.waitForSelector('#sqRows');
     assert.equal(await p.locator('#sqRows .sq-row').count(), 5, '5 komponent'); const sh = await txt(p, '#rzSheet'); assert.match(sh, lang === 'ru' ? /белок 30 \+ жир 20 \+ клетчатка 20 \+ калории 20 \+ регулярность 10/ : /oqsil 30 \+ yog' 20 \+ kletchatka 20 \+ kaloriya 20 \+ muntazamlik 10/); assert.equal(await txt(p, '#sqBall'), ch);
     ok(lang + ': halqa yonida sifat bali ' + ch + '; «i» — 5 komponent va ochkolari, formula');
     await p.keyboard.press('Escape'); await p.waitForTimeout(400);
     /* 2. maslahatchi kartasi: ta'sir + aniq to'g'rilash */
     const qid = await p.locator('#mslCard').count() ? await p.locator('#mslCard').getAttribute('data-q') : null, card = /^[abcd]$/.test(qid || '') ? await txt(p, '#mslB') : ''; if (card) { assert.match(card, lang === 'ru' ? /\d+ г [а-яё]/ : /\d+ g [a-z']/i, 'aniq taom va gramm: ' + card); ok(lang + ': maslahatchi kartasi — «' + card.slice(0, 120) + '…»'); }
     /* 3. Tahlil */
-    await p.click('[data-act=tab][data-v=history]'); await p.waitForSelector('#taHero'); assert.ok(await p.locator('#taHero .ta-dots i').count() >= 2, 'oldingi haftalar (≤ 4)'); assert.match(await txt(p, '#taHero .ta-scn b'), /^(\d+|—)$/, 'haftalik sifat bali (to\'liq kun < 2 bo\'lsa «—»)');
+    await p.click('[data-act=tab][data-v=history]'); await p.waitForSelector('#taHero'); assert.ok(await p.locator('#taHero .ta-dots i').count() >= 2, 'oldingi haftalar (≤ 4)'); { const sc = p.locator('#taHero .ta-scn b'); if (await sc.count()) assert.match((await sc.first().innerText()).trim(), /^\d+$/, 'haftalik sifat bali (v123: ball yo\'q bo\'lsa «—» emas — umuman ko\'rsatilmaydi)'); }
     const sw = await txt(p, '#taHero .ta-j'); assert.ok(sw.length > 5 && sw.length < 90, 'bitta qisqa jumla: ' + sw);
     assert.ok(!/(kam ozd|меньше похуд|похудели бы|сбросили бы)/i.test(await txt(p, '#taWrap')), 'vazn da\'vosi yo\'q'); assert.deepEqual(p.errs, []);
     ok(lang + ': Tahlil — haftalik sifat bali, 4 hafta (surish), bitta jumla: «' + sw + '»');

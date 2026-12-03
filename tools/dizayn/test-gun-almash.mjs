@@ -1,6 +1,7 @@
 // KalkiFit «kun almashishi» (v96): kun bosilganda layout BIR PIKSEL ham siljimaydi; halqa yoyi, markaziy raqam, to'lqin, makro chiziq/raqamlar, sarlavha, tanlov belgisi
 // silliq o'zgaradi (oraliq kadrlar virtual soat + pause()/currentTime bilan DETERMINISTIK tekshiriladi, v100); sarlavha tiniq (filter/blur/doimiy transform yo'q); kun xulosasi/Maslahat kartasi birinchi ekranda ko'rinadi;
 // prefers-reduced-motion'da animatsiya yo'q.   WebKit (Safari) + Chromium; UZ + RU; 375×812 va 390×844.   node tools/dizayn/test-gun-almash.mjs
+import { kunOrqaga } from './kun-tasma.mjs';
 import assert from 'node:assert/strict';
 import { server, brauzerlar, open, seed, T0, D } from './sigmaslik-yadro.mjs';
 let n = 0; const log = (m) => { n++; console.log('OK  ', n + '.', m); };
@@ -35,8 +36,8 @@ try {
     if (RUN(1)) for (const legend of [true, false]) {
       const p = await open(br, BASE, { w, h, lang, st: seed({ food: MID }), hour: 14, reduced: true, settle: 500 }); if (!legend) { await p.click('[data-act=wklegx]'); await settled(p); }
       const t0 = await tops(p);
-      await p.locator('.sl-week7 .wd').nth(5).click(); await settled(p); same(t0, await tops(p), tag + ' kecha');
-      await p.locator('.sl-week7 .wd').nth(3).click(); await settled(p); same(t0, await tops(p), tag + ' 3 kun oldin');
+      await kunOrqaga(p, 1); await settled(p); same(t0, await tops(p), tag + ' kecha');
+      await kunOrqaga(p, 3); await settled(p); same(t0, await tops(p), tag + ' 3 kun oldin');
       await p.click('[data-act=wkprev]'); await settled(p); same(t0, await tops(p), tag + ' oldingi hafta');
       await p.click('.wk-back'); await settled(p); same(t0, await tops(p), tag + ' bugunga qaytish'); assert.deepEqual(p.errs, []); await p.context().close();
     }
@@ -44,12 +45,13 @@ try {
     if (RUN(2)) { const p = await open(br, BASE, { w, h, lang, st: seed({ food: MID }), hour: 14, reduced: true, settle: 500 }); await p.click('[data-act=wklegx]'); await settled(p);
       const vis = (sel) => p.evaluate((s) => { const e = document.querySelector(s), nav = document.querySelector('.rz-nav').getBoundingClientRect(); return e ? Math.round(nav.top - e.getBoundingClientRect().top) : null; }, sel);
       assert.ok((await vis('#advCard, #mslCard')) >= 36, tag + ': Maslahat kartasi birinchi ekranda (≥36 px — sarlavhasi ko\'rinadi; v102: makro ostida kletchatka qatori qo\'shildi): ' + await vis('#advCard, #mslCard'));
-      await p.locator('.sl-week7 .wd').nth(5).click(); await settled(p); assert.ok((await vis('#dsCard')) >= 36, tag + ': kun xulosasi birinchi ekranda: ' + await vis('#dsCard')); await p.context().close(); }
+      await kunOrqaga(p, 1); await settled(p); assert.ok((await vis('#dsCard')) >= 36, tag + ': kun xulosasi birinchi ekranda: ' + await vis('#dsCard')); await p.context().close(); }
     /* 3. animatsiya: oraliq kadrlar (100 ms va 250 ms) — halqa yoyi, raqam, makro chiziq/raqam, sarlavha; getAnimations() bor */
     if (RUN(3)) { const p = await open(br, BASE, { w, h, lang, st: seed({ food: MID }), hour: 14, reduced: false, settle: 1800 }); await p.click('[data-act=wklegx]'); await settled(p); await p.evaluate(CLOCK);
       await p.evaluate(() => { window.__grab = () => { const arc = document.querySelector('.sl-big .kv-arc'), bar = document.querySelector('#bjuCard .mk-row[data-m=p] .mk-f'), mv = document.querySelector('#bjuCard .mk-row[data-m=p] .mv b'), hd = document.querySelector('.sl-hd2 .t'); const m = new DOMMatrix(getComputedStyle(bar).transform); const sq = document.querySelector('#sqChip .sq-arc'), sqb = document.querySelector('#sqChip b'); return { sq: sq ? parseFloat(getComputedStyle(sq).strokeDashoffset) : null, sqn: sqb ? parseInt(sqb.textContent, 10) : null, arc: parseFloat(getComputedStyle(arc).strokeDasharray), num: parseInt(document.getElementById('kLeft').textContent.replace(/\s/g, ''), 10), bar: m.a, mv: parseInt(mv.textContent.replace(/\s/g, ''), 10), op: +getComputedStyle(hd).opacity, ghost: document.querySelectorAll('.fx-ghost').length, anims: document.getAnimations().length }; }; });
+      await p.evaluate(() => { const D = window.KalkiFit.dates, y = D.addDays(D.today(), -1); if (!document.querySelector('.sl-week7 [data-d="' + y + '"]')) document.querySelector('[data-act=wkprev]').click(); }); await settled(p);          // v123: hafta dushanbadan — kecha boshqa haftada bo'lsa, avval ‹
       const b = await p.evaluate(() => window.__grab());
-      const { a60, a100, a250, fin } = await p.evaluate(async () => { const c = window.__clk; c.arm(); document.querySelectorAll('.sl-week7 .wd')[5].click(); const a60 = c.at(60), a100 = c.at(100), a250 = c.at(250); const fin = await c.end(1500); return { a60, a100, a250, fin }; });
+      const { a60, a100, a250, fin } = await p.evaluate(async () => { const c = window.__clk; c.arm(); (function () { var D = window.KalkiFit.dates; document.querySelector('.sl-week7 [data-d="' + D.addDays(D.today(), -1) + '"]').click(); })(); const a60 = c.at(60), a100 = c.at(100), a250 = c.at(250); const fin = await c.end(1500); return { a60, a100, a250, fin }; });
       const between = (v, x, y, k) => assert.ok(v > Math.min(x, y) + 0.01 * Math.abs(x - y) && v < Math.max(x, y) - 0.01 * Math.abs(x - y), tag + ': ' + k + ' oraliq emas: ' + v + ' (' + x + ' → ' + y + ')');
       assert.ok(Math.abs(fin.arc - b.arc) > 5, tag + ': yoy qiymati o\'zgarishi kerak'); assert.ok(fin.num !== b.num);
       for (const [k, x] of [['100 ms', a100], ['250 ms', a250]]) { between(x.arc, b.arc, fin.arc, 'halqa yoyi ' + k); between(x.num, b.num, fin.num, 'markaziy raqam ' + k); if (Math.abs(fin.bar - b.bar) > 0.05) between(x.bar, b.bar, fin.bar, 'makro chizig\'i ' + k); if (fin.mv !== b.mv) between(x.mv, b.mv, fin.mv, 'makro raqami ' + k); }
@@ -60,7 +62,7 @@ try {
     /* 4. prefers-reduced-motion: animatsiya yo'q */
     { const p = await open(br, BASE, { w, h, lang, st: seed({ food: MID }), hour: 14, reduced: true, settle: 600 }); await p.click('[data-act=wklegx]'); await settled(p);
       await p.evaluate(() => { window.__an = 0; const o = Element.prototype.animate; Element.prototype.animate = function (k, t) { const d = typeof t === 'number' ? t : (t && t.duration) || 0; if (d > 0) window.__an++; return o.apply(this, arguments); }; });
-      await p.locator('.sl-week7 .wd').nth(5).click(); await settled(p);
+      await kunOrqaga(p, 1); await settled(p);
       const r = await p.evaluate(() => ({ made: window.__an, anims: document.getAnimations().filter((a) => a.effect && a.effect.getTiming().duration > 0 && a.playState === 'running').length, ghost: document.querySelectorAll('.fx-ghost').length })); assert.equal(r.ghost, 0, tag + ': reduced-motion — ghost yo\'q'); assert.equal(r.made, 0, tag + ': reduced-motion — element.animate() chaqirilmaydi: ' + r.made); assert.equal(r.anims, 0, tag + ': reduced-motion — ishlayotgan animatsiya yo\'q: ' + r.anims); await p.context().close(); }
   }
   log('Kun almashganda sarlavha, hafta qatori, tasma, halqa, makro panelning top qiymati ±1 px teng (kun, 3 kun oldin, oldingi hafta, bugunga qaytish; izoh qatori ochiq/yopiq); UZ+RU, 375×812 va 390×844, WebKit+Chromium');
@@ -88,7 +90,7 @@ try {
     const p = await open(br, BASE, { w: 390, h: 844, lang, st: seed({ food: OV }), hour: 14, reduced: true, settle: 600, ls: { kalki_yutuq: JSON.stringify({ stk3: 1, stk7: 1, stk14: 1, stk30: 1, q80: 1, prot5: 1 }) } });
     if (await p.locator('[data-act=wklegx]').count()) { await p.click('[data-act=wklegx]'); await settled(p); }
     assert.ok(await p.locator('.sl-big.ovr').count(), tag + ': bugun maqsaddan oshgan'); assert.match(await p.locator('#kLeft').innerText(), /^\+/, tag + ': «+N»');
-    const t0 = await tops(p); await p.locator('.sl-week7 .wd').nth(5).click(); await settled(p); same(t0, await tops(p), tag + ' kecha');
+    const t0 = await tops(p); await kunOrqaga(p, 1); await settled(p); same(t0, await tops(p), tag + ' kecha');
     assert.equal(await p.locator('#bdCard').count(), 0, tag + ': o\'tgan kunda byudjet kartasi yo\'q'); assert.equal(await p.locator('.kv-spill').count(), 0, tag + ': o\'tgan kunda toshish yo\'q');
     await p.click('.wk-back'); await settled(p); same(t0, await tops(p), tag + ' bugunga qaytish'); assert.equal(await p.locator('.kv-spill').count(), 0, tag + ': toshish takrorlanmaydi'); assert.match(await p.locator('#kLeft').innerText(), /^\+/);
     assert.deepEqual(p.errs, []); await p.context().close();

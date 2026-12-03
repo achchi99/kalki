@@ -1,4 +1,4 @@
-/* kalki.uz — KalkiFit TAQDIMOT rejimi: ?demo=1 (namunaviy profil + bugungi 3 ovqat), ?demo=1&intro=1 (+ «Qanday ishlaydi?» slaydlari).
+/* kalki.uz — KalkiFit TAQDIMOT rejimi: ?demo=1 (namunaviy profil + 3 haftalik ma'lumot, v123), ?demo=1&intro=1 (+ «Qanday ishlaydi?» slaydlari).
  * Haqiqiy ma'lumotga TEGMAYDI: barcha «kalki_*» kalitlari localStorage'da «kalkidemo_*» ga yo'naltiriladi (Storage.prototype orqali — Safari'da ham ishlaydi),
  * har yuklashda namuna qaytadan yoziladi (taqdimot har safar bir xil boshlanadi). /api/* so'rovlari tarmoqqa chiqmaydi (hisoblagich, push, akkaunt, AI — jim).
  * kalkifit-app.js dan OLDIN (kalkifit-core.js dan KEYIN) yuklanadi; window.KalkiDemo = { on, intro, mark }. */
@@ -50,16 +50,32 @@
   SP.removeItem = function (k) { return oRem.call(this, this === window.localStorage ? map(k) : k); };
   /* oldingi namunani tozalash */
   try { var ls = window.localStorage, del = []; for (var i = 0; i < ls.length; i++) { var k = oKey.call(ls, i); if (k && k.indexOf(P) === 0) del.push(k); } del.forEach(function (k) { oRem.call(ls, k); }); } catch (e) {} /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
-  /* namuna: ayol, 32 yosh, 165 sm, 66 kg; bugun 3 ovqat (aylana ~yarim to'la) */
-  var D = S.dates, today = D.today(), st = S.emptyState();
-  st.setup = true; st.created = Date.now() - 20 * 86400000; st.trackStart = D.addDays(today, -14); st.profile = { sex: 'f', age: 32, height: 165, weight: 66, act: 2, goal: 'keep' };
-  st.prefs = { tipsDone: true, yemayK: 1, introDone: !API.intro, demo: true };
-  S.addWeight(st, D.addDays(today, -14), 67); S.addWeight(st, today, 66);
-  [{ fid: 'tuxum', meal: 'b', unit: 'dona', qty: 2, g: 100, kcal: 155, p: 12.6, f: 10.6, c: 1.1 }, { fid: 'non', meal: 'b', unit: 'bolak', qty: 1, g: 50, kcal: 146, p: 4.5, f: 0.6, c: 30 },
-   { fid: 'osh', meal: 'l', unit: 'kosa', qty: 1, g: 250, kcal: 475, p: 12, f: 21, c: 58 }, { fid: 'olma', meal: 's', unit: 'dona', qty: 1, g: 180, kcal: 94, p: 0.5, f: 0.3, c: 25 }].forEach(function (e) { S.addFood(st, today, e); });
+  /* v123 namuna: ayol, 32 yosh, 165 sm; 3 hafta (21 kun) ishonarli ma'lumot — ovqat (haqiqiy taomlar), qadam, suv, vazn (70,4 → ~69,3 kg),
+     1 ta ortiqcha kun (to'y), 1 ta chala kun va 1 ta yozilmagan kun; bugun — nonushta va tushlik. Tahlil, vazn trendi, hafta xulosasi va yutuqlar to'la ko'rinadi.
+     Bugun'dagi kun tasmasi va Tahlil'dagi hafta — bir xil kunlar (dushanba…yakshanba). */
+  var D = S.dates, today = D.today(), st = S.emptyState(), ND = 21;
+  st.setup = true; st.created = Date.now() - (ND + 1) * 86400000; st.trackStart = D.addDays(today, -ND); st.profile = { sex: 'f', age: 32, height: 165, weight: 70, act: 2, goal: 'slow', goalWeight: 64 };
+  st.prefs = { tipsDone: true, yemayK: 1, introDone: !API.intro, demo: true, lpTip: 1, hTea: 1, hYana: 1, lolaSeen: 1 };
+  /* taomlar: [id, birlik, gramm, kkal/100, oqsil, yog', uglevod] (data/ovqatlar.json qiymatlari) */
+  var F = { tuxum: ['tuxum', 'dona', 50, 155, 13, 11, 1], non: ['non', 'bolak', 88, 292, 8.3, 0.8, 61.1], osh: ['osh', 'kosa', 250, 190, 5.3, 9.1, 21.3], olma: ['olma', 'dona', 180, 52, 0.3, 0.2, 14],
+    manti: ['manti', 'dona', 60, 226, 9.6, 10.3, 22.7], lagmon: ['lagmon', 'kosa', 400, 118, 4.5, 6.1, 11.3], tovuq: ['tovuq-kokrak', 'porsiya', 150, 150, 29.5, 3.2, 0], grechka: ['grechka', 'kosa', 200, 92, 3.4, 0.6, 19.9],
+    qatiq: ['qatiq', 'stakan', 250, 60, 3, 3.2, 4], banan: ['banan', 'dona', 120, 89, 1.1, 0.3, 23], somsa: ['somsa', 'dona', 120, 296, 9.6, 14, 31.9], kefir: ['kefir', 'stakan', 250, 53, 3, 2.5, 4], mastava: ['mastava', 'kosa', 350, 83, 2.6, 4.6, 7.7], choy: ['choy', 'piyola', 200, 1, 0, 0, 0.3] };
+  var ts = 1; function add(d, meal, fk, qty) { var f = F[fk], g = f[2] * (qty || 1), r = function (x) { return Math.round(x * g / 100 * 10) / 10; }; S.addFood(st, d, { fid: f[0], meal: meal, unit: f[1], qty: qty || 1, g: g, kcal: Math.round(f[3] * g / 100), p: r(f[4]), f: r(f[5]), c: r(f[6]), ts: ts++ }); }
+  var MB = [[['tuxum', 2], ['non', 1], ['choy', 1]], [['qatiq', 1], ['banan', 1]], [['tuxum', 2], ['non', 1]]], ML = [[['osh', 1]], [['lagmon', 1]], [['mastava', 1], ['non', 1]], [['manti', 4]]], MK = [[['tovuq', 1], ['grechka', 1]], [['manti', 3]], [['tovuq', 1], ['grechka', 1], ['kefir', 1]]], MN = [[['olma', 1]], [['banan', 1]], [['kefir', 1]]];
+  var put = function (d, meal, set) { set.forEach(function (x) { add(d, meal, x[0], x[1]); }); };
+  for (var i9 = ND; i9 >= 1; i9--) {
+    var d9 = D.addDays(today, -i9), k9 = i9 === 9 ? 'toy' : i9 === 5 ? 'chala' : i9 === 13 ? 'skip' : 'ok';
+    if (k9 === 'skip') continue;
+    S.setSteps(st, d9, [6200, 8400, 5100, 9600, 7300, 4300, 7800][i9 % 7]); S.setWater(st, d9, 6 + i9 % 3);
+    if (k9 === 'chala') { put(d9, 'b', MB[i9 % 3]); continue; }
+    put(d9, 'b', MB[i9 % 3]); put(d9, 'l', ML[i9 % 4]); put(d9, 'd', MK[i9 % 3]); if (i9 % 2) put(d9, 's', MN[i9 % 3]);
+    if (k9 === 'toy') { put(d9, 'd', [['osh', 2], ['somsa', 2], ['non', 1]]); }          // to'y: me'yordan ancha ko'p
+  }
+  st.days[today] = st.days[today] || { food: [], water: 0, steps: 0 }; put(today, 'b', MB[0]); put(today, 'l', ML[0]); S.setSteps(st, today, 3900); S.setWater(st, today, 3);
+  for (var w9 = ND; w9 >= 0; w9 -= 3) S.addWeight(st, D.addDays(today, -w9), Math.round((70.4 - (ND - w9) * 0.05 + [0.2, -0.15, 0.1, -0.2, 0.15, -0.1, 0.05, 0][(w9 / 3) % 8]) * 10) / 10);
   /* v112: ?demo=1&yangi=1 (faqat taqdimot rejimida: boy namuna; oddiy foydalanuvchi uchun bayroq yo'q) — Tahlil grafiklari uchun 5 haftalik namuna (me'yorda / ko'p / kam / qisman kunlar, vazn trendi, maqsad vazn); bugun rejadan ~+320 kkal */
   if (q.yangi === '1') {
-    st.created = Date.now() - 40 * 86400000; st.trackStart = D.addDays(today, -40); st.profile.goal = 'slow'; st.profile.weight = 70; st.profile.goalWeight = 65; st.weights = [];
+    st.created = Date.now() - 40 * 86400000; st.trackStart = D.addDays(today, -40); st.profile.goal = 'slow'; st.profile.weight = 70; st.profile.goalWeight = 65; st.weights = []; st.days = {};
     for (var wi = 39; wi >= 0; wi -= 3) S.addWeight(st, D.addDays(today, -wi), Math.round((70 - (39 - wi) * 0.05 + [0.3, -0.2, 0.1, -0.3, 0.2][wi % 5]) * 10) / 10);
     st.days[today] = { food: [], water: 0, steps: 0 };
     var PAT = ['ok', 'ok', 'hi', 'ok', 'lo', 'ok', 'ok', 'ok', 'skip', 'ok', 'hi', 'ok', 'ok', 'part', 'ok', 'ok', 'ok', 'hi', 'ok', 'ok', 'lo', 'ok', 'ok', 'ok', 'hi', 'ok', 'ok', 'kam', 'ok', 'ok', 'ok', 'ok', 'hi', 'ok'], FD = [['tuxum', 'b'], ['osh', 'l'], ['olma', 's']];

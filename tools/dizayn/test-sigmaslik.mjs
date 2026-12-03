@@ -4,7 +4,7 @@
 // ekranlar: Bugun, kun xulosasi, maslahat kartasi, makro oynasi, qo'shish oynasi, Tarix, Tahlil, Profil.   Tekshiruv: tools/dizayn/sigmaslik-yadro.mjs (::before/::after matni ham).
 //   node tools/dizayn/test-sigmaslik.mjs [--tez]     (--tez: faqat Chromium, 375/320, UZ+RU)      SKRINSHOT_DIR=<papka> — buzilganlarning rasmi
 import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path';
-import { server, brauzerlar, open, seed, CHECK, nat, T0, D, S } from './sigmaslik-yadro.mjs'; import { pool } from './parallel.mjs'; import { guruhla, birlik } from './sigmaslik-guruh.mjs'; import { boyNamuna } from './yangi-namuna.mjs'; import { planState } from './reja-namuna.mjs';
+import { server, brauzerlar, open, seed, CHECK, nat, T0, D, S, kunBos } from './sigmaslik-yadro.mjs'; import { pool } from './parallel.mjs'; import { guruhla, birlik } from './sigmaslik-guruh.mjs'; import { boyNamuna } from './yangi-namuna.mjs'; import { planState } from './reja-namuna.mjs';
 const TEZ = process.argv.includes('--tez'), OUT = process.env.SKRINSHOT_DIR || '';
 const day = (n, rows) => rows.map(([fid, meal, kcal, p, f, c]) => [D.addDays(T0, -n), fid, meal, kcal, p, f, c]);
 const bugun = (rows) => rows.map(([fid, meal, kcal, p, f, c]) => [T0, fid, meal, kcal, p, f, c]);
@@ -63,17 +63,22 @@ const SC = [
   { n: 'yana-bolimi', st: () => seed({ food: FULL }), act: async (p) => { await click(p, '[data-act=tab][data-v=more]'); return '#rzMain'; } },
   { n: 'maslahat-bolimi', st: () => seed({ food: OVER }), hour: 15, act: async (p) => { await click(p, '[data-act=tab][data-v=advice]'); await p.waitForTimeout(500); return '#rzMain'; } },
   { n: 'maslahat-kutish', st: () => seed({ food: bugun([['non', 'b', 500, 15, 2, 100]]) }), scope: '#rzMain', need: '#advCard[data-s=wait]' },
-  { n: 'kun-tanlangan', mut: true, st: () => seed({ food: day(2, [['osh', 'l', 900, 25, 45, 110], ['somsa', 'd', 700, 20, 40, 60]]).concat(FULL) }), act: async (p) => { await click(p, '#wkStrip .wd:nth-of-type(5)'); await p.waitForTimeout(500); return '#rzMain'; } },
+  { n: 'kun-tanlangan', mut: true, st: () => seed({ food: day(2, [['osh', 'l', 900, 25, 45, 110], ['somsa', 'd', 700, 20, 40, 60]]).concat(FULL) }), act: async (p) => { await kunBos(p, D.addDays(T0, -2)); await p.waitForTimeout(950); return '#rzMain'; } },
   { n: 'pastki-panel', st: () => seed({ food: FULL }), scope: '.rz-nav' },
   { n: 'tarix', st: () => seed({ food: hist.concat(FULL) }), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await p.waitForSelector('#tlCard'); return '#rzMain'; } },
+  /* v123: Tahlil — bitta ochilish progressi; Profil → maslahatchi (qiyofa, ism, uslub); kirish 2 ekrani; Maslahat — kun xulosasi hali yo'q */
+  { n: 'tahlil-progress', st: () => seed({ food: day(1, [['osh', 'l', 900, 25, 35, 110], ['somsa', 'd', 900, 25, 50, 80], ['non', 'b', 500, 15, 2, 100]]).concat(FULL) }), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await p.waitForSelector('#taGate'); return '#rzMain'; } },
+  { n: 'maslahatchi-profil', mut: true, st: () => seed({ food: FULL }), act: async (p) => { await click(p, '[data-act=tab][data-v=advice]'); await click(p, '#mslSetA [data-act=lolaset]'); await p.waitForSelector('#mslSet #lolaSet'); await p.waitForTimeout(400); return '#mslSet'; } },
+  { n: 'kirish-1', mut: true, st: () => seed({ food: FULL }), act: async (p) => { await click(p, '[data-act=tab][data-v=profile]'); await click(p, '[data-act=intro]'); await p.waitForSelector('#rzIntro .in-scr'); await p.waitForTimeout(600); return '#rzIntro'; } },
+  { n: 'kirish-2', mut: true, st: () => seed({ food: FULL }), act: async (p) => { await click(p, '[data-act=tab][data-v=profile]'); await click(p, '[data-act=intro]'); await click(p, '#rzIntro [data-act=innext]'); await p.waitForTimeout(600); return '#rzIntro'; } },
   { n: 'tahlil-oynasi', mut: true, st: () => seed({ food: hist }), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await click(p, '#tlCard'); await p.waitForSelector('.tl-main'); return '#rzSheet'; } },
   /* v97: bo'sh o'tgan kun, karta ekran tagida (pastga aylantirilgan), Tahlil bo'limi pasti */
-  { n: 'kun-tanlangan-bosh', mut: true, st: () => seed({ food: FULL }), act: async (p) => { await click(p, '#wkStrip .wd:nth-of-type(3)'); await p.waitForTimeout(600); return '#rzMain'; } },
+  { n: 'kun-tanlangan-bosh', mut: true, st: () => seed({ food: FULL }), act: async (p) => { await kunBos(p, D.addDays(T0, -4)); await p.waitForTimeout(1050); return '#rzMain'; } },
   /* v95: Lola — savol (3 javob tugmasi), javob pufakchasi, «Maslahat» suhbati (salom + xotira + kartadagi so'z) */
   { n: 'lola-savol', st: () => seed({ food: bugun([['non', 'b', 300, 8, 2, 60], ['osh', 'l', 500, 15, 20, 60]]) }), hour: 16, scope: '#rzMain', need: '.lola-ans' },
   { n: 'lola-javob', mut: true, st: () => seed({ food: bugun([['non', 'b', 300, 8, 2, 60], ['osh', 'l', 500, 15, 20, 60]]) }), hour: 16, act: async (p) => { await click(p, '.lola-ans [data-act=lolaans]'); await p.waitForTimeout(400); return '#rzMain'; } },
   { n: 'lola-sovet', st: () => seed({ food: hist.concat(FULL) }), hour: 10, act: async (p) => { await click(p, '[data-act=tab][data-v=advice]'); await p.waitForTimeout(500); return '#rzMain'; } },
-  { n: 'lola-tanlash', mut: true, st: () => seed({ food: FULL }), act: async (p) => { await click(p, '[data-act=tab][data-v=advice]'); await p.waitForTimeout(400); await p.evaluate(() => { const e = document.getElementById('lolaSetC'); if (e) e.scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(300); return '#lolaSetC'; } },
+  { n: 'lola-tanlash', mut: true, st: () => seed({ food: FULL }), act: async (p) => { await click(p, '[data-act=tab][data-v=profile]'); await p.waitForTimeout(400); await p.evaluate(() => { const e = document.getElementById('mslSet'); if (e) e.scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(300); return '#mslSet'; } },
   /* v98: «Анализ» — haftalik makrolar me'yorga nisbatan; qadamni soatdan qo'lda kiritish oynasi (oxirgilar bilan) */
   { n: 'tahlil-makro', st: () => seed({ food: hist.concat(FULL) }), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await p.waitForTimeout(500); await p.evaluate(() => { const e = document.getElementById('taTk'); if (e) e.scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(1500); return '#taTk'; } },
   { n: 'zaxira-eslatma', mut: true, st: () => { const st = seed({ food: FULL }); delete st.prefs.h_backup; for (let i = 1; i <= 4; i++) st.days[D.addDays(T0, -i)] = Object.assign(st.days[D.addDays(T0, -i)] || {}, { steps: 1000 * i }); return st; }, act: async (p) => { await p.waitForSelector('[data-nudge=backup]', { timeout: 4000 }).catch(() => {}); return '[data-nudge=backup]'; } },

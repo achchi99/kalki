@@ -4,7 +4,7 @@
  *   node tools/push-yubor.js [--muhit production|preview] [--dry]          — haftalik yuborish (payshanba bo'lmasa chiqib ketadi; --kuch bilan majburan)
  *   node tools/push-yubor.js --muhit preview --test <email>                — FAQAT shu akkauntga ulangan obunaga (haftalik hisobga tegmaydi, kun tekshirilmaydi)
  *   node tools/push-yubor.js --muhit preview --obuna <id-boshi>            — FAQAT id (SHA-256(endpoint)) shu harflardan boshlanadigan obunaga (akkauntsiz sinov; ro'yxat: --royxat)
- *   node tools/push-yubor.js --xulosa [--muhit …] [--dry] [--kuch]           — «Haftangiz xulosasi tayyor» (yakshanba; hafta = 1 obunalar; matn umumiy — xulosa qurilmada hisoblanadi)
+ *   node tools/push-yubor.js --xulosa [--muhit …] [--dry] [--kuch]           — «Hafta xulosasi tayyor» (yakshanba; hafta = 1 obunalar; matn umumiy — xulosa qurilmada hisoblanadi)
  *   node tools/push-yubor.js --eslatma [--muhit …] [--dry]                    — v88 «Ovqat eslatmalari» (har 5 daqiqa): push_eslatma jadvali, qoidalar — functions/_lib/eslatma-qoida.js
  *     cron: har 5 daqiqa (*\/5) — cd ~/projects/kalki && node tools/push-yubor.js --eslatma >> ~/.kalkifit-eslatma.log 2>&1
  * Cron (server vaqti UTC):  0 6 * * *  cd ~/projects/kalki && node tools/push-yubor.js >> ~/.kalkifit-push.log 2>&1
@@ -27,7 +27,7 @@ function matn(til, n) {                                      // 5 ta variant haf
   const L = til === 'ru' ? 'ru' : 'uz', list = TEXTS.matn[L], t = list[n % list.length];
   return { t: TEXTS.sarlavha[L], b: til === 'cyr' ? TR.translit(t.replace(/[‘’ʻ`´]/g, "'")) : t };
 }
-const XULOSA = { uz: 'Haftangiz xulosasi tayyor', ru: 'Итоги вашей недели готовы' };
+const XULOSA = { uz: 'Hafta xulosasi tayyor', ru: 'Итоги недели готовы' };          // v123 lug'at (docs/lugat.md)
 const payloadX = (til) => ({ t: 'KalkiFit', b: til === 'ru' ? XULOSA.ru : (til === 'cyr' ? TR.translit(XULOSA.uz) : XULOSA.uz), u: (til === 'ru' ? '/ru/kalkifit' : '/kalkifit') + '?hafta=1', tag: 'hafta' });
 const payload = (til, n, muhit) => { const m = matn(til, n); return { t: m.t, b: m.b, u: (til === 'ru' ? '/ru/kalkifit' : '/kalkifit') + '?baliq=1', tag: 'baliq-kuni' }; };
 function vapid() { const f = path.join(os.homedir(), '.kalkifit-vapid'); return JSON.parse(fs.readFileSync(f, 'utf8')); }

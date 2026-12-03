@@ -224,7 +224,7 @@
    "m_pstreak": [
     "{n} kun ketma-ket oqsil rejasi bajarildi. Tuxum bilan tvorog sizdan xursand 😄",
     "Oqsil {n} kundan beri maqsadda. Shunaqa davom etsak, bozorda tovuq narxi oshib ketadi 😄",
-    "{n} kunlik oqsil seriyasi! Bugun ham zanjirni uzmaymiz 💪"
+    "{n} kun ketma-ket oqsil me'yorida! Bugun ham zanjirni uzmaymiz 💪"
    ],
    "m_skipbf": [
     "Oxirgi 5 kunning {n} tasida nonushta ishga chiqmay qoldi 😄 Bugun {opZ1} bilan boshlaymizmi?",
@@ -234,7 +234,7 @@
    "m_streak": [
     "{n} kun ketma-ket me'yorda! Bugun mehmondorchilik bo'lsa ham, zanjirni uzmaymiz 💪",
     "Me'yor {n} kundan beri joyida. Bunaqa intizomga choyxona ham hayron 😄",
-    "{n} kunlik seriya — taqvimda {n} ta belgi turibdi. Bugun yana bittasini qo'shamizmi?"
+    "{n} kun ketma-ket — taqvimda {n} ta belgi turibdi. Bugun yana bittasini qo'shamizmi?"
    ],
    "mk_c_bajarildi": [
     "Uglevod rejasi bajarildi — non va guruch bugun o'z ulushini olib bo'ldi 🙂 Endi sabzavot navbati.",
@@ -749,7 +749,7 @@
    "w_ok": [
     "Bu hafta oqsil, yog' va uglevod hammasi me'yorda. To'y-hasham bo'lsa ham, chiziqdan chiqmadingiz 💪",
     "Hafta bo'yi uchala makro ham joyida — choyxonadagi palov ham rejani buzolmadi 😄",
-    "Butun hafta makrolar tekis bo'ldi. Ish ham, mehmon ham bor edi — baribir uddaladingiz 🙂"
+    "Butun hafta oqsil, yog' va uglevod tekis bo'ldi. Ish ham, mehmon ham bor edi — baribir uddaladingiz 🙂"
    ],
    "w_oshdi": [
     "{M} bu hafta {pct} % ko'p chiqdi — kuniga ~{x} g. Mehmondorchilik haftasi bo'ldi shekilli 😄",
@@ -845,7 +845,7 @@
   "jiddiy": {
    "bd_in": [
     "Haftalik reja bajarilmoqda. Bugungi mo'ljal — kunlik me'yor, {l} kkal.",
-    "Hafta byudjeti ichidasiz. Bugun ham {l} kkal atrofida yeying.",
+    "Haftalik me'yor ichidasiz. Bugun ham {l} kkal atrofida yeying.",
     "Haftalik kaloriya rejaga mos. Bugungi mo'ljal — {l} kkal."
    ],
    "bd_low": [
@@ -1406,7 +1406,7 @@
    "rt_f": [
     "Muvozanatli kun",
     "Hamma ko'rsatkich joyida",
-    "Kaloriya va makrolar me'yorda"
+    "Kaloriya, oqsil, yog' va uglevod me'yorda"
    ],
    "rt_g": [
     "Kletchatka kam",
@@ -1491,7 +1491,7 @@
    "sw_tarkib_ok": [
     "Bu hafta ko'p kunlarda oqsil va yog' me'yor ichida bo'ldi. Tarkib yaxshi.",
     "Ovqat tarkibi muvozanatli: oqsil yetarli, yog' me'yordan oshmagan.",
-    "Makrolar bo'yicha hafta yaxshi o'tdi — shu tartibni saqlang."
+    "Oqsil, yog' va uglevod bo'yicha hafta yaxshi o'tdi — shu tartibni saqlang."
    ],
    "t_dam": [
     "Dam olish kunlari kaloriya ish kunlaridan ko'proq. Shanba-yakshanba uchun bitta qoida belgilang, masalan, shirinlik bir marta.",
@@ -2132,7 +2132,7 @@
    "m_pstreak": [
     "{n} дней подряд белок в норме. Яйца и творог вами довольны 😄",
     "Белок держится в цели уже {n} дней. Так и курица на базаре скоро подорожает 😄",
-    "Серия по белку — {n} дней! Сегодня цепочку не рвём 💪"
+    "Белок в норме {n} дней подряд! Сегодня цепочку не рвём 💪"
    ],
    "m_skipbf": [
     "Из последних 5 дней завтрак пропал {n} раз 😄 Сегодня добавим на завтрак {opZ1}?",
@@ -2142,7 +2142,7 @@
    "m_streak": [
     "{n} дней подряд в норме! Даже если сегодня гости — цепочку не рвём 💪",
     "Уже {n} дней в норме. Календарь скоро потребует отдельную страницу для галочек 😄",
-    "Серия — {n} дней! Добавим сегодня ещё одну галочку?"
+    "{n} дней подряд! Добавим сегодня ещё одну галочку?"
    ],
    "mk_c_bajarildi": [
     "Углеводы в норме — хлеб и рис своё сегодня получили 🙂 Дальше очередь овощей.",
@@ -2753,7 +2753,7 @@
   "jiddiy": {
    "bd_in": [
     "Недельный план выполняется. Ориентир на сегодня — дневная норма, {l} ккал.",
-    "Вы в рамках бюджета недели. Сегодня ешьте около {l} ккал.",
+    "Вы в рамках недельной нормы. Сегодня ешьте около {l} ккал.",
     "Калории за неделю соответствуют плану. Ориентир на сегодня — {l} ккал."
    ],
    "bd_low": [
@@ -3314,7 +3314,7 @@
    "rt_f": [
     "Сбалансированный день",
     "Все показатели в норме",
-    "Калории и макросы в норме"
+    "Калории, белки, жиры и углеводы в норме"
    ],
    "rt_g": [
     "Мало клетчатки",
