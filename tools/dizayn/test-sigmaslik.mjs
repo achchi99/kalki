@@ -44,6 +44,13 @@ const SC = [
   { n: 'kun-xulosasi', st: () => seed({ food: OVER }), hour: 22, scope: '#rzMain', need: '#kxCard' },
   /* v121: faollik — aytilgan va haqiqiy (rejada ~7 500 qadam, haqiqiy 5 900, 2 hafta; ?maktub=1 — yakshanba oynasi) */
   { n: 'faollik-karta', q: 'maktub=1', st: () => { const st = seed({ prefs: { qa: 'on' } }), wd = S.weekdayIdx(T0), end = wd === 6 ? T0 : D.addDays(D.addDays(T0, -wd), -1); st.profile.reja = { on: 1, s: D.addDays(T0, -30), d: D.addDays(T0, 120), w0: 92, wg: 70, neat: 'stand', def: 550, nz: 14, ex: { t: 'kardio', n: 3, min: 45 }, cp: [{ d: D.addDays(T0, -2), w: 80, exp: 80, t: 80 }], q: {} }; for (let i = 0; i < 14; i++) { const d = D.addDays(end, -i), x = st.days[d] = st.days[d] || {}; x.steps = i % 7 === 2 ? 0 : 5900; x.sa = x.steps; if (i % 7 < 3) x.ex = [{ id: 'e' + i, t: 'zal', min: 45, lv: 1, d }]; } return st; }, hour: 19, scope: '#rzMain', need: '#fkCard' },
+  /* v122: faollik namunasi (?maktub=demo&s=1…6) — 6 senariy, 320/390 px; foydalanuvchi holati o'qiladi (uslub), yozilmaydi */
+  { n: 'faollik-demo-1', w: [320, 390], q: 'maktub=demo&s=1', st: () => seed({}), hour: 19, scope: '#rzMain', need: '#fkCard' },
+  { n: 'faollik-demo-2', w: [320, 390], q: 'maktub=demo&s=2', st: () => seed({}), hour: 19, scope: '#rzMain', need: '#fkCard' },
+  { n: 'faollik-demo-3', w: [320, 390], q: 'maktub=demo&s=3', st: () => seed({}), hour: 19, scope: '#rzMain', need: '#fkCard' },
+  { n: 'faollik-demo-4', w: [320, 390], q: 'maktub=demo&s=4', st: () => seed({}), hour: 19, scope: '#rzMain', need: '#fkCard' },
+  { n: 'faollik-demo-5', w: [320, 390], q: 'maktub=demo&s=5', st: () => seed({}), hour: 19, scope: '#rzMain', need: '#fkCard' },
+  { n: 'faollik-demo-6', w: [320, 390], q: 'maktub=demo&s=6', st: () => seed({}), hour: 19, scope: '#rzMain', need: '#fkCard' },
   /* v120: ekstremal holat — Bugun kartasi (1800 kkal chips) va Tahlil → Tarkib «Eng ko'p kkal bergan toifalar» */
   { n: 'ekstremal-karta', st: () => seed({ food: bugun([['chips', 'b', 800, 10, 50, 80], ['kola', 'l', 600, 0, 0, 150], ['chips', 's', 500, 6, 30, 50]]) }), hour: 22, scope: '#rzMain', need: '#exCard' },
   { n: 'ekstremal-tahlil', st: () => seed({ food: [1, 2, 3].flatMap((k) => [[D.addDays(T0, -k), 'chips', 'b', 900, 10, 55, 90], [D.addDays(T0, -k), 'osh', 'l', 800, 25, 35, 110], [D.addDays(T0, -k), 'kola', 'd', 500, 0, 0, 125]]).concat(FULL) }), hour: 22, act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await p.waitForTimeout(600); return '#taTk'; }, need: '#exWk' },

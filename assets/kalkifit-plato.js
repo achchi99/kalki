@@ -75,7 +75,7 @@
     var used = Math.max(0, D.daysBetween(since, today));
     var wIn = st.weights.filter(function (w) { return w.d >= start && w.d <= today; }), wSpan = wIn.length > 1 ? D.daysBetween(wIn[0].d, wIn[wIn.length - 1].d) : 0;
     var days = [], d; for (d = start; d <= end; d = D.addDays(d, 1)) days.push(d);
-    var rows = days.map(function (d) { var x = S.dayOf(st, d), f = (x && x.food) || [], t = S.sumEntries(f), m = {}; f.forEach(function (e) { m[e.meal] = (m[e.meal] || 0) + (e.kcal || 0); }); return { d: d, n: f.length, k: t.kcal, p: t.p, m: m, steps: (num(x && x.steps) > S.STEPS_SANE ? 0 : num(x && x.steps)), wd: S.weekdayIdx(d), ex: x && Array.isArray(x.ex) ? x.ex.length : 0, exc: x && x.ex && x.ex.length && S.dayPlan ? S.dayPlan(st, d).exCredit : 0 }; });
+    var rows = days.map(function (d) { var x = S.dayOf(st, d), f = (x && x.food) || [], t = S.sumEntries(f), m = {}; f.forEach(function (e) { m[e.meal] = (m[e.meal] || 0) + (e.kcal || 0); }); return { d: d, n: f.length, k: t.kcal, p: t.p, m: m, steps: (num(x && x.steps) > S.STEPS_SANE ? 0 : num(x && x.steps)), wd: S.weekdayIdx(d), ex: x && Array.isArray(x.ex) ? x.ex.length : 0, exc: x && x.ex && x.ex.length && S.dayPlan ? S.dayPlan(st, d).exCredit : 0 }; }); /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
     var logged = rows.filter(function (r) { return r.n > 0; });
     var miss = { days: Math.max(0, 21 - used), weights: Math.max(0, 3 - wIn.length), span: wIn.length >= 2 ? Math.max(0, 14 - wSpan) : 14, food: Math.max(0, 10 - logged.length) };
     if (miss.days || miss.weights || miss.span || miss.food) { res.state = 'need'; res.need = miss; res.needDays = Math.max(miss.days, miss.food, miss.weights ? 0 : miss.span); return res; }
@@ -149,7 +149,7 @@
     if (o.last && (o.now || Date.now()) - o.last < AD.COOL * 864e5) return null;
     var since = st.trackStart || (st.created ? msDay(D, st.created) : today), used = D.daysBetween(since, today); if (used < AD.DAYS) return null;
     var n = Math.min(AD.WIN, used), start = D.addDays(today, -n), days = []; for (var d = start; d < today; d = D.addDays(d, 1)) days.push(d);
-    var rows = days.map(function (d) { var x = S.dayOf(st, d), k = x && x.food && x.food.length ? S.sumEntries(x.food).kcal : 0, dp = S.dayPlan(st, d); return { d: d, k: k, full: k > 0 && k >= dp.limit * LOWDAY, spend: dp.spend }; });
+    var rows = days.map(function (d) { var x = S.dayOf(st, d), k = x && x.food && x.food.length ? S.sumEntries(x.food).kcal : 0, dp = S.dayPlan(st, d); return { d: d, k: k, full: k > 0 && k >= dp.limit * LOWDAY, spend: dp.spend }; }); /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
     var full = rows.filter(function (r) { return r.full; }); if (full.length < rows.length * AD.FULL) return null;
     var ws = st.weights.filter(function (w) { return w.d >= start && w.d <= today; }); if (ws.length < AD.WEIGHTS) return null;
     var ser = trend(st.weights, D), t0 = trendAt(ser, ws[0].d), t1 = trendAt(ser, ws[ws.length - 1].d), span = Math.max(1, D.daysBetween(ws[0].d, ws[ws.length - 1].d));

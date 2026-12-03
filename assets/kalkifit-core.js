@@ -308,7 +308,7 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     var okSteps = pl.job && !suspect, extra = okSteps ? Math.max(0, Math.round(steps) - pl.jobBase) : 0, overlap = okSteps ? Math.min(Math.min(exSteps, steps), extra) : 0;
     var overKcal = Math.round(walkNet(overlap, h, w)), exNetV = Math.max(0, exRaw - overKcal), stepNet = Math.round(walkNet(extra, h, w));
     var exIn = pl.exPlan > 0; if (exIn) exNetV = 0;          // v117: rejadagi mashg'ulot limitda bor (kunlik o'rtacha) — yozilgan mashg'ulot ikki marta qo'shilmaydi
-    var stepCredit = okSteps ? creditOf(steps, h, w, pl.jobBase, o && o.taper) : 0, exCredit = Math.round(exNetV * LIM.CRED_K), credit = Math.min(LIM.SUM_MAX, stepCredit + exCredit);
+    var stepCredit = okSteps ? creditOf(steps, h, w, pl.jobBase, o && o.taper) : 0, exCredit = Math.round(exNetV * LIM.CRED_K), credit = Math.min(LIM.SUM_MAX, stepCredit + exCredit); /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
     if (stepCredit + exCredit > LIM.SUM_MAX) exCredit = Math.max(0, LIM.SUM_MAX - stepCredit);
     var ae = x && num(x.ae) > 0 && pl.job && !(o && o.noAe) ? Math.round(num(x.ae)) : 0, aeB = ae ? aeBase(pl.bmrRaw, pl.actK) : 0, aeNet = ae ? Math.max(0, ae - aeB) : 0, aeCredit = 0;
     if (ae) { aeCredit = Math.min(LIM.SUM_MAX, Math.round(aeNet * LIM.CRED_K)); stepCredit = 0; exCredit = 0; credit = aeCredit; }          // v62: soat — qadam + mashg'ulot krediti O'RNIGA
@@ -369,7 +369,7 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
   /* v62: formula o'zgarishi — oxirgi 7 kun (yozuvli kunlar; bo'lmasa bugun) o'rtacha limiti: eski (v61) va yangi formula, soat ma'lumotisiz. > 8% bo'lsa ilova bir marta izoh kartasini ko'rsatadi */
   function limShift(st, today) {
     var ds = []; for (var i = 6; i >= 0; i--) { var d = D.addDays(today, -i), x = dayOf(st, d); if (hasData(x)) ds.push(d); } if (!ds.length) ds = [today];
-    var a = 0, b = 0; ds.forEach(function (d) { a += dayPlan(st, d, null, { old: true }).limit; b += dayPlan(st, d, null, { noDev: true, noAe: true }).limit; });
+    var a = 0, b = 0; ds.forEach(function (d) { a += dayPlan(st, d, null, { old: true }).limit; b += dayPlan(st, d, null, { noDev: true, noAe: true }).limit; }); /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
     a = Math.round(a / ds.length); b = Math.round(b / ds.length); return { old: a, cur: b, pct: a ? (b - a) / a : 0, days: ds.length };
   }
   function logged(st, d) { var x = dayOf(st, d); return !!(x && (x.food.length || x.steps > 0)); }
@@ -482,7 +482,7 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
   /* ---------- haftalik xulosa (faqat faktlar) ---------- */
   function weekSummary(st, end, today) {            // end — haftaning oxirgi kuni (oxirgi 7 kun); o'rtacha FAQAT to'liq kunlardan (yozilmagan kun 0 kkal emas)
     var days = [], i; for (i = 6; i >= 0; i--) days.push(D.addDays(end, -i)); today = today || D.today();
-    var kc = [], stp = [], logged = 0;
+    var kc = [], stp = [], logged = 0; /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
     days.forEach(function (d) { var x = dayOf(st, d); if (x && x.food.length) logged++; if (avgDay(st, d, today)) kc.push(sumEntries(x.food).kcal); if (x && x.steps > 0 && d < today) stp.push(x.steps); });
     var wFrom = avg7(st.weights, days[0]), wTo = avg7(st.weights, end);
     var avgK = kc.length ? Math.round(kc.reduce(function (a, b) { return a + b; }, 0) / kc.length) : null, avgS = stp.length ? Math.round(stp.reduce(function (a, b) { return a + b; }, 0) / stp.length) : null;
@@ -561,11 +561,11 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     var no = (st.prefs && st.prefs.tplNo) || [], best = null;
     MEALS.forEach(function (m) {
       var days = []; for (var i = 0; i < 14; i++) { var d = D.addDays(today, -i), x = dayOf(st, d); if (!x) continue; var l = x.food.filter(function (e) { return e.meal === m && e.fid; }); if (l.length) days.push({ d: d, list: l, set: l.map(function (e) { return e.fid; }) }); }
-      var cnt = {}; days.forEach(function (y) { y.set.filter(function (v, i, a) { return a.indexOf(v) === i; }).forEach(function (f) { cnt[f] = (cnt[f] || 0) + 1; }); });
+      var cnt = {}; days.forEach(function (y) { y.set.filter(function (v, i, a) { return a.indexOf(v) === i; }).forEach(function (f) { cnt[f] = (cnt[f] || 0) + 1; }); }); /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
       var fr = Object.keys(cnt).filter(function (f) { return cnt[f] >= 3; }).sort(function (a, b) { return cnt[b] - cnt[a] || (a < b ? -1 : 1); }); if (fr.length < 2) return;
       var core = [fr[0]], co = days.filter(function (y) { return y.set.indexOf(fr[0]) > -1; });
       for (var k = 1; k < fr.length && core.length < 6; k++) { var co2 = co.filter(function (y) { return y.set.indexOf(fr[k]) > -1; }); if (co2.length >= 3) { core.push(fr[k]); co = co2; } }
-      if (core.length < 2) return; var ids = core.slice().sort(), key = m + '|' + ids.join(',');
+      if (core.length < 2) return; var ids = core.slice().sort(), key = m + '|' + ids.join(','); /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
       if (no.indexOf(key) > -1 || tplList(st).some(function (t) { return t.meal === m && t.items.length === ids.length && t.items.every(function (it) { return ids.indexOf(it.fid) > -1; }); })) return;
       var last = co[0], entries = last.list.filter(function (e) { return ids.indexOf(e.fid) > -1; });
       var c = { meal: m, key: key, ids: ids, days: co.length, entries: entries }; if (!best || c.days > best.days) best = c;
@@ -588,15 +588,15 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
   }
   function vList(st) { return st.vessels || (st.vessels = []); }
   function vesselById(st, id) { var l = vList(st); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
-  function vesselsFor(st, famKey) { return vList(st).filter(function (v) { return v.fam[famKey] > 0; }); }
-  function addVessel(st, kind, name, famKey, g) {                // yangi idish: boshqa idish bilan to'lgan (20) bo'lsa — null
+  function vesselsFor(st, famKey) { return vList(st).filter(function (v) { return v.fam[famKey] > 0; }); } /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
+  function addVessel(st, kind, name, famKey, g) { /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */          // yangi idish: boshqa idish bilan to'lgan (20) bo'lsa — null
     var l = vList(st); g = Math.round(num(g)); name = String(name || '').trim().slice(0, 30); kind = VKINDS.indexOf(kind) > -1 ? kind : 'custom';
     if (l.length >= VESSEL_MAX || !famKey || !(g >= 10 && g <= 3000) || (kind === 'custom' && !name)) return null;
     var v = { id: st.seq++, kind: kind, name: name || undefined, fam: {} }; v.fam[famKey] = g; l.push(v); return v;
   }
-  function linkVessel(st, id, famKey, g) { var v = vesselById(st, id); g = Math.round(num(g)); if (!v || !famKey || !(g >= 10 && g <= 3000)) return false; v.fam[famKey] = g; return true; }
+  function linkVessel(st, id, famKey, g) { var v = vesselById(st, id); g = Math.round(num(g)); if (!v || !famKey || !(g >= 10 && g <= 3000)) return false; v.fam[famKey] = g; return true; } /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
   function removeVessel(st, id) { var l = vList(st); for (var i = 0; i < l.length; i++) if (l[i].id === id) return { v: l.splice(i, 1)[0], i: i }; return null; }
-  function vessGrams(v, famKey, fill) { return v && v.fam[famKey] > 0 ? Math.round(v.fam[famKey] * (FILL[fill] || 1)) : 0; }
+  function vessGrams(v, famKey, fill) { return v && v.fam[famKey] > 0 ? Math.round(v.fam[famKey] * (FILL[fill] || 1)) : 0; } /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
 
   function exportState(st) { return JSON.stringify({ app: 'kalki-kalkifit', v: VERSION, exportedAt: Date.now(), state: st }); }
   function importState(text) {
@@ -947,7 +947,7 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     log = log || {}; for (var i = 1; i <= REM_SPARSE; i++) { var x = log[D.addDays(today, -i)]; if (!x || !(x.s > 0) || x.c) return false; } return true;
   }
   function remText(tx, lang, it, uslub, ism) {          // v97: ism — maslahatchi ismi (sarlavha: «Lola · KalkiFit»)             // tx — data/eslatmalar.json; → { t, b }; v95: uslub 'hazil' — tx.matn_hazil (Lola maslahatchisi uslubi)
-    var L = lang === 'ru' ? 'ru' : 'uz', M = uslub === 'hazil' && tx.matn_hazil && tx.matn_hazil[L] ? tx.matn_hazil : tx.matn, list = M[L][it.kind === 'x' ? 'x' : it.meal], b = list[Math.abs(it.n || 0) % list.length];
+    var L = lang === 'ru' ? 'ru' : 'uz', M = uslub === 'hazil' && tx.matn_hazil && tx.matn_hazil[L] ? tx.matn_hazil : tx.matn, list = M[L][it.kind === 'x' ? 'x' : it.meal], b = list[Math.abs(it.n || 0) % list.length]; /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
     if (it.kind === 'x') { var nm = tx.ovqat[L][it.miss] || ''; b = b.replace('{m}', nm).replace('{M}', nm.charAt(0).toUpperCase() + nm.slice(1)); }
     return { t: ism ? String(ism).slice(0, 16) + ' · ' + tx.sarlavha[L] : tx.sarlavha[L], b: b };
   }

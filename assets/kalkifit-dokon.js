@@ -58,7 +58,7 @@
         }
         if (!best) return; sc += best;
       }
-      if (soft) { var dr = t.filter(function (w) { return SOFTW[w]; }), okF = true; dr.forEach(function (w) { var inName = it._t.some(function (z) { return z === w || (w.length >= 4 && z.indexOf(w) === 0); }), f = FAMW[w]; if (inName) sc += 2; else if (f && (!it.fam || (FAMOK[f] || f).indexOf(it.fam) < 0)) okF = false; });          /* turi noma'lum mahsulot (fam yo'q) — «brend bo'yicha» natijaga kirmaydi (noto'g'ri tur xavfi) */ if (!okF) return; }          // tashlangan tur so'zi mahsulot turiga mos bo'lsin (nomida yoki toifasida)
+      if (soft) { var dr = t.filter(function (w) { return SOFTW[w]; }), okF = true; dr.forEach(function (w) { var inName = it._t.some(function (z) { return z === w || (w.length >= 4 && z.indexOf(w) === 0); }), f = FAMW[w]; if (inName) sc += 2; else if (f && (!it.fam || (FAMOK[f] || f).indexOf(it.fam) < 0)) okF = false; });          /* turi noma'lum mahsulot (fam yo'q) — «brend bo'yicha» natijaga kirmaydi (noto'g'ri tur xavfi) */ if (!okF) return; } /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */          // tashlangan tur so'zi mahsulot turiga mos bo'lsin (nomida yoki toifasida)
       seen[it.kod] = 1; res.push({ it: it, sc: sc + br, n: it.nom.length });
     });
     res.sort(function (a, b) { return b.sc - a.sc || (b.it.pop || 0) - (a.it.pop || 0) || a.n - b.n; });

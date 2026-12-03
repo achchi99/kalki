@@ -2,6 +2,24 @@
  "app": "kalkifit",
  "items": [
   {
+   "v": 122,
+   "d": "2026-12-03",
+   "bn": {
+    "uz": "Faollik kartasi aniqroq",
+    "ru": "Карточка активности понятнее"
+   },
+   "items": [
+    {
+     "uz": "Haftalik faollik kartasida ikki yo'l matni endi qisqartirilmay, to'liq ko'rinadi",
+     "ru": "В недельной карточке активности текст с двумя вариантами теперь виден полностью"
+    },
+    {
+     "uz": "Kartani namunada ko'rish mumkin: ma'lumotingizga tegmaydi va hech narsa saqlanmaydi",
+     "ru": "Карточку можно посмотреть на образце: ваши данные не меняются и ничего не сохраняется"
+    }
+   ]
+  },
+  {
    "v": 121,
    "d": "2026-12-03",
    "bn": {

@@ -72,7 +72,7 @@
   var GM_DEF = 25;
   function withOps(key, tpl, d, lang, i) {
     var m = String(tpl).match(/\{op[PZSCFBKL]1?\}/g); if (!m) return d; var T = tav(), out = Object.assign({}, d), L = lang === 'ru' ? 'ru' : 'uz', fld = OPG[key], gap = fld ? d[fld] : (d.gm != null ? d.gm : GM_DEF);
-    m.forEach(function (ph) { var kind = ph.charAt(3), one = ph.length === 6, r = T ? T.opts(kind, gap, L, { seed: num(i) + key.length, n: one ? 1 : 2 }) : null; out['op' + kind + (one ? '1' : '')] = r ? (one ? r.first : r.text) : ''; });
+    m.forEach(function (ph) { var kind = ph.charAt(3), one = ph.length === 6, r = T ? T.opts(kind, gap, L, { seed: num(i) + key.length, n: one ? 1 : 2 }) : null; out['op' + kind + (one ? '1' : '')] = r ? (one ? r.first : r.text) : ''; }); /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
     return out;
   }
   function fillD(s, o, g) { o = o || {}; return String(s).replace(/\{([^{}|]+)\|([^{}|]+)\}/g, function (m, f, mm) { return g === 'm' ? mm : f; }).replace(/\{(\w+)\}/g, function (m, k) { var v = o[k]; if (v == null && k === 'Src' && o.src != null) { v = String(o.src); v = v.charAt(0).toUpperCase() + v.slice(1); } return v != null ? v : ''; }).replace(/\s+([,.!?])/g, '$1').replace(/\s{2,}/g, ' ').trim().replace(/(^|[.!?]\s+)([a-zа-яё])/g, function (m, p, c) { return p + c.toUpperCase(); }); }          // gap boshi — katta harf ({name} boshida bo'lsa ham)
@@ -140,7 +140,7 @@
   /* c = { tot, goals, limit, floor, foods, nameOf, water (ml), waterGoal, steps, stepGoal } → { yaxshi, ogdi, ertaga, k: 'f'|'c'|'p'|'k'|'low'|'0' } */
   function xulosa(c, lang, mode, pick) {
     var L = lang === 'ru' ? 'ru' : 'uz', X0 = XT[L], X = {}; Object.keys(X0).forEach(function (k) { X[k] = bor('x_' + k) ? { key: 'x_' + k } : X0[k]; });
-    var fill = function (s0, o) { return s0 && s0.key ? say(s0.key, o, { lang: L, mode: mode, pick: pick }) : fillD(s0, o); };
+    var fill = function (s0, o) { return s0 && s0.key ? say(s0.key, o, { lang: L, mode: mode, pick: pick }) : fillD(s0, o); }; /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
     var t = c.tot, g = c.goals, k = num(t.kcal), lim = num(c.limit), good = null, off = null, kk = '0';
     var low = c.floor > 0 && k > 0 && k < c.floor;
     if (!low) { if (g.p > 0 && yetdi(holat(t.p, g.p, 'p'))) good = fill(X.okP, { v: r(t.p), g: r(g.p) }); else if (lim > 0 && k >= lim * 0.9 && k <= lim * 1.1) good = fill(X.okK, { v: nf(k), g: nf(lim) }); else if (c.waterGoal > 0 && c.water >= c.waterGoal) good = fill(X.okW, { v: nf(c.water) }); else if (c.stepGoal > 0 && c.steps >= c.stepGoal) good = fill(X.okS, { v: nf(c.steps) }); }

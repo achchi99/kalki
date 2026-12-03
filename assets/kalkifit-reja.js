@@ -154,11 +154,11 @@
     var sg = dir(rj) || 1, s = '<svg class="rj-ch" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + String(o.aria || '').replace(/"/g, '&quot;') + '">';
     [mx - 0.4, (mx + mn) / 2, mn + 0.4].forEach(function (v) { s += '<line class="rj-gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + f(Y(v)) + '" y2="' + f(Y(v)) + '"/><text class="rj-yl" x="' + (L - 4) + '" y="' + f(Y(v) + 3) + '">' + Math.round(v) + '</text>'; });
     s += '<path class="rj-pl" pathLength="100" d="M' + f(X(rj.s)) + ' ' + f(Y(rj.w0)) + 'L' + f(X(rj.d)) + ' ' + f(Y(rj.wg)) + '"/>';
-    (o.cps || []).forEach(function (c, i) { var done = c.d <= today; s += '<circle class="rj-cp' + (done ? ' done' : '') + (c.next ? ' nx' : '') + '" cx="' + f(X(c.d)) + '" cy="' + f(Y(c.kg)) + '" r="' + (c.next ? 5 : 3.2) + '" style="--j:' + i + '"/>'; });
+    (o.cps || []).forEach(function (c, i) { var done = c.d <= today; s += '<circle class="rj-cp' + (done ? ' done' : '') + (c.next ? ' nx' : '') + '" cx="' + f(X(c.d)) + '" cy="' + f(Y(c.kg)) + '" r="' + (c.next ? 5 : 3.2) + '" style="--j:' + i + '"/>'; }); /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
     s += '<g class="rj-goal"><line x1="' + f(X(rj.d)) + '" x2="' + f(X(rj.d)) + '" y1="' + f(Y(rj.wg)) + '" y2="' + f(Y(rj.wg) - 16) + '"/><path d="M' + f(X(rj.d)) + ' ' + f(Y(rj.wg) - 16) + 'h9l-3 4 3 4h-9z"/></g>';
     if (pts.length >= 2) {
       var seg = '', prev = null;
-      pts.forEach(function (p, i) { var ahead = (p.kg - expAt(rj, p.d, D)) * sg <= 0, c = ahead ? 'ok' : 'bh'; if (prev && prev.c === c) seg += 'L' + f(X(p.d)) + ' ' + f(Y(p.kg)); else { if (prev) seg += 'L' + f(X(p.d)) + ' ' + f(Y(p.kg)) + '"/>'; seg += '<path class="rj-tr ' + c + '" pathLength="100" d="M' + (prev ? f(X(prev.p.d)) + ' ' + f(Y(prev.p.kg)) + 'L' : '') + f(X(p.d)) + ' ' + f(Y(p.kg)); } prev = { c: c, p: p }; void i; });
+      pts.forEach(function (p, i) { var ahead = (p.kg - expAt(rj, p.d, D)) * sg <= 0, c = ahead ? 'ok' : 'bh'; if (prev && prev.c === c) seg += 'L' + f(X(p.d)) + ' ' + f(Y(p.kg)); else { if (prev) seg += 'L' + f(X(p.d)) + ' ' + f(Y(p.kg)) + '"/>'; seg += '<path class="rj-tr ' + c + '" pathLength="100" d="M' + (prev ? f(X(prev.p.d)) + ' ' + f(Y(prev.p.kg)) + 'L' : '') + f(X(p.d)) + ' ' + f(Y(p.kg)); } prev = { c: c, p: p }; void i; }); /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
       s += seg + '"/>';
       var lp = pts[pts.length - 1], la = (lp.kg - expAt(rj, lp.d, D)) * sg <= 0; s += '<circle class="rj-now ' + (la ? 'ok' : 'bh') + '" cx="' + f(X(lp.d)) + '" cy="' + f(Y(lp.kg)) + '" r="4.5"/>';
     }

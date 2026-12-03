@@ -23,6 +23,7 @@
     return ls(function () { return localStorage.getItem(KEY); }, null);
   }
   function write(l) {
+    if (/[?&]maktub=demo\b/.test(w.location.search || '')) return;   // KalkiFit faollik namunasi: foydalanuvchi sozlamasiga yozilmaydi (til faqat o'qiladi)
     ls(function () { localStorage.setItem(KEY, l); });
   }
   function valid(l) { return l === 'ru' || l === 'uz' || l === 'cyr'; }
@@ -115,7 +116,7 @@
   // foydalanuvchi keyin tilni almashtirgan bo'lsa, uning tanloviga o'tamiz (tanlov USTIGA yozilmaydi).
   function notifRedirect() {
     var path = w.location.pathname, q = w.location.search || '', want = read();
-    if (!/^\/(ru\/)?kalkifit(\.html)?$/.test(path) || !/[?&](eslatma|hafta)=/.test(q) || !valid(want)) return false;
+    if (!/^\/(ru\/)?kalkifit(\.html)?$/.test(path) || !/[?&](eslatma|hafta|maktub)=/.test(q) || !valid(want)) return false;
     var cur = fromUrl() || fromPath() || 'uz'; if (cur === want) return false;
     var rest = stripLangParam(q); if (want === 'cyr') rest.push('lang=cyr');
     ls(function () { w.location.replace((want === 'ru' ? '/ru/kalkifit' : '/kalkifit') + (rest.length ? '?' + rest.join('&') : '') + (w.location.hash || '')); });

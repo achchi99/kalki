@@ -12,11 +12,13 @@
     "check:chrome": "node tools/site-chrome.js",
     "check:visual": "node tools/visual-check.js",
     "test:tez": "node tools/testlar.js tez",
-    "test:toliq": "node tools/testlar.js toliq"
+    "test:toliq": "node tools/testlar.js toliq",
+    "lint:kalkifit": "eslint assets/kalkifit-*.js && node tools/test-eslint-kalkifit.js"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "axe-core": "^4.10.2",
+    "eslint": "9.39.1",
     "jsdom": "^30.0.1",
     "playwright": "^1.62.1"
   }

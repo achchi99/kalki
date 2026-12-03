@@ -106,7 +106,7 @@
   function lsGet() { try { return localStorage.getItem(LSEG); } catch (e) { return null; } }
   function lsSet(v) { try { localStorage.setItem(LSEG, v); } catch (e) {} }
   /* ---------- Yemaydiganlarim ---------- */
-  function chipsHtml(sel, act) { return '<div class="sl-yn" role="group" aria-label="' + esc(T('ynT')) + '">' + CHTAGS.map(function (t) { var on = sel.indexOf(t) > -1; return '<button type="button" class="rz-chip' + (on ? ' on' : '') + '" data-act="' + act + '" data-t="' + t + '" aria-pressed="' + on + '">' + esc(T('yn_' + t)) + '</button>'; }).join('') + '</div>'; }
+  function chipsHtml(sel, act) { return '<div class="sl-yn" role="group" aria-label="' + esc(T('ynT')) + '">' + CHTAGS.map(function (t) { var on = sel.indexOf(t) > -1; return '<button type="button" class="rz-chip' + (on ? ' on' : '') + '" data-act="' + act + '" data-t="' + t + '" aria-pressed="' + on + '">' + esc(T('yn_' + t)) + '</button>'; }).join('') + '</div>'; } /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
   function profileCard() { return '<section class="rz-card sl-ync" id="ynCard">' + A.infoTitle(T('ynT'), T('ynH')) + chipsHtml(yemay(), 'yntog') + '</section>'; }
   function setYemay(list) { A.prefs().yemay = list; A.prefs().yemayK = 1; A.save(); if (list.indexOf('baliq') > -1) A.prefs().baliqOff = true; A.pushResync(); }
   function toggleYemay(t) { var l = yemay().slice(), i = l.indexOf(t); if (i > -1) l.splice(i, 1); else l.push(t); setYemay(l); }
@@ -114,7 +114,7 @@
   /* ---------- kun tanlash (Baliq kuni): oyna va Profil ---------- */
   function kunNow() { var k = A.prefs().baliqKun; return YC.kunOk(k == null ? 3 : k); }
   function dayName(i) { return WDF[L()][i]; }
-  function dayChips(act) { var cur = kunNow(); return '<div class="sl-days" role="radiogroup" aria-label="' + esc(T('fwDayRow')) + '">' + WD[L()].map(function (n, i) { return '<button type="button" role="radio" class="rz-chip' + (i === cur ? ' on' : '') + '" aria-checked="' + (i === cur) + '" data-act="' + act + '" data-d="' + i + '">' + esc(n) + '</button>'; }).join('') + '</div>'; }
+  function dayChips(act) { var cur = kunNow(); return '<div class="sl-days" role="radiogroup" aria-label="' + esc(T('fwDayRow')) + '">' + WD[L()].map(function (n, i) { return '<button type="button" role="radio" class="rz-chip' + (i === cur ? ' on' : '') + '" aria-checked="' + (i === cur) + '" data-act="' + act + '" data-d="' + i + '">' + esc(n) + '</button>'; }).join('') + '</div>'; } /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
   function profileDays() { return dayChips('fwdayprof'); }
   function kunQisqa() { return WD[L()][kunNow()]; }
   function daySheet() { A.openSheet('fwday', A.shHead(T('fwDayT')) + '<p class="rz-p">' + esc(T('fwDayH')) + '</p>' + dayChips('fwdaypick')); }          // Profil → Baliq kuni qatori: kun tanlash (7 chip)
@@ -143,7 +143,7 @@
     }
     return '<div class="ny-st" id="nySt" role="status"><b>' + esc(b) + '</b>' + (s ? '<span>' + esc(s) + '</span>' : '') + '</div>';
   }
-  function chipBtn(on, act, v, txt, cls, attr) { return '<button type="button" class="ny-c' + (on ? ' on' : '') + (cls ? ' ' + cls : '') + '" data-act="' + act + '" data-' + (attr || 'v') + '="' + esc(v) + '" aria-pressed="' + on + '">' + esc(txt) + '</button>'; }
+  function chipBtn(on, act, v, txt, cls, attr) { return '<button type="button" class="ny-c' + (on ? ' on' : '') + (cls ? ' ' + cls : '') + '" data-act="' + act + '" data-' + (attr || 'v') + '="' + esc(v) + '" aria-pressed="' + on + '">' + esc(txt) + '</button>'; } /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
   function chipsHtmlNy() {
     if (yv.seg === 'uyda') { var hv = ppHave(), on = haveActive(); return '<div class="ny-ch" role="group">' + [['', 'chAll'], ['5', 'ch5'], ['15', 'ch15'], ['30', 'ch30']].map(function (x) { return chipBtn((pv.t || '') === x[0], 'nyt', x[0], T(x[1])); }).join('') + chipBtn(on, 'nyhave', '', on ? T('chHaveN', { n: hv.length }) : T('chHave'), 'ho') + '</div>'; }
     return '<div class="ny-ch" role="group">' + CHIPS.filter(function (c) { return !(c === 'baliq' && avoids('baliq')); }).map(function (c) { return chipBtn(c === yv.toifa, 'yechip2', c, T('yzC_' + c), '', 'c'); }).join('') + '</div>';
@@ -247,7 +247,7 @@
   function nameOfKey(p) { var f = A.foodById(p.id); if (!f) return p.id; var b = f.al ? (A.foodById(f.al.f) || f) : f, lb0 = p.v && b.fam ? A.S.famLabel(b, p.v, null, A.lang()) : ''; return A.nameOf(b) + (lb0 ? ' · ' + lb0 : ''); }
   function por(p) { return ' data-u="' + esc(p.u || '') + '" data-n="' + (p.n || 1) + '" data-g="' + (p.g || 0) + '"'; }
   function porOf(el) { return { u: el.getAttribute('data-u') || null, n: +el.getAttribute('data-n') || 1, g: +el.getAttribute('data-g') || 0 }; }
-  function head(title, back) { return '<div class="sl-yh">' + (back ? '<button type="button" class="sl-x" data-act="' + back + '" aria-label="' + esc(T('fwBack')) + '">' + A.ico('back') + '</button>' : '') + '<h3 class="sl-fwt">' + esc(title) + '</h3><button type="button" class="rz-x" data-act="sheetclose" aria-label="' + esc(T('close')) + '">' + A.ico('x') + '</button></div>'; }
+  function head(title, back) { return '<div class="sl-yh">' + (back ? '<button type="button" class="sl-x" data-act="' + back + '" aria-label="' + esc(T('fwBack')) + '">' + A.ico('back') + '</button>' : '') + '<h3 class="sl-fwt">' + esc(title) + '</h3><button type="button" class="rz-x" data-act="sheetclose" aria-label="' + esc(T('close')) + '">' + A.ico('x') + '</button></div>'; } /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
   function emptyHtml() { return '<div class="rz-empty"><b>' + esc(T('yzNo')) + '</b><p>' + esc(T('yzNoH')) + '</p></div><div class="rz-actions"><button type="button" class="rz-btn primary" data-act="yesearch">' + esc(T('yzSearch')) + '</button></div>'; }
   function qWord() { var q = data.toifalar[yv.toifa].qidiruv; return q[L()]; }
   function orderLinks() {

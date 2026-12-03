@@ -15,6 +15,7 @@
     "/package-lock.json",
     "/fix.py",
     "/_routes.json",
+    "/eslint.config.cjs",
     "/.nvmrc",
     "/.gitattributes",
     "/.gitignore",

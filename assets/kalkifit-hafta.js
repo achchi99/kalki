@@ -115,7 +115,7 @@
     var macros = { n: fullN, p: fullN ? Math.round(sp / fullN) : 0, f: fullN ? Math.round(sf / fullN) : 0, c: fullN ? Math.round(sc / fullN) : 0, sh: [kP / kT, kF / kT, kC / kT], protDays: protDays, protGoal: Math.round(pg) };
     /* v98: me'yorga nisbatan (holat — MS.holat, YAGONA manba): har makro { v (haftalik o'rtacha), g (me'yor), pct (−26 / +41), st, ok (me'yorda bo'lgan kunlar: oqsil — yetgan, yog'/uglevod — 85–114 %) }; top — eng katta og'ish */
     var MSm = msOf(), gl = pl.macros || {}, vs = { p: macros.p, f: macros.f, c: macros.c }, vsN = {};
-    ['p', 'f', 'c'].forEach(function (k) { var g = Math.round(+gl[k] || 0), v = vs[k], st = g ? (MSm ? MSm.holat(v, g, k) : (v >= g * 1.15 ? 'oshdi' : v >= g ? 'bajarildi' : v >= g * 0.85 ? 'deyarli' : 'kam')) : 'kam';
+    ['p', 'f', 'c'].forEach(function (k) { var g = Math.round(+gl[k] || 0), v = vs[k], st = g ? (MSm ? MSm.holat(v, g, k) : (v >= g * 1.15 ? 'oshdi' : v >= g ? 'bajarildi' : v >= g * 0.85 ? 'deyarli' : 'kam')) : 'kam'; /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
       var okD = g ? full.filter(function (r) { var s1 = MSm ? MSm.holat(r[k], g, k) : null; return k === 'p' ? (s1 === 'bajarildi' || s1 === 'oshdi') : (s1 === 'deyarli' || s1 === 'bajarildi'); }).length : 0;
       vsN[k] = { v: v, g: g, pct: g ? Math.round((v - g) / g * 100) : 0, st: st, ok: okD, n: fullN }; });
     macros.vs = vsN; macros.top = ['p', 'f', 'c'].filter(function (k) { return vsN[k].g; }).sort(function (a2, b2) { return Math.abs(vsN[b2].pct) - Math.abs(vsN[a2].pct); })[0] || null;
@@ -134,16 +134,16 @@
     if (prev) return m;
     /* ---- o'tgan hafta bilan taqqoslash ---- */
     var pm = model(S, st, D.addDays(end, -7), ctx, true); m.dinnerPrev = pm.dinnerKcal;
-    var vs = []; if (pm.logged && loggedN) { var add = function (k, now, was, unit) { if (now == null || was == null) return; vs.push({ k: k, now: now, was: was, d: now - was, dir: now > was ? 'up' : (now < was ? 'down' : 'same'), unit: unit || '' }); };
-      add('days', loggedN, pm.logged); add('steps', stepsSum, pm.move.steps, 'steps'); add('water', water.liters, pm.water.liters, 'l'); add('prot', macros.protDays, pm.macros.protDays); if (exMin || pm.move.exMin) add('ex', exMin, pm.move.exMin, 'min'); vs = vs.slice(0, 4); }
-    m.vs = vs;
+    var vsL = []; if (pm.logged && loggedN) { var add = function (k, now, was, unit) { if (now == null || was == null) return; vsL.push({ k: k, now: now, was: was, d: now - was, dir: now > was ? 'up' : (now < was ? 'down' : 'same'), unit: unit || '' }); };
+      add('days', loggedN, pm.logged); add('steps', stepsSum, pm.move.steps, 'steps'); add('water', water.liters, pm.water.liters, 'l'); add('prot', macros.protDays, pm.macros.protDays); if (exMin || pm.move.exMin) add('ex', exMin, pm.move.exMin, 'min'); vsL = vsL.slice(0, 4); }
+    m.vs = vsL;
     /* ---- nishonlar ---- */
     var seen = ctx.badgesSeen || {}; m.badges = BADGES.filter(function (b) { return b.test(m); }).map(function (b) { return { id: b.id, ic: b.ic, isNew: !seen[b.id] }; });
     /* ---- maqsad ---- */
     m.goal = pickGoal(m); m.goalPrev = evalGoal(ctx.goal, m);
     /* ---- slaydlar rejasi: ma'lumot yo'q bo'lsa tushib qoladi (kamida 4) ---- */
     var few = loggedN <= 2, k = ['intro', 'days']; if (loggedN) k.push('kcal'); if (lost.state !== 'none') k.push('lost'); if (fun && !few) k.push('fun'); if (top.length && !few) k.push('top'); if (fullN && !few) k.push('macros'); if (wTot > 0 && !few) k.push('water'); if (stepsSum > 0 || exMin > 0) k.push('move');          // 1–2 kun yozilgan hafta: iliq qisqa versiya
-    if (weight.has) k.push('weight'); if (vs.length) k.push('vs'); if (m.badges.length) k.push('badges'); k.push('goal', 'final'); m.kinds = k; return m;
+    if (weight.has) k.push('weight'); if (vsL.length) k.push('vs'); if (m.badges.length) k.push('badges'); k.push('goal', 'final'); m.kinds = k; return m;
   }
   var api = { city: city, CITY_RU: CITY_RU, summary: summary, dueEnd: dueEnd, model: model, weekEnds: weekEnds, routeOf: routeOf, pickGoal: pickGoal, evalGoal: evalGoal, BADGES: BADGES, ROUTES: ROUTES, FUN: FUN, KG_KCAL: KG_KCAL, FAT_PACK_G: FAT_PACK_G, EVEN_TOL: EVEN_TOL, LOW_DAY_DEFICIT: LOW_DAY_DEFICIT };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.KalkiHafta = api;

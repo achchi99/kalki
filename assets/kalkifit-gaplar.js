@@ -78,8 +78,8 @@
     var j = jk(ctx, ctx.today); key = key || state; var ids = IDS[state] || [], idOf = function (i) { return ids[i] || state + '#' + i; };
     if (!ctx.fresh && j.cur && j.cur.key === key && j.cur.state === state && list[j.cur.idx] != null) return { state: state, text: fill(list[j.cur.idx], params), id: idOf(j.cur.idx) };
     var used = j.used[state] || (j.used[state] = []), last = j.last[state], avail = []; for (var i = 0; i < list.length; i++) if (used.indexOf(i) < 0 && !(list.length > 1 && i === last)) avail.push(i);
-    if (!avail.length) { used.length = 0; for (i = 0; i < list.length; i++) if (!(list.length > 1 && i === last)) avail.push(i); }
-    var seen = seenOf(ctx), D = ctx.S && ctx.S.dates, lim7 = D ? D.addDays(ctx.today, -6) : ctx.today, fresh7 = avail.filter(function (i) { var d = seen[idOf(i)]; return !d || d < lim7; });
+    if (!avail.length) { used.length = 0; for (i = 0; i < list.length; i++) if (!(list.length > 1 && i === last)) avail.push(i); } /* eslint-disable-line block-scoped-var -- asos v122: funksiya doirasidagi var ataylab blokdan tashqarida */
+    var seen = seenOf(ctx), D = ctx.S && ctx.S.dates, lim7 = D ? D.addDays(ctx.today, -6) : ctx.today, fresh7 = avail.filter(function (i) { var d = seen[idOf(i)]; return !d || d < lim7; }); /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
     if (fresh7.length) avail = fresh7; else avail.sort(function (a, b) { return String(seen[idOf(a)] || '').localeCompare(String(seen[idOf(b)] || '')); }), avail = avail.slice(0, 1);
     var idx = avail[Math.floor((ctx.rng ? ctx.rng() : Math.random()) * avail.length)]; used.push(idx); j.last[state] = idx; if (!ctx.fresh) j.cur = { key: key, state: state, idx: idx };
     seen[idOf(idx)] = ctx.today; if (D) { var old = D.addDays(ctx.today, -14); Object.keys(seen).forEach(function (k) { if (seen[k] < old) delete seen[k]; }); }
