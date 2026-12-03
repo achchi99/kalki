@@ -2,6 +2,28 @@
  "app": "kalkifit",
  "items": [
   {
+   "v": 124,
+   "d": "2026-12-03",
+   "bn": {
+    "uz": "Hafta xulosasi aniqroq",
+    "ru": "Итоги недели точнее"
+   },
+   "items": [
+    {
+     "uz": "Kam yozilgan yoki juda kam yeyilgan haftada maqtov endi chiqmaydi, ma'lumot yetmagan slaydlar ko'rsatilmaydi",
+     "ru": "В неделю с малым числом записей или слишком скромным питанием нет похвалы, а слайды без данных не показываются"
+    },
+    {
+     "uz": "«Maqsadga eng yaqin kun» faqat haqiqatan me'yorda bo'lgan kun uchun chiqadi",
+     "ru": "«Ближе всего к цели» показывается только для дня, который действительно в норме"
+    },
+    {
+     "uz": "Namuna rejimi sahifa tilida ochiladi, saqlangan tilingiz o'zgarmaydi",
+     "ru": "Режим образца открывается на языке страницы, ваш сохранённый язык не меняется"
+    }
+   ]
+  },
+  {
    "v": 123,
    "d": "2026-12-03",
    "bn": {

@@ -22,8 +22,11 @@
   function read() {
     return ls(function () { return localStorage.getItem(KEY); }, null);
   }
+  // KalkiFit namuna rejimlari: ?demo=1 (taqdimot) — til FAQAT URL'dan (/ru/, ?lang=cyr), saqlangan til o'qilmaydi ham, yozilmaydi ham;
+  // ?maktub=demo (faollik namunasi) — til foydalanuvchining saqlangan tanlovidan o'qiladi, lekin yozilmaydi.
+  function demoUrl() { return /[?&]demo=1\b/.test(w.location.search || ''); }
   function write(l) {
-    if (/[?&]maktub=demo\b/.test(w.location.search || '')) return;   // KalkiFit faollik namunasi: foydalanuvchi sozlamasiga yozilmaydi (til faqat o'qiladi)
+    if (/[?&]maktub=demo\b/.test(w.location.search || '') || demoUrl()) return;   // namuna: foydalanuvchi sozlamasiga yozilmaydi
     ls(function () { localStorage.setItem(KEY, l); });
   }
   function valid(l) { return l === 'ru' || l === 'uz' || l === 'cyr'; }
@@ -123,6 +126,7 @@
     return true;
   }
   function decide() {
+    if (demoUrl()) return fromUrl() || fromPath() || 'uz';          // v124: taqdimot namunasi — URL tili (saqlangan tilga tegmaydi)
     if (notifRedirect()) return read();
     var u = fromUrl();
     if (u) { write(u); return u; }
@@ -261,7 +265,7 @@
     [360, 900].forEach(function (ms) {
       w.setTimeout(function () {
         if (userChose) return;
-        var cur = API.getLang();
+        var cur = demoUrl() ? l : API.getLang();          // v124: namunada saqlangan til emas — URL tili (aks holda /ru/?demo=1 o'zbekchaga o'tib qolardi)
         if (cur === 'cyr') cur = 'uz';
         if (cur === disk) return;
         paint(cur);

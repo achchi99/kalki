@@ -70,17 +70,19 @@
   function proteinGoal(S, st) { var pl = S.planSt ? S.planSt(st) : S.plan(st.profile); return pl.macros && pl.macros.p ? pl.macros.p : 0; }
   function pickGoal(m) {                                // kelasi hafta uchun BITTA aniq maqsad (ma'lumotga qarab)
     if (m.logged < 5) return { id: 'log', n: 5 };
+    if (m.lost && m.lost.low) return { id: 'near', n: 4 };          // v124: juda kam yeyilgan hafta — birinchi navbatda me'yorga yetish (suv/qadam emas)
     if (m.water.avg != null && m.water.avg < m.water.goal * 0.7) return { id: 'water', n: Math.max(4, Math.round(m.water.goal / 250)) };
     if (m.dinnerKcal && m.avgKcal && m.dinnerKcal > m.avgKcal * 0.4 && m.avgKcal > 1500) return { id: 'dinner', n: 300 };
     if (m.move.avgSteps != null && m.move.avgSteps < Math.min(m.move.goal, 7000) * 0.75) return { id: 'steps', n: Math.min(m.move.goal, Math.round(((m.move.avgSteps || 3000) + 1500) / 500) * 500) };
     if (m.macros.protDays < 4) return { id: 'prot', n: 4 };
+    if (m.nearN < 3) return { id: 'near', n: 4 };          // v124: me'yorda kun kam — «shu tartibni saqlang / natijangiz yaxshi» emas
     return { id: 'keep', n: 0 };
   }
   function evalGoal(g, m) {                              // oldingi hafta maqsadi — shu hafta natijasi: { id, ok } (null — baholab bo'lmaydi)
     if (!g || !g.id) return null; var ok = null;
     if (g.id === 'log') ok = m.logged >= (g.n || 5); else if (g.id === 'water') ok = m.water.avg != null && m.water.avg >= (g.n || 8) * 250 * 0.9;
     else if (g.id === 'dinner') ok = m.dinnerKcal != null && m.dinnerPrev != null ? m.dinnerKcal <= m.dinnerPrev - (g.n || 300) * 0.5 : null;
-    else if (g.id === 'steps') ok = m.move.avgSteps != null && m.move.avgSteps >= (g.n || 6000) * 0.95; else if (g.id === 'prot') ok = m.macros.protDays >= (g.n || 4); else if (g.id === 'keep') ok = m.logged >= 4;
+    else if (g.id === 'steps') ok = m.move.avgSteps != null && m.move.avgSteps >= (g.n || 6000) * 0.95; else if (g.id === 'prot') ok = m.macros.protDays >= (g.n || 4); else if (g.id === 'near') ok = m.nearN >= (g.n || 4) && !(m.lost && m.lost.low); else if (g.id === 'keep') ok = m.logged >= 4;
     return ok == null ? null : { id: g.id, ok: !!ok, n: g.n || 0 };
   }
   /* bitta hafta: kunlar, balans (energiya) va boshqa hisoblar. prev=true — o'tgan hafta uchun yengil model (faqat taqqoslash). */
@@ -95,7 +97,8 @@
     var logged = rows.filter(function (r) { return r.logged; }), loggedN = logged.length, streakMax = 0, cur = 0; rows.forEach(function (r) { cur = r.logged ? cur + 1 : 0; if (cur > streakMax) streakMax = cur; });
     var full = rows.filter(function (r) { return r.complete && r.d < today; }), avgK = full.length ? Math.round(full.reduce(function (a, r) { return a + r.k; }, 0) / full.length) : null, nearN = rows.filter(function (r) { return r.state === 'near'; }).length;
     /* eng yaxshi kun: to'liq kun, maqsadga eng yaqin */
-    var best = null; full.forEach(function (r) { var dv = Math.abs(r.k - r.limit); if (!best || dv < best.dv) best = { d: r.d, dv: dv }; });
+    var best = null; full.forEach(function (r) { var dv = Math.abs(r.k - r.limit); if (!best || dv < best.dv) best = { d: r.d, dv: dv, lim: r.limit }; });
+    if (best && !(best.lim > 0 && best.dv <= best.lim * 0.1 + 1e-9)) best = null;          // v124: «maqsadga eng yaqin kun» — faqat haqiqatan me'yorda (±10 %, Tahlil'dagi «me'yorda» bilan bir xil); aks holda ko'rsatilmaydi
     /* ---- energiya balansi: farq = sarf − iste'mol (to'liq yozilgan kunlar); defitsit / teng / ortiqcha ---- */
     var incl = full.filter(function (r) { return r.spend > 0; }), tot = incl.reduce(function (a, r) { return a + (r.spend - r.k); }, 0), nD = incl.length;
     var avgEaten = nD ? incl.reduce(function (a, r) { return a + r.k; }, 0) / nD : 0, avgBmr = nD ? incl.reduce(function (a, r) { return a + r.bmr; }, 0) / nD : 0, avgDef = nD ? tot / nD : 0;
@@ -134,7 +137,7 @@
     if (prev) return m;
     /* ---- o'tgan hafta bilan taqqoslash ---- */
     var pm = model(S, st, D.addDays(end, -7), ctx, true); m.dinnerPrev = pm.dinnerKcal;
-    var vsL = []; if (pm.logged && loggedN) { var add = function (k, now, was, unit) { if (now == null || was == null) return; vsL.push({ k: k, now: now, was: was, d: now - was, dir: now > was ? 'up' : (now < was ? 'down' : 'same'), unit: unit || '' }); };
+    var vsL = []; if (pm.logged >= 3 && loggedN >= 3) { var add = function (k, now, was, unit) { if (now == null || was == null) return; vsL.push({ k: k, now: now, was: was, d: now - was, dir: now > was ? 'up' : (now < was ? 'down' : 'same'), unit: unit || '' }); };
       add('days', loggedN, pm.logged); add('steps', stepsSum, pm.move.steps, 'steps'); add('water', water.liters, pm.water.liters, 'l'); add('prot', macros.protDays, pm.macros.protDays); if (exMin || pm.move.exMin) add('ex', exMin, pm.move.exMin, 'min'); vsL = vsL.slice(0, 4); }
     m.vs = vsL;
     /* ---- nishonlar ---- */
@@ -142,7 +145,9 @@
     /* ---- maqsad ---- */
     m.goal = pickGoal(m); m.goalPrev = evalGoal(ctx.goal, m);
     /* ---- slaydlar rejasi: ma'lumot yo'q bo'lsa tushib qoladi (kamida 4) ---- */
-    var few = loggedN <= 2, k = ['intro', 'days']; if (loggedN) k.push('kcal'); if (lost.state !== 'none') k.push('lost'); if (fun && !few) k.push('fun'); if (top.length && !few) k.push('top'); if (fullN && !few) k.push('macros'); if (wTot > 0 && !few) k.push('water'); if (stepsSum > 0 || exMin > 0) k.push('move');          // 1–2 kun yozilgan hafta: iliq qisqa versiya
+    /* v124: ma'lumot yetmagan slayd ko'rsatilmaydi — balans/oqsil-yog'-uglevod: kamida 3 to'liq kun; suv: 3 kun; taqqoslash: ikkala haftada ≥ 3 yozilgan kun */
+    m.introK = !loggedN ? null : loggedN >= 5 && !lost.low ? 'wrIntroD' : loggedN >= 3 ? 'wrIntroD3' : 'wrIntroD1';
+    var few = loggedN <= 2, k = ['intro', 'days']; if (loggedN) k.push('kcal'); if (lost.state !== 'none' && lost.nDays >= 3) k.push('lost'); if (fun && !few) k.push('fun'); if (top.length && !few) k.push('top'); if (fullN >= 3) k.push('macros'); if (wTot > 0 && wDays.length >= 3) k.push('water'); if (stepsSum > 0 || exMin > 0) k.push('move');          // 1–2 kun yozilgan hafta: iliq qisqa versiya
     if (weight.has) k.push('weight'); if (vsL.length) k.push('vs'); if (m.badges.length) k.push('badges'); k.push('goal', 'final'); m.kinds = k; return m;
   }
   var api = { city: city, CITY_RU: CITY_RU, summary: summary, dueEnd: dueEnd, model: model, weekEnds: weekEnds, routeOf: routeOf, pickGoal: pickGoal, evalGoal: evalGoal, BADGES: BADGES, ROUTES: ROUTES, FUN: FUN, KG_KCAL: KG_KCAL, FAT_PACK_G: FAT_PACK_G, EVEN_TOL: EVEN_TOL, LOW_DAY_DEFICIT: LOW_DAY_DEFICIT };

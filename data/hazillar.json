@@ -2257,8 +2257,8 @@
   {
    "id": "hafta_xulosa-y2",
    "holat": "hafta_xulosa",
-   "uz": "Yetti kun — yetti sahifa. Hammasi o'qib chiqildi.",
-   "ru": "Семь дней — семь страниц. Всё прочитано.",
+   "uz": "Hafta sahifasi yopildi. Raqamlar o'z joyida.",
+   "ru": "Страница недели перевёрнута. Цифры на своих местах.",
    "yangi": true
   },
   {
@@ -2285,8 +2285,8 @@
   {
    "id": "hafta_xulosa-y6",
    "holat": "hafta_xulosa",
-   "uz": "Hafta yakuni: shirinlik vasvasasi bir-ikki marta quruq qoldi.",
-   "ru": "Итог недели: соблазн сладкого пару раз остался ни с чем.",
+   "uz": "Hafta yakuni: muzlatgich ham dam olishga chiqdi.",
+   "ru": "Итог недели: холодильник тоже ушёл на выходной.",
    "yangi": true
   }
  ]

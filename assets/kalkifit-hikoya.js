@@ -28,7 +28,7 @@
     var bars = m.rows.map(function (r, i) { var cl = r.d === m.best ? 'best' : (r.state === 'near' ? 'near' : (r.k ? '' : 'nil')); return '<div class="c"><i class="' + cl + '" style="--h:' + (r.k / mx).toFixed(3) + ';--i:' + i + '"></i><span>' + esc(dowOf(o, r.dow)) + '</span></div>'; }).join('');
     var noAvg = m.avgKcal == null;          // audit: o'rtacha faqat tugagan kunlardan; bo'lmasa — bugungi yozilgan
     return '<p class="hk-k">' + esc(t('wrKcalK')) + '</p><h2 class="hk-num"><b data-cu="' + (noAvg ? m.todayKcal || 0 : m.avgKcal) + '">0</b><small> ' + esc(t('kcal')) + '</small></h2><p class="hk-sub">' + esc(noAvg ? t('avgToday', { k: nf(m.todayKcal || 0) }) : t('wrAvgVs', { g: nf(m.target) }) + ' · ' + t('avgDaysN', { n: m.avgN })) + '</p><div class="hk-bars7" style="--g:' + g.toFixed(3) + '">' + bars + '</div>' +
-      (m.best ? '<p class="hk-pill">' + svgI('target') + '<span>' + esc(t('wrBestDay', { d: o.dayName(m.best) })) + '</span></p>' : '<p class="hk-hint">' + esc(t('wrFewK')) + '</p>');
+      (m.best ? '<p class="hk-pill">' + svgI('target') + '<span>' + esc(t('wrBestDay', { d: o.dayName(m.best) })) + '</span></p>' : (m.avgN ? '' : '<p class="hk-hint">' + esc(t('wrFewK')) + '</p>'));          // v124: to'liq kunlar bor, lekin hech biri me'yorda emas — «ko'proq kun yozing» deyilmaydi
   }
   function sLost(m, o) {
     var t = o.t, L = m.lost, per = '', mx = Math.max.apply(null, L.per.map(function (x) { return Math.abs(x.diff); }).concat([1]));
@@ -108,7 +108,7 @@
       (o.onOther ? '<button type="button" class="hk-btn ghost" data-hk="other">' + esc(t('wrOther')) + '</button>' : '') + '</div><p class="hk-foot hk-say" role="status" aria-live="polite" hidden></p>';
   }
   function sIntro(m, o) {
-    var t = o.t; return '<div class="hk-logo" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="r"/><path d="M14 74c14-9 28 9 46 0s32 9 46 0v8a50 50 0 0 1-92 0z" class="w"/><text x="60" y="73" text-anchor="middle" class="k">K</text></svg></div><p class="hk-k">' + esc(o.range) + '</p><h2 class="hk-big">' + esc(t(m.empty ? 'wrIntroEmpty' : 'wrIntro')) + '</h2><p class="hk-sub">' + esc(m.logged ? t('wrIntroD', { n: m.logged }) : t('wrIntroE')) + '</p>' + (o.joke ? '<p class="hk-joke">' + esc(o.joke) + '</p>' : '');
+    var t = o.t; return '<div class="hk-logo" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="r"/><path d="M14 74c14-9 28 9 46 0s32 9 46 0v8a50 50 0 0 1-92 0z" class="w"/><text x="60" y="73" text-anchor="middle" class="k">K</text></svg></div><p class="hk-k">' + esc(o.range) + '</p><h2 class="hk-big">' + esc(t(m.empty ? 'wrIntroEmpty' : 'wrIntro')) + '</h2><p class="hk-sub">' + esc(m.logged ? t(m.introK || 'wrIntroD', { n: m.logged }) : t('wrIntroE')) + '</p>' + (o.joke ? '<p class="hk-joke">' + esc(o.joke) + '</p>' : '');
   }
   function sOq(m, o) {          // v118: «Bu sizga nima qiladi» — kaloriya balansidan 4 haftalik kutilgan o'zgarish (taxminiy), mushak ulushi
     var t = o.t, q = m.oq || { big: '', line: '' };

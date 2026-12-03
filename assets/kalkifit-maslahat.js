@@ -98,7 +98,9 @@
     if (/xayrli kech|добрый вечер/.test(t) && h < 17) return false;
     return true;
   }
-  function say(key, data, o) { o = o || {}; var a = list(key, o.lang, o.mode); if (a.length && o.ok) a = a.filter(function (z) { return o.ok(z); }); if (!a.length) return ''; var i = typeof o.i === 'number' ? o.i : (o.pick ? o.pick(key + '.' + uslub(o.mode), a.length) : 0); i = ((num(i) % a.length) + a.length) % a.length; var out = fillD(a[i], withOps(key, a[i], Object.assign({ ism: o.ism || (o.lang === 'ru' ? 'Лола' : 'Lola') }, data), o.lang, i), o.g); return o.lang === 'ru' ? plRu(out) : out; }          // o.g — maslahatchi jinsi (RU fe'l/sifat: {рада|рад}), o.ism — ismi
+  /* v124: holatga zid matnni «tuzatish» — butun matn mos bo'lsa o'zi, aks holda faqat mos gaplari (birortasi ham mos bo'lmasa — bo'sh) */
+  function fitOk(s, ok) { if (!ok || !s || ok(s)) return s; return String(s).split(/(?<=[.!?…])\s+/).filter(function (x) { return ok(x); }).join(' '); }
+  function say(key, data, o) { o = o || {}; var a = list(key, o.lang, o.mode); if (a.length && o.ok) { var a2 = a.filter(function (z) { return o.ok(z); }); if (!a2.length) { var i0 = typeof o.i === 'number' ? o.i : 0, f0 = fitOk(a[((i0 % a.length) + a.length) % a.length], o.ok); a = f0 ? [f0] : []; } else a = a2; } if (!a.length) return ''; var i = typeof o.i === 'number' ? o.i : (o.pick ? o.pick(key + '.' + uslub(o.mode), a.length) : 0); i = ((num(i) % a.length) + a.length) % a.length; var out = fillD(a[i], withOps(key, a[i], Object.assign({ ism: o.ism || (o.lang === 'ru' ? 'Лола' : 'Lola') }, data), o.lang, i), o.g); return o.lang === 'ru' ? plRu(out) : out; }          // o.g — maslahatchi jinsi (RU fe'l/sifat: {рада|рад}), o.ism — ismi
   /* ---------- matnlar ---------- */
   var TX = {
     uz: {
@@ -140,12 +142,13 @@
   function srcText(src, L) { var nm = (src || []).map(function (x) { return String(x.name).replace(/\s*\([^)]*\)/g, '').trim().toLowerCase(); }); return nm.length ? nm.join(TX[L].va) : (L === 'ru' ? 'еда' : 'ovqat'); }
   /* variant tanlash: jiddiy — 0–2; hazil — 0–5; oxirgi ishlatilgani takrorlanmaydi (last — oxirgi indeks) */
   function variant(id, mode, last, seed) { var n = list('r_' + id, 'uz', mode).length; if (n <= 1) return 0; var i = Math.abs(num(seed)) % n; if (i === last) i = (i + 1) % n; return i; }
-  function matn(q, lang, mode, vi) {
+  function matn(q, lang, mode, vi, ok) {          // v124: ok — holat filtri (MS.holatOk), zaxira TX matnlari ham undan o'tadi
     var L = lang === 'ru' ? 'ru' : 'uz', d = q.data || {}, src = srcText(d.src, L), o = { x: d.x, p: d.p, sh: d.sh, k: d.k, min: d.min, top: d.top, src: src, Src: src.charAt(0).toUpperCase() + src.slice(1) };
     var FX = { a: 'fx_fat', d: 'fx_fat', b: 'fx_carb', c: 'fx_prot' }; o.fix = d.fix;
-    if (d.fix && FX[q.id] && bor('ef_' + q.id) && bor(FX[q.id])) return { t: say('rt_' + q.id, o, { lang: L, mode: mode, i: vi || 0 }), b: say('ef_' + q.id, o, { lang: L, mode: mode, i: vi || 0 }) + ' ' + say(FX[q.id], o, { lang: L, mode: mode, i: vi || 0 }) };          // v103: 1) nimaga ta'sir qiladi, 2) kunning qolganini qanday to'g'irlash (aniq taom va gramm)
-    if (bor('r_' + q.id)) return { t: say('rt_' + q.id, o, { lang: L, mode: mode, i: vi || 0 }), b: say('r_' + q.id, o, { lang: L, mode: mode, i: vi || 0 }) };
-    return { t: fill(TX[L].t[q.id], o), b: fill(TX[L][q.id][vi || 0], o) };
+    if (d.fix && FX[q.id] && bor('ef_' + q.id) && bor(FX[q.id])) return { t: say('rt_' + q.id, o, { lang: L, mode: mode, i: vi || 0 }), b: (say('ef_' + q.id, o, { lang: L, mode: mode, i: vi || 0, ok: ok }) + ' ' + say(FX[q.id], o, { lang: L, mode: mode, i: vi || 0, ok: ok })).trim() };          // v103: 1) nimaga ta'sir qiladi, 2) kunning qolganini qanday to'g'irlash (aniq taom va gramm)
+    if (bor('r_' + q.id)) return { t: say('rt_' + q.id, o, { lang: L, mode: mode, i: vi || 0 }), b: say('r_' + q.id, o, { lang: L, mode: mode, i: vi || 0, ok: ok }) };
+    var V = TX[L][q.id], vs = ok ? V.filter(function (x) { return ok(fill(x, o)); }) : V;
+    return { t: fill(TX[L].t[q.id], o), b: vs.length ? fill(vs[(vi || 0) % vs.length], o) : fitOk(fill(V[(vi || 0) % V.length], o), ok) };
   }
 
   /* ---------- kun xulosasi: 3 qator ---------- */
@@ -159,7 +162,7 @@
   /* c = { tot, goals, limit, floor, foods, nameOf, water (ml), waterGoal, steps, stepGoal } → { yaxshi, ogdi, ertaga, k: 'f'|'c'|'p'|'k'|'low'|'0' } */
   function xulosa(c, lang, mode, pick) {
     var L = lang === 'ru' ? 'ru' : 'uz', X0 = XT[L], X = {}; Object.keys(X0).forEach(function (k) { X[k] = bor('x_' + k) ? { key: 'x_' + k } : X0[k]; });
-    var fill = function (s0, o) { return s0 && s0.key ? say(s0.key, o, { lang: L, mode: mode, pick: pick, ok: c.ok }) : fillD(s0, o); }; /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
+    var fill = function (s0, o) { return s0 && s0.key ? say(s0.key, o, { lang: L, mode: mode, pick: pick, ok: c.ok }) : fitOk(fillD(s0, o), c.ok); }; /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */          // v124: zaxira (XT) matni ham holat filtridan
     var t = c.tot, g = c.goals, k = num(t.kcal), lim = num(c.limit), good = null, off = null, kk = '0';
     var low = c.floor > 0 && k > 0 && k < c.floor;
     if (!low) { if (g.p > 0 && yetdi(holat(t.p, g.p, 'p'))) good = fill(X.okP, { v: r(t.p), g: r(g.p) }); else if (lim > 0 && k >= lim * 0.9 && k <= lim * 1.1) good = fill(X.okK, { v: nf(k), g: nf(lim) }); else if (c.waterGoal > 0 && c.water >= c.waterGoal) good = fill(X.okW, { v: nf(c.water) }); else if (c.stepGoal > 0 && c.steps >= c.stepGoal) good = fill(X.okS, { v: nf(c.steps) }); }
@@ -199,7 +202,7 @@
     var best = F.slice().sort(function (a, b) { return b.score - a.score; })[0], main = best && best.score > 0 ? best.k : null;
     return { n: n, avg: r(avg), findings: F, main: main };
   }
-  return { holatOk: holatOk, OVER: OVER, PROT_EVE: PROT_EVE, EVE_H: EVE_H, LATE_H: LATE_H, FAT_SH: FAT_SH, MAX_DAY: MAX_DAY, MIN_DAYS: MIN_DAYS, WIN: WIN, CHIP: CHIP, ICON: ICON, TX: TX, XT: XT,
+  return { holatOk: holatOk, fitOk: fitOk, OVER: OVER, PROT_EVE: PROT_EVE, EVE_H: EVE_H, LATE_H: LATE_H, FAT_SH: FAT_SH, MAX_DAY: MAX_DAY, MIN_DAYS: MIN_DAYS, WIN: WIN, CHIP: CHIP, ICON: ICON, TX: TX, XT: XT,
     STATES: STATES, yetdi: yetdi, belgi: belgi, say: say, list: list, bor: bor, fillD: fillD, withOps: withOps, OPG: OPG, lib: lib, uslub: uslub,
     holat: holat, plRu: plRu, oqsilYuqori: oqsilYuqori, makro: makro, manba: manba, qoida: qoida, variant: variant, matn: matn, srcText: srcText, xulosa: xulosa, tahlil: tahlil };
 });
