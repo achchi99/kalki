@@ -42,7 +42,7 @@ log('Rasm AI ko\'rsatmasi: ichki a\'zolar (jigar, buyrak…), kabob turlari, mil
 /* 4. qidiruv_topilmadi */
 const T0 = new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10);
 assert.equal(QD.sozTozala('  Курут  '), 'курут'); assert.equal(QD.sozTozala('Muzqaymoq   plombir'), 'muzqaymoq plombir'); assert.equal(QD.sozTozala('+998 90 123 45 67'), ''); assert.equal(QD.sozTozala('ali@mail.uz'), ''); assert.equal(QD.sozTozala('https://x.uz'), ''); assert.equal(QD.sozTozala('a'), ''); assert.equal(QD.sozTozala('x'.repeat(41)), ''); assert.equal(QD.sozTozala('<script>'), ''); assert.equal(QD.sozTozala('1234567'), '');
-const ok = QD.tozala({ k: [{ s: T0, q: 'Хасип', n: 1 }, { s: '2020-01-01', q: 'osh', n: 1 }, { s: T0, q: 'tel 998901234567', n: 1 }, { s: T0, q: 'sut', n: 99 }] }, Date.now()); assert.deepEqual(ok, [{ sana: T0, soz: 'хасип', n: 1 }]);
+const ok = QD.tozala({ k: [{ s: T0, q: 'Хасип', n: 1 }, { s: '2020-01-01', q: 'osh', n: 1 }, { s: T0, q: 'tel 998901234567', n: 1 }, { s: T0, q: 'sut', n: 99 }] }, Date.now()); assert.deepEqual(ok, [{ sana: T0, soz: 'хасип', n: 1, bv: 'yoq' }]);
 assert.equal(QD.tozala({ k: new Array(21).fill({ s: T0, q: 'x1', n: 1 }) }), null);
 const calls = []; const db = { prepare: (s) => ({ bind: (...a) => ({ sql: s, a, all: async () => ({ results: [{ soz: 'хасип', son: 3, kun: 2 }] }) }) }), batch: async (l) => { calls.push(...l); return []; } };
 const env = { KALKIFIT_DB: db, KALKIFIT_ADMIN_PASSWORD: 'sir' }, post = (b, h) => QD.onRequest({ request: new Request('https://kalki.uz/api/qidiruv', { method: 'POST', headers: Object.assign({ Origin: 'https://kalki.uz', 'Content-Type': 'application/json' }, h || {}), body: JSON.stringify(b) }), env });

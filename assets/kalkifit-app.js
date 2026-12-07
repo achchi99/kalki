@@ -531,6 +531,7 @@
   /* ---------- baza (lazy) ---------- */
   var dbWaiters = [];
   var dbMr = {}, dbAlias = {}, dbBr = [];
+  var dbBv = '', dbBvT = 0;                              // v126: yuklangan baza versiyasi (data/ovqatlar.json `bv`) va oxirgi tekshiruv vaqti
   /* v67: admin umumiy bazaga qo'shgan YORLIQ takliflari (GET /api/kalkifit-yorliq, manba «yorliq (foydalanuvchi)») — kesh localStorage'da (tarmoqsiz ham), bazaga qo'shiladi (id takrorlanmaydi) */
   var LS_YQ = 'kalki_fit_yq', yqDone = false;
   function yqCache() { try { var j = JSON.parse(localStorage.getItem(LS_YQ) || 'null'); return j && Array.isArray(j.t) ? j.t : []; } catch (e) { return []; } }
@@ -545,11 +546,28 @@
       if (yqAdd(j.taomlar)) { S.buildIndex(db); dbAlias = S.aliasMap(db); }
     }).catch(function () {});
   }
+  /* v126: baza — foydalanuvchi eski nusxada qolib ketmasin. SW (stale-while-revalidate/precache) bazani eski holda bera oladi; shuning uchun ochilganda
+     SW'ga TEGMAYDIGAN kichik fayl (/ilova/ovqatlar-versiya.json, no-store) bilan versiya solishtiriladi; farq bo'lsa yangisi FONDA olinadi, qidiruv indeksi
+     almashtiriladi va keshdagi nusxa yangilanadi (keyingi ochilishda qayta yuklanmaydi). Foydalanuvchi kutmaydi, qayta ochish shart emas. docs/baza-yangilanish.md */
+  function dbApply(j) { db = S.normFoods(j.foods); if (S.setUsul) S.setUsul(j.us || null); yqAdd(yqCache()); S.buildIndex(db); dbMr = j.mr || {}; dbBr = j.br || []; dbAlias = S.aliasMap(db); dbBv = String(j.bv || ''); }
+  function bazaTekshir() {
+    if (!KD || KD.on || !window.fetch || navigator.onLine === false || dbState !== 2) return; var t = Date.now(); if (t - dbBvT < 600000) return; dbBvT = t;
+    fetch('/ilova/ovqatlar-versiya.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
+      var bv = v && typeof v.bv === 'string' && /^[0-9a-f]{8}$/.test(v.bv) ? v.bv : ''; if (!bv || bv === dbBv) return;
+      return fetch('/data/ovqatlar.json?bv=' + bv, { cache: 'reload' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (txt) {
+        var j = JSON.parse(txt); if (!j || !Array.isArray(j.foods) || j.bv !== bv) return; dbApply(j); dbBvT = 0;
+        if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) {         // SW keshi: keyingi ochilishda ham yangisi (eski nusxa STATIC'da qolmasin)
+          if (/^kalki-static-/.test(k)) caches.open(k).then(function (c) { return c.put('/data/ovqatlar.json', new Response(txt, { headers: { 'Content-Type': 'application/json' } })); }).catch(function () {});
+          else if (/^kalki-runtime-/.test(k)) caches.open(k).then(function (c) { return c.delete('/data/ovqatlar.json'); }).catch(function () {}); }); }).catch(function () {});
+      });
+    }).catch(function () { dbBvT = 0; });
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') bazaTekshir(); });          // uzoq ochiq turgan ilova (PWA): qaytganda ham
   function loadDb(cb) {
     if (dbState === 2) { cb && cb(); return; }
     if (cb) dbWaiters.push(cb);
     if (dbState === 1) return; dbState = 1;
-    fetch('/data/ovqatlar.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { db = S.normFoods(j.foods); if (S.setUsul) S.setUsul(j.us || null); yqAdd(yqCache()); S.buildIndex(db); yqFetch(); dbMr = j.mr || {}; dbBr = j.br || []; dbAlias = S.aliasMap(db); dbState = 2; var w = dbWaiters; dbWaiters = []; w.forEach(function (f) { f(); }); })
+    fetch('/data/ovqatlar.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { dbApply(j); yqFetch(); dbState = 2; setTimeout(bazaTekshir, 1500); var w = dbWaiters; dbWaiters = []; w.forEach(function (f) { f(); }); })
       .catch(function () { dbState = 0; var w = dbWaiters; dbWaiters = []; w.forEach(function (f) { f(true); }); });
   }
   var jokeBoot = false, qTimer = null;                                 // qidiruv: har harfda emas, 120 ms kutib
@@ -3694,7 +3712,7 @@
       Object.keys(m).forEach(function (k) { if (k.slice(0, 10) !== d) delete m[k]; });
       if (m[d + '|' + w]) return; m[d + '|' + w] = 1; try { localStorage.setItem(QT_LS, JSON.stringify(m)); } catch (e) {}
       stEv('qidiruv_topilmadi');
-      try { fetch('/api/qidiruv', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ k: [{ s: d, q: w, n: 1 }] }), keepalive: true }).catch(function () {}); } catch (e) {}
+      try { fetch('/api/qidiruv', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ k: [{ s: d, q: w, n: 1, b: dbBv || undefined }] }), keepalive: true }).catch(function () {}); } catch (e) {}
     }, 2500);
   }
   /* v67: qaysi fast-food TARMOG'I qidirilgani (anonim, qat'iy ro'yxat — functions/api/stat.js tarmoq_qidiruv; seansda har tarmoq bir marta) */

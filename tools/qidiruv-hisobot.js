@@ -38,20 +38,27 @@ function taklif(q, B) {
   return h;
 }
 function taklifOl(soz) { try { return taklif(soz).t; } catch (e) { return ''; } }          // xato bo'lsa — jim (haftalik cron buzilmasin)
+/* v126: so'rov qaysi baza versiyasi bilan qilingani (POST `b`). Hozirgi baza = data/ovqatlar.json `bv`; boshqasi — «eski baza bilan qidirilgan» */
+let _bv; const joriyBv = () => { if (_bv === undefined) { try { _bv = (fs.readFileSync(path.join(ROOT, 'data/ovqatlar.json'), 'utf8').slice(0, 80).match(/"bv":"([0-9a-f]{8})"/) || [])[1] || ''; } catch (e) { _bv = ''; } } return _bv; };
+function eskiMatn(x, joriy) {
+  const b = x && x.bv; if (!b || typeof b !== 'object') return ''; joriy = joriy === undefined ? joriyBv() : joriy;
+  const jami = Object.values(b).reduce((a, n) => a + n, 0), yoq = b.yoq || 0, yangi = joriy ? (b[joriy] || 0) : 0, eski = jami - yangi - yoq;
+  return eski > 0 || yoq > 0 ? 'eski baza: ' + (eski + yoq) + '/' + jami : '';
+}
 function hisobot(j, kun, top, tk) {
   tk = tk || taklifOl;
   const l = ['KalkiFit — qidiruvda topilmagan so\'zlar (oxirgi ' + kun + ' kun)', ''], s = (j.sozlar || []).slice(0, top);
   if (!s.length) l.push('(hali yo\'q)');
-  s.forEach((x, i) => { const t = tk(String(x.soz)); l.push(String(i + 1).padStart(3) + '. ' + String(x.soz).padEnd(32) + String(x.son).padStart(6) + '   (' + x.kun + ' kun)' + (t ? '   → ' + t : '')); });
+  s.forEach((x, i) => { const t = tk(String(x.soz)); l.push(String(i + 1).padStart(3) + '. ' + String(x.soz).padEnd(32) + String(x.son).padStart(6) + '   (' + x.kun + ' kun)' + (t ? '   → ' + t : '') + (eskiMatn(x) ? '   [' + eskiMatn(x) + ']' : '')); });
   return l.join('\n');
 }
 /* Telegram matni (haftalik): «do'kon qatlami / bazaga qo'shish» uchun ish ro'yxati; har so'z yonida — ilovada nima taklif qilingani */
 function tgMatn(j, kun, top, tk) {
   tk = tk || taklifOl;
   const s = (j.sozlar || []).slice(0, top), jami = (j.sozlar || []).reduce((a, x) => a + (+x.son || 0), 0);
-  const l = ['🔎 KalkiFit — topilmagan qidiruvlar (oxirgi ' + kun + ' kun), top ' + top, 'Jami topilmagan so\'rovlar: ' + jami + ' (' + (j.sozlar || []).length + ' xil so\'z)', '✅ endi aniq topiladi · ≈ Balki ro\'yxati · 🏬 do\'kon qatlami · ⭕ bo\'sh (haqiqiy bo\'shliq)', ''];
+  const l = ['🔎 KalkiFit — topilmagan qidiruvlar (oxirgi ' + kun + ' kun), top ' + top, 'Jami topilmagan so\'rovlar: ' + jami + ' (' + (j.sozlar || []).length + ' xil so\'z)', '✅ endi aniq topiladi · ≈ Balki ro\'yxati · 🏬 do\'kon qatlami · ⭕ bo\'sh (haqiqiy bo\'shliq) · 🕓 eski baza bilan qidirilgan', ''];
   if (!s.length) l.push('(hali yo\'q)');
-  s.forEach((x, i) => { const t = tk(String(x.soz)); l.push((i + 1) + '. ' + x.soz + ' — ' + x.son + (x.kun > 1 ? ' (' + x.kun + ' kun)' : '') + (t ? '\n    ' + t : '')); });
+  s.forEach((x, i) => { const t = tk(String(x.soz)); l.push((i + 1) + '. ' + x.soz + ' — ' + x.son + (x.kun > 1 ? ' (' + x.kun + ' kun)' : '') + (t ? '\n    ' + t : '') + (eskiMatn(x) ? '\n    🕓 ' + eskiMatn(x) : '')); });
   return l.join('\n').slice(0, 3900);
 }
 function envget(file, k) { try { const m = new RegExp('^' + k + '=(.*)$', 'm').exec(fs.readFileSync(file, 'utf8')); return m ? m[1].trim().replace(/^["']|["']$/g, '') : ''; } catch (e) { return ''; } }
@@ -70,4 +77,4 @@ async function main(argv) {
   console.log(hisobot(j, kun, top)); return j;
 }
 if (require.main === module) main(process.argv.slice(2)).catch((e) => { console.error('XATO:', e.message); process.exit(1); });
-module.exports = { hisobot, tgMatn, telegram, envget, taklif, holat, baza };
+module.exports = { eskiMatn, joriyBv, hisobot, tgMatn, telegram, envget, taklif, holat, baza };

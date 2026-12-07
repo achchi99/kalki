@@ -53,6 +53,8 @@ Faqat ko'rinish/imlo o'zgartirsangiz commit nomi `design:` yoki `matn:` bilan bo
 
 - **KalkiFit qidiruvi — kirill/unli normalizatsiyasi (v125):** `assets/kalkifit-core.js` `fkey()`: қ≡к≡q, ғ≡г, ҳ≡х≡x≡h, ў≡у≡o', о≡а, е≡и, сс≡с, so'z oxirida д≡т — faqat aniq natija bo'lmaganda, faqat asosiy so'rovda; 5 harfgacha so'z — faqat butun so'z teng, so'z boshi 6+, imlo xatosi 7+ (yolg'on moslik yo'q). Qoidani o'zgartirsangiz `tools/test-qidiruv-kirill.js` (200 nomli sinov oldin/keyin — `tools/dokon/sinov-200-asos.json`) o'tishi shart. Hujjat: `docs/qidiruv-kirill.md`. Haftalik «topilmagan qidiruvlar» hisoboti har so'z yonida ilovada nima taklif qilinishini ko'rsatadi (✅ aniq · ≈ Balki · 🏬 do'kon · ⭕ bo'sh).
 
+- **Ovqat bazasi yangilanishi (v126):** baza o'zgarsa `node tools/ovqatlar-build.js` `data/ovqatlar.json` (`bv`) va `ilova/ovqatlar-versiya.json` ni BIRGA yozadi — ikkalasi commit'da bo'lsin; ilova ochilganda versiyani solishtirib, eski bo'lsa bazani fonda yangilaydi. Sxema/mantiq: `docs/baza-yangilanish.md`, test: `baza-yangilanish`.
+
 ## Ish tartibi: preview tarmog'i va reliz darvozasi (tezlik uchun — QAT'IY)
 
 To'liq to'plam har tuzatishdan keyin qayta yurilardi (~50 daqiqa). Endi kundalik darvoza `test:tez` (≤ 5 daqiqa), to'liq to'plam — deploydan oldin va kechasi:

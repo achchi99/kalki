@@ -27,3 +27,6 @@
 
 /ilova/versiya.json
   Cache-Control: no-store
+
+/ilova/ovqatlar-versiya.json
+  Cache-Control: no-store

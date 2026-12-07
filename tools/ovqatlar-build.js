@@ -358,6 +358,10 @@ V2.foods.forEach((o) => { if (!ALIAS[o.i]) return; const have = new Set([o.n, o.
       // baza v2: oilalar/omillar, birliklar (b), manba, retseptdan hisoblangan qiymatlar
 fs.mkdirSync(path.join(__dirname, '..', 'data'), { recursive: true });
 { const TF = require('../assets/kalkifit-toifa.js'); V2.foods.forEach((o) => { const tf = TF.ofBase(o); if (tf) { o.tf = tf; const sh = TF.shakar(o, tf); if (sh > 0) o.sh = sh; } }); }          // v120: taom toifasi (tf) va qo'shilgan shakar taxmini (sh, g/100 g) — docs/ekstremal.md
-fs.writeFileSync(path.join(__dirname, '..', 'data', 'ovqatlar.json'), JSON.stringify({ v: 2, note: 'Qiymatlar 100 g uchun TAXMINIY: retsept taomlar — o\'rtacha uy retsepti (USDA FoodData Central + Скурихин, tools/baza-hisob.js), oddiy mahsulotlar — USDA/ochiq jadvallar. «x» — taxminiy (tarozida/ikki manba bilan tasdiqlanmagan).', mr: V2.mr, us: USUL.dict, br: require('./ovqatlar-brend.js').build(V2.foods), foods: V2.foods }));
+/* v126: baza versiyasi `bv` (mazmun hash'i) — ilova ochilganda /ilova/ovqatlar-versiya.json bilan solishtiradi, farq bo'lsa yangisini fonda oladi (docs/baza-yangilanish.md) */
+const BAZA = { v: 2, note: 'Qiymatlar 100 g uchun TAXMINIY: retsept taomlar — o\'rtacha uy retsepti (USDA FoodData Central + Скурихин, tools/baza-hisob.js), oddiy mahsulotlar — USDA/ochiq jadvallar. «x» — taxminiy (tarozida/ikki manba bilan tasdiqlanmagan).', mr: V2.mr, us: USUL.dict, br: require('./ovqatlar-brend.js').build(V2.foods), foods: V2.foods };
+const BV = require('crypto').createHash('sha1').update(JSON.stringify(BAZA)).digest('hex').slice(0, 8);
+fs.writeFileSync(path.join(__dirname, '..', 'data', 'ovqatlar.json'), JSON.stringify(Object.assign({ v: BAZA.v, bv: BV }, BAZA)));
+fs.writeFileSync(path.join(__dirname, '..', 'ilova', 'ovqatlar-versiya.json'), JSON.stringify({ bv: BV }) + '\n');
 console.log('baza v2: top', V2.meta.top, '| USDA bilan tekshirilgan oddiy mahsulotlar:', V2.meta.tekshirilgan, '| ±10% dan farq qilganlar:', V2.meta.farqlar.length); V2.meta.farqlar.forEach((x) => console.log('  ', x.id, 'baza', x.baza, 'USDA', x.usda, '(' + x.farq + '%)', x.fdc, x.d));
 console.log('ovqatlar:', out.length, '| sinonim qo\'shilgan taomlar:', aliasFoods, '(+' + aliasAdded + ' ta nom) | ogohlantirish:', warn.length); warn.forEach((x) => console.log(' ', x));

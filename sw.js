@@ -5,7 +5,7 @@
  * Qo'lda oshiriladigan raqam ertami-kechmi unutiladi va shunda foydalanuvchi
  * brauzerida eski kod muzlab qoladi.
  */
-const SW_VERSION = 'd9068769';   /* sw-version:auto */
+const SW_VERSION = 'a5f0a13e';   /* sw-version:auto */
 
 const STATIC = 'kalki-static-' + SW_VERSION;    // HTML qobiq + assets
 const RUNTIME = 'kalki-runtime-' + SW_VERSION;  // rasm, og, boshqa
@@ -501,7 +501,8 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  e.respondWith(staleWhileRevalidate(e.request, RUNTIME));
+  // /data/*.json oldindan STATIC'ga keshlangan; caches.match avval STATIC'ni topadi — yangilanish RUNTIME'ga yozilsa u HECH QACHON ko'rinmasdi (v126). Shuning uchun STATIC'ga yoziladi.
+  e.respondWith(staleWhileRevalidate(e.request, p.indexOf('/data/') === 0 ? STATIC : RUNTIME));
 });
 
 /* ---- «Baliq kuni» va «Haftalik xulosa» eslatmalari (Web Push). Har biri haftada 1 ta; server: tools/push-yubor.js. Xabar: { t, b, u, tag } ---- */
