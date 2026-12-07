@@ -182,14 +182,20 @@
   }
 
   /* ---------- «Tahlil»: rows — faqat tugagan to'liq kunlar ----------
-     row = { d, wd (0=Du … 6=Ya), kcal, p, f, limit, pgoal, foods: [{ name, kcal, f, meal, drink }] }; window — oynadagi barcha kunlar soni, logged — ovqat yozilgan kunlar soni */
+     row = { d, wd (0=Du … 6=Ya), kcal, p, f, limit, pgoal, foods: [{ name, kcal, p, f, meal, drink }] }; window — oynadagi barcha kunlar soni, logged — ovqat yozilgan kunlar soni */
+  var OQ_BOY = 10;          // g oqsil / 100 kkal (≈ 40 % kaloriya oqsildan)
+  function oqsilBoy(p, kcal) { return num(kcal) > 0 && num(p) / num(kcal) * 100 >= OQ_BOY; }
   function tahlil(rows, o) {
     o = o || {}; var n = rows.length; if (n < MIN_DAYS) return { need: MIN_DAYS - n, n: n };
     var tot = rows.reduce(function (a, x) { return a + num(x.kcal); }, 0), avg = tot / n, F = [];
     var all = []; rows.forEach(function (x) { (x.foods || []).forEach(function (e) { all.push(e); }); });
-    var top = manba(all, 'kcal', function (e) { return e.name; }, 5).map(function (x) { return { name: x.name, kcal: r(x.kcal), sh: tot ? x.kcal / tot : 0 }; });
-    F.push({ k: 'top', top: top, perDay: top.length ? r(top[0].kcal / n) : 0, score: top.length && top[0].sh >= 0.25 ? top[0].kcal / n * 0.2 : 0 });          // ta'sir: eng katta taom porsiyasini 20 % kamaytirish (kkal/kun)
-    var fat = manba(all, 'f', function (e) { return e.name; }, 3).map(function (x) { return { name: x.name, g: r(x.g) }; }), fatSh = tot ? rows.reduce(function (a, x) { return a + num(x.f) * 9; }, 0) / tot : 0;
+    /* v126: «kamaytir» nishoni — oqsilga boy taom (≥ 10 g oqsil / 100 kkal: izolyat, tovuq ko'kragi, tvorog) HECH QACHON emas (oqsil maqsadi bilan zid bo'lmasin);
+       nishon — ro'yxatdagi birinchi oqsilga boy BO'LMAGAN taom (zefir, shirinlik, chips, yog'li). Hammasi oqsilli bo'lsa — nishon yo'q. */
+    var pm = {}; all.forEach(function (e) { var k0 = e.name, o0 = pm[k0] || (pm[k0] = { p: 0, k: 0 }); o0.p += num(e.p); o0.k += num(e.kcal); });
+    var top = manba(all, 'kcal', function (e) { return e.name; }, 5).map(function (x) { var q = pm[x.name] || { p: 0, k: 0 }; return { name: x.name, kcal: r(x.kcal), sh: tot ? x.kcal / tot : 0, oq: oqsilBoy(q.p, q.k) }; });
+    var nish = top.filter(function (x) { return !x.oq; })[0] || null;
+    F.push({ k: 'top', top: top, nishon: nish ? nish.name : null, birinchi: !!(nish && top[0] && nish.name === top[0].name), perDay: nish ? r(nish.kcal / n) : 0, score: nish && nish.sh >= 0.25 ? nish.kcal / n * 0.2 : 0 });          // ta'sir: nishon taom porsiyasini 20 % kamaytirish (kkal/kun)
+    var fat = manba(all.filter(function (e) { var q = pm[e.name]; return !(q && oqsilBoy(q.p, q.k)); }), 'f', function (e) { return e.name; }, 3).map(function (x) { return { name: x.name, g: r(x.g) }; }), fatSh = tot ? rows.reduce(function (a, x) { return a + num(x.f) * 9; }, 0) / tot : 0;
     F.push({ k: 'yog', top: fat, sh: r(fatSh * 100), score: fatSh > FAT_SH ? (fatSh - 0.35) * avg : 0 });
     var dn = rows.map(function (x) { var d = (x.foods || []).filter(function (e) { return e.meal === 'd'; }).reduce(function (a, e) { return a + num(e.kcal); }, 0); return x.kcal ? d / x.kcal : 0; }), dsh = dn.reduce(function (a, b) { return a + b; }, 0) / n;
     F.push({ k: 'kechki', sh: r(dsh * 100), per: dn.map(function (v) { return r(v * 100); }), score: dsh > 0.4 ? (dsh - 0.33) * avg : 0 });
@@ -204,5 +210,5 @@
   }
   return { holatOk: holatOk, fitOk: fitOk, OVER: OVER, PROT_EVE: PROT_EVE, EVE_H: EVE_H, LATE_H: LATE_H, FAT_SH: FAT_SH, MAX_DAY: MAX_DAY, MIN_DAYS: MIN_DAYS, WIN: WIN, CHIP: CHIP, ICON: ICON, TX: TX, XT: XT,
     STATES: STATES, yetdi: yetdi, belgi: belgi, say: say, list: list, bor: bor, fillD: fillD, withOps: withOps, OPG: OPG, lib: lib, uslub: uslub,
-    holat: holat, plRu: plRu, oqsilYuqori: oqsilYuqori, makro: makro, manba: manba, qoida: qoida, variant: variant, matn: matn, srcText: srcText, xulosa: xulosa, tahlil: tahlil };
+    holat: holat, plRu: plRu, oqsilYuqori: oqsilYuqori, makro: makro, manba: manba, qoida: qoida, variant: variant, matn: matn, srcText: srcText, xulosa: xulosa, tahlil: tahlil, oqsilBoy: oqsilBoy, OQ_BOY: OQ_BOY };
 });

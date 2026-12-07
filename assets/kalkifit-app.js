@@ -481,6 +481,8 @@
   Object.assign(D.ru, { lolaCfgT: 'Настроить советника', lolaCfgH: 'Образ, имя и стиль — в профиле', lolaChg: 'Сменить советника', hintTea: 'Чай, сок и суп тоже сами добавляются к воде', hintYana: 'Все возможности — в разделе «Ещё» внизу', tdLinkT: 'Еда за сегодня', tdLinkH: 'Смотреть и править на экране «Сегодня»' });
   Object.assign(D.uz, {"navHist": "Tahlil", "histT": "Tahlil", "navAdvice": "Maslahat", "navMore": "Yana", "navAddL": "Qo'shish", "avT": "Profil", "advT": "Maslahat", "moreT": "Yana", "moreSub": "Hamma imkoniyat bir joyda — bosing va oching", "advOff": "Maslahatchi o'chirilgan", "advOffH": "Yoqsangiz, ovqatlaringizga qarab maslahat beraman", "advWait": "Yana {n} ta ovqat kiriting — maslahat beraman", "advWaitH": "Hozircha ma'lumot kam: maslahat kamida 2 ta ovqatdan keyin chiqadi", "advDay1": "Birinchi kun — maslahatlar ertadan", "advOk": "Hozircha hammasi joyida", "advOkL": "Kaloriya {k} / {l} · oqsil {p} %", "advBase": "Hisobga olindi: {n} ta ovqat · {k} kkal", "advMore": "Batafsil", "advMkT": "Oqsil, yog', uglevod: nima ko'p, nima kam", "advSetT": "Maslahatchi uslubi", "advT2": "Bugungi maslahat", "advXT": "Kun xulosasi", "advXE": "Kun xulosasi kechqurun (21:00 dan) yoki «Kun yakuni»ni bosganingizda chiqadi", "mrG_yoz": "Ovqat yozish", "mrG_har": "Kunlik ko'rsatkichlar", "mrG_yey": "Ovqat va retseptlar", "mrG_nat": "Natija va ulashish", "mrG_boshq": "Boshqalar", "mr_qadam": "Qadamlar", "mr_qadamH": "Bugungi qadamni yozing", "mr_mashq": "Mashg'ulot", "mr_mashqH": "Qo'lda qo'shing", "mr_soat": "Soat skrinshotidan mashg'ulot", "mr_soatH": "Soat ilovasi rasmidan daqiqa va kkal o'qiladi", "mr_suv": "Suv", "mr_suvH": "Bugungi suvni belgilang", "mr_vazn": "Vazn", "mr_waznH": "Yangi vaznni yozing", "mr_vaznH": "Yangi vaznni yozing", "mr_eslat": "Eslatmalar", "mr_eslatH": "Ovqat vaqtida eslatib turaman", "mr_yang": "Yangiliklar", "mr_yangH": "Ilovada nima yangi", "mr_prof": "Profil va sozlamalar", "mr_profH": "Ma'lumotlaringiz, til, mavzu, zaxira", "adP_qid": "Qidirish", "adP_qidH": "Nomini yozing yoki ayting", "adP_ras": "Rasmga olish", "adP_rasH": "Taomni suratga oling — o'zi aniqlaydi", "adP_sht": "Shtrix-kod", "adP_shtH": "Qadoqdagi kodni skanerlang", "adP_kech": "Odatdagi ovqatlarim", "adP_kechH": "Odatiy taomlaringizni bir bosishda qo'shing"});
   Object.assign(D.ru, {"navHist": "Анализ", "histT": "Анализ", "navAdvice": "Совет", "navMore": "Ещё", "navAddL": "Добавить", "avT": "Профиль", "advT": "Совет", "moreT": "Ещё", "moreSub": "Все возможности в одном месте — нажмите и откройте", "advOff": "Советник выключен", "advOffH": "Включите — буду подсказывать по вашей еде", "advWait": "Запишите ещё {n} — дам совет", "advWaitH": "Пока мало данных: совет появится после 2 приёмов", "advDay1": "Первый день — советы начнутся завтра", "advOk": "Пока всё в порядке", "advOkL": "Калории {k} / {l} · белки {p} %", "advBase": "Учтено: {n} приёма · {k} ккал", "advMore": "Подробнее", "advMkT": "Белки, жиры, углеводы: чего много, чего мало", "advSetT": "Стиль советника", "advT2": "Совет на сегодня", "advXT": "Итог дня", "advXE": "Итог дня появится вечером (после 21:00) или когда нажмёте «Завершить день»", "mrG_yoz": "Запись еды", "mrG_har": "Движение и здоровье", "mrG_yey": "Еда и рецепты", "mrG_nat": "Итоги и поделиться", "mrG_boshq": "Другое", "mr_qadam": "Шаги", "mr_qadamH": "Запишите шаги за сегодня", "mr_mashq": "Тренировка", "mr_mashqH": "Добавьте вручную", "mr_soat": "Тренировка со скриншота часов", "mr_soatH": "Минуты и ккал считываются со скриншота приложения часов", "mr_suv": "Вода", "mr_suvH": "Отметьте воду за сегодня", "mr_vazn": "Вес", "mr_vaznH": "Запишите новый вес", "mr_eslat": "Напоминания", "mr_eslatH": "Напомню о еде вовремя", "mr_yang": "Новости", "mr_yangH": "Что нового в приложении", "mr_prof": "Профиль и настройки", "mr_profH": "Ваши данные, язык, тема, копия", "adP_qid": "Поиск", "adP_qidH": "Напишите или скажите название", "adP_ras": "Сфотографировать", "adP_rasH": "Сфотографируйте блюдо — определится само", "adP_sht": "Штрих-код", "adP_shtH": "Сканируйте код на упаковке", "adP_kech": "Привычная еда", "adP_kechH": "Привычные блюда — в одно касание"});
+  Object.assign(D.uz, {"tlTip_topZ": "«{f}» — kaloriyasi ko'p, to'q tutishi kam. Aynan shuni kamaytirish eng oson qadam; oqsilli taomlarni qoldiring.", "tlTip_top0": "Eng ko'p kaloriya oqsilli taomlardan kelyapti — bu yaxshi, ularni kamaytirmang. Porsiyani boshqa taomlardan kichraytiring.", "kg": "kg", "tlGoalL": "maqsad", "tlOqTag": "oqsilli", "tlShare": "Ulashish", "tsT": "Tahlilni ulashish", "tsH": "Rasmda vazn, aniq kaloriya va taom nomlari sukut bo'yicha ko'rinmaydi — xohlasangiz yoqing.", "tsShowW": "Vaznni ko'rsatish", "tsShowK": "Kaloriyani ko'rsatish", "tsShowN": "Taom nomlarini ko'rsatish", "tsGo": "Ulashish", "tsSave": "Saqlash", "tsBack": "Tahlilga qaytish", "tsShareTxt": "Mening KalkiFit tahlilim kalki.uz/kalkifit", "tsT14": "Mening 2\u00a0haftalik tahlilim", "tsT7": "Mening haftalik tahlilim", "tsTn": "Mening {n}\u00a0kunlik tahlilim", "tsMainK": "Asosiy xulosa", "tsM_ok": "Katta og'ish yo'q — tartib yaxshi, shunday davom etaman.", "tsM_top": "Eng ko'p kaloriya beradigan taomning porsiyasini biroz kichraytiraman.", "tsM_topN": "{f} — porsiyasini biroz kichraytiraman.", "tsM_yog": "Yog'li taomlarni haftada 1–2 marta yengilrog'iga almashtiraman.", "tsM_kechki": "Kechki ovqat katta — tushlikni to'yimliroq qilaman.", "tsM_damolish": "Dam olish kunlari uchun bitta oddiy qoida qo'yaman.", "tsM_oqsil": "Har ovqatga oqsilli taom qo'shaman.", "tsM_ichimlik": "Shirin ichimlik o'rniga suv yoki shakarsiz choy ichaman.", "tsM_yozilmagan": "Har kuni yozaman — shunda hisob aniq bo'ladi.", "tsL_yoz": "yozilmagan kun", "tsL_oqsil": "kun oqsil maqsadi bajarildi", "tsL_vazn": "vazn o'zgarishi (trend)", "tsL_avg": "kuniga o'rtacha", "tsL_ichK": "ichimliklardan, kuniga", "tsL_ichP": "kaloriya ichimliklardan", "tsL_kechki": "kechki ovqat ulushi", "tsTop": "Eng ko'p kaloriya: {f}"});          // v126: tahlil — «kamaytir» nishoni va ulashish kartasi
+  Object.assign(D.ru, {"tlTip_topZ": "«{f}» — много калорий, а сытости мало. Уменьшить именно его — самый лёгкий шаг; белковые блюда оставьте.", "tlTip_top0": "Больше всего калорий дают белковые блюда — это хорошо, их не урезайте. Уменьшайте порции остального.", "kg": "кг", "tlGoalL": "цель", "tlOqTag": "белковое", "tlShare": "Поделиться", "tsT": "Поделиться разбором", "tsH": "Вес, точные калории и названия блюд на картинке по умолчанию скрыты — включите, если хотите.", "tsShowW": "Показать вес", "tsShowK": "Показать калории", "tsShowN": "Показать названия блюд", "tsGo": "Поделиться", "tsSave": "Сохранить", "tsBack": "Назад к разбору", "tsShareTxt": "Мой разбор в KalkiFit kalki.uz/kalkifit", "tsT14": "Мой разбор за 2\u00a0недели", "tsT7": "Мой разбор за неделю", "tsTn": "Мой разбор за {n}\u00a0дн.", "tsMainK": "Главный вывод", "tsM_ok": "Больших отклонений нет — режим хороший, продолжаю так же.", "tsM_top": "Сделаю чуть меньше порцию самого калорийного блюда.", "tsM_topN": "{f} — сделаю порцию чуть меньше.", "tsM_yog": "1–2 раза в неделю заменю жирное на более лёгкое.", "tsM_kechki": "Ужин большой — сделаю обед сытнее.", "tsM_damolish": "Заведу одно простое правило на выходные.", "tsM_oqsil": "Добавлю белок в каждый приём пищи.", "tsM_ichimlik": "Вместо сладких напитков — вода или чай без сахара.", "tsM_yozilmagan": "Буду записывать каждый день — так расчёт точнее.", "tsL_yoz": "незаписанных дней", "tsL_oqsil": "дней с целью по белку", "tsL_vazn": "изменение веса (тренд)", "tsL_avg": "в среднем за день", "tsL_ichK": "из напитков в день", "tsL_ichP": "калорий из напитков", "tsL_kechki": "доля ужина", "tsTop": "Больше всего калорий: {f}"});
   Object.assign(D.uz, {dsMeals: 'Ovqatlar'});
   Object.assign(D.ru, {dsMeals: 'Еда'});
   Object.assign(D.uz, {"wkBack": "Bugunga qaytish", "wkPrev": "Oldingi hafta", "wkNext": "Keyingi hafta", "wkThis": "Shu hafta", "wkLok": "me'yorda", "wkLlo": "kam", "wkLhi": "ko'p", "wkLno": "yozilmagan", "wkLok2": "Tushunarli", "dsT": "Kun xulosasi", "dsEmpty": "Bu kunga ovqat yozilmagan — «+» bilan qo'shing", "dsSteps": "Qadam: {n}", "dsEx": "mashg'ulot: {n} daqiqa", "dsNoAct": "Qadam va mashg'ulot yozilmagan", "dsTop": "Eng ko'p kkal", "dsOk": "Yaxshi kun: me'yorga yaqin.", "dsLow": "Me'yordan ancha kam — yozilmagan yoki kam yeyilgan kun.", "dsOver": "Me'yordan oshgan kun — ertaga bitta kichik qadam yetadi.", "dsFull": "To'liq tarix — Tahlilda"});
@@ -521,7 +523,7 @@
   function mealName(m) { return T('meal' + (m === 'd' ? 'd' : m)); }
   function isNativeApp() { try { return !!(window.KalkiNative && KalkiNative.isApp()); } catch (e) { return false; } }
   function nameOf(f) { return lang === 'ru' && f.r ? f.r : f.n; }
-  function unitName(u) { return (D[lang].units && D[lang].units[u]) || D.uz.units[u] || u; }
+  function unitName(u) { if (u === 'g') return T('gram'); return (D[lang].units && D[lang].units[u]) || D.uz.units[u] || u; }          // v126: «200 g» ru/ЎЗ da «200 г»
   function qtyStr(q) { return dec(q, 2).replace(/,00$/, ''); }
   function unitLabel(f, u) { var g = S.unitGrams(f, u); return u === 'g100' ? '100 ' + unitName('g100') : '1 ' + unitName(u) + ' · ' + g + ' ' + (f && f.t === 'i' ? ML() : T('gram')); }      // ichimlik: 1 ml ≈ 1 g
   /* v87: «lagan» shevalarda har xil tushuniladi — birlik «tarelka». Eski yozuvlar O'ZGARMAYDI, faqat ko'rsatishda almashtiriladi (AI porsiya matni, eski idish nomi) */
@@ -749,7 +751,7 @@
   var pgv = null;
   function pgSheetHtml() {
     var a = S.protein(Object.assign({}, st.profile, { protG: null }), protKg());
-    return shHead(T('pgT')) + '<p class="rz-p">' + esc(T('pgH')) + '</p><div class="sl-stp pg-stp"><button type="button" class="sl-pill" data-act="pgm" data-d="-10" aria-label="−10 g"' + (pgv.g <= 60 ? ' disabled' : '') + '>' + ico('minus') + '</button><b id="pgVal">' + pgv.g + ' g</b><button type="button" class="sl-pill" data-act="pgm" data-d="10" aria-label="+10 g"' + (pgv.g >= 250 ? ' disabled' : '') + '>' + ico('plus') + '</button></div>' +
+    return shHead(T('pgT')) + '<p class="rz-p">' + esc(T('pgH')) + '</p><div class="sl-stp pg-stp"><button type="button" class="sl-pill" data-act="pgm" data-d="-10" aria-label="−10 ' + esc(T('gram')) + '"' + (pgv.g <= 60 ? ' disabled' : '') + '>' + ico('minus') + '</button><b id="pgVal">' + pgv.g + ' ' + T('gram') + '</b><button type="button" class="sl-pill" data-act="pgm" data-d="10" aria-label="+10 ' + esc(T('gram')) + '"' + (pgv.g >= 250 ? ' disabled' : '') + '>' + ico('plus') + '</button></div>' +
       '<p class="rz-mut sm pg-auto">' + esc(T('pgAutoV', { g: a.auto, k: dec(a.perKg, 1), w: dec(a.ref, 1) })) + '</p><div class="rz-actions"><button type="button" class="rz-btn ghost" data-act="pgauto">' + esc(T('pgReset')) + '</button><button type="button" class="rz-btn primary" data-act="pgsave">' + esc(T('ttSave')) + '</button></div>';
   }
   function openProtG() { pgv = { g: protNow().g }; openSheet('protg', pgSheetHtml()); }
@@ -1688,18 +1690,23 @@
   function tlRows() {
     var t = todayStr(), start = S.trackStart(st), rows = [], win = 0;
     for (var i = MS.WIN; i >= 1; i--) { var d = Dt.addDays(t, -i); if (start && d < start) continue; win++; if (!S.avgDay(st, d, t)) continue; var x = S.dayOf(st, d), tt = S.sumEntries(x.food), pg = S.planSt(st).macros.p;
-      rows.push({ d: d, wd: S.weekdayIdx(d), kcal: tt.kcal, p: tt.p, f: tt.f, limit: S.dayLimit(st, d), pgoal: pg, foods: x.food.map(function (e) { var f0 = e.fid ? foodById(e.fid) : null; return { name: mslNm(e), kcal: e.kcal || 0, f: e.f || 0, meal: e.meal, drink: !!(f0 && isLiq(f0) && (e.kcal || 0) > 5) }; }) }); }
+      rows.push({ d: d, wd: S.weekdayIdx(d), kcal: tt.kcal, p: tt.p, f: tt.f, limit: S.dayLimit(st, d), pgoal: pg, foods: x.food.map(function (e) { var f0 = e.fid ? foodById(e.fid) : null; return { name: mslNm(e), kcal: e.kcal || 0, p: e.p || 0, f: e.f || 0, meal: e.meal, drink: !!(f0 && isLiq(f0) && (e.kcal || 0) > 5) }; }) }); }
     return { rows: rows, win: win };
   }
   function tlAn() { if (!MS) return null; var r0 = tlRows(); return MS.tahlil(r0.rows, { window: r0.win }); }
-  function tlBars(v, mx, cls) { mx = Math.max.apply(null, [mx || 1].concat(v)); return '<span class="tl-bars ' + (cls || '') + '" aria-hidden="true">' + v.map(function (x) { return '<i style="transform:scaleY(' + Math.max(0.04, x / mx).toFixed(3) + ')"></i>'; }).join('') + '</span>'; }
+  /* v126: kapsula ustunlar + chegara chizig'i (o.line, % shkalada) va holat rangi: o.ok — x >= ok «bajarildi» (yashil), o.hi — x > hi «ortiq» (shaftoli) */
+  function tlBars(v, mx, cls, o) {
+    o = o || {}; mx = Math.max.apply(null, [mx || 1].concat(v)); var ln = o.line != null ? Math.min(1, o.line / mx) : null;
+    return '<span class="tl-bars ' + (cls || '') + '" aria-hidden="true">' + v.map(function (x) { var cs = o.ok != null && x >= o.ok ? ' ok' : (o.hi != null && x > o.hi ? ' hi' : ''); return '<i class="tl-cap' + cs + '"><s style="--h:' + Math.max(0.06, Math.min(1, x / mx)).toFixed(3) + '"></s></i>'; }).join('')
+      + (ln != null ? '<b class="tl-ln" style="--y:' + ln.toFixed(3) + '"><em>' + esc(o.lineL || '') + '</em></b>' : '') + '</span>';
+  }
   function tlFind(f, main) {
     var b = '', num0 = '', tip = '';
-    if (f.k === 'top') { num0 = f.top.length ? f.top[0].name : '—'; b = '<ol class="tl-ol">' + f.top.map(function (x) { return '<li><span>' + esc(x.name) + '</span><b>' + fmt(x.kcal) + ' ' + T('kcal') + ' · ' + Math.round(x.sh * 100) + ' %</b></li>'; }).join('') + '</ol>'; tip = TL('tlTip_top', { f: num0 }); }
-    else if (f.k === 'yog') { num0 = f.sh + ' %'; b = '<ol class="tl-ol">' + f.top.map(function (x) { return '<li><span>' + esc(x.name) + '</span><b>' + fmt(x.g) + ' g</b></li>'; }).join('') + '</ol>'; tip = TL(f.sh > 45 ? 'tlTip_yog' : 'tlTip_yogOk'); }
-    else if (f.k === 'kechki') { num0 = f.sh + ' %'; b = tlBars(f.per, 100); tip = TL(f.sh > 40 ? 'tlTip_kechki' : 'tlTip_kechkiOk'); }
+    if (f.k === 'top') { num0 = f.top.length ? f.top[0].name : '—'; b = '<ol class="tl-ol">' + f.top.map(function (x) { return '<li' + (x.name === f.nishon ? ' class="tl-nish"' : '') + '><span>' + esc(x.name) + '</span>' + (x.oq ? '<em class="tl-oq">' + esc(T('tlOqTag')) + '</em>' : '') + '<b>' + fmt(x.kcal) + ' ' + T('kcal') + ' · ' + Math.round(x.sh * 100) + ' %</b></li>'; }).join('') + '</ol>'; tip = !f.nishon ? T('tlTip_top0') : (f.birinchi ? TL('tlTip_top', { f: f.nishon }) : T('tlTip_topZ', { f: f.nishon })); }          // v126: oqsilga boy taom «kamaytir» nishoni emas (MS.tahlil nishon)
+    else if (f.k === 'yog') { num0 = f.sh + ' %'; b = '<ol class="tl-ol">' + f.top.map(function (x) { return '<li><span>' + esc(x.name) + '</span><b>' + fmt(x.g) + ' ' + esc(T('gram')) + '</b></li>'; }).join('') + '</ol>'; tip = TL(f.sh > 45 ? 'tlTip_yog' : 'tlTip_yogOk'); }
+    else if (f.k === 'kechki') { num0 = f.sh + ' %'; b = tlBars(f.per, 100, '', { line: 40, hi: 40, lineL: '40 %' }); tip = TL(f.sh > 40 ? 'tlTip_kechki' : 'tlTip_kechkiOk'); }
     else if (f.k === 'damolish') { num0 = (f.diff > 0 ? '+' : '') + fmt(f.diff) + ' ' + T('kcal'); b = '<span class="tl-two"><span><small>' + esc(T('tlIsh')) + '</small><b>' + fmt(f.ish) + '</b></span><span><small>' + esc(T('tlDam')) + '</small><b>' + fmt(f.dam) + '</b></span></span>'; tip = TL(f.diff >= 200 ? 'tlTip_dam' : 'tlTip_damOk'); }
-    else if (f.k === 'oqsil') { num0 = f.ok + ' / ' + f.n; b = tlBars(f.per, 100, 'p'); tip = TL(f.ok / f.n <= 0.4 ? 'tlTip_oqsil' : 'tlTip_oqsilOk'); }
+    else if (f.k === 'oqsil') { num0 = f.ok + ' / ' + f.n; b = tlBars(f.per, 100, 'p', { line: 100, ok: 100, lineL: T('tlGoalL') }); tip = TL(f.ok / f.n <= 0.4 ? 'tlTip_oqsil' : 'tlTip_oqsilOk'); }
     else if (f.k === 'ichimlik') { num0 = fmt(f.perDay) + ' ' + T('kcal'); tip = TL(f.perDay >= 100 ? 'tlTip_ich' : 'tlTip_ichOk'); }
     else if (f.k === 'yozilmagan') { num0 = f.n + ' / ' + f.of; tip = TL(f.n >= 3 ? 'tlTip_yoz' : 'tlTip_yozOk'); }
     return '<button type="button" class="rz-card tl-f' + (main ? ' tl-main' : '') + '" data-act="tlf" data-k="' + f.k + '">' + (main ? '<span class="tl-mk">' + esc(T('tlMain')) + '</span>' : '') + '<span class="tl-hd"><b>' + esc(T('tlF_' + f.k)) + '</b><span class="tl-n">' + esc(num0) + '</span></span>' + b + '<span class="tl-tip">' + esc(tip) + '</span></button>';
@@ -1707,17 +1714,39 @@
   function tlWeightHtml() {
     var a = plAn(); if (!a || !a.show || a.expected == null || a.actual == null || a.state === 'need' || a.state === 'none') return '';
     var e = a.expected, r0 = a.actual, sgn = function (v) { return (v > 0 ? '+' : (v < 0 ? '−' : '')) + dec(Math.abs(v), 1); }; /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
-    return '<section class="rz-card tl-w" id="tlW"><b>' + esc(T('tlW')) + '</b><span class="tl-two"><span><small>' + esc(T('tlWexp')) + '</small><b>' + sgn(e) + ' kg</b></span><span><small>' + esc(T('tlWact')) + '</small><b>' + sgn(r0) + ' kg</b></span></span><p class="rz-p sm">' + esc(TL(Math.abs(r0 - e) < 0.5 ? 'tlWok' : (r0 > e ? 'tlWless' : 'tlWmore'))) + '</p><button type="button" class="rz-link" data-act="plato">' + esc(T('tlWmore2')) + ' ›</button></section>';
+    return '<section class="rz-card tl-w" id="tlW"><b>' + esc(T('tlW')) + '</b><span class="tl-two"><span><small>' + esc(T('tlWexp')) + '</small><b>' + sgn(e) + ' ' + esc(T('kg')) + '</b></span><span><small>' + esc(T('tlWact')) + '</small><b>' + sgn(r0) + ' ' + esc(T('kg')) + '</b></span></span><p class="rz-p sm">' + esc(TL(Math.abs(r0 - e) < 0.5 ? 'tlWok' : (r0 > e ? 'tlWless' : 'tlWmore'))) + '</p><button type="button" class="rz-link" data-act="plato">' + esc(T('tlWmore2')) + ' ›</button></section>';
   }
   function openTahlil() {
     if (!MS) return; var an = tlAn(); stEv('tahlil', 'ochildi'); try { prefs().tlSeen = tlWeek(); saveQuiet(); } catch (e) {}
     var h = shHead(T('tlT')) + '<p class="rz-p sm rz-mut">' + esc(T('tlSub')) + '</p>';
     if (an.need) h += '<section class="rz-card tl-need" id="tlNeed"><b>' + esc(T('tlNeed', { n: an.need })) + '</b><p class="rz-p sm">' + esc(T('tlNeedH')) + '</p></section>';
     else { var main = an.main ? an.findings.filter(function (f) { return f.k === an.main; })[0] : null; h += (main ? tlFind(main, true) : '<section class="rz-card tl-main"><b>' + esc(TL('tlNoMain')) + '</b></section>') + an.findings.filter(function (f) { return f !== main; }).map(function (f) { return tlFind(f, false); }).join(''); }
-    h += tlWeightHtml() + okBtn();
+    h += tlWeightHtml() + (an.need ? okBtn() : '<div class="rz-actions"><button type="button" class="rz-btn ghost" data-act="sheetclose">' + esc(T('close')) + '</button><button type="button" class="rz-btn primary" data-act="tlshare" id="tlShare">' + ico('share') + ' ' + esc(T('tlShare')) + '</button></div>');
     openSheet('tahlil', h);
   }
   function tlWeek() { var t = todayStr(); return Dt.addDays(t, -S.weekdayIdx(t)); }
+  /* v126: tahlilni ULASHISH — bitta PNG karta (KalkiHikoya.tahlilKarta), «Haftangiz» bilan bir xil yo'l (hwRun: Galereya plagini / Web Share / yuklab olish, kutish chegarasi, ko'rinadigan xato).
+     Vazn, aniq kaloriya, taom nomlari — SUKUT bo'yicha YASHIRIN (har ochilishda qayta o'chiq; saqlanmaydi). */
+  var TS = null;
+  function tsData() {
+    var an = tlAn(), r0 = tlRows(), a = plAn(), w = a && a.show && a.actual != null && a.state !== 'need' && a.state !== 'none' ? { exp: a.expected, act: a.actual } : null, rows = r0.rows;
+    var rg = rows.length ? kit.dLabel(Dt.addDays(todayStr(), -r0.win)) + ' – ' + kit.dLabel(Dt.addDays(todayStr(), -1)) : '';
+    return window.KalkiHikoya.tahlilModel(an, { win: r0.win, avg: an.avg, weight: w, showW: TS.w, showK: TS.k, showN: TS.n, range: rg });
+  }
+  function tsDraw(cv) { return window.KalkiHikoya.tahlilKarta(cv || document.createElement('canvas'), tsData(), { t: function (k, o) { return T(k, o); }, tr: natTr, dark: isDarkNow() }); }
+  function tsPaint() { var cv = $('#tsCv'); if (!cv || !TS) return; try { tsDraw(cv); } catch (e) { /* canvas yo'q */ } }
+  function tsSay(msg, btn) { var p = $('#tsSay'); if (!p) return; p.textContent = msg || ''; p.hidden = !msg; var L = btn ? (btn.length != null && !btn.label ? [].slice.call(btn) : [btn]) : []; L.filter(function (b) { return b && b.label; }).forEach(function (bt) { var b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'rz-btn ghost sm'; b2.textContent = bt.label; b2.addEventListener('click', function () { tsSay(''); bt.fn(); }); p.appendChild(document.createTextNode(' ')); p.appendChild(b2); }); }
+  function openTlShare() {
+    if (!MS || !window.KalkiHikoya || !window.KalkiHikoya.tahlilKarta) return; var an = tlAn(); if (!an || an.need) return; TS = { w: false, k: false, n: false }; stEv('tahlil', 'ulashish.ochildi');
+    var chk = function (id, k) { return '<label class="rz-chk"><input type="checkbox" id="' + id + '"><span>' + esc(T(k)) + '</span></label>'; };
+    openSheet('tlshare', shHead(T('tsT')) + '<p class="rz-p sm rz-mut">' + esc(T('tsH')) + '</p><div class="sl-cvw ts-cvw"><canvas id="tsCv" width="1080" height="1350" role="img" aria-label="' + esc(T('tsT')) + '"></canvas></div>'
+      + '<div class="ts-opts" role="group" aria-label="' + esc(T('tsH')) + '">' + chk('tsW', 'tsShowW') + chk('tsK', 'tsShowK') + chk('tsN', 'tsShowN') + '</div>'
+      + '<p class="rz-p sm ts-say" id="tsSay" role="status" aria-live="polite" hidden></p>'
+      + '<div class="rz-actions"><button type="button" class="rz-btn ghost" data-act="tssave" id="tsSave">' + esc(T('tsSave')) + '</button><button type="button" class="rz-btn primary" data-act="tsgo" id="tsGo">' + ico('share') + ' ' + esc(T('tsGo')) + '</button></div>'
+      + '<button type="button" class="rz-link" data-act="tahlil">‹ ' + esc(T('tsBack')) + '</button>');
+    tsPaint();
+  }
+  function tsRun(kind) { if (!TS) return; stEv('tahlil', 'ulashish.' + (kind === 'ulashish' ? 'bosildi' : 'saqlash') + (TS.w || TS.k || TS.n ? '.ochiq' : '.yopiq')); HW_EV = 'tahlil_karta'; HW_TXT = T('tsShareTxt'); hwRun(kind, [{ id: 'tahlil', file: 'kalkifit-tahlil.png', draw: function (cv) { tsDraw(cv); return cv; } }], 'one', tsSay); }
   function tlReady() { if (!MS || !st.setup) return false; var an = tlAn(); return an && !an.need; }
   function tlCardHtml() {          // Tarix — eng tepada
     if (!MS || !st.setup) return ''; var an = tlAn(), sub = an.need ? T('tlNeed', { n: an.need }) : (an.main ? T('tlCardMain', { x: T('tlF_' + an.main) }) : T('tlCardOk'));
@@ -2249,9 +2278,9 @@
     var x = S.dayOf(st, t) || { food: [] }, f = x.food || [], tot = S.sumEntries(f), pl = planNow(), mk = MS.makro(tot, pl.macros), K = { p: 'mP', f: 'mF', c: 'mC' };
     return '<section class="rz-card adv-mk" id="advMk"><div class="rz-st">' + esc(T('advMkT')) + '</div>' + ['p', 'f', 'c'].map(function (k) {
       var m = mk[k], top = MS.manba(f, k, mslNm, 3), mx = Math.max(m.g * 1.3, m.v, 1), tip = mkTip(k, m);
-      var sN = mkNow(m.st, t); return '<div class="mk-row adv-row mk-' + sN + '" data-m="' + k + '"><div class="adv-rh"><b>' + esc(T(K[k])) + '</b><span class="adv-st">' + esc(mkStL(k, sN)) + '</span></div><span class="mv"><b>' + fmt(Math.round(m.v)) + '</b><small>/ ' + fmt(m.g) + ' g</small></span>'
+      var sN = mkNow(m.st, t); return '<div class="mk-row adv-row mk-' + sN + '" data-m="' + k + '"><div class="adv-rh"><b>' + esc(T(K[k])) + '</b><span class="adv-st">' + esc(mkStL(k, sN)) + '</span></div><span class="mv"><b>' + fmt(Math.round(m.v)) + '</b><small>/ ' + fmt(m.g) + ' ' + T('gram') + '</small></span>'
         + '<span class="tr"><i class="mk-f" style="transform:scaleX(' + (m.v / mx).toFixed(4) + ')"></i><b class="mk-g" style="left:' + (m.g / mx * 100).toFixed(2) + '%"></b></span>'
-        + (top.length ? '<ol class="adv-top">' + top.map(function (g) { return '<li><span>' + esc(g.name) + '</span><b>' + fmt(Math.round(g.g)) + ' g</b></li>'; }).join('') + '</ol>' : '') + '<p class="adv-tip">' + esc(tip) + '</p></div>';
+        + (top.length ? '<ol class="adv-top">' + top.map(function (g) { return '<li><span>' + esc(g.name) + '</span><b>' + fmt(Math.round(g.g)) + ' ' + T('gram') + '</b></li>'; }).join('') + '</ol>' : '') + '<p class="adv-tip">' + esc(tip) + '</p></div>';
     }).join('') + '</section>';
   }
   function renderAdvice() {
@@ -2405,7 +2434,7 @@
   }
   function pfFoodHtml() {
     var pg = protNow(), ym = Array.isArray(prefs().yemay) ? prefs().yemay.length : 0, row = function (act, ic, c, t, v) { return '<button type="button" class="rz-row pf-r" data-act="' + act + '"><span class="sl-ci fc-' + c + '" aria-hidden="true">' + ico(ic) + '</span><span class="m"><b>' + esc(t) + '</b></span><span class="v">' + esc(v) + '</span>' + ico('chev', 'r') + '</button>'; }; /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
-    return '<h3 class="sl-grp">' + esc(T('pfGrpFood')) + '</h3><section class="rz-card pf-grp">' + row('ttopen', 'mlMoon', 'bl', T('ttRow'), ttName(ttMode())) + row('protg', 'muscle', 'gr', T('pgRow'), pg.g + ' g') + (Y ? row('yqbel', 'shield', 'ac', T('ynT'), ym ? T('pfYmN', { n: ym }) : T('pfYmNone')) : '') + '</section>';
+    return '<h3 class="sl-grp">' + esc(T('pfGrpFood')) + '</h3><section class="rz-card pf-grp">' + row('ttopen', 'mlMoon', 'bl', T('ttRow'), ttName(ttMode())) + row('protg', 'muscle', 'gr', T('pgRow'), pg.g + ' ' + T('gram')) + (Y ? row('yqbel', 'shield', 'ac', T('ynT'), ym ? T('pfYmN', { n: ym }) : T('pfYmNone')) : '') + '</section>';
   }
   function pfField(k) {                              // plitka bosilsa — profil oynasi o'sha maydonga aylanadi
     openProfile(); var sel = { sex: '.rz-seg', age: '#peA', height: '#peH', weight: '#peW', goal: '#peG' }[k];
@@ -3021,13 +3050,13 @@
   /* ---------- tushuntirish panellari ---------- */
   function xr(sg, label, val, cls, unit) { return '<div class="rz-xr ' + (cls || '') + '"><span class="sg" aria-hidden="true">' + sg + '</span><span class="lb">' + esc(label) + '</span>' + (val == null ? '' : '<b>' + val + (unit === false ? '' : '<small> ' + T('kcal') + '</small>') + '</b>') + '</div>'; }
   function okBtn() { return '<div class="rz-actions"><button type="button" class="rz-btn primary" data-act="sheetclose">' + esc(T('close')) + '</button></div>'; }
-  function macrosHtml(tot, pl) { return '<section class="sl-card sl-macs"><button type="button" class="sl-mac3" data-act="xmacro" aria-label="' + esc(T('macroRow')) + '">' + [['mP', 'p'], ['mF', 'f'], ['mC', 'c']].map(function (m) { var goal = pl.macros[m[1]], v = Math.round(tot[m[1]]); return '<span class="mc"><b><i class="dt" style="background:var(--' + m[1] + ')"></i>' + esc(T(m[0])) + '</b><span class="mv">' + v + ' <small>/ ' + goal + ' g</small></span><span class="tr"><i class="kf-bar2" style="width:' + Math.min(100, Math.round(v / Math.max(1, goal) * 100)) + '%;background:var(--' + m[1] + ')"></i></span></span>'; }).join('') + '</button></section>'; }          // oqsil · yog' · uglevod — halqa bosilganda (kaloriya tushuntirishi oynasi tepasida)
+  function macrosHtml(tot, pl) { return '<section class="sl-card sl-macs"><button type="button" class="sl-mac3" data-act="xmacro" aria-label="' + esc(T('macroRow')) + '">' + [['mP', 'p'], ['mF', 'f'], ['mC', 'c']].map(function (m) { var goal = pl.macros[m[1]], v = Math.round(tot[m[1]]); return '<span class="mc"><b><i class="dt" style="background:var(--' + m[1] + ')"></i>' + esc(T(m[0])) + '</b><span class="mv">' + v + ' <small>/ ' + goal + ' ' + T('gram') + '</small></span><span class="tr"><i class="kf-bar2" style="width:' + Math.min(100, Math.round(v / Math.max(1, goal) * 100)) + '%;background:var(--' + m[1] + ')"></i></span></span>'; }).join('') + '</button></section>'; }          // oqsil · yog' · uglevod — halqa bosilganda (kaloriya tushuntirishi oynasi tepasida)
   var mkMem = {};          // makro paneli: oldingi ulush (silliq to'lish, ✓ chaqnash, oshganda bir marta silkinish)
   function bjuHtml(tot, pl, t) {                          // Bugun: oqsil · yog' · uglevod — jonli chiziqlar (yeyildi / maqsad, holat: kam · joyida · oshdi); bosilsa — shu makro oynasi
     var mk = MS ? MS.makro(tot, pl.macros) : null;
     var rows = [['mP', 'p'], ['mF', 'f'], ['mC', 'c']].map(function (m) {
       var k = m[1], goal = pl.macros[k], v = Math.round(tot[k]), st0 = mkNow(mk ? mk[k].st : (v > goal ? 'oshdi' : 'kam'), t), mx = Math.max(goal * 1.3, v, 1), w = v / mx, gm = goal / mx;
-      return '<button type="button" class="mc mk-row mk-' + st0 + '" data-m="' + k + '" data-act="mkopen" data-w="' + w.toFixed(4) + '" aria-label="' + esc(T(m[0]) + ': ' + v + ' / ' + goal + ' g, ' + mkStL(k, st0)) + '"><span class="mh">' + esc(T(m[0])) + '</span><span class="mv"><b>' + fmt(v) + '</b><small>/ ' + fmt(goal) + ' g</small></span>'
+      return '<button type="button" class="mc mk-row mk-' + st0 + '" data-m="' + k + '" data-act="mkopen" data-w="' + w.toFixed(4) + '" aria-label="' + esc(T(m[0]) + ': ' + v + ' / ' + goal + ' ' + T('gram') + ', ' + mkStL(k, st0)) + '"><span class="mh">' + esc(T(m[0])) + '</span><span class="mv"><b>' + fmt(v) + '</b><small>/ ' + fmt(goal) + ' ' + T('gram') + '</small></span>'
         + '<span class="tr"><i class="mk-f" style="transform:scaleX(' + (mkMem[k] != null ? mkMem[k] : w).toFixed(4) + ')"></i><b class="mk-g" style="left:' + (gm * 100).toFixed(2) + '%"></b></span>' + (st0 === 'jar' ? '' : '<span class="mk-w">' + esc(mkStL(k, st0)) + '</span>') + '</button>';          // v123: izohsiz ▾/▴ belgisi o'rniga so'z (kam · me'yorda · ko'p), kun davomida — so'zsiz. v93: holat — nom yonida rangli belgi (▾ kam · ✓ norma · ▴ oshdi; so'zi — aria-label va oynada): hech qanday matn qo'shni ustunga chiqmaydi, panel balandligi o'zgarmaydi
     }).join('');
     return '<div class="sl-bju bj3 mk3" id="bjuCard">' + rows + '<div class="bj-fbq">' + fbRowHtml(t || todayStr()) + ((S.dayOf(st, t || todayStr()) || { food: [] }).food.length ? sqChipHtml(t || todayStr()) : '') + '</div><span class="bj-tip" id="prTip">' + esc(protTipDay(tot, pl)) + '</span></div>';          // v102: kletchatka — makro chiziqlari ostida ixcham qator (ajratuvchi chiziq o'rnida: panel deyarli o'smaydi)
@@ -3047,8 +3076,8 @@
     var t = todayStr(), x = S.dayOf(st, t) || { food: [] }, tot = S.sumEntries(x.food || []), pl = planNow(), mk = MS.makro(tot, pl.macros)[k], top = MS.manba(x.food || [], k, mslNm, 3), K = { p: 'mP', f: 'mF', c: 'mC' }[k];
     stEv('makro', 'oyna_ochildi.' + k);
     var tip = mkTip(k, mk), kg0 = S.currentWeight(st); if (k === 'p' && MS && MS.oqsilYuqori && MS.oqsilYuqori(mk.v, kg0)) tip += ' ' + T('mkPHi', { pk: dec(mk.v / kg0, 1) });
-    var h = shHead(T(K) + ': ' + fmt(Math.round(mk.v)) + ' / ' + fmt(mk.g) + ' g') + '<p class="rz-p sm rz-mut" id="mkSt">' + esc(mkStL(k, mk.st)) + ' · ' + Math.round(mk.r * 100) + ' %</p>'
-      + '<h3 class="sl-grp">' + esc(T('mkTop')) + '</h3>' + (top.length ? '<div class="rz-card mk-top" id="mkTop">' + top.map(function (f, i) { return '<div class="rz-row"><span class="m"><b>' + (i + 1) + '. ' + esc(f.name) + '</b></span><b class="v">' + fmt(Math.round(f.g)) + ' g</b></div>'; }).join('') + '</div>' : '<p class="rz-mut">' + esc(T('mkNone')) + '</p>')
+    var h = shHead(T(K) + ': ' + fmt(Math.round(mk.v)) + ' / ' + fmt(mk.g) + ' ' + T('gram')) + '<p class="rz-p sm rz-mut" id="mkSt">' + esc(mkStL(k, mk.st)) + ' · ' + Math.round(mk.r * 100) + ' %</p>'
+      + '<h3 class="sl-grp">' + esc(T('mkTop')) + '</h3>' + (top.length ? '<div class="rz-card mk-top" id="mkTop">' + top.map(function (f, i) { return '<div class="rz-row"><span class="m"><b>' + (i + 1) + '. ' + esc(f.name) + '</b></span><b class="v">' + fmt(Math.round(f.g)) + ' ' + T('gram') + '</b></div>'; }).join('') + '</div>' : '<p class="rz-mut">' + esc(T('mkNone')) + '</p>')
       + '<p class="rz-p mk-tip" id="mkTip">' + esc(tip) + '</p><button type="button" class="rz-link hw-how" data-act="xmacro">' + esc(T('mkHow')) + ' ›</button>' + okBtn();
     openSheet('makro', h);
   }
@@ -3075,7 +3104,7 @@
     if (t === todayStr() && b >= 80 && from < 80) { var k = 'kalki_sq80', d0 = ''; try { d0 = localStorage.getItem(k) || ''; } catch (e) {} if (d0 !== t) { try { localStorage.setItem(k, t); } catch (e) {} el.classList.add('sq-star'); } }
   }
   function openSifat() {
-    if (!Q) return; var t = viewDayStr(), x = sqIn(t), r = Q.kun(x), wk = Q.hafta(sqDays(t, 7)), U = { p: ' g', f: ' g', fb: ' g', kcal: ' ' + T('kcal'), mun: '' };
+    if (!Q) return; var t = viewDayStr(), x = sqIn(t), r = Q.kun(x), wk = Q.hafta(sqDays(t, 7)), U = { p: ' ' + T('gram'), f: ' ' + T('gram'), fb: ' ' + T('gram'), kcal: ' ' + T('kcal'), mun: '' };
     var rows = r.parts.map(function (p, i) { var w = p.o == null ? 0 : Math.max(0, Math.min(1, p.o / p.max)), bar = '<span class="sq-bar sq-' + (p.o == null ? 'off' : sqCls(w * 100)) + '" aria-hidden="true"><i style="--w:' + w.toFixed(2) + ';--i:' + i + '"></i></span>';          // v104: chiziqlar ketma-ket o'sadi
       var v = p.k === 'mun' ? p.v : fmt(Math.round(p.v)), g = p.k === 'mun' ? p.g : fmt(Math.round(p.g)); return '<div class="rz-xr sq-row"><span class="lb">' + esc(T('sq_' + p.k)) + '<small>' + esc(v + ' / ' + g + U[p.k]) + (p.o == null ? ' · ' + T('sqOff') : '') + '</small>' + bar + '</span><b>' + (p.o == null ? '—' : dec(p.o, 0)) + '<small> / ' + p.max + '</small></b></div>'; }).join('');
     openSheet('xsifat', shHead(T('sqT')) + '<div class="sq-big sq-' + (r.ball == null ? 'off' : sqCls(r.ball)) + '"><b id="sqBall">' + (r.ball == null ? '—' : r.ball) + '</b><small>/ 100</small></div>' + (t === todayStr() && !r.full ? '<p class="rz-p sm rz-mut">' + esc(T('sqSoFar')) + '</p>' : '') + '<p class="rz-p">' + esc(T('sqWhat')) + '</p><div class="rz-xrows" id="sqRows">' + rows + '</div><p class="rz-p sm">' + esc(T('sqHow')) + '</p>' + (wk.ball != null ? '<p class="rz-p sm" id="sqWk">' + esc(T('sqWeek', { b: wk.ball })) + '</p>' : '') + okBtn()); if (r.ball != null && !reduce) kit.setNum($('#sqBall'), 0, r.ball, { dur: 700, fmt: String });
@@ -4993,7 +5022,7 @@
      (ulashish.ok hech qachon yozilmagan; «Can't share while sharing» — oldingi oyna «band»). «Butun hafta» → kartalar 2 ustunli BITTA rasmga (1088 px) birlashtiriladi;
      ilovada AVVAL o'zimizning Galereya plagini (ulash/saqla: oynani ochib darhol qaytadi — kutib turadigan va'da yo'q), Capacitor Share faqat eski APK uchun.
      Har bosqichda kutish chegarasi; xato — aniq sabab + ishlaydigan muqobil tugmalar (hech qachon jim emas). */
-  var HW_BUSY = false, HW_LAST = null, HW_PEND = false;
+  var HW_BUSY = false, HW_LAST = null, HW_PEND = false, HW_EV = 'haftangiz', HW_TXT = '';          // v126: HW_EV/HW_TXT — statistika toifasi va ulashish matni (Haftangiz yoki tahlil kartasi)
   function hwCanvas(it) { if (it.cv) return it.cv; var cv = document.createElement('canvas'); it.draw(cv); return cv; }
   function hwFree(cv) { try { cv.width = 0; cv.height = 0; } catch (e) { /* */ } }
   function hwTick() { return new Promise(function (ok) { setTimeout(ok, 0); }); }
@@ -5026,9 +5055,9 @@
       .then(function (uris) { uris = uris.filter(Boolean); if (uris.length !== fl.length) throw { code: 'yozish' }; return hwTimeout(N.call('Share', 'share', txt ? { files: uris, text: txt, title: 'KalkiFit', dialogTitle: 'KalkiFit' } : { files: uris, title: 'KalkiFit', dialogTitle: 'KalkiFit' }), 60000); });
   }
   function hwApkOld() { var N = window.KalkiNative; return isNativeApp() && N && !(N.galereya && N.galereya.ok()); }
-  function hwUpdBtn() { return { label: T('hwUpd'), fn: function () { stEv('haftangiz', 'yangilash_taklifi.bosildi'); if (!openExternal('https://kalki.uz/ilova/')) location.href = '/ilova/'; } }; }
+  function hwUpdBtn() { return { label: T('hwUpd'), fn: function () { stEv(HW_EV, 'yangilash_taklifi.bosildi'); if (!openExternal('https://kalki.uz/ilova/')) location.href = '/ilova/'; } }; }
   function hwFail(kind, e, items, mode, say) { /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */          // sabab + ishlaydigan muqobillar: boshqa amal (saqlash ↔ ulashish), rasmni to'liq ochish, qayta urinish
-    var c = hwCode(e); stEv('haftangiz', kind + '.xato.' + c); if (window.KalkiNative && isNativeApp()) stEv('haftangiz', kind + '.xato_apk.' + c); if (e && e.stage) stEv('haftangiz', kind + '.bosqich.' + e.stage);
+    var c = hwCode(e); stEv(HW_EV, kind + '.xato.' + c); if (window.KalkiNative && isNativeApp()) stEv(HW_EV, kind + '.xato_apk.' + c); if (e && e.stage) stEv(HW_EV, kind + '.bosqich.' + e.stage);
     var known = /^(javobsiz|xotira|ruxsat|canvas|yozish|yoq|band)$/.test(c) ? c : (/cantshare|sharing/.test(c) ? 'band' : 'xato');
     var msg = T(kind === 'saqlash' ? 'hwSaveFail2' : 'hwShareFail2', { w: T('hwWhy_' + known) }), btns = [];
     if (HW_LAST) { btns.push({ label: T(kind === 'saqlash' ? 'hwAltShare' : 'hwAltSave'), fn: function () { hwRun(kind === 'saqlash' ? 'ulashish' : 'saqlash', items, mode, say); } }); btns.push({ label: T('hwShowImg'), fn: function () { hwImgs([HW_LAST], say); } }); }
@@ -5045,7 +5074,7 @@
     say(T('hwLongPress'));
   }
   function hwDoShare(f, say) { /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */          // → Promise (tugadi yoki bekor qilindi: resolve; ishlamadi: reject)
-    var N = window.KalkiNative, txt = T('wrShareTxt'), okEv = function (u) { stEv('haftangiz', 'ulashish.ok'); if (u) stEv('haftangiz', 'ulashish.usul.' + u); };
+    var N = window.KalkiNative, txt = HW_TXT || T('wrShareTxt'), okEv = function (u) { stEv(HW_EV, 'ulashish.ok'); if (u) stEv(HW_EV, 'ulashish.usul.' + u); };
     if (isNativeApp()) {
       if (N && N.galereya && N.galereya.ok()) return hwTimeout(N.galereya.ulash([f], txt), 30000).then(function () { say(''); okEv('galereya'); });          // o'zimizning plagin: tizim oynasini ochib darhol qaytadi
       if (N && N.has('Filesystem') && N.has('Share')) {                                                                                                      // eski APK: Capacitor Share (band bo'lsa — qayta chaqirmaymiz: «Can't share while sharing»)
@@ -5055,20 +5084,20 @@
       return Promise.reject({ code: 'yoq' });
     }
     var can = false; try { can = !!(f.file && navigator.share && navigator.canShare && navigator.canShare({ files: [f.file] })); } catch (e) { can = false; }
-    if (can) return navigator.share({ files: [f.file], text: txt, title: 'KalkiFit' }).then(function () { say(''); okEv('share'); }, function (e) { if (e && e.name === 'AbortError') { say(''); return; } stEv('haftangiz', 'ulashish.xato.' + hwCode(e)); say(T('hwSavedDl')); hwDownload([f], say); });
+    if (can) return navigator.share({ files: [f.file], text: txt, title: 'KalkiFit' }).then(function () { say(''); okEv('share'); }, function (e) { if (e && e.name === 'AbortError') { say(''); return; } stEv(HW_EV, 'ulashish.xato.' + hwCode(e)); say(T('hwSavedDl')); hwDownload([f], say); });
     say(T('hwSavedDl')); hwDownload([f], say); return Promise.resolve();
   }
   function hwDoSave(f, say) { /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
-    var N = window.KalkiNative, app = isNativeApp(), ok = function (u) { stEv('haftangiz', 'saqlash.ok'); stEv('haftangiz', 'saqlash.usul.' + u); };
+    var N = window.KalkiNative, app = isNativeApp(), ok = function (u) { stEv(HW_EV, 'saqlash.ok'); stEv(HW_EV, 'saqlash.usul.' + u); };
     if (app) {
       if (N && N.galereya && N.galereya.ok()) return hwTimeout(N.galereya.saqla([f]), 40000).then(function () { ok('galereya'); say(T('hwSavedOk')); });          // APK ≥ 1.0.10: MediaStore (Pictures/KalkiFit)
-      stEv('haftangiz', 'saqlash.eski_apk');
+      stEv(HW_EV, 'saqlash.eski_apk');
       if (N && N.has('Filesystem') && N.has('Share')) { say(T('hwSaveShare')); return hwNatShare([f], '').then(function () { ok('ulashish'); say(T('hwOldApk'), hwUpdBtn()); }, function (e) { if (hwCanceled(e)) { say(T('hwOldApk'), hwUpdBtn()); return; } throw e; }); }
       say(T('hwOldApk'), hwUpdBtn()); return Promise.resolve();
     }
     var can = false; try { can = !!(f.file && navigator.share && navigator.canShare && navigator.canShare({ files: [f.file] })); } catch (e) { can = false; }
     if (isIOS()) {
-      if (can) return navigator.share({ files: [f.file], title: 'KalkiFit' }).then(function () { ok('share'); say(T('hwSaveIos')); }, function (e) { if (e && e.name === 'AbortError') return; stEv('haftangiz', 'saqlash.xato.' + hwCode(e)); hwImgs([f], say); });
+      if (can) return navigator.share({ files: [f.file], title: 'KalkiFit' }).then(function () { ok('share'); say(T('hwSaveIos')); }, function (e) { if (e && e.name === 'AbortError') return; stEv(HW_EV, 'saqlash.xato.' + hwCode(e)); hwImgs([f], say); });
       ok('oyna'); hwImgs([f], say); return Promise.resolve();
     }
     hwDownload([f], say, function () { ok('yuklab'); say(T('hwSavedDl')); }); return Promise.resolve();
@@ -5076,12 +5105,12 @@
   function hwRun(kind, items, mode, say) { /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */          // kind: 'ulashish' | 'saqlash'; BITTA tayyorlash — takroriy bosish e'tiborsiz
     say = say || function () {}; if (HW_BUSY) { say(T('hwPrep')); return; } HW_BUSY = true;
     var fin = function () { HW_BUSY = false; };
-    if (kind === 'ulashish') { stEv('haftangiz', 'ulashildi'); stEv('haftangiz', 'ulashildi.' + (mode === 'week' ? 'toplam' : 'bitta')); }
+    if (kind === 'ulashish') { stEv(HW_EV, 'ulashildi'); stEv(HW_EV, 'ulashildi.' + (mode === 'week' ? 'toplam' : 'bitta')); }
     say(T('hwPrep'));
     hwPrep(items).then(function (f) { return kind === 'ulashish' ? hwDoShare(f, say) : hwDoSave(f, say); }).then(fin, function (e) { fin(); hwFail(kind, e, items, mode, say); });
   }
-  function hwShare(items, mode, say) { hwRun('ulashish', items, mode, say); } /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
-  function hwSave(items, mode, say) { hwRun('saqlash', items, mode, say); } /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
+  function hwShare(items, mode, say) { HW_EV = 'haftangiz'; HW_TXT = ''; HW_LAST = null; hwRun('ulashish', items, mode, say); } /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
+  function hwSave(items, mode, say) { HW_EV = 'haftangiz'; HW_TXT = ''; HW_LAST = null; hwRun('saqlash', items, mode, say); } /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
   function kcShare() { kcPaint(function (cv) { sharePng(cv, 'kalkifit-kun.png', 'kun_kartochka_ulashildi'); }); }
 
   /* ---------- eksport / import / o'chirish ---------- */
@@ -5470,6 +5499,7 @@
       case 'mslmode': { prefs().mslMode = el.getAttribute('data-v'); stEv('maslahat', 'sozlama.' + prefs().mslMode); save(); remWebSync(true); try { remSchedule(); } catch (e) { } render(); break; } /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
       case 'tahlil': openTahlil(); break;
       case 'tlf': stEv('tahlil', 'topilma_bosildi.' + el.getAttribute('data-k')); break;
+      case 'tlshare': openTlShare(); break; case 'tsgo': tsRun('ulashish'); break; case 'tssave': tsRun('saqlash'); break;
       case 'kunxulosa': kxShow(false); break;
       case 'kxx': prefs().kxClosed = todayStr(); save(); render(); break;
       case 'obused': ob.used = true; ob.anim = 'f'; showOnb(); break;
@@ -5597,6 +5627,7 @@
   root.addEventListener('change', function (e) {
     if (e.target && e.target.id === 'swRemT') { var mm = /^(\d\d):(\d\d)/.exec(e.target.value || ''); if (mm) { var r1 = prefs().swRem || (prefs().swRem = {}); r1.t = Math.min(1439, (+mm[1]) * 60 + (+mm[2])); save(); swNotifSync(); stEv('qadam_soat', 'eslatma_vaqti'); } return; }
     var t = e.target;
+    if (TS && (t.id === 'tsW' || t.id === 'tsK' || t.id === 'tsN')) { TS[{ tsW: 'w', tsK: 'k', tsN: 'n' }[t.id]] = !!t.checked; HW_LAST = null; tsPaint(); return; }
     if (xc && t.id === 'xcKc') { t.value = String(xc.kc); return; }
     if (t.id === 'xsIn') { xsAdd(Array.prototype.slice.call(t.files || [], 0, 3)); return; }
     if (t.id === 'phIn') { var f0 = t.files && t.files[0]; if (f0) { if (fd && fd.mode === 'lbl') lbFile(f0); else phFile(f0); } } else if (t.id === 'jkParty') { S.ensureDay(st, todayStr()).party = t.checked; commit(); } else if (t.id === 'obPreg') ob.preg = t.checked; else if (t.id === 'peP') { pe.preg = t.checked; peRepaint(); } else if (t.hasAttribute && t.hasAttribute('data-sh')) { shSel[t.getAttribute('data-sh')] = t.checked; shPaint(); }
@@ -5659,7 +5690,7 @@
     plBootRem(); protStat(); remBoot();          // v88: ovqat eslatmalari
     root.addEventListener('change', function (ev) { var el = ev.target; if (!el || !el.classList || !el.classList.contains('sl-remt')) return; var k = el.getAttribute('data-m'), m = /^(\d\d):(\d\d)$/.exec(el.value || ''); if (!m) return; var r = remP(); r.m = r.m || {}; var cur = remC().m[k]; r.m[k] = { on: cur.on, t: +m[1] * 60 + +m[2] }; remChanged(); });
     if (location.hash === '#haqida') aboutOpen(true);
-    window.__kalkifit = { get state() { return st; }, render: render, S: S, imgFile: imgFile, tile: function (fid, name) { return tileHtml(fid, null, name || fid, 34); }, jokeTest: function (t) { jkPrev(); jFlash = { text: t, rem: JK_MS }; jokeShow(); }, remFull: yzRemFull, voiceTest: function (t) { voiceDone(t, ''); } };          // jokeTest, voiceTest — faqat sinov/skrinshot uchun (ovoz natijasi: matn → ro'yxat)
+    window.__kalkifit = { get state() { return st; }, render: render, S: S, imgFile: imgFile, tile: function (fid, name) { return tileHtml(fid, null, name || fid, 34); }, jokeTest: function (t) { jkPrev(); jFlash = { text: t, rem: JK_MS }; jokeShow(); }, remFull: yzRemFull, voiceTest: function (t) { voiceDone(t, ''); }, T: function (k, o) { return T(k, o); }, tr: function (x) { return natTr(x); } };          // jokeTest, voiceTest — faqat sinov/skrinshot uchun (ovoz natijasi: matn → ro'yxat)
     // pwa-install.js (KalkiPwa: iPhone ko'rsatmasi, Android o'rnatish) shu skriptdan KEYIN yuklanadi — sahifa yuklangach "o'rnatish" kartasi uchun qayta chizamiz
     if (document.readyState !== 'complete') window.addEventListener('load', function () { if (st && st.setup && view === 'today' && !kit.sheetKind() && !kit.tipsOn()) render(); });
   }

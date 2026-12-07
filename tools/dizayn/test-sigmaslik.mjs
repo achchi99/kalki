@@ -72,6 +72,7 @@ const SC = [
   { n: 'kirish-1', mut: true, st: () => seed({ food: FULL }), act: async (p) => { await click(p, '[data-act=tab][data-v=profile]'); await click(p, '[data-act=intro]'); await p.waitForSelector('#rzIntro .in-scr'); await p.waitForTimeout(600); return '#rzIntro'; } },
   { n: 'kirish-2', mut: true, st: () => seed({ food: FULL }), act: async (p) => { await click(p, '[data-act=tab][data-v=profile]'); await click(p, '[data-act=intro]'); await click(p, '#rzIntro [data-act=innext]'); await p.waitForTimeout(600); return '#rzIntro'; } },
   { n: 'tahlil-oynasi', mut: true, st: () => seed({ food: hist }), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await click(p, '#tlCard'); await p.waitForSelector('.tl-main'); return '#rzSheet'; } },
+  { n: 'tahlil-ulashish', mut: true, st: () => seed({ food: hist }), act: async (p) => { await click(p, '[data-act=tab][data-v=history]'); await click(p, '#tlCard'); await p.waitForSelector('#tlShare'); await click(p, '#tlShare'); await p.waitForSelector('#tsCv'); for (const id of ['#tsW', '#tsK', '#tsN']) await p.check(id); return '#rzSheet'; } },          // v126
   /* v97: bo'sh o'tgan kun, karta ekran tagida (pastga aylantirilgan), Tahlil bo'limi pasti */
   { n: 'kun-tanlangan-bosh', mut: true, st: () => seed({ food: FULL }), act: async (p) => { await kunBos(p, D.addDays(T0, -4)); await p.waitForTimeout(1050); return '#rzMain'; } },
   /* v95: Lola — savol (3 javob tugmasi), javob pufakchasi, «Maslahat» suhbati (salom + xotira + kartadagi so'z) */

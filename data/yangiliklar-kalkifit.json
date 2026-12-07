@@ -2,6 +2,24 @@
  "app": "kalkifit",
  "items": [
   {
+   "v": 126,
+   "d": "2026-12-07",
+   "bn": {
+    "uz": "Vazn tahlilini rasm qilib ulashish mumkin",
+    "ru": "Разбором веса можно поделиться картинкой"
+   },
+   "items": [
+    {
+     "uz": "«Nega vazn tushmayapti?» tahlilini bitta rasm qilib ulashish mumkin: vazn, kaloriya va taom nomlari faqat o'zingiz yoqsangiz ko'rinadi",
+     "ru": "Разбором «Почему вес не снижается?» можно поделиться одной картинкой: вес, калории и названия блюд видны, только если вы их включите"
+    },
+    {
+     "uz": "Oqsilga boy taomlarni endi «kamaytiring» demaymiz; grafiklarda chegara chizig'i paydo bo'ldi",
+     "ru": "Белковые продукты больше не предлагаем урезать, на графиках появилась линия нормы, граммы — «г»"
+    }
+   ]
+  },
+  {
    "v": 125,
    "d": "2026-12-07",
    "bn": {

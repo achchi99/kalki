@@ -263,6 +263,53 @@
     go(0);
     return { el: el, go: go, next: next, prev: prev, close: close, idx: function () { return i; }, kinds: ks };
   }
-  var api = { mbHtml: mbHtml, mbRows: mbRows, mbLine: mbLine, pctS: pctS, drawMacros: drawMacros, open: open, shareData: shareData, drawShare: drawShare, cardsOf: cardsOf, slideHtml: slideHtml, DUR: DUR, ICONS: ICONS, ORDER: G_ };
+
+  /* ---------- v126: «Nega vazn tushmayapti?» tahlilini ULASHISH — bitta PNG karta (1080×1350, 4:5) ----------
+     tahlilModel(an, o) — sof (DOM yo'q, testlanadi): an = MS.tahlil(...); o = { win, avg, weight: { exp, act } | null, showW, showK, showN }.
+     Maxfiylik: vazn (showW), aniq kaloriya (showK), taom nomlari (showN) SUKUT bo'yicha YO'Q — kaloriya o'rniga ulush (%) ko'rsatiladi.
+     Matnlar — o.t(kalit, parametr) (ilova lug'ati ts*); ЎЗ — o.tr (translit). Hech narsa serverga ketmaydi. */
+  function tkFind(an, k) { return ((an && an.findings) || []).filter(function (f) { return f.k === k; })[0] || null; }
+  function tahlilModel(an, o) {
+    o = o || {}; var win = +o.win || 14, tiles = [], F2 = function (k) { return tkFind(an, k); }, avg = +o.avg || +(an && an.avg) || 0;
+    var yz = F2('yozilmagan'), oq = F2('oqsil'), ic = F2('ichimlik'), ke = F2('kechki'), tp = F2('top');
+    if (yz) tiles.push({ k: 'yoz', v: yz.n + ' / ' + (yz.of || win), l: 'tsL_yoz', good: yz.n <= 1 });
+    if (oq) tiles.push({ k: 'oqsil', v: oq.ok + ' / ' + oq.n, l: 'tsL_oqsil', good: oq.n > 0 && oq.ok / oq.n > 0.4 });
+    if (o.showW && o.weight && o.weight.act != null) tiles.push({ k: 'vazn', v: (o.weight.act > 0 ? '+' : (o.weight.act < 0 ? '−' : '')) + String(Math.round(Math.abs(o.weight.act) * 10) / 10).replace('.', ','), u: 'kg', l: 'tsL_vazn', good: o.weight.act < 0 });
+    if (o.showK && avg > 0) tiles.push({ k: 'avg', v: nf(avg), u: 'kcal', l: 'tsL_avg', good: null });
+    if (ic) tiles.push(o.showK ? { k: 'ich', v: nf(ic.perDay), u: 'kcal', l: 'tsL_ichK', good: ic.perDay < 100 } : { k: 'ich', v: String(avg > 0 ? Math.round(ic.perDay / avg * 100) : 0), u: '%', l: 'tsL_ichP', good: ic.perDay < 100 });
+    if (ke) tiles.push({ k: 'kechki', v: String(ke.sh), u: '%', l: 'tsL_kechki', good: ke.sh <= 40 });
+    var main = an && an.main ? an.main : null, nm = o.showN && tp && tp.nishon ? tp.nishon : null;
+    return { title: win === 14 ? 'tsT14' : (win === 7 ? 'tsT7' : 'tsTn'), win: win, main: main, mainKey: main ? (main === 'top' && nm ? 'tsM_topN' : 'tsM_' + main) : 'tsM_ok', mainD: { f: nm || '' },
+      tiles: tiles.slice(0, 4), topLine: o.showN && tp && tp.top && tp.top[0] ? tp.top[0].name : null, range: o.range || '' };
+  }
+  /* → { cv, over: [matn kesildi: kalit] } ; o = { t, tr, dark } */
+  function nLines(c, txt, mw) { var w = String(txt || '').split(/[ \t\n]+/), line = '', n = 1; w.forEach(function (x) { var te = line ? line + ' ' + x : x; if (c.measureText(te).width > mw && line) { n++; line = x; } else line = te; }); return n; }
+  function tahlilKarta(cv, d, o) {
+    var t = o.t, tr = o.tr || function (x) { return x; }, dk = !!o.dark, over = [], W = 1080, H = 1350, X = 80, CW = W - 2 * X; cv.width = W; cv.height = H; var c = cv.getContext('2d');
+    var P = { ink: dk ? '#F7F1EC' : '#1E1A17', mut: dk ? '#C9BDB3' : '#6B625B', acc: dk ? '#FF8A66' : '#E0603F', ok: dk ? '#5CCB93' : '#2E9E6A', card: dk ? '#3A2A22' : '#FFFFFF', trk: dk ? '#4A3A30' : '#F3E6DC' };
+    var bg = c.createLinearGradient(0, 0, W, H); bg.addColorStop(0, dk ? '#2A1B16' : '#FFE3D6'); bg.addColorStop(1, dk ? '#121012' : '#FBF4EE'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    var U = function (u) { return u === 'kg' ? t('kg') : (u === 'kcal' ? t('kcal') : (u || '')); };
+    var wrapC = function (txt, x, y, mw, lh, ml, key) { var words = String(txt || '').split(/[ \t\n]+/), line = '', n = 0; for (var i = 0; i < words.length; i++) { var te = line ? line + ' ' + words[i] : words[i]; if (c.measureText(te).width > mw && line) { if (n + 1 >= ml) { over.push(key); c.fillText(fit(c, line + ' ' + words.slice(i).join(' '), mw), x, y); return y + lh; } c.fillText(line, x, y); y += lh; n++; line = words[i]; } else line = te; } if (line) { if (c.measureText(line).width > mw) { over.push(key); line = fit(c, line, mw); } c.fillText(line, x, y); y += lh; } return y; };
+    c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+    c.fillStyle = P.acc; c.font = '800 56px ' + F; c.fillText('KalkiFit', X, 118);
+    if (d.range) { c.fillStyle = P.mut; c.font = '600 36px ' + F; c.textAlign = 'right'; c.fillText(tr(d.range), W - X, 116); c.textAlign = 'left'; }
+    var ttl = tr(t(d.title, { n: d.win })), tfs = 76; for (;;) { c.font = '800 ' + tfs + 'px ' + F; if (c.measureText(ttl).width <= CW || tfs <= 52) break; tfs -= 4; }          // sarlavha — iloji bo'lsa bitta qatorda
+    c.fillStyle = P.ink; var y = wrapC(ttl, X, 250, CW, tfs + 12, 2, 'title');
+    c.font = '700 46px ' + F; var mtx = tr(t(d.mainKey, d.mainD)), mln = Math.min(3, nLines(c, mtx, CW - 96)), my = Math.max(y + 10, 340), mh = 108 + mln * 56 + 20; c.fillStyle = P.card; rr(c, X, my, CW, mh, 44);
+    c.fillStyle = P.acc; c.font = '800 38px ' + F; c.fillText(tr(t('tsMainK')), X + 48, my + 74);
+    c.fillStyle = P.ink; c.font = '700 46px ' + F; wrapC(mtx, X + 48, my + 136, CW - 96, 56, 3, 'main');
+    var ty = my + mh + 32, TW = (CW - 24) / 2, TH = 224;
+    d.tiles.forEach(function (x, i) {
+      var tx = X + (i % 2) * (TW + 24), yy = ty + Math.floor(i / 2) * (TH + 24); c.fillStyle = P.card; rr(c, tx, yy, TW, TH, 40);
+      c.fillStyle = x.good === true ? P.ok : (x.good === false ? P.acc : P.ink); var vs = tr(x.v), us = x.u ? tr(U(x.u)) : '', fs = 84, vw, uw; for (;;) { c.font = '800 ' + fs + 'px ' + F; vw = c.measureText(vs).width; c.font = '800 ' + Math.round(fs * 0.52) + 'px ' + F; uw = us ? 12 + c.measureText(us).width : 0; if (vw + uw <= TW - 72 || fs <= 56) break; fs -= 4; }          // katta raqam: sig'masa — kichrayadi (56 px gacha)
+      if (vw + uw > TW - 72) over.push('tile:' + x.k); c.font = '800 ' + fs + 'px ' + F; c.fillText(vs, tx + 36, yy + 100); if (us) { c.font = '800 ' + Math.round(fs * 0.52) + 'px ' + F; c.fillText(us, tx + 36 + vw + 12, yy + 100); }
+      c.fillStyle = P.mut; c.font = '700 34px ' + F; wrapC(tr(t(x.l)), tx + 36, yy + 148, TW - 72, 40, 2, 'tile:' + x.k);
+    });
+    var by = ty + Math.ceil(d.tiles.length / 2) * (TH + 24) + 16;
+    if (d.topLine) { c.fillStyle = P.ink; c.font = '700 38px ' + F; c.fillText(fit(c, tr(t('tsTop', { f: d.topLine })), CW), X, by + 30); if (by + 30 > H - 96) over.push('topLine'); }
+    c.fillStyle = P.mut; c.font = '700 36px ' + F; c.textAlign = 'center'; c.fillText('kalki.uz/kalkifit', W / 2, H - 56); c.textAlign = 'left';
+    return { cv: cv, over: over, lay: { title: y, main: my + mh, tiles: by } };
+  }
+  var api = { mbHtml: mbHtml, mbRows: mbRows, mbLine: mbLine, pctS: pctS, drawMacros: drawMacros, open: open, shareData: shareData, drawShare: drawShare, cardsOf: cardsOf, tahlilModel: tahlilModel, tahlilKarta: tahlilKarta, slideHtml: slideHtml, DUR: DUR, ICONS: ICONS, ORDER: G_ };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.KalkiHikoya = api;
 })(typeof window !== 'undefined' ? window : this);

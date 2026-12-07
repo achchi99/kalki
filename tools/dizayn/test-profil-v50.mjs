@@ -51,7 +51,7 @@ try {
   for (const [w, lang, th] of [[360, 'uz', 'dark'], [360, 'ru', 'light'], [390, 'cyr', 'dark']]) {
     p = await open(seed({ yemay: ['baliq', 'sut'] }), { w, h: 740, lang, th, zoom: 1.15 });
     const r = await p.evaluate(() => { const W = document.documentElement.clientWidth, out = [], q = ['.pf-card', '.pf-tiles', '.pf-norm', '.pf-grp']; q.forEach((s) => { const c = document.querySelector(s); if (!c) { out.push('yo\'q ' + s); return; } const cr = c.getBoundingClientRect(); [...c.querySelectorAll('*')].filter((e) => [...e.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim())).forEach((e) => { const b = e.getBoundingClientRect(); if (b.width && (b.right > cr.right + 1 || b.left < cr.left - 1 || b.right > W)) out.push(s + ' ' + (e.className || e.tagName)); }); }); return { out: out.slice(0, 4), hs: document.documentElement.scrollWidth > innerWidth + 1 }; });
-    assert.ok(!r.out.length && !r.hs, [w, lang, th] + ': ' + JSON.stringify(r)); if (lang === 'ru') assert.match(nb(await p.locator('.pf-grp').innerText()), /Режим питания Вечером больше Цель по белку \d+ g Не ем 2/); assert.deepEqual(p.errs, []); await p.context().close();
+    assert.ok(!r.out.length && !r.hs, [w, lang, th] + ': ' + JSON.stringify(r)); if (lang === 'ru') assert.match(nb(await p.locator('.pf-grp').innerText()), /Режим питания Вечером больше Цель по белку \d+ г Не ем 2/); assert.deepEqual(p.errs, []); await p.context().close();
   }
   ok('360/390 px × 115% × UZ/RU/ЎЗ × yorug\'/tungi: hero, plitkalar, me\'yor va «Ovqatlanish» sig\'adi, gorizontal siljish yo\'q');
 } catch (e) { console.error(e); process.exitCode = 1; } finally { await b.close(); srv.close(); }

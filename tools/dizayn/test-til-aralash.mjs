@@ -32,7 +32,7 @@ if (!process.env.ONLY_UI) { const SAMPLE = { uz: { name: 'anor', src: 'qozon-kab
 /* ---------------- 2. brauzer: ekranlar, oynalar, Haftangiz, ulashish rasmlari ---------------- */
 const SCAN = (mode) => { const out = [], CY = /[А-Яа-яЁёЎўҚқҒғҲҳ]/, A = new Set(window.__allow);
   const lw = (s) => (s.match(/[A-Za-z][A-Za-z0-9'’ʻ‘-]*/g) || []).map((w) => w.replace(/['’ʻ‘-]+$/, '')).filter((w) => w.length > 1 && !A.has(w) && !/^[A-Z][A-Z0-9-]+$/.test(w));
-  const isBad = (s) => { s = s.replace(/\b[\w-]+(\.[\w-]+)*\.(uz|com|org|net)(\/\S*)?/gi, ' '); return mode === 'uz' ? CY.test(s) : lw(s).length > 0; };          // domen/URL — istisno
+  const isBad = (s) => { s = s.replace(/\b[\w-]+(\.[\w-]+)*\.(uz|com|org|net)(\/\S*)?/gi, ' '); return mode === 'uz' ? CY.test(s) : (lw(s).length > 0 || /\d\s?(g|kg|ml|gr)\b/.test(s)); };          // domen/URL — istisno; v126: ru/ЎЗ da lotin birlik («51 g», «0,8 kg») ham aralashuv
   const vis = (e) => { for (let a = e; a && a !== document.body; a = a.parentElement) { if (a.hidden) return false; const c = getComputedStyle(a); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity === 0 && a.id !== 'hkStory') return false; } return e.getClientRects().length > 0; };
   const skip = (e) => !!e.closest('[data-cyr=skip],script,style,noscript,[data-user],.rz-langwrap,#rzLangMenu,.sl-lp,input,textarea,[contenteditable]');
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let t;
@@ -69,6 +69,10 @@ try {
       await p.locator('#fdRes .sl-rw [data-act=pickfood]').first().click(); await p.waitForSelector('#fdUsul'); await p.click('#fdUsul [data-o=aerogril]'); await settle(); await scan('Porsiya oynasi (usul chiplari)'); await close(); await close(); }
     if (await p.locator('.sl-week7 .wd').count()) { await kunBos(p, D.addDays(T0, -1)); await settle(); await scan('Kecha (kun xulosasi)'); await p.click('.wk-back').catch(() => {}); await settle(); }
     await p.click('[data-act=tab][data-v=history]'); await settle(700); await scan('Tahlil');
+    /* v126: «Nega vazn tushmayapti?» oynasi (birliklar: г/кг) va ulashish kartasi — hamma belgilar yoqilgan (vazn, kaloriya, nomlar) */
+    if (await p.evaluate(() => !!document.querySelector('[data-act=tahlil]'))) { await p.evaluate(() => document.querySelector('[data-act=tahlil]').click()); await p.waitForSelector('#rzSheet[data-kind=tahlil]'); await settle(); await scan('Nega vazn tushmayapti');
+      if (await p.locator('#tlShare').count()) { await p.click('#tlShare'); await p.waitForSelector('#tsCv'); await settle(); await scan('Tahlil ulashish (yashirin)'); for (const id of ['#tsW', '#tsK', '#tsN']) await p.check(id); await settle(); await scan('Tahlil ulashish (hammasi ochiq)'); } else F['Tahlil ulashish'] = ['element yo\'q: #tlShare'];
+      await close(); } else F['Nega vazn tushmayapti'] = ['element yo\'q: [data-act=tahlil]'];
     /* v115: Tahlil 3 blokda — kun varag'i, 30 kun, izoh, byudjet, yutuqlar, maktub, «Batafsil» */
     for (const [sel, w, sh] of [['#taHero .ta-day:not([disabled]) >> nth=0', 'Tahlil: kun varag\'i', 1], ['[data-act=tarange][data-n="30"]', 'Tahlil: 30 kun', 0], ['[data-act=tainfo]', 'Tahlil: izoh', 1], ['[data-act=tabudget]', 'Tahlil: byudjet', 1], ['[data-act=ytopen]', 'Yutuqlarim', 1], ['#mkCard', 'Haftalik maktub', 1]]) {
       if (!(await p.locator(sel).count())) { F[w] = ['element yo\'q: ' + sel]; continue; } await p.locator(sel).first().click(); await settle(); await scan(w); if (sh) await close(); }
