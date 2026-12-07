@@ -852,3 +852,7 @@
 9|v109-zalivnoe-baliq|Jellied fish: Заливная рыба (Zalivnoe), a clear jelly slice with pieces of white fish, carrot rounds and a lemon slice and dill on a white plate, realistic, top-down three-quarter view, no text.|zalivnoe-baliq
 9|v109-kapusta-tushyonaya|Braised cabbage: Капуста тушёная (Dimlangan karam), soft golden-beige shredded cabbage with orange carrot strips in a light tomato glaze on a white plate, realistic single serving, top-down three-quarter view, no text.|kapusta-tushyonaya
 9|kompleks-tushlik|business lunch set on a tray: a bowl of soup, a plate with a meat cutlet and rice, a small vegetable salad and a slice of bread, top-down three-quarter view, no text.|kompleks-tushlik
+# v125 (xash, rasstegay): «topilmagan qidiruvlar» hisobotidan qo'shilgan taomlar
+9|v125-xash|Khash, a pale cream-beige beef tripe and shank soup in a deep white bowl with tender meat pieces, a few whole peeled garlic cloves and a sprinkle of fresh herbs on the side, steam rising, realistic, top-down three-quarter view, no text.|xash
+9|v125-rasstegay-baliq|Russian rasstegay pie with fish: a golden-brown boat-shaped open pastry with a small oval opening showing white fish pieces, onion and dill, on a white plate, realistic single serving, top-down three-quarter view, no text.|rasstegay-baliq
+9|v125-rasstegay-goshtli|Russian rasstegay pie with meat: a golden-brown boat-shaped open pastry with a small oval opening showing juicy minced beef and onion, on a white plate, realistic single serving, top-down three-quarter view, no text.|rasstegay-goshtli

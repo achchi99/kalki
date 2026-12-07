@@ -1143,7 +1143,13 @@
   "tort",
   "торт",
   "cake",
-  "tort biskvitli"
+  "tort biskvitli",
+  "medovik tort",
+  "tort medovik",
+  "медовик торт",
+  "торт медовик",
+  "medovik",
+  "медовик торт домашний"
  ],
  "shakar": [
   "shakar",
@@ -1433,7 +1439,11 @@
  ],
  "shokolad-batonchik": [
   "kinder surprise",
-  "vafli qaymoqli"
+  "vafli qaymoqli",
+  "mag'izli shokolad",
+  "magizli shokolad",
+  "мағизли шоколад",
+  "магизли шоколад"
  ],
  "ryajenka": [
   "данон ряженка",
@@ -1950,5 +1960,35 @@
   "бизнес ланч лапша",
   "лапша бизнес ланч",
   "biznes lanch lapsha"
+ ],
+ "milka-funduk": [
+  "mag'izli shokolad",
+  "magizli shokolad",
+  "мағизли шоколад",
+  "магизли шоколад"
+ ],
+ "shokolad-bodom": [
+  "mag'izli shokolad",
+  "magizli shokolad",
+  "мағизли шоколад",
+  "магизли шоколад"
+ ],
+ "roshen-shokolad": [
+  "mag'izli shokolad",
+  "magizli shokolad",
+  "мағизли шоколад",
+  "магизли шоколад"
+ ],
+ "alpen-gold": [
+  "mag'izli shokolad",
+  "magizli shokolad",
+  "мағизли шоколад",
+  "магизли шоколад"
+ ],
+ "mz-konus-shokolad": [
+  "mag'izli shokolad",
+  "magizli shokolad",
+  "мағизли шоколад",
+  "магизли шоколад"
  ]
 }

@@ -7,18 +7,51 @@
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path');
 const HOST = { production: 'https://kalki.uz', preview: 'https://v20.kalki-10y.pages.dev' };
-function hisobot(j, kun, top) {
+const ROOT = path.join(__dirname, '..');
+/* v125: har so'z yonida — hozir ilovada foydalanuvchiga NIMA taklif qilinadi (ilovadagi qidiruv bilan bir xil: asosiy baza + do'kon qatlami).
+ *   aniq  — endi to'g'ri topiladi (baza keyin to'ldirilgan yoki eski qurilmada eski baza bo'lgan)            ✅
+ *   Balki — aniq natija yo'q, lekin «Похожие / O'xshashlari» ro'yxati chiqadi (nomlari bilan)               ≈
+ *   do'kon — asosiy bazada yo'q, do'kon mahsulotlari qatlamida bor                                            🏬
+ *   bo'sh — hech narsa taklif qilinmaydi (HAQIQIY bo'shliq: bazaga qo'shish kerak)                           ⭕
+ *   Ko'p so'zli so'rov to'liq topilmasa — har qismi alohida («суп» ✅ · «хаш» ⭕). Hisoblab bo'lmasa (baza yuklanmadi) — ustun tushirib qoldiriladi. */
+let _baza = null;
+function baza() {
+  if (_baza) return _baza;
+  const S = require(path.join(ROOT, 'assets/kalkifit-core.js')), O = require('./dokon-natijasiz.js');
+  _baza = { S, db: O.foods(), dk: O.dokonSync(path.join(ROOT, 'data/dokon')) }; return _baza;
+}
+const nomi = (f) => { const t = String(f.n || f.id).trim(); return t.length > 40 ? t.slice(0, 38) + '…' : t; };
+function holat(q, B) {
+  const r = B.S.search(B.db, q, { limit: 4, loose: true, simDrop: 1 }), d = B.dk(q) || [];
+  const dn = d.slice(0, 2).map((x) => (x.brend ? x.brend + ' — ' : '') + x.nom);
+  if (r.length && !r.sim && !r.fuzzy) return { k: 'aniq', t: '✅ aniq: ' + r.slice(0, 3).map(nomi).join(', ') };
+  const p = [];
+  if (r.length) p.push('≈ Balki: ' + r.slice(0, 3).map(nomi).join(', '));
+  if (dn.length) p.push('🏬 do\'kon: ' + dn.join(', '));
+  return p.length ? { k: r.length ? 'balki' : 'dokon', t: p.join(' · ') } : { k: 'bosh', t: '⭕ bo\'sh' };
+}
+function taklif(q, B) {
+  B = B || baza(); const h = holat(q, B);
+  if (h.k !== 'bosh') return h;
+  const qism = B.S.splitParts ? B.S.splitParts(q).map((x) => String(x && x.text != null ? x.text : x).trim()).filter(Boolean) : [];
+  if (qism.length > 1) { const hs = qism.map((x) => [x, holat(x, B)]); if (hs.some((z) => z[1].k !== 'bosh')) return { k: 'qism', t: 'qismlar: ' + hs.map((z) => '«' + z[0] + '» ' + z[1].t).join(' | ') }; }
+  return h;
+}
+function taklifOl(soz) { try { return taklif(soz).t; } catch (e) { return ''; } }          // xato bo'lsa — jim (haftalik cron buzilmasin)
+function hisobot(j, kun, top, tk) {
+  tk = tk || taklifOl;
   const l = ['KalkiFit — qidiruvda topilmagan so\'zlar (oxirgi ' + kun + ' kun)', ''], s = (j.sozlar || []).slice(0, top);
   if (!s.length) l.push('(hali yo\'q)');
-  s.forEach((x, i) => l.push(String(i + 1).padStart(3) + '. ' + String(x.soz).padEnd(32) + String(x.son).padStart(6) + '   (' + x.kun + ' kun)'));
+  s.forEach((x, i) => { const t = tk(String(x.soz)); l.push(String(i + 1).padStart(3) + '. ' + String(x.soz).padEnd(32) + String(x.son).padStart(6) + '   (' + x.kun + ' kun)' + (t ? '   → ' + t : '')); });
   return l.join('\n');
 }
-/* Telegram matni (haftalik): «do'kon qatlami / bazaga qo'shish» uchun ish ro'yxati */
-function tgMatn(j, kun, top) {
+/* Telegram matni (haftalik): «do'kon qatlami / bazaga qo'shish» uchun ish ro'yxati; har so'z yonida — ilovada nima taklif qilingani */
+function tgMatn(j, kun, top, tk) {
+  tk = tk || taklifOl;
   const s = (j.sozlar || []).slice(0, top), jami = (j.sozlar || []).reduce((a, x) => a + (+x.son || 0), 0);
-  const l = ['🔎 KalkiFit — topilmagan qidiruvlar (oxirgi ' + kun + ' kun), top ' + top, 'Jami topilmagan so\'rovlar: ' + jami + ' (' + (j.sozlar || []).length + ' xil so\'z)', ''];
+  const l = ['🔎 KalkiFit — topilmagan qidiruvlar (oxirgi ' + kun + ' kun), top ' + top, 'Jami topilmagan so\'rovlar: ' + jami + ' (' + (j.sozlar || []).length + ' xil so\'z)', '✅ endi aniq topiladi · ≈ Balki ro\'yxati · 🏬 do\'kon qatlami · ⭕ bo\'sh (haqiqiy bo\'shliq)', ''];
   if (!s.length) l.push('(hali yo\'q)');
-  s.forEach((x, i) => l.push((i + 1) + '. ' + x.soz + ' — ' + x.son + (x.kun > 1 ? ' (' + x.kun + ' kun)' : '')));
+  s.forEach((x, i) => { const t = tk(String(x.soz)); l.push((i + 1) + '. ' + x.soz + ' — ' + x.son + (x.kun > 1 ? ' (' + x.kun + ' kun)' : '') + (t ? '\n    ' + t : '')); });
   return l.join('\n').slice(0, 3900);
 }
 function envget(file, k) { try { const m = new RegExp('^' + k + '=(.*)$', 'm').exec(fs.readFileSync(file, 'utf8')); return m ? m[1].trim().replace(/^["']|["']$/g, '') : ''; } catch (e) { return ''; } }
@@ -37,4 +70,4 @@ async function main(argv) {
   console.log(hisobot(j, kun, top)); return j;
 }
 if (require.main === module) main(process.argv.slice(2)).catch((e) => { console.error('XATO:', e.message); process.exit(1); });
-module.exports = { hisobot, tgMatn, telegram, envget };
+module.exports = { hisobot, tgMatn, telegram, envget, taklif, holat, baza };

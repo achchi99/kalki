@@ -31,4 +31,4 @@ if (require.main === module) {
   console.log('KEYIN (+ do\'kon qatlami):  aniq natija yo\'q — ' + o.natijasizKeyin + ' (' + pct(o.natijasizKeyin) + '; bo\'sh ' + o.keyin.yoq + ', faqat «Balki» ' + o.keyin.balki + ')');
   if (process.argv.includes('--batafsil')) o.res.forEach((x) => console.log((x.main === 'aniq' ? 'A' : x.dokon ? (x.brand ? 'B' : 'D') : '-') + ' ' + x.q.padEnd(36) + ' | ' + (x.main === 'aniq' ? x.mtop : x.top)));
 }
-module.exports = { olch };
+module.exports = { olch, foods, dokonSync };          // v125: foods/dokonSync — tools/qidiruv-hisobot.js (har so'z yonida «ilovada nima taklif qilinadi»)

@@ -2,6 +2,24 @@
  "app": "kalkifit",
  "items": [
   {
+   "v": 125,
+   "d": "2026-12-07",
+   "bn": {
+    "uz": "Qidiruv kirill yozuvini yaxshiroq tushunadi",
+    "ru": "Поиск лучше понимает кириллицу"
+   },
+   "items": [
+    {
+     "uz": "Qidiruv o'zbekcha va ruscha kirilldagi odatiy yozilish farqlarini tushunadi: qovoq, shokolad, rasstegay kabi taomlar turlicha yozilsa ham topiladi",
+     "ru": "Поиск понимает привычные различия узбекской и русской кириллицы: «ковок» — тыква, «шакалат» — шоколад, «растигай» — расстегай"
+    },
+    {
+     "uz": "Yangi taomlar: xash, rasstegay (baliqli va go'shtli)",
+     "ru": "Новые блюда: хаш, расстегай (с рыбой и с мясом)"
+    }
+   ]
+  },
+  {
    "v": 124,
    "d": "2026-12-03",
    "bn": {

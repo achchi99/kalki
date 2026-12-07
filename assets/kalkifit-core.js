@@ -614,6 +614,16 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     for (var i = 0; i < t.length; i++) o += CYR[t[i]] != null ? CYR[t[i]] : t[i];
     return o.replace(/w/g, 'v').replace(/kh|x/g, 'h').replace(/ph/g, 'f').replace(/ts/g, 's').replace(raw ? /$^/ : /([a-z])\1+/g, '$1').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   }
+  /* ---- v125: «FOLD» — o'zbek kirill / lotin / rus yozuvidagi odatiy farqlarni tenglashtirish (key() dan KEYIN, faqat aniq natija bo'lmaganda ishlaydi) ----
+     Bir sinf harflar bitta harf: қ≡к≡q · ғ≡г≡g' · ҳ≡х≡x≡h · ў≡у≡o' · о≡а (шоколад≡шакалат) · е≡и≡э≡ы (расстегай≡растигай) · qo'sh undosh bitta (сс≡с) · so'z OXIRIDA д≡т (шоколад≡шоколат).
+     Ruscha va o'zbekcha kirillga, lotinga birdek ishlaydi. Moslash qoidasi (matchFold): 5 harfgacha so'z — faqat AYNAN (fold bo'yicha) teng; 5 harfgacha so'z — faqat aynan (fold bo'yicha teng); so'z boshi — 6+ harfda; imlo xatosi (1 harf, butun so'z) — faqat 7+ harfda. Test: tools/test-qidiruv-kirill.js */
+  var FOLD_C = (function () { var m = {}; for (var c in CYR) m[c] = CYR[c]; m['ў'] = 'u'; m['қ'] = 'k'; m['ғ'] = 'g'; m['ҳ'] = 'h'; m['х'] = 'h'; m['о'] = 'a'; m['е'] = 'i'; m['э'] = 'i'; m['ы'] = 'i'; m['ё'] = 'ya'; return m; })();
+  function fkey(s) {
+    var t = String(s || '').toLowerCase().replace(/[’‘ʻʼ´′`]/g, "'").replace(/o'/g, 'ў').replace(/g'/g, 'ғ'), o = '';
+    for (var i = 0; i < t.length; i++) o += FOLD_C[t[i]] != null ? FOLD_C[t[i]] : t[i];
+    o = o.replace(/'/g, '').replace(/w/g, 'v').replace(/kh|x/g, 'h').replace(/ph/g, 'f').replace(/ts/g, 's').replace(/q/g, 'k').replace(/o/g, 'a').replace(/e/g, 'i').replace(/([a-z])\1+/g, '$1').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return o.split(' ').map(function (w) { return w.replace(/d$/, 't'); }).join(' ');
+  }
   function dmax(len) { return len < 3 ? 0 : (len <= 5 ? 1 : 2); }            // xatoga chidamlilik: 3–5 harfda 1 ta, 6+ da 2 ta
   function osa(a, b, max) {                           // Damerau–Levenshtein (harf tushishi, ortiqcha harf, almashishi, ikki harf o'rin almashishi); max dan oshsa max+1
     var la = a.length, lb = b.length; if (Math.abs(la - lb) > max) return max + 1;
@@ -687,6 +697,37 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     var best = null; f._nw.concat(f._aw).forEach(function (ws) { m = wordsStart(ws, qt, true); if (m && (!best || m.d < best.d)) best = m; });
     return best ? { tier: 5, d: best.d } : null;
   }
+  function foodFold(f) {
+    if (!f._fn) {
+      var nm = [f.n, f.r].filter(Boolean), base = nm.map(function (x) { return String(x).replace(/\([^)]*\)/g, ' '); }), fk = function (x) { return fkey(x); };          // .map(fkey) emas (indeks 2-argument bo'lib qolmasin)
+      f._fn = nm.map(fk).concat(base.map(fk)).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+      f._fa = (f.a || []).map(fk).filter(Boolean);
+      f._fws = f._fn.concat(f._fa).map(function (k) { return k.split(' '); });          // har nom/sinonim alohida so'zlar ro'yxati (imlo xatosi bilan moslash — FAQAT bitta nom/sinonim ichida)
+      f._fw = [].concat.apply([], f._fws).filter(function (x, i, a) { return x && a.indexOf(x) === i; });          // nom + sinonim so'zlari birga (aniq moslash: so'zlar tartibsiz, bir taomning turli sinonimlaridan)
+    }
+    return f;
+  }
+  function foldWords(words, qf, fuzzy) {          // har bir so'rov so'zi shu taom so'zlaridan biriga fold bo'yicha mos: aynan | (5+ harf) so'z boshi | (fuzzy, 5+ harf) butun so'z, 5–6 harfda 1, 7+ da 2 harf xato
+    var d = 0;
+    for (var i = 0; i < qf.length; i++) {
+      var q = qf[i], ok = false, bd = 9;
+      for (var j = 0; j < words.length; j++) { var w = words[j];
+        if (w === q) { ok = true; bd = 0; break; }
+        if (q.length < 5) continue;          // qisqa so'z (≤ 4 harf): faqat aynan — yolg'on moslik yo'q
+        if (q.length >= 6 && w.indexOf(q) === 0) { ok = true; if (bd > 0.1) bd = 0.1; continue; }          // so'z boshi — 6+ harfda (5 harfli: faqat aynan; fold unlilarni tenglashtirgani uchun «конти» ≠ «контейнер»)
+        if (fuzzy && q.length >= 7 && Math.abs(q.length - w.length) <= 1 && w.charAt(0) === q.charAt(0) && osa(q, w, 1) <= 1) { ok = true; if (bd > 0.5) bd = 0.5; }          // butun so'z, 7+ harfda 1 harf xato (unlilar fold'da allaqachon tenglashgan — qisqa so'zda xato qo'shilsa yolg'on moslik: «шпроты» ≠ «sprite», «g'ilak» ≠ «gilos»)
+      }
+      if (!ok) return null; d += bd;
+    }
+    return { d: d };
+  }
+  function matchFold(f, qf, wholeF, fz) {          // → null | {tier, d}; tier 4.8 — nom/sinonim fold bo'yicha aynan · 4.85 — so'zlar (tartibsiz) · 5 — imlo xatosi bilan
+    foodFold(f);
+    if (f._fn.indexOf(wholeF) > -1 || f._fa.indexOf(wholeF) > -1) return { tier: 4.8, d: 0 };
+    var m = foldWords(f._fw, qf, false); if (m) return { tier: 4.85, d: m.d };
+    if (fz) for (var i = 0; i < f._fws.length; i++) { m = foldWords(f._fws[i], qf, true); if (m) return { tier: 5, d: m.d }; }          // xato bilan — FAQAT bitta nom/sinonim ichida (eski pass(true) kabi): aks holda «Roshen конфеты» ~ «ferero roshe» + «Конфеты Ferrero» bo'lib qoladi
+    return null;
+  }
   function freqMap(st, today, days, alias) {                  // oxirgi N kunda necha marta yeyilgan: { fid: son }
     var out = {}, from = D.addDays(today, -((days || 30) - 1));
     Object.keys(st.days).forEach(function (d) { if (d >= from && d <= today) st.days[d].food.forEach(function (e) { if (e.fid) { var id = (alias && alias[e.fid]) || e.fid; out[id] = (out[id] || 0) + 1; } }); });
@@ -713,13 +754,17 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     o = o || {}; var qt = key(q).split(' ').filter(Boolean); if (!qt.length) return [];
     if (!o._sv && /^[a-z0-9 '’ʻ`-]+$/i.test(q) && /w|c(?!h)/i.test(q)) { var svf = spellVar(q); if (svf) { var rf = search(foods, svf, Object.assign({}, o, { _sv: 1, _nofz: 1 })); if (rf.length) return rf; } }          /* v52: «ow», «coy» — telefonda sh/ch; inglizcha nom (waffle) variantda topilmasa — o'zi qidiriladi */
     var whole = qt.join(' '), grp = GROUP_Q[whole] || null, qtr = key(q, true).split(' ').filter(Boolean), wholeR = qtr.join(' ');
-    var rec = o.recents || [], fav = o.favs || [], freq = o.freq || {}, out = [];
+    var rec = o.recents || [], fav = o.favs || [], freq = o.freq || {}, out = [], qf = fkey(q).split(' ').filter(Boolean), wholeF = qf.join(' ');
+    var top = !o._sv && !o._kb && !o._loose && !o._drop && !o._soft && !o._ph, foldPass = function (fz) { if (!top) return; foods.forEach(function (f, ix) {          // v125: fold bo'yicha (қ/к, ў/у, о/а, е/и, сс/с, д/т) — pass() dan keyin; FAQAT asosiy so'rovda (imlo/klaviatura variantlarining ichki qidiruvlarida emas: «cola» → «chola» → «chalop»)
+      if (f.h) return; var m = matchFold(f, qf, wholeF, fz); if (!m || (fz && m.tier < 5)) return; var r = rec.indexOf(f.id);
+      out.push({ f: f, tier: m.tier, pref: (fav.indexOf(f.id) > -1 ? 1000 : 0) + (freq[f.id] || 0), pop: popOf(f), d: m.d, r: r > -1 ? r : 99, nl: f._nl || (foodKeys(f), f._nl), ix: ix });
+    }); };
     var pass = function (fz) { foods.forEach(function (f, ix) {
       if (f.h) return;                                  // eski id (alias) — qidiruvda ko'rinmaydi, oila ko'rinadi
       var m = matchFood(f, qt, whole, grp, fz, qtr, wholeR); if (!m || (fz && m.tier < 5)) return; var r = rec.indexOf(f.id);
       out.push({ f: f, tier: m.tier, pref: (fav.indexOf(f.id) > -1 ? 1000 : 0) + (freq[f.id] || 0), pop: popOf(f), d: m.d, r: r > -1 ? r : 99, nl: f._nl, ix: ix });
     }); };
-    pass(false); if (!out.length) { var soft = qt.filter(function (w) { return !SOFT[w]; }); if (!o._soft && soft.length && soft.length < qt.length) return search(foods, soft.join(' '), Object.assign({}, o, { _soft: 1 })); var sv = !o._sv && spellVar(q); if (sv) { var r2 = search(foods, sv, Object.assign({}, o, { _sv: 1, _soft: 0 })); if (r2.length) return r2; } if (!out.length && !o._kb && !o._loose) { var kvs = kbVariants(q); for (var ki = 0; ki < kvs.length; ki++) { var rk = search(foods, kvs[ki], Object.assign({}, o, { _kb: 1, _sv: 1, _nofz: 1 })); if (rk.length) return rk; } } if (!o._nofz) pass(true); }          // aniq natija yo'q: avval «вареный/отварной/пастеризованное/без масла»siz, keyin imlo xatosi bilan
+    pass(false); if (!out.length) { var soft = qt.filter(function (w) { return !SOFT[w]; }); if (!o._soft && soft.length && soft.length < qt.length) return search(foods, soft.join(' '), Object.assign({}, o, { _soft: 1 })); var sv = !o._sv && spellVar(q); if (sv) { var r2 = search(foods, sv, Object.assign({}, o, { _sv: 1, _soft: 0 })); if (r2.length) return r2; } if (!out.length && !o._kb && !o._loose) { var kvs = kbVariants(q); for (var ki = 0; ki < kvs.length; ki++) { var rk = search(foods, kvs[ki], Object.assign({}, o, { _kb: 1, _sv: 1, _nofz: 1 })); if (rk.length) return rk; } } if (!out.length) foldPass(false); if (!out.length && !o._nofz) pass(true); if (!out.length && !o._nofz) foldPass(true); }          // aniq natija yo'q: avval «вареный/отварной/пастеризованное/без масла»siz, keyin imlo xatosi bilan
     if (!out.length && !o._loose) {                    // v73: «-li/-lik» qo'shimchasi («sasiskali», «ovsyankali»); qidiruv oynasida (o.loose) ko'p so'zli yozuv — har so'zning eng yaqin taomi
       var dl = function (w) { return w.length > 5 ? w.replace(/(lik|li)$/, '') : w; }, lt = qt.map(dl);
       if (lt.join(' ') !== whole) { var rl = search(foods, lt.join(' '), Object.assign({}, o, { _loose: 1 })); if (rl.length) return rl; }
@@ -751,6 +796,7 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     if (!f._sk) { var seen = {}, out = []; f._nk.concat(f._ak).forEach(function (k) { k.split(' ').forEach(function (w) { if (w.length > 1 && !seen[w]) { seen[w] = 1; var sk = skel(w); if (sk.length > 0) out.push({ w: w, k: sk }); } }); }); f._sk = out; }
     return f._sk;
   }
+  function ys(w) { return w.length > 3 ? w.replace(/^y(?=[aeiou])/, '') : w; }          // v125: so'z boshidagi y-glayd («яблоко» ≈ «абло»): faqat 4+ harfli so'zda, faqat «Balki» (fonetik) qidiruvda
   function phonSearch(foods, qt, o) {
     var qs = qt.filter(function (w) { return w.length >= 3 && !/\d/.test(w) && !STOP[w] && !UNITW[w] && WORDS[w] == null && !SZW[w] && !SOFT[w]; }).map(function (w) { return { w: w, k: skel(w) }; });
     if (!qs.length) return []; var exact = o.ph === 'exact', last = qs.length - 1, res = [];
@@ -761,7 +807,7 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
         for (var j = 0; j < sk.length; j++) {
           if (q.length < 2) { if (sk[j].w === qw) { best = 0; bd = 0; } continue; }          // skeleti 1 harfli so'z («non») — aynan shu so'z bo'lishi shart
           var hit = sk[j].k === q ? 0 : (!exact && i === last && q.length >= 2 && sk[j].k.length > q.length && sk[j].k.indexOf(q) === 0 ? 1 : 9); if (hit === 9) continue;
-          var nw = sk[j].w, d1 = osa(qw, hit ? nw.slice(0, qw.length) : nw, 9), cap = exact ? 2 : Math.max(2, Math.ceil(qw.length / 2));          // so'zning o'zi ham yaqin bo'lsin (zaf ≠ suv, labne ≠ alpen)
+          var nw = ys(sk[j].w), qy = ys(qw), d1 = osa(qy, hit ? nw.slice(0, qy.length) : nw, 9), cap = exact ? 2 : Math.max(2, Math.ceil(qw.length / 2));          // so'zning o'zi ham yaqin bo'lsin (zaf ≠ suv, labne ≠ alpen)
           if (d1 > cap || (!hit && (qw.length < 5 || (q.length < 3 && d1 > 1))) || (hit && (d1 > 1 || sk[j].k.charAt(0) !== q.charAt(0)))) continue;          // 3–4 harfli so'z: faqat so'z boshi (kefr ≠ kefir; zaf → zefir, xrus → xrustyashiy)
           var sc = d1 * 2 + hit; if (sc < best) { best = sc; bd = d1; }
         }
@@ -1192,6 +1238,6 @@ var STEP_BASE = { 1: 4000, 2: 4000, 3: 7000, 4: 10000, 5: 13000 };          // E
     addWeight: addWeight, removeWeight: removeWeight, avg7: avg7, weightInfo: weightInfo, weightSeries: weightSeries, currentWeight: currentWeight, goalProgress: goalProgress,
     stepsSeries: stepsSeries, stepsStats: stepsStats, stepsTotal: stepsTotal, monthSteps: monthSteps, weekdayIdx: weekdayIdx, weekSummary: weekSummary,
     dayLimit: dayLimit, dayPlan: dayPlan, REJA_MET: REJA_MET, rejaOn: rejaOn, rejaKuch: rejaKuch, rejaEx: rejaEx, cleanReja: cleanReja, PROT_KUCH: PROT_KUCH, bestStreak: bestStreak, streakWeek: streakWeek, monthSummary: monthSummary, limShift: limShift, setAe: setAe, setDev: setDev, aeBase: aeBase, devTotal: devTotal, AE_MAX: AE_MAX, STEPS_SANE: STEPS_SANE, dayBal: dayBal, dayFrac: dayFrac, parseEx: parseEx, EX: EX, EX_ORDER: EX_ORDER, exNet: exNet, walkNet: walkNet, addEx: addEx, shotKcal: shotKcal, restKcal: restKcal, exDup: exDup, exExtra: exExtra, EX_XK: EX_XK, updEx: updEx, removeEx: removeEx, restoreEx: restoreEx, planSt: planSt, jobOn: jobOn, creditOf: creditOf, LIM: LIM, dayStatus: dayStatus, isComplete: isComplete, avgDay: avgDay, goalKind: goalKind, finishDay: finishDay, trackStart: trackStart, streak: streak, monthGrid: monthGrid, minutesToBurn: minutesToBurn, recipe: recipe, saveRecipe: saveRecipe, removeCustom: removeCustom,
-    migrate: migrate, fiberGoal: fiberGoal, tefBonus: tefBonus, fiberOf: fiberOf, fiberDay: fiberDay, famKey: famKey, setUsul: setUsul, usulQ: usulQ, usulPick: usulPick, usulAx: usulAx, exactName: exactName, sameState: sameState, stamp: stamp, stampReset: stampReset, mergeStates: mergeStates, countState: countState, ptSplit: ptSplit, respace: respace, kbVariants: kbVariants, exportState: exportState, importState: importState, key: key, normFoods: normFoods, buildIndex: buildIndex, freqMap: freqMap, osa: osa, search: search, parseText: parseText, splitQty: splitQty, splitParts: splitParts, parseFragment: parseFragment, splitText: splitText, unitGrams: unitGrams, VESSEL_MAX: VESSEL_MAX, VKINDS: VKINDS, FILL: FILL, SCALE: SCALE, VUNIT: VUNIT, vesselById: vesselById, vesselsFor: vesselsFor, addVessel: addVessel, linkVessel: linkVessel, removeVessel: removeVessel, vessGrams: vessGrams, cleanVessels: cleanVessels, aliasMap: aliasMap, famDef: famDef, famKey: famKey, famSelOf: famSelOf, famDefault: famDefault, famVariant: famVariant, famLabel: famLabel, ADDON: ADDON, ADDON_K: ADDON_K, adOk: adOk, adClean: adClean, adCalc: adCalc, adText: adText, bixil: bixil, REM_MEALS: REM_MEALS, REM_DEF: REM_DEF, remCfg: remCfg, remLogged: remLogged, remMiss: remMiss, remDay: remDay, remPlan: remPlan, remSparseDue: remSparseDue, remText: remText, BX_SKIP: BX_SKIP, famPick: famPick, TPL_MAX: TPL_MAX, cleanTpls: cleanTpls, addTemplate: addTemplate, tplById: tplById, renameTemplate: renameTemplate, removeTemplate: removeTemplate, moveTemplate: moveTemplate, tplKcal: tplKcal, yesterdayEntries: yesterdayEntries, kechagidekOk: kechagidekOk, suggestTemplate: suggestTemplate,
+    migrate: migrate, fiberGoal: fiberGoal, tefBonus: tefBonus, fiberOf: fiberOf, fiberDay: fiberDay, famKey: famKey, setUsul: setUsul, usulQ: usulQ, usulPick: usulPick, usulAx: usulAx, exactName: exactName, sameState: sameState, stamp: stamp, stampReset: stampReset, mergeStates: mergeStates, countState: countState, ptSplit: ptSplit, respace: respace, kbVariants: kbVariants, exportState: exportState, importState: importState, key: key, normFoods: normFoods, buildIndex: buildIndex, freqMap: freqMap, osa: osa, search: search, fkey: fkey, foldWords: foldWords, parseText: parseText, splitQty: splitQty, splitParts: splitParts, parseFragment: parseFragment, splitText: splitText, unitGrams: unitGrams, VESSEL_MAX: VESSEL_MAX, VKINDS: VKINDS, FILL: FILL, SCALE: SCALE, VUNIT: VUNIT, vesselById: vesselById, vesselsFor: vesselsFor, addVessel: addVessel, linkVessel: linkVessel, removeVessel: removeVessel, vessGrams: vessGrams, cleanVessels: cleanVessels, aliasMap: aliasMap, famDef: famDef, famKey: famKey, famSelOf: famSelOf, famDefault: famDefault, famVariant: famVariant, famLabel: famLabel, ADDON: ADDON, ADDON_K: ADDON_K, adOk: adOk, adClean: adClean, adCalc: adCalc, adText: adText, bixil: bixil, REM_MEALS: REM_MEALS, REM_DEF: REM_DEF, remCfg: remCfg, remLogged: remLogged, remMiss: remMiss, remDay: remDay, remPlan: remPlan, remSparseDue: remSparseDue, remText: remText, BX_SKIP: BX_SKIP, famPick: famPick, TPL_MAX: TPL_MAX, cleanTpls: cleanTpls, addTemplate: addTemplate, tplById: tplById, renameTemplate: renameTemplate, removeTemplate: removeTemplate, moveTemplate: moveTemplate, tplKcal: tplKcal, yesterdayEntries: yesterdayEntries, kechagidekOk: kechagidekOk, suggestTemplate: suggestTemplate,
     dates: D, num: num };
 });
