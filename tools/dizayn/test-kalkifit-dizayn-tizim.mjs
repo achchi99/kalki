@@ -36,7 +36,7 @@ try {
   assert.ok((v69.match(/min-height:var\(--h-btn\)/g) || []).length >= 1, 'asosiy tugma balandligi tokendan');
   let p = await open('/kalkifit');
   const m = await p.evaluate(() => { const g = (s) => { const e = document.querySelector(s); return e ? getComputedStyle(e) : null; }, mb = document.querySelector('#mainAdd'), card = g('#bjuCard'), hd = g('#todayHd'); return { title: hd.fontSize, tw: hd.fontWeight, btn: Math.round((mb.querySelector('.pl') || mb).getBoundingClientRect().height), cardSh: card.boxShadow }; });
-  assert.equal(m.title, '30px'); assert.ok(+m.tw >= 600 && +m.tw <= 700); assert.ok(m.btn >= 52 && m.btn <= 56, 'asosiy tugma 52–56: ' + m.btn); assert.equal(m.cardSh, 'none', 'oddiy karta tekis (soya faqat ko\'tarilgan panelda)');
+  assert.equal(m.title, '34px', 'v127 A «Dasturxon»: Bugun sarlavhasi Literata 34 px'); assert.ok(+m.tw >= 600 && +m.tw <= 700); assert.ok(m.btn >= 52 && m.btn <= 56, 'asosiy tugma 52–56: ' + m.btn); assert.equal(m.cardSh, 'none', 'oddiy karta tekis (soya faqat ko\'tarilgan panelda)');
   ok('tokenlar: 28/20/16/14/12.5, ring 52 (katta shriftda 54), karta 18/22, tugma 54; v69 bloklarida #hex/rgb va og\'ir shrift yo\'q; Bugun sarlavhasi 28, tugma 52–56, karta tekis');
 
   /* 2. v93: «Yana» bo'limi — hamma imkoniyat bitta ro'yxatda (ikonka + nom + izoh); eski chap panel yo'q */

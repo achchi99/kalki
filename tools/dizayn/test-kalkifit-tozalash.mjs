@@ -32,7 +32,7 @@ try {
   p = await open('/kalkifit', { state: seed() }); t = await ringTxt(p); assert.ok(t.includes('Qoldi') && t.includes('kkal'), 'ovqat bor: ' + t);
   assert.equal((await p.waitForTimeout(1200), nb(await p.locator('#kChips').innerText())), '820 Iste\'mol 2 205 Maqsad'); assert.equal(await p.locator('#kChips').getAttribute('data-act'), 'xkcal');
   const lay = await p.evaluate(() => { const big = document.querySelector('.sl-big'), br = big.getBoundingClientRect(), bj = document.querySelector('.sl-big #bjuCard'); return { bju: !!bj, cards: document.querySelectorAll('.sl-big ~ #bjuCard, section#bjuCard').length, sh: getComputedStyle(big).boxShadow, bg: getComputedStyle(big).backgroundColor, h: Math.round(br.height) }; });
-  assert.ok(lay.bju && lay.cards === 0, 'BJU halqa kartasi ichida (bitta blok)'); assert.notEqual(lay.sh, 'none', 'v97 «Iliq»: hero kartada yumshoq soya');
+  assert.ok(lay.bju && lay.cards === 0, 'BJU halqa kartasi ichida (bitta blok)'); assert.equal(lay.sh, 'none', 'v127 A «Dasturxon»: hero karta tekis — chegara bilan, soyasiz');
   await p.click('#kChips'); await p.waitForTimeout(600); assert.ok(/qanday|Kaloriya|hisob/i.test(nb(await p.locator('#rzSheet').innerText())), 'hisob varag\'i ochildi'); await p.context().close();
   p = await open('/kalkifit', { state: seed({ food: 'over' }) }); t = await ringTxt(p); assert.ok(t.includes('Maqsaddan') && t.includes('kkal yuqori'), 'oshgan: ' + t); await p.context().close();
   p = await open('/kalkifit', { state: seed({ tax: true }) }); assert.equal(nb(await p.locator('.sl-taxchip').innerText()), "Hisobni sizga moslaymiz · Profilni to'ldirish ›"); assert.equal(await p.locator('.sl-big .sl-taxchip').count(), 1); await p.context().close();
@@ -40,8 +40,8 @@ try {
 
   /* 2. joylashuv: 390×844 birinchi ekranda «Bugungi ovqatlar» boshi */
   for (const st of [seed(), seed({ food: 'none' })]) {
-    p = await open('/kalkifit', { state: st }); await p.evaluate(() => { const b = document.querySelector('[data-act=wklegx]'); if (b) b.click(); }); await p.waitForTimeout(400); const g = await p.evaluate(() => { const h = (document.getElementById('advCard') || document.getElementById('mslCard') || document.querySelector('.sl-sec2k h3')).getBoundingClientRect(), bar = document.querySelector('.rz-nav').getBoundingClientRect(); return { top: Math.round(h.top), bottom: Math.round(h.bottom), barTop: Math.round(bar.top) }; });          /* v93: birinchi ekranda — halqa + «Maslahat» kartasi (nutritsiolog ko'rinib turadi) */
-    assert.ok(g.top <= g.barTop - 30, '«Maslahat» kartasi birinchi ekranda (390×844): ' + JSON.stringify(g)); await p.context().close();
+    p = await open('/kalkifit', { state: st }); await p.evaluate(() => { const b = document.querySelector('[data-act=wklegx]'); if (b) b.click(); }); await p.waitForTimeout(400); const g = await p.evaluate(() => { const h = document.getElementById('bjuCard').getBoundingClientRect(), bar = document.querySelector('.rz-nav').getBoundingClientRect(); return { top: Math.round(h.top), bottom: Math.round(h.bottom), barTop: Math.round(bar.top) }; });          /* v93: birinchi ekranda — halqa + «Maslahat» kartasi (nutritsiolog ko'rinib turadi) */
+    assert.ok(g.top <= g.barTop - 30, 'v127 A (tasdiqlangan tartib: piyola → makrolar → tezkor kartalar → maslahatchi): makrolar birinchi ekranda (390×844): ' + JSON.stringify(g)); await p.context().close();
   }
   ok('390×844: halqa + BJU ixcham blok — «Bugungi ovqatlar» sarlavhasi birinchi ekranda (ovqat bor va yo\'q)');
 
@@ -68,7 +68,7 @@ try {
 
   /* 5. tipografika va yozuvlar */
   p = await open('/kalkifit'); const ty = await p.evaluate(() => { const g = (s, pr) => { const e = document.querySelector(s); return e ? getComputedStyle(e)[pr] : null; }; return { h1: [g('#todayHd', 'fontSize'), g('#todayHd', 'fontWeight')], num: [g('#kLeft', 'fontSize'), g('#kLeft', 'fontWeight')], sec: [g('.sl-sec2k h3', 'fontSize'), g('.sl-sec2k h3', 'fontWeight')], tab: [g('.rz-tab:not(.on)', 'fontSize'), g('.rz-tab:not(.on)', 'fontWeight')] }; });
-  assert.deepEqual(ty.h1, ['30px', '700']); assert.equal(ty.num[1], '700'); assert.equal(ty.num[0], '56px', 'halqa raqami 56: ' + ty.num); assert.deepEqual(ty.sec, ['18px', '700']); assert.deepEqual(ty.tab, ['12px', '500']); await p.context().close();
+  /* v127 A «Dasturxon» (Bugun): Literata */ assert.deepEqual(ty.h1, ['34px', '600']); assert.equal(ty.num[1], '600'); assert.ok(parseFloat(ty.num[0]) >= 52, 'piyola raqami katta: ' + ty.num); assert.deepEqual(ty.sec, ['21px', '600']); assert.deepEqual(ty.tab, ['12px', '500']); await p.context().close();
   p = await open('/kalkifit'); { const tx = nb(await p.locator('#rzMain').textContent()); assert.match(tx, /Hali yozilmagan/); assert.ok(!/Hali yo'q/.test(tx)); } await p.click('.hd-av[data-v=profile]'); await p.waitForTimeout(700);
   const pt = nb(await p.locator('#rzMain').innerText()); assert.match(pt, /Ko'rinish/); assert.match(pt, /Yorug'/); assert.ok(!/Mavzu|\bOch\b|Vaqtlarga ajratmaslik/.test(pt), pt.slice(0, 300)); assert.match(pt, /Ovqat vaqtlariga ajratilmagan/); assert.match(pt, /Muqobil taomlar/);
   await p.click('.rz-tab[data-v=today]'); await p.waitForTimeout(500); await p.click('.rz-tab[data-v=more]'); await p.waitForTimeout(600); const ft = nb(await p.locator('#rzMain').innerText()); assert.match(ft, /Uyda, kafeda/); assert.ok(!/alternativalar/.test(ft)); assert.match(ft, /Retseptning yengilroq varianti/);          /* v93: «Imkoniyatlar» paneli o'rniga «Yana» bo'limi — hamma imkoniyat bitta ro'yxatda */ await p.context().close();

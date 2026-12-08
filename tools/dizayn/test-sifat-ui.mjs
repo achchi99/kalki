@@ -50,7 +50,7 @@ try {
   let worst = 1e9;
   for (const w of [320, 360, 390, 430]) for (const lang of ['uz', 'ru']) for (const zoom of [1, 1.3]) {
     const p = await open(br, BASE, { w, lang, st: seed({ food: FX }), reduced: true, zoom, settle: 400 });
-    const g = await p.evaluate(() => { const R = (e) => e.getBoundingClientRect(), c = document.getElementById('sqChip'), m = R(c), v = R(document.getElementById('kcalBtn')), i = R(document.getElementById('kcalI')), svg = R(document.querySelector('.sl-vsvg')), md = R(c.querySelector('.sq-md')), lb = R(c.querySelector('small'));
+    const g = await p.evaluate(() => { const R = (e) => e.getBoundingClientRect(), c = document.getElementById('sqChip'), m = R(c), v = R(document.getElementById('kcalBtn')), i = R(document.getElementById('kcalI')), svg = R(document.querySelector('#kcalBtn .kp-cup, .sl-vsvg')), md = R(c.querySelector('.sq-md')), lb = R(c.querySelector('small'));
       const X = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0;
       const cx = svg.left + svg.width / 2, cy = svg.top + svg.height / 2, Ro = svg.width / 220 * 107;          // halqa: r 105 + chiziq 4/2
       const dRect = (r) => Math.hypot(Math.max(r.left - cx, 0, cx - r.right), Math.max(r.top - cy, 0, cy - r.bottom));

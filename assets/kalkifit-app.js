@@ -153,6 +153,8 @@
   Object.assign(D.ru, { hkTitle: 'Итоги недели', hkCardS: 'В среднем {k} ккал · за {n} дн. (сегодня не учитывается)', avgDaysN: 'За {n} дн. (сегодня не учитывается)', avgToday: 'Сегодня пока записано {k} ккал', cmAvgN: 'за {n} дн.', hkCard0: 'Неделя только начинается — загляните', hkHi: 'Итоги недели', hkDays: 'Еда записана {n} из 7 дней', hkEmpty: 'На этой неделе записей нет. Запишите завтра одну еду — через неделю будет красивый итог.', hkKcalT: 'Калории', hkNearT: 'дн. около цели', hkAvg: 'В среднем {x} ккал/день · цель {g}', hkFew: 'Пока мало данных — записывайте хотя бы одну еду в день, и график заполнится.',
     hkWaterU: 'мл воды — в среднем в день', hkStepsU: 'шагов — всего', hkMoveT: 'Вода и движение', hkBestT: 'Лучший день', hkStreakU: 'дн. подряд с записями', hkFoodT: 'Чаще всего ели', hkWt: 'Вес (видите только вы): {d} кг', hkTipT: 'Совет на следующую неделю', hkShare: 'Поделиться', hkClose: 'Закрыть', hkAvgT: 'ккал/день в среднем', hkNearS: 'дней около цели' });
   Object.assign(D.uz, { advLinksT: 'Tahlil va maslahatlar' });
+  Object.assign(D.uz, { kpMove: 'Harakat', kpQaLeft: 'Qolgan {n} kkal ichida', kpQaYesam: "Yeyishdan oldin ko'ring" });
+  Object.assign(D.ru, { kpMove: 'Движение', kpQaLeft: 'В пределах {n} ккал', kpQaYesam: 'Проверьте до того, как съесть' });
   Object.assign(D.ru, { advLinksT: 'Разборы и подсказки' });
   Object.assign(D.uz, { pgMen: 'Men', pgSet: 'Sozlamalar', pgImk: 'Imkoniyatlar', pgApp: 'Ilova', pgAcc: 'Hisob va zaxira', sIntro: "Tanishtiruvni qayta ko'rish", ftOpen: 'Ochish',
     ft_ovoz: "Aytib berish", ft_ovozH: "Ayting — ro'yxat o'zi tuziladi", ft_rasm: "Rasmga olish", ft_rasmH: 'Taom va porsiya rasmdan aniqlanadi', ft_menyu: 'Kafe menyusi', ft_menyuH: 'Kafe menyusidan maqsadga mos taomlar',
@@ -1501,6 +1503,7 @@
   }
   /* ---------- MASLAHATCHI («jonli nutritsiolog»): ovqat qo'shilgandan keyin BITTA kontekstli karta — assets/kalkifit-maslahat.js qoidalari (AI yo'q) ---------- */
   var MS = window.KalkiMaslahat || null;
+  var KP = window.KalkiPiyola || null, kpAv = false, kpSt = { d: null, n: -1, key: null };          // A «Dasturxon»: Bugun ko'rinishi (assets/kalkifit-piyola.js) — faqat ko'rinish, hisob ilovada
   /* v95: makro holati belgisi — YAGONA manba MS.holat/MS.belgi (▾ kam/deyarli · ✓ bajarildi · ▴ oshdi) */
   /* v95: Lola matnlari — tanlangan uslubda (MS.say), variant: bir «slot» (kun yoki hodisa) ichida barqaror, ketma-ket takrorlanmaydi. Xotira — faqat shu qurilmada (kalki_lola) */
   var LOLA_LS = 'kalki_lola', lolaS = null;
@@ -1591,7 +1594,8 @@
     worry: '<path d="M9.6 11.3l3.8 1.1M22.4 11.3l-3.8 1.1"/><circle cx="12.2" cy="14.8" r="1.3" class="fl"/><circle cx="19.8" cy="14.8" r="1.3" class="fl"/><path d="M12.8 21.2q3.2-2.4 6.4 0"/>'
   };
   function lolaAv(mood, av) {
-    av = av || lolaCfg().av; return '<span class="adv-av lola-av av-' + av + '" data-mood="' + (mood || 'happy') + '" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="17" r="11.5" class="lf"/>' + (LOLA_DECO[av] || '')
+    av = av || lolaCfg().av; if (kpAv && KP) return '<span class="adv-av lola-av kp-av av-' + av + '" data-mood="' + (mood || 'happy') + '" aria-hidden="true">' + KP.charSvg(mood || 'happy', LOLA_DECO[av] || '') + '</span>';
+    return '<span class="adv-av lola-av av-' + av + '" data-mood="' + (mood || 'happy') + '" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="17" r="11.5" class="lf"/>' + (LOLA_DECO[av] || '')
       + Object.keys(LOLA_FACE).map(function (k) { return '<g class="lfc lf-' + k + '">' + LOLA_FACE[k] + '</g>'; }).join('') + '<circle cx="10" cy="18.6" r="1.6" class="lch"/><circle cx="22" cy="18.6" r="1.6" class="lch"/></svg><i></i></span>';
   }
   var lolaPre = '';          // «Maslahat» bo'limida — suhbat: salom va xotira pufakchalari kartaning boshida
@@ -2031,6 +2035,31 @@
     var g = akk.guestOk(); if (g === null) { if (!gcAsked) { gcAsked = true; setTimeout(function () { try { akk.load(false, function () { if (st && st.setup && !kit.sheetKind() && view === 'today') render(); }); } catch (e) {} }, 2500); } return false; }          // akkaunt holati hali noma'lum: ilova ochilgach 2,5 s o'tib BIR marta so'raladi
     return g;
   }
+  /* ---------- A «Dasturxon»: tezkor kartalar va piyola hodisalari ---------- */
+  function kpQaHtml(t, over, n) {          // «Nima yesam ekan?» (birinchi, to'q) · «Buni yesam-chi?» — Imkoniyatlardagi o'sha funksiyalar, 1 bosishda
+    var fl = featList(), has = function (k) { return fl.some(function (z) { return z.k === k; }); }; if (!KP) return '';
+    var b = function (k, ic, sub, pri) { return '<button type="button" class="kp-qb' + (pri ? ' pri' : '') + '" data-act="feat" data-fk="' + k + '"><span class="ic" aria-hidden="true">' + ico(ic) + '</span>' + ico('chev', 'go') + '<b>' + esc(T('ft_' + k)) + '</b><small>' + esc(sub) + '</small></button>'; };
+    var h = (has('yeymiz') ? b('yeymiz', 'zfork', !over && n > 0 ? T('kpQaLeft', { n: fmt(n) }) : T('ft_yeymizH'), true) : '') + (has('yesam') ? b('yesam', 'qmark', T('kpQaYesam'), !has('yeymiz')) : '');
+    return h ? '<div class="kp-qa">' + h + '</div>' : '';
+  }
+  function kpFx(t, x, tot, limit, n, over, prev) {          // piyola: kuniga birinchi ochilish — to'liq quyilish; keyin qisqa; kun almashsa — sath oqadi; ovqat qo'shilsa — uchib tushadi
+    if (!KP || !$('#kcalBtn')) return; KP.setReduce(reduce);
+    var cnt = (x.food || []).length, ratio = tot.kcal / Math.max(1, limit), mode = 'same', key = t + '|' + n + '|' + over, dir = 1, steam = !over && cnt > 0 && n <= limit * 0.03, o0 = kpSt;
+    if (!prev || o0.d == null) { var td = todayStr(), seen = null; try { seen = localStorage.getItem('kalki_piyola_kun'); localStorage.setItem('kalki_piyola_kun', td); } catch (e) {} mode = seen === td ? 'short' : 'full'; }
+    else if (o0.d !== t) { mode = 'flow'; dir = n < (prev.ov === over ? prev.n : 0) ? -1 : 1; }
+    else if (cnt > o0.n && o0.n >= 0) mode = 'add';
+    else if (o0.key === key) mode = 'keep';
+    if (prev && prev.ov === over) dir = n < prev.n ? -1 : 1;
+    kpSt = { d: t, n: cnt, key: key };
+    var pre = ygOn() && over ? '+' : '', o = { ratio: ratio, s: fmt(n), pre: pre, mode: mode === 'keep' ? 'same' : mode, dir: dir, steam: steam };
+    if (mode === 'add') {
+      var e = x.food[x.food.length - 1], img = e ? tileHtml(e.fid || iconFid(e), e.vr, mlName(e), 48, false, e.ikat) : '';
+      o.mode = 'same'; KP.show({ ratio: prev ? Math.min(1.2, Math.max(0, prev.r)) : ratio, s: $('#kOdo') ? ($('#kOdo').getAttribute('data-s') || fmt(n)) : fmt(n), pre: pre, mode: 'instant', steam: false });
+      var go = function () { KP.show({ ratio: ratio, s: fmt(n), pre: pre, mode: 'add', dir: dir, steam: steam }); KP.talk(); try { if (navigator.vibrate) navigator.vibrate(12); } catch (e2) {} };
+      if (kit.sheetKind()) go(); else setTimeout(function () { if (kit.sheetKind()) { go(); return; } KP.fly(img, null, go); }, 60);          // oyna ochiq ([+] bir bosishda) — uchmaydi, sath darhol ko'tariladi
+    } else KP.show(o);
+    KP.blink();
+  }
   function renderToday() {
     if (!prefs().suvFrom) { prefs().suvFrom = todayStr(); save(); }          // yangi qoida bugundan; eski kunlar o'zgarmaydi
     loadSuv(); suvResolve();
@@ -2048,22 +2077,23 @@
     h += '<div class="sl-hd2"><div class="t"><h2 class="rz-h sl-h1" id="todayHd">' + esc(isPast ? kit.dLabel(t) : T('navToday')) + '</h2><span class="d">' + esc(isPast ? wd : wd + ', ' + kit.dLabel(t)) + '</span></div><div class="r">' + hdLangHtml() + avHtml(false) + '</div></div>';          // v123: til tugmasi hamma bo'lim sarlavhasida bir xil (Bugun'da ham). v69: Bugun sarlavhasida til tugmasi yo'q (joy tor; til — Tarix/Profil sarlavhasi va Profil → Sozlamalar)          // har ekranda sarlavha bir joyda (rz-h)
     h += isPast ? '' : bkBannerHtml();
     h += fcVis ? '' : weekStripHtml(t0);
-    h += '<section class="sl-big' + (over ? ' ovr' : '') + (fcVis ? ' fc-on' : '') + '"><div class="kc-vw"><button type="button" class="sl-vessel" id="kcalBtn" data-act="xkcal" aria-label="' + esc(!x.food.length ? T('vAriaE', { k: fmt(n) }) : (over ? T('vAriaO', { k: fmt(n) }) : T('vAria', { p: pct, k: fmt(n) }))) + '">' + vesselSvg({ ratio: ratio, fromR: fromR, ty: ty, fromTy: fromTy, upd: upd, begin: el0, swEl: swEl, n: n, a: !x.food.length ? T('rgGoal') : (over ? T('rgOverA') : T('rgRest')), b: (ygOn() && over ? '+' : '') + fmt(curN), pre: ygOn() && over ? '+' : '', spill: ygSpill(over, isPast, t), c: over ? [T('rgOverC')] : [T('kcal')] }) + '</button></div><button type="button" class="kc-i" id="kcalI" data-act="xkcal" aria-label="' + esc(T('kcInfoA')) + '"><span aria-hidden="true">i</span></button>' + (over ? '<p class="sl-over rz-sr" id="kOver">' + esc(T('cOver', { x: fmt(n) })) + '</p>' : '') +
+    h += '<section class="sl-big' + (over ? ' ovr' : '') + (fcVis ? ' fc-on' : '') + '"><div class="kc-vw"><button type="button" class="sl-vessel" id="kcalBtn" data-act="xkcal" aria-label="' + esc(!x.food.length ? T('vAriaE', { k: fmt(n) }) : (over ? T('vAriaO', { k: fmt(n) }) : T('vAria', { p: pct, k: fmt(n) }))) + '">' + (KP ? KP.cupHtml({ n: n, s: fmt(n), a: !x.food.length ? T('rgGoal') : (over ? T('rgOverA') : T('rgRest')), b: (ygOn() && over ? '+' : '') + fmt(curN), pre: ygOn() && over ? '+' : '', c: over ? T('rgOverC') : T('kcal') }) : vesselSvg({ ratio: ratio, fromR: fromR, ty: ty, fromTy: fromTy, upd: upd, begin: el0, swEl: swEl, n: n, a: !x.food.length ? T('rgGoal') : (over ? T('rgOverA') : T('rgRest')), b: (ygOn() && over ? '+' : '') + fmt(curN), pre: ygOn() && over ? '+' : '', spill: ygSpill(over, isPast, t), c: over ? [T('rgOverC')] : [T('kcal')] })) + '</button></div><button type="button" class="kc-i" id="kcalI" data-act="xkcal" aria-label="' + esc(T('kcInfoA')) + '"><span aria-hidden="true">i</span></button>' + (over ? '<p class="sl-over rz-sr" id="kOver">' + esc(T('cOver', { x: fmt(n) })) + '</p>' : '') +
       kcChipsHtml(tot.kcal, t) + taxChipHtml() + bjuHtml(tot, pl, t) + '</section>';          // v123: «Ovqat sifati N/100» — halqa burchagida emas (320–375 px da sig'masdi): BJU kartasining kletchatka qatorida (bosh ekran uzaymaydi)
-    if (!isPast) mslEval(t); h += fcVis ? fcHtml() : ('<div class="cs" id="cardSlot">' + (isPast ? daySumHtml(t, x, tot, pl, info) : advCardHtml(t)) + '</div>' + (isPast ? '' : bdCardHtml('today')));          // v93: halqadan keyin DOIM «Maslahat» kartasi; v75: birinchi ovqat kartasi (halqa ostida); ko'rinib tursa kontekst chiplar/karta o'rniga ALMASHADI          // v70: halqa + BJU — bitta ixcham blok          // v68: halqa ostida «kiritilgan ovqatlar bo'yicha»; «Keyinroq» — «Vaqtinchalik hisob»
+    if (!isPast) mslEval(t); h += fcVis || isPast ? '' : kpQaHtml(t, over, n); kpAv = !!KP; var advH = isPast ? daySumHtml(t, x, tot, pl, info) : advCardHtml(t); kpAv = false;
+    h += fcVis ? fcHtml() : ('<div class="cs" id="cardSlot">' + advH + '</div>' + (isPast ? '' : bdCardHtml('today')));          // A: tezkor kartalar halqadan keyin, maslahatchi ulardan keyin
+    h += fcVis ? '' : slotHtml(t, x);          // A: bir qatorli bildirishnoma — maslahatchidan keyin (ovqatlar ro'yxatidan oldin)          // v93: halqadan keyin DOIM «Maslahat» kartasi; v75: birinchi ovqat kartasi (halqa ostida); ko'rinib tursa kontekst chiplar/karta o'rniga ALMASHADI          // v70: halqa + BJU — bitta ixcham blok          // v68: halqa ostida «kiritilgan ovqatlar bo'yicha»; «Keyinroq» — «Vaqtinchalik hisob»
     var stp = S.stepsStats(st, x.steps), rs = routeShort(stp.km), wiInfo = S.weightInfo(st, t);
     qaDetect(); var dpT = S.dayPlan(st, t);          // v68 TARTIB (birinchi kun ishonchi): halqa → BJU → bugungi ovqatlar → qadam/mashg'ulot (ma'lumot yo'q — ixcham bitta qator) → qolganlar (bitta karta, suv)
     // v70: BJU halqa kartasi ichida (yuqorida)          // v50: 3 ustunli BJU (oqsil birinchi, ko'k) + pastda bitta qator oqsil maslahati — suv/qadamdan keyin, ovqatlar ro'yxatidan oldin
     h += '<div class="sl-sec2 sl-sec2k"><h3>' + esc(isPast ? T('dsMeals') : T('tdMeals')) + '</h3><span class="sl-secv" id="mealTot"><b>' + fmt(tot.kcal) + '</b> / ' + fmt(dpT.limit) + ' ' + esc(T('kcal')) + '</span></div>' + (x.food.length || fcVis ? '' : '<div class="rz-empty sl-tdempty"><p>' + esc(isPast ? T('dsEmpty') : T('tdEmpty')) + '</p></div>') + mealsHtml(t) + (isPast ? '' : dayEndHtml(t, x));
-    if (isPast) { setMain(h); root.classList.toggle('fc-card', false); animNum(curN, n, durN); sqFx(sqNew, t); mkAnim(); heroFx(prev, { n: n, ty: ty, r: ratio }); heroPrev = { n: n, ty: ty, r: ratio, ov: over }; dayPost(); return; }          // o'tgan kun: qadam/mashq/suv kartalari va bugungi kartalar yo'q (xulosada)
-    h += (stepCard() ? qaLostCardHtml() : '') + '<div class="sl-duo sl-act">' + (stepCard() ? stepCardHtml(x) : stepWebHtml(x, dpT)) + exCardHtml(x, dpT) + '</div>';          // v72: bo'sh holatda ham to'liq kartalar (0 dan mini halqa, och fon, «Qadamni kiriting» / «Mashg'ulot qo'shish»)
-    h += fcVis ? '' : kxCardHtml(t);          // «Kun yakuni» kartasi (bo'lsa) — slot kartasidan oldin
-    h += fcVis ? '' : slotHtml(t, x);          // halqa ostida BITTA karta (yangilanish / birinchi hafta maslahati / eslatma) — bo'lmasa hech narsa
+    if (isPast) { setMain(h); root.classList.toggle('fc-card', false); animNum(curN, n, durN); sqFx(sqNew, t); mkAnim(); heroFx(prev, { n: n, ty: ty, r: ratio }); kpFx(t, x, tot, limit, n, over, prev); heroPrev = { n: n, ty: ty, r: ratio, ov: over }; dayPost(); return; }          // o'tgan kun: qadam/mashq/suv kartalari va bugungi kartalar yo'q (xulosada)
+    h += fcVis ? '' : kxCardHtml(t);          // «Kun yakuni» kartasi (bo'lsa) — ovqatlardan keyin, harakatdan oldin
+    h += '<h3 class="sl-grp kp-grp">' + esc(T('kpMove')) + '</h3>' + (stepCard() ? qaLostCardHtml() : '') + '<div class="sl-duo sl-act">' + (stepCard() ? stepCardHtml(x) : stepWebHtml(x, dpT)) + exCardHtml(x, dpT) + '</div>';          // v72: bo'sh holatda ham to'liq kartalar
     h += '<div class="sl-duo one"><section class="sl-card sl-w" id="wCard"><button type="button" class="sl-wb" data-act="wopen" aria-label="' + esc(T('wT')) + '"><span class="l">' + ico('drop') + esc(T('wT')) + '</span><span class="v" id="wTxt"><b>' + fmt(wi.ml) + '</b><small> / ' + fmt(wmax) + ' ' + ML() + '</small></span>' + (wi.drink > 0 ? '<span class="sl-wsplit" id="wSplit">' + esc(T('wSplit', { w: fmt(wi.manual), d: fmt(wi.drink) })) + '</span>' : '') + '</button><button type="button" class="sl-pill" data-act="wadd" aria-label="+250 ' + ML() + '">' + esc(T('wAdd2')) + '</button>' + ('<span class="sl-wbar" id="wBar" aria-hidden="true"><i style="width:' + Math.round(Math.min(1, wi.ml / Math.max(1, wmax)) * 100) + '%"></i></span>') + '</section>' +          // vebda (qadam kartasi yo'q) — ixcham bitta qator: ikonka · Suv · N / M ml · +250 ml, ostida ingichka progress
       '</div>';          // v55: suv — alohida ixcham qator (qadam va mashg'ulot yuqorida, ikki kichik karta)
 
     setMain(h); root.classList.toggle('fc-card', !!fcVis); fcAfter(t, x, n); markSeen(); fishSwim(t); lpTipOnce(x); jokeShow(); inlineChipMount(); setTimeout(function () { chipTry(0); }, 1800);
-    goalFx(x, tot, limit); if (ygCross(prev, over, n)) { durN = 0; } else animNum(curN, n, durN); if (ygOn()) { bdFx(); setTimeout(ytCheck, reduce ? 300 : 1600); } sqFx(sqNew, t); heroFx(prev, { n: n, ty: ty, r: ratio }); dayPost(); statsAnim(tot.kcal, limit, !prev); mkAnim(); mslFx(); lolaFx(); kxFx(); kxAuto(); if (!cont) heroAnim = (!reduce && durN > 0) || (!reduce && fromTy !== ty) ? { t0: now0, dur: prev ? 650 : 900, from: startN, to: n, fromTy: fromTy, fromR: fromR, ty: ty, upd: upd } : null; heroPrev = { n: n, ty: ty, r: ratio, ov: over };
+    goalFx(x, tot, limit); if (ygCross(prev, over, n)) { durN = 0; } else animNum(curN, n, durN); if (ygOn()) { bdFx(); setTimeout(ytCheck, reduce ? 300 : 1600); } sqFx(sqNew, t); heroFx(prev, { n: n, ty: ty, r: ratio }); kpFx(t, x, tot, limit, n, over, prev); dayPost(); statsAnim(tot.kcal, limit, !prev); mkAnim(); mslFx(); lolaFx(); kxFx(); kxAuto(); if (!cont) heroAnim = (!reduce && durN > 0) || (!reduce && fromTy !== ty) ? { t0: now0, dur: prev ? 650 : 900, from: startN, to: n, fromTy: fromTy, fromR: fromR, ty: ty, upd: upd } : null; heroPrev = { n: n, ty: ty, r: ratio, ov: over };
     if (G && !jokeBoot) { jokeBoot = true; loadHazil(); loadMasofa(); if (appDays() >= 3) loadPush(function () { pushSync(); if ((view === 'today' || view === 'profile') && !kit.sheetKind()) render(); }); loadDb(function () { if (view === 'today' && !kit.sheetKind()) render(); }); }
   }
 
@@ -2272,7 +2302,8 @@
     var base = st0 === 'wait' ? say('s_wait', { n: 2 - n }) || T('advWait', { n: 2 - n }) : st0 === 'day1' ? say('s_day1', {}) || T('advDay1') : say('s_ok', { k: fmt(Math.round(tot.kcal)), l: fmt(lim), left: fmt(Math.max(0, Math.round(lim - tot.kcal))) }) || T('advOk');
     var body = w ? (w.kind === 'care' ? (say('c_noon', {}) ? lolaB(say('c_noon', {})) : '') : lolaWordHtml(w)) : ''; if (!body) { w = null; body = lolaB(((lolaPre ? '' : lolaGreet()) + ' ' + base).trim()); }
     if (w && w.kind === 'ev' && st0 === 'wait') body += lolaB(base, { cls: 'lola-b2' });
-    return advShell(st0, base, null, n ? advFoot(t, full) : go, { mood: w ? (w.typing ? 'think' : w.mood) : (st0 === 'ok' ? 'happy' : 'think'), tone: TONE[w ? w.mood : 'think'], body: body });
+    var hr = new Date().getHours(), night = hr >= 23 || hr < 6;          // A: «uxlayotgan» — faqat tunda va maslahat (qoida/javob) ko'rsatilmayotganda
+    return advShell(st0, base, null, n ? advFoot(t, full) : go, { mood: w ? (w.typing ? 'think' : w.mood) : (night && !full ? 'sleep' : st0 === 'ok' ? 'happy' : 'think'), tone: TONE[w ? w.mood : 'think'], body: body });
   }
   function advMacroHtml(t) {
     var x = S.dayOf(st, t) || { food: [] }, f = x.food || [], tot = S.sumEntries(f), pl = planNow(), mk = MS.makro(tot, pl.macros), K = { p: 'mP', f: 'mF', c: 'mC' };
@@ -5333,7 +5364,7 @@
       case 'wopen': openWaterSheet(); break;
       case 'wadd': { stEv('suv_qoshildi'); var t9 = todayStr(), x9 = S.ensureDay(st, t9), w0 = wInfo(t9).ml; S.setWater(st, t9, x9.water + 1); commit(); vib(10); waterFx(w0); afterWater(); jokeAfter('water'); break; }
       case 'theme': { prefs().theme = el.getAttribute('data-t'); save(); applyTheme(); render(); break; }
-      case 'xkcal': openKcalHow(); break; case 'xmacro': openExplainMacro(); break; case 'xfiber': openExplainFiber(); break; case 'xsifat': openSifat(); break; case 'xwater': openExplainWater(); break; case 'xsteps': openExplainSteps(); break; case 'xweight': openExplainWeight(); break; 
+      case 'xkcal': if (KP && el.id === 'kcalBtn') KP.poke(); openKcalHow(); break; case 'xmacro': openExplainMacro(); break; case 'xfiber': openExplainFiber(); break; case 'xsifat': openSifat(); break; case 'xwater': openExplainWater(); break; case 'xsteps': openExplainSteps(); break; case 'xweight': openExplainWeight(); break; 
       case 'glass': glassTap(+el.getAttribute('data-i')); break;
       case 'updgo': if (upd) { try { KalkiNative.openUrl(location.origin + upd.apk); } catch (e) {} } break; /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
       case 'updlater': if (upd) { try { localStorage.setItem(UPD_KEY, JSON.stringify({ c: +upd.versionCode, t: Date.now() })); } catch (e) {} upd = null; var uc = $('#updCard'); if (uc) uc.remove(); } break; /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */

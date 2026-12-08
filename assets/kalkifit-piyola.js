@@ -1,0 +1,215 @@
+/* kalki.uz — KalkiFit «Dasturxon» (A) Bugun ekrani: piyola halqa, raqam g'ildiragi, ovqat uchib tushishi, maslahatchi qiyofasi.
+ * Faqat KO'RINISH: hech narsa hisoblamaydi va saqlamaydi — qiymatlarni ilova (assets/kalkifit-app.js renderToday) beradi.
+ * Qoidalar: faqat transform/opacity + bitta kichik canvas (kutubxonasiz); sahifa yashirilsa yoki piyola ekrandan chiqsa — to'xtaydi;
+ * reduced-motion — statik; telefon qiyshayishi — faqat piyola bosilganda ruxsat so'raladi (iOS). Prototip: /kalkifit-dz/a.html */
+(function (root, f) { root.KalkiPiyola = f(); })(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  var R = false;
+  try { R = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { R = false; }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ---------- hisoblagich g'ildiragi: har ustun — bitta raqam oynasi (1.24em); raqamlar orasidagi qadam 2.2em → aylanayotganda qo'shni raqam ko'rinmaydi.
+     Raqamlar ::before matnida (DOM matni emas) — ekran o'quvchi va testlar haqiqiy sonni #kLeft dan o'qiydi. ---------- */
+  var P = 2.2, O = -0.48;
+  function ty(i) { return 'translateY(' + (-i * P + O).toFixed(3) + 'em)'; }
+  function odoHtml(s, pre) {
+    return (pre ? '<span class="pf"></span>' : '') + String(s).split('').map(function (ch) {
+      return /\d/.test(ch) ? '<span class="c"><span class="s" style="transform:' + ty(10 + +ch) + '"></span></span>' : '<span class="sp"></span>';
+    }).join('');
+  }
+  function Odo(el) { this.el = el; this.s = el ? el.getAttribute('data-s') : null; }
+  Odo.prototype.set = function (s, mode, pre) {
+    var el = this.el; if (!el) return; s = String(s); var prev = this.s, digs = s.replace(/\D/g, '').split('').map(Number), pd = prev ? prev.replace(/\D/g, '').split('').map(Number) : [], n = digs.length;
+    var rebuild = prev == null || prev.length !== s.length || mode === 'spin' || !!pre !== el.classList.contains('pre');
+    el.classList.toggle('pre', !!pre); el.setAttribute('data-s', s); this.s = s;
+    if (rebuild) el.innerHTML = odoHtml(s, pre);
+    var cols = $$('.c>.s', el);
+    if (R || mode === 'instant') { $$('.c>.s', el).forEach(function (st, j) { st.getAnimations && st.getAnimations().forEach(function (a) { a.cancel(); }); st.style.transform = ty(10 + digs[j]); }); return; }
+    var dir = mode === 'down' ? -1 : 1;
+    digs.forEach(function (d, j) {
+      var st = cols[j], from, to, dur, delay;
+      if (mode === 'spin' || rebuild) { from = 0; to = 10 + d; dur = 700 + 140 * j; delay = 30 * j; }          // ochilish: chapdan o'ngga, birliklar eng ko'p aylanadi
+      else { var o = pd[j]; if (o === d) return; from = 10 + o; to = dir < 0 ? (d < o ? 10 + d : d) : (d > o ? 10 + d : 20 + d); dur = 560; delay = 45 * (n - 1 - j); }
+      if (st.getAnimations) st.getAnimations().forEach(function (a) { a.cancel(); });
+      st.style.transform = ty(to);
+      if (st.animate) { var a = st.animate([{ transform: ty(from) }, { transform: ty(to) }], { duration: dur, delay: delay, easing: 'cubic-bezier(.2,1.12,.36,1)', fill: 'backwards' }); a.onfinish = function () { st.style.transform = ty(10 + d); }; }
+    });
+  };
+
+  /* ---------- piyola: canvas suyuqlik (prujina ζ≈0.4–0.85, chayqalish, qiyshayish, quyilish oqimi, «chop» tomchilari) ---------- */
+  var Cup = {
+    lv: 0, vel: 0, tgt: 0, k: 22, z: .42, A: 0, A2: 0, ph: 0, tilt: 0, tv: 0, tiltT: 0, sensor: false, ov: 0, ovT: 0, pour: null, drops: [], dip: null, last: 0, run: false, vis: true, frame: 0, W: 0,
+    bind: function (box) {
+      if (!box) return false; var cv = $('canvas.kp-liq', box); if (!cv) return false;
+      if (cv === this.cv) { this.colors(); return true; }
+      this.cv = cv; this.ctx = cv.getContext('2d'); this.box = box; this.m1 = $('.kp-m1', box); this.m2 = $('.kp-m2', box); this.c0 = $('.kp-c0', box); this.c1 = $('.kp-c1', box);
+      var self = this; if (this.ro) this.ro.disconnect(); if (this.io) this.io.disconnect();
+      this.size(); this.colors();
+      if (window.ResizeObserver) (this.ro = new ResizeObserver(function () { self.size(); self.draw(performance.now() / 1000); })).observe(cv);
+      if (window.IntersectionObserver) (this.io = new IntersectionObserver(function (es) { self.vis = es[es.length - 1].isIntersecting; self.wake(); })).observe(box);
+      return true;
+    },
+    size: function () { if (!this.cv) return; var r = this.cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); this.W = Math.max(10, r.width); this.cv.width = Math.round(this.W * d); this.cv.height = Math.round(this.W * d); this.ctx.setTransform(d, 0, 0, d, 0, 0); },
+    colors: function () {
+      if (!this.cv) return; var cs = getComputedStyle(this.cv), g = function (k, d) { var v = cs.getPropertyValue(k).trim(); return v ? v.split(',').map(Number) : d; };
+      this.cA = g('--a-liq-a', [200, 96, 58]); this.cB = g('--a-liq-b', [224, 150, 118]); this.cO = g('--a-liq-over', [122, 62, 34]); this.bg = cs.getPropertyValue('--a-cup-in').trim() || '#fff'; this.dk = +(cs.getPropertyValue('--a-liq-k').trim() || 1);
+    },
+    set: function (ratio, o) { o = o || {}; this.tgt = clamp(ratio, 0, 1.2); this.ovT = ratio > 1 ? clamp((ratio - 1) * 5, .35, 1) : 0; this.k = o.k || 22; this.z = o.z || .42; if (o.jump || R) { this.lv = this.tgt; this.vel = 0; this.ov = this.ovT; } this.wake(); if (R || o.jump) { this.draw(0); this.rim(); } },
+    wake: function () {
+      if (this.run) { this.halt = false; this.idle0 = 0; return; }          // sikl to'xtash arafasida bo'lsa ham — davom etadi
+      if (!this.vis || document.hidden || !this.cv) return; if (R) { this.draw(0); this.rim(); return; }
+      this.run = true; this.last = 0; this.idle0 = 0; this.halt = false; var self = this, gen = this.gen = (this.gen || 0) + 1;          // gen — bitta vaqtda faqat bitta sikl
+      requestAnimationFrame(function f(ts) { if (gen !== self.gen) return; if (self.halt) { self.run = false; self.halt = false; return; } if (!self.vis || document.hidden || !self.cv || !self.cv.isConnected) { self.run = false; self.settle(); return; } self.step(ts); requestAnimationFrame(f); });
+    },
+    settle: function () { if (!this.pour && !this.drops.length && !this.dip) return; this.pour = null; this.drops = []; this.dip = null; this.lv = this.tgt; this.vel = 0; if (this.cv && this.cv.isConnected) { this.draw(performance.now() / 1000); this.rim(); } },
+    h: function () { return clamp(this.lv, 0, 1) * .86 + (this.lv > 1 ? .04 : 0); },          // to'la piyolada ham sirt ko'rinib tursin
+    surf: function (x, tt, back) {
+      var W = this.W, c = W / 2, base = W * (1 - this.h()) + (back ? -2.5 : 0), u = (x - c) / c;
+      var y = base + Math.tan(this.tilt) * (x - c) + this.A * Math.sin(this.ph) * u + this.A2 * Math.sin(this.ph * 2.3 + 1) * Math.cos(Math.PI * u) * .6 + (back ? 1.3 : 1) * Math.sin(x * .045 + tt * (back ? -.9 : .7)) * W * .006;
+      if (this.dip) { var dt = tt - this.dip.t, gg = Math.exp(-Math.pow((x - this.dip.x) / (W * .09), 2)); y += this.dip.a * Math.exp(-dt * 4) * Math.cos(dt * 16) * gg; }
+      return y;
+    },
+    step: function (ts) {
+      var tt = ts / 1000, dt = this.last ? Math.min(.05, tt - this.last) : .016; this.last = tt;
+      if (this.pour) { var p = (tt - this.pour.t0) / this.pour.d; this.pour.p = p; this.goal = this.pour.to * clamp((p - .12) / .88, 0, 1); if (p >= 1.25) { this.pour = null; } else if (p < 1) this.A = Math.max(this.A, this.W * .012); }
+      var target = this.pour ? Math.min(this.goal, this.tgt) : this.tgt, w0 = Math.sqrt(this.k), acc = this.k * (target - this.lv) - 2 * this.z * w0 * this.vel, pv = this.vel;
+      this.vel += acc * dt; this.lv += this.vel * dt;
+      if (Math.abs(this.vel) < .02 && pv > .05 && !this.pour) this.A += this.W * .02 * Math.min(1, pv);          // sathga yetib to'xtaganda chayqaladi
+      if (!this.sensor) this.tiltT = .03 * Math.sin(tt * .5) + .012 * Math.sin(tt * 1.27 + 2);          // ruxsat yo'q — juda sekin o'z-o'zidan tebranish
+      var ta = 38 * (this.tiltT - this.tilt) - 2 * .32 * Math.sqrt(38) * this.tv; this.tv += ta * dt; this.tilt += this.tv * dt;
+      this.ph += dt * 7.2; this.A *= Math.exp(-dt * 1.15); this.A2 *= Math.exp(-dt * 1.6);
+      this.ov += (this.ovT - this.ov) * Math.min(1, dt * .7);          // me'yordan oshsa — rang sekin to'qlashadi (qizil yo'q)
+      for (var i = this.drops.length - 1; i >= 0; i--) { var d = this.drops[i]; d.vy += 900 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.l -= dt; if (d.l <= 0 || d.y > this.surf(d.x, tt) + 6) this.drops.splice(i, 1); }
+      if (this.dip && tt - this.dip.t > 1.4) this.dip = null;
+      var busy = this.pour || this.drops.length || this.dip || this.A > .15 || Math.abs(this.vel) > .002 || Math.abs(target - this.lv) > .002 || this.sensor || Math.abs(this.ov - this.ovT) > .01;
+      if (busy) this.idle0 = 0; else if (!this.idle0) this.idle0 = tt; else if (tt - this.idle0 > 6) { this.halt = true; this.A = this.A2 = 0; this.draw(tt); this.rim(); return; }          // 6 s tinch — sikl to'xtaydi (batareya); keyingi hodisa wake() qiladi
+      this.frame++; if (!busy && this.frame % 3) return;          // tinch holat — ~20 kadr/s (arzon Android, batareya)
+      this.draw(tt); this.rim();
+    },
+    mix: function (a, b, k) { return a.map(function (v, i) { return Math.round(v + (b[i] - v) * k); }).join(','); },
+    draw: function (tt) {
+      if (!this.ctx || !this.W) return; var c = this.ctx, W = this.W, r = W / 2, k = this.ov, x, i, N = 36, dk = this.dk || 1, self = this;
+      c.clearRect(0, 0, W, W); c.save(); c.beginPath(); c.arc(r, r, r, 0, Math.PI * 2); c.clip(); c.fillStyle = this.bg; c.fillRect(0, 0, W, W);
+      [[true, this.mix(this.cB, this.cO, k), .08 * dk + .1 * k], [false, this.mix(this.cA, this.cO, k), .11 * dk + .2 * k]].forEach(function (L) {
+        c.beginPath(); c.moveTo(-2, W + 2); for (i = 0; i <= N; i++) { x = W * i / N; c.lineTo(x, self.surf(x, tt, L[0])); } c.lineTo(W + 2, W + 2); c.closePath(); c.fillStyle = 'rgba(' + L[1] + ',' + L[2].toFixed(3) + ')'; c.fill();
+        if (!L[0]) { c.beginPath(); for (i = 0; i <= N; i++) { x = W * i / N; c[i ? 'lineTo' : 'moveTo'](x, self.surf(x, tt)); } c.strokeStyle = 'rgba(' + L[1] + ',' + (.42 + .2 * k).toFixed(3) + ')'; c.lineWidth = 1.4; c.stroke(); }
+      });
+      if (this.pour && this.pour.p < 1.25) {          // choy oqimi: raqamlardan o'ngda, yuqoridan sirtgacha; oxirida yuqori uchi pastga tushib uziladi
+        var p = this.pour.p, sx = r + r * .72, sy = this.surf(sx, tt), top = p < 1 ? 0 : sy * clamp((p - 1) / .25, 0, 1), head = p < .14 ? sy * Math.max(0, p) / .14 : sy;
+        if (head > top + 1) { c.beginPath(); for (i = 0; i <= 12; i++) { var yy = top + (head - top) * i / 12; c[i ? 'lineTo' : 'moveTo'](sx + Math.sin(yy * .08 + tt * 9) * .8 + (yy / W) * 3, yy); }
+          c.strokeStyle = 'rgba(' + this.mix(this.cA, this.cO, k) + ',' + (.5 * dk) + ')'; c.lineWidth = 4.2 * (p < 1 ? 1 : 1 - (p - 1) / .3); c.lineCap = 'round'; c.stroke(); }
+      }
+      c.fillStyle = 'rgba(' + this.mix(this.cA, this.cO, k) + ',' + (.5 * dk) + ')';
+      this.drops.forEach(function (d) { c.beginPath(); c.arc(d.x, d.y, d.s, 0, Math.PI * 2); c.fill(); });
+      c.restore();
+    },
+    rim: function () { if (!this.m1) return; var r = clamp(this.lv, 0, 1); this.m1.style.transform = 'rotate(' + (Math.min(r, .5) * 360) + 'deg)'; this.m2.style.transform = 'rotate(' + (Math.max(0, r - .5) * 360) + 'deg)'; this.c1.style.transform = 'rotate(' + (r * 360) + 'deg)'; this.c1.style.opacity = this.c0.style.opacity = r > .01 ? 1 : 0; },
+    drop: function () {          // ovqat tushdi: «chop» + tomchilar + chayqalish
+      if (R || !this.W) return; var W = this.W, x = W * .5, now = performance.now() / 1000, y = this.surf(x, now);
+      this.dip = { x: x, t: now, a: W * .05 }; this.A += W * .028; this.A2 += W * .018;
+      for (var i = 0; i < 7; i++) { var a = -Math.PI / 2 + (i - 3) * .32 + (Math.random() - .5) * .2, sp = 120 + Math.random() * 90; this.drops.push({ x: x, y: y - 2, vx: Math.cos(a) * sp * .55, vy: Math.sin(a) * sp, l: .9, s: 1.4 + Math.random() * 1.6 }); }
+      this.wake();
+    },
+    screenPt: function () { if (!this.cv || !this.cv.isConnected) return null; var r = this.cv.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + this.surf(this.W / 2, performance.now() / 1000) }; }
+  };
+
+  /* ---------- piyola belgilanishi (#kcalBtn ichida). Raqam: ko'rinadigan g'ildirak (#kOdo, aria-hidden) + haqiqiy matn #kLeft (shaffof, ustida — o'qish va sanash uchun) ---------- */
+  function cupHtml(o) {
+    return '<span class="kp-cup" aria-hidden="true"><svg class="kp-steam" viewBox="0 0 100 70"><path d="M30 64c-8-10 8-16 0-28s6-18 2-30"/><path d="M50 66c-8-12 8-18 0-30s6-18 2-32"/><path d="M70 64c-8-10 8-16 0-28s6-18 2-30"/></svg>'
+      + '<canvas class="kp-liq"></canvas><svg class="kp-rim" viewBox="0 0 200 200"><defs><clipPath id="kpRh"><rect x="100" y="-10" width="110" height="220"/></clipPath><clipPath id="kpLh"><rect x="-10" y="-10" width="110" height="220"/></clipPath>'
+      + '<mask id="kpRv"><g clip-path="url(#kpRh)"><rect class="kp-msk kp-m1" x="-10" y="-10" width="110" height="220" fill="#fff"/></g><g clip-path="url(#kpLh)"><rect class="kp-msk kp-m2" x="100" y="-10" width="110" height="220" fill="#fff"/></g></mask></defs>'
+      + '<circle class="kp-trk" cx="100" cy="100" r="92"/><circle class="kp-cap kp-c0" cx="100" cy="8" r="4.5"/><g mask="url(#kpRv)"><circle class="kp-arc" cx="100" cy="100" r="92" transform="rotate(-90 100 100)"/></g><circle class="kp-cap kp-c1" cx="100" cy="8" r="4.5"/></svg></span>'
+      + '<span class="kv-ctr kp-txt"><small>' + esc(o.a) + '</small><span class="kp-n"><span class="kp-odo' + (o.pre ? ' pre' : '') + '" id="kOdo" aria-hidden="true" data-s="' + esc(o.s) + '">' + odoHtml(o.s, o.pre) + '</span><b id="kLeft" data-n="' + o.n + '"' + (o.pre ? ' data-pre="' + o.pre + '"' : '') + '>' + esc(o.b) + '</b></span><span>' + esc(o.c) + '</span></span>';
+  }
+
+  /* ---------- holatni ko'rsatish: ilova render'dan keyin chaqiradi ---------- */
+  var odo = null;
+  function show(o) {          // o: { ratio, s (formatlangan son), pre, mode: full|short|flow|add|same|instant, steam }
+    var box = $('#kcalBtn'); if (!box || !Cup.bind(box)) return;
+    var el = $('#kOdo'); if (!odo || odo.el !== el) { odo = new Odo(el); odo.s = null; }
+    var st = $('.kp-steam', box); if (st) st.classList.toggle('on', !!o.steam);
+    var m = R ? 'instant' : o.mode, wasOver = Cup.tgt > 1.0001;
+    if (m === 'full') { Cup.lv = 0; Cup.vel = 0; Cup.A = 0; Cup.set(o.ratio, { k: 26, z: .32 }); Cup.pour = { t0: performance.now() / 1000 + .15, d: 1, to: o.ratio, p: 0 }; clearTimeout(Cup.guard); Cup.guard = setTimeout(function () { if (Cup.pour) { Cup.pour = null; Cup.draw(performance.now() / 1000); } }, 1700); el.setAttribute('data-s', ''); odo.s = null; setTimeout(function () { odo.set(o.s, 'spin', o.pre); }, 240); }
+    else if (m === 'short') { Cup.lv = o.ratio * .82; Cup.vel = 0; Cup.set(o.ratio, { k: 30, z: .5 }); Cup.A = Cup.W * .01; odo.set(o.s, 'instant', o.pre); }
+    else if (m === 'flow') { Cup.set(o.ratio, { k: 9, z: .85 }); odo.set(o.s, o.dir < 0 ? 'down' : 'up', o.pre); }
+    else if (m === 'add') { Cup.set(o.ratio, { k: 16, z: .45 }); odo.set(o.s, o.dir < 0 ? 'down' : 'up', o.pre); }
+    else if (m === 'instant') { Cup.set(o.ratio, { jump: true }); odo.set(o.s, 'instant', o.pre); }
+    else { Cup.set(o.ratio, { k: 14, z: .6 }); if (odo.s !== String(o.s)) odo.set(o.s, o.dir < 0 ? 'down' : 'up', o.pre); }
+    if (o.ratio > 1 && !wasOver && (m === 'add' || m === 'flow' || m === 'same')) spill(box);          // me'yordan oshdi — chetdan bir marta toshadi
+    Cup.draw(performance.now() / 1000); Cup.rim();
+  }
+  function spill(box) { var cup = $('.kp-cup', box); if (!cup || $('.kv-spill', cup)) return; var e = document.createElement('span'); e.className = 'kv-spill kp-spill'; e.innerHTML = '<i></i><i></i><i></i>'; cup.appendChild(e); }
+  function colors() { Cup.colors(); Cup.draw(performance.now() / 1000); }
+
+  /* ---------- ovqat uchib tushadi: oxirgi bosilgan joydan (yoki «+» dan) piyola sirtiga ---------- */
+  var tap = null;
+  document.addEventListener('pointerdown', function (e) { tap = { x: e.clientX, y: e.clientY, t: Date.now() }; }, { passive: true, capture: true });
+  function fly(html, from, done) {
+    var q = Cup.screenPt(); if (R || !q || !html) { if (done) done(); return; }
+    var s = from || (tap && Date.now() - tap.t < 6000 ? tap : null);
+    if (!s) { var nb = $('.rz-tab.rz-add') || $('.rz-fab'); if (nb) { var b = nb.getBoundingClientRect(); s = { x: b.left + b.width / 2, y: b.top + b.height / 2 }; } else s = { x: innerWidth / 2, y: innerHeight - 60 }; }
+    var el = document.createElement('div'); el.className = 'kp-fly'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = html; document.body.appendChild(el);
+    var t0 = performance.now(), D = 760, sx = s.x - 24, sy = s.y - 24;
+    (function f(ts) {
+      var p = clamp((ts - t0) / D, 0, 1), e = p * p * (3 - 2 * p), qq = Cup.screenPt() || q, tx = qq.x - 24, tyy = qq.y - 30, cx = (sx + tx) / 2, cy = Math.min(sy, tyy) - 120;
+      var x = (1 - e) * (1 - e) * sx + 2 * (1 - e) * e * cx + e * e * tx, y = (1 - e) * (1 - e) * sy + 2 * (1 - e) * e * cy + e * e * tyy;
+      el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + (p * 220).toFixed(0) + 'deg) scale(' + (1 - .45 * e).toFixed(3) + ')'; el.style.opacity = p > .9 ? (1 - p) * 10 : 1;
+      look(p < .55 ? x + 24 : qq.x, p < .55 ? y + 24 : qq.y, 1100);
+      if (p < 1) requestAnimationFrame(f); else { el.remove(); Cup.drop(); if (done) done(); }
+    })(t0);
+  }
+
+  /* ---------- telefon qiyshayishi: faqat piyola bosilganda ruxsat (iOS); Android/Capacitor — ruxsatsiz ---------- */
+  var orientOK = false;
+  function orient() {
+    if (orientOK || R) return; orientOK = true;
+    var on = function () { window.addEventListener('deviceorientation', function (e) { if (e.gamma == null) return; Cup.sensor = true; Cup.tiltT = clamp(-e.gamma, -32, 32) * Math.PI / 180; Cup.wake(); }); };
+    try {
+      if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') DeviceOrientationEvent.requestPermission().then(function (s) { if (s === 'granted') on(); }).catch(function () {});
+      else if ('DeviceOrientationEvent' in window) on();
+    } catch (e) {}
+  }
+  function poke() { orient(); if (!R) { Cup.A += Cup.W * .02; Cup.wake(); } }
+
+  /* ---------- maslahatchi qiyofasi: neytral yuz + tanlangan qiyofa bezagi (soch/qulq/do'ppi…); 5 holat: happy · think · joke · worry · sleep ---------- */
+  var INK = 'stroke="var(--a-ch-ink)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  function charSvg(mood, deco) {
+    return '<svg class="kp-ch" viewBox="0 0 80 84" aria-hidden="true" data-m="' + (mood || 'happy') + '"><g class="body">'
+      + '<path d="M43 15c21 0 33 16 33 37 0 20-14 30-33 30S10 72 10 52c0-21 12-37 33-37z" fill="var(--a-ch-blob)"/>'
+      + '<path d="M40 12c21 0 33 16 33 37 0 20-14 30-33 30S7 69 7 49c0-21 12-37 33-37z" fill="var(--a-ch-body)" stroke="var(--a-ch-ink)" stroke-width="2"/>'
+      + (deco ? '<g class="deco" transform="translate(-5.9 -2.8) scale(2.87)">' + deco + '</g>' : '<path d="M33 13.5c1-4 4.6-6.4 8.6-5.6" ' + INK + '/>')
+      + '<circle cx="20" cy="53" r="4.4" fill="var(--a-ch-cheek)"/><circle cx="60" cy="53" r="4.4" fill="var(--a-ch-cheek)"/>'
+      + '<g class="brows"><path class="brow l" d="M23.5 33.5q5-3.2 10-1.2" ' + INK + '/><path class="brow r" d="M46.5 32.3q5-2 10 1.2" ' + INK + '/></g>'
+      + '<g class="look"><g class="eyes"><ellipse class="eye" cx="29" cy="43" rx="3.3" ry="4.4" fill="var(--a-ch-ink)"/><ellipse class="eye" cx="51" cy="43" rx="3.3" ry="4.4" fill="var(--a-ch-ink)"/></g></g>'
+      + '<g class="st happy"><path class="mouth" d="M32 54.5q8 8 16 0" ' + INK + '/></g>'
+      + '<g class="st think"><path class="mouth" d="M35 58q5-2 10 0" ' + INK + '/><g class="dots" fill="var(--a-ch-ink)"><circle cx="64" cy="22" r="1.6"/><circle cx="69" cy="16" r="2.1"/><circle cx="75" cy="9" r="2.6"/></g></g>'
+      + '<g class="st joke"><path d="M24.5 44q4.5-4 9 0" ' + INK + '/><path class="mouth" d="M30 53h20q-1 10-10 10t-10-10z" fill="var(--a-ch-ink)"/><path d="M35.6 59.6q4.4 3.6 8.8 0" fill="var(--a-accent)"/></g>'
+      + '<g class="st worry"><path class="mouth" d="M33 59q3.5-3 7 0t7 0" ' + INK + '/><path d="M67 27c2.2 3.2 3.2 5.2 3.2 6.6a3.2 3.2 0 0 1-6.4 0c0-1.4 1-3.4 3.2-6.6z" fill="var(--a-card)" stroke="var(--a-ch-ink)" stroke-width="1.4"/></g>'
+      + '<g class="st sleep"><path d="M24.5 44.5q4.5 3.4 9 0M46.5 44.5q4.5 3.4 9 0" ' + INK + '/><ellipse class="mouth" cx="40" cy="58" rx="2.6" ry="2.1" fill="var(--a-ch-ink)"/><g class="zz"><text x="58" y="26">z</text><text x="65" y="17">z</text></g></g>'
+      + '</g></svg>';
+  }
+  var lookT;
+  function look(x, y, hold) {
+    $$('.kp-ch').forEach(function (ch) {
+      if (ch.getAttribute('data-m') === 'sleep') return; var r = ch.getBoundingClientRect(); if (!r.width) return;
+      var dx = x - (r.left + r.width * .5), dy = y - (r.top + r.height * .52), d = Math.hypot(dx, dy) || 1, m = Math.min(2.6, d / 40), g = $('.look', ch);
+      if (g) g.style.transform = 'translate(' + (dx / d * m).toFixed(2) + 'px,' + (dy / d * m * .8).toFixed(2) + 'px)';
+    });
+    clearTimeout(lookT); lookT = setTimeout(function () { $$('.kp-ch .look').forEach(function (g) { g.style.transform = ''; }); }, hold || 1600);
+  }
+  function talk() { if (R) return; $$('.kp-ch').forEach(function (ch) { var m = $('.st.' + ch.getAttribute('data-m') + ' .mouth', ch); if (!m) return; m.classList.remove('talk'); void m.getBoundingClientRect(); m.classList.add('talk'); setTimeout(function () { m.classList.remove('talk'); }, 1300); }); }
+  function mood(m) { $$('.kp-ch').forEach(function (ch) { if (ch.getAttribute('data-m') !== m) { ch.setAttribute('data-m', m); } }); }
+  var blinkOn = false;
+  function blink() {
+    if (R || blinkOn) return; blinkOn = true;
+    (function loop() { setTimeout(function () { if (!document.hidden) { var e = $$('.kp-ch .eye'); e.forEach(function (x) { x.classList.add('shut'); }); setTimeout(function () { e.forEach(function (x) { x.classList.remove('shut'); }); }, 130); } loop(); }, 2600 + Math.random() * 3600); })();
+  }
+  document.addEventListener('pointerdown', function (e) { if (e.target && e.target.closest && e.target.closest('.kp-ch,.sl-adv')) look(e.clientX, e.clientY); }, { passive: true });
+  document.addEventListener('pointermove', function (e) { if (e.buttons && e.target && e.target.closest && e.target.closest('.sl-adv')) look(e.clientX, e.clientY); }, { passive: true });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) Cup.wake(); });
+
+  return { cupHtml: cupHtml, show: show, colors: colors, fly: fly, poke: poke, charSvg: charSvg, look: look, talk: talk, mood: mood, blink: blink, setReduce: function (v) { R = !!v; }, get reduce() { return R; }, _cup: Cup };
+});
