@@ -9,7 +9,7 @@
   var STR = {
     uz: { title: 'Bugun', left: 'Qoldi', kcal: 'kkal', eaten: "Iste'mol", goal: 'Maqsad', ofGoal: 'maqsaddan', p: 'Oqsil', f: "Yog'", c: 'Uglevod', g: 'g', ml: 'ml',
       fib: 'Kletchatka', qual: 'Ovqat sifati', meals: 'Bugungi ovqatlar', b: 'Nonushta', l: 'Tushlik', d: 'Kechki ovqat', s: 'Tamaddi', notYet: 'Hali yozilmagan', yest: 'Kechagidek',
-      qa1: 'Nima yesam ekan?', qa1h: 'Qolgan 775 kkal ichida', qa2: 'Buni yesam-chi?', qa2h: "Yeyishdan oldin ko'ring",
+      qa1: 'Nima yesam ekan?', qa1h: 'Qolgan {n} kkal ichida', qa2: 'Buni yesam-chi?', qa2h: "Yeyishdan oldin ko'ring",
       adv: 'Lola', advRole: 'maslahatchingiz', advSay: "Kecha to'y bo'lgandir: +15 g yog'. Bugun esa tartib bilan — barakalla 🙂", advMore: 'Batafsil',
       note: 'Tahlilingiz tayyor: nega vazn tushmayapti', open: 'Ochish',
       dayEnd: 'Kun yakuni', dayEndT: "Oqsil hali 76 g kam. Kechki ovqatga tovuq yoki tvorog qo'shsangiz, kun me'yorda yopiladi — shirinlikka esa 150 kkal joy qoladi.",
@@ -18,10 +18,14 @@
       wd: ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'], mon: ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'],
       added: "Qo'shildi", prof: 'Profil', wkThis: 'Shu hafta', more: 'Yana {n} ta',
       food: { non: 'Non (obi non)', tvorog: 'Tvorog 5 %', choy: "Ko'k choy", osh: 'Osh (palov)' }, unit: { non: "1 bo'lak", tvorog: '150 g', choy: '1 piyola', osh: '1 kosa' },
-      lv: { ok: "me'yorda", hi: "ko'p", lo: 'kam' } },
+      lv: { ok: "me'yorda", hi: "ko'p", lo: 'kam' },
+      overL: "Me'yordan ortiq", qpT: 'Yaqinda yeganlaringiz', backToday: 'Bugunga qaytish', close: 'Yopish',
+      names: ['Lola', 'Shavkat', 'Malika', 'Rustam'],
+      say: { happy: "Kecha to'y bo'lgandir: +15 g yog'. Bugun esa tartib bilan — barakalla 🙂", think: "Bugun oqsil kamroq. Kechki ovqatga nima qo'shsak ekan…",
+        joke: 'Divan bugun sizsiz zerikdi — 3\u00A0900 qadam! 😄', worry: "Bugun me'yordan biroz oshdi. Hech gap yo'q — ertaga yengilroq boshlaymiz.", sleep: "Kech bo'ldi. Ertalab gaplashamiz 🌙" } },
     ru: { title: 'Сегодня', left: 'Осталось', kcal: 'ккал', eaten: 'Съедено', goal: 'Цель', ofGoal: 'от цели', p: 'Белки', f: 'Жиры', c: 'Углеводы', g: 'г', ml: 'мл',
       fib: 'Клетчатка', qual: 'Качество еды', meals: 'Еда за сегодня', b: 'Завтрак', l: 'Обед', d: 'Ужин', s: 'Перекус', notYet: 'Пока не записан', yest: 'Как вчера',
-      qa1: 'Что бы мне съесть?', qa1h: 'В пределах 775 ккал', qa2: 'А если съесть это?', qa2h: 'Узнайте до того, как съесть',
+      qa1: 'Что бы мне съесть?', qa1h: 'В пределах {n} ккал', qa2: 'А если съесть это?', qa2h: 'Узнайте до того, как съесть',
       adv: 'Лола', advRole: 'ваш советник', advSay: 'Вчера, похоже, был той: +15 г жиров. А сегодня всё по плану — молодец 🙂', advMore: 'Подробнее',
       note: 'Разбор готов: почему вес не снижается', open: 'Открыть',
       dayEnd: 'Итог дня', dayEndT: 'Белка пока не хватает 76 г. Добавьте к ужину курицу или творог — день закроется в норме, и ещё 150 ккал останется на сладкое.',
@@ -30,7 +34,11 @@
       wd: ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'], mon: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
       added: 'Добавлено', prof: 'Профиль', wkThis: 'Эта неделя', more: 'Ещё {n}',
       food: { non: 'Лепёшка (оби нон)', tvorog: 'Творог 5 %', choy: 'Зелёный чай', osh: 'Плов' }, unit: { non: '1 кусок', tvorog: '150 г', choy: '1 пиала', osh: '1 касa' },
-      lv: { ok: 'в норме', hi: 'много', lo: 'мало' } }
+      lv: { ok: 'в норме', hi: 'много', lo: 'мало' },
+      overL: 'Сверх нормы', qpT: 'Недавно ели', backToday: 'Вернуться к сегодня', close: 'Закрыть',
+      names: ['Лола', 'Шавкат', 'Малика', 'Рустам'],
+      say: { happy: 'Вчера, похоже, был той: +15 г жиров. А сегодня всё по плану — молодец 🙂', think: 'Белка сегодня маловато. Думаю, что бы добавить к ужину…',
+        joke: 'Диван сегодня скучал без вас — 3\u00A0900 шагов! 😄', worry: 'Сегодня чуть выше нормы. Ничего страшного — завтра начнём полегче.', sleep: 'Уже поздно. Поговорим утром 🌙' } }
   };
   STR.ru.unit.osh = '1 коса';
   /* Namunaviy kun — ilovadagi ?demo=1 bugungi raqamlari (tuxum o'rniga tvorog — illyustratsiya to'plamini ko'rsatish uchun; jami o'zgarmagan) */
