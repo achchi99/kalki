@@ -1,0 +1,148 @@
+/* ===== A «Dasturxon» — DIZAYN TOKENLARI (bitta joy). Tungi mavzu — 2-bosqichda shu tokenlarning ikkinchi to'plami. ===== */
+:root{
+  /* rang */
+  --paper:#F4ECDF; --paper-2:#EBE0CE; --paper-3:#E3D5C0; --ink:#2A2019; --ink-2:#66574A; --ink-3:#76675A; --line:rgba(42,32,25,.13); --line-2:rgba(42,32,25,.22);
+  --accent:#B4512C; --accent-ink:#9C4222; --accent-soft:#EBCBB3; --accent-wash:#F0DDCC; --on-accent:#FFF8F0;
+  --ok:#2F5E46; --ok-soft:#CFDDCF;
+  --mac-p:#A9492A; --mac-f:#C99A62; --mac-c:#7C6A55;          /* oqsil · yog' · uglevod — bitta tuproq palitrasi, bosiq */
+  /* shrift */
+  --ff-num:'KF Literata',Georgia,'Times New Roman',serif; --ff-text:'KF Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --fs-hero:68px; --fs-title:34px; --fs-h2:22px; --fs-num-m:22px; --fs-body:16px; --fs-sm:14px; --fs-xs:12.5px;
+  /* masofa · radius */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --gut:20px;
+  --r-s:10px; --r-m:16px; --r-l:24px; --r-full:999px;
+  /* harakat */
+  --ease:cubic-bezier(.22,1,.36,1); --mo-fast:200ms; --mo-base:320ms; --mo-slow:500ms; --wave-t:14s;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:500 var(--fs-body)/1.45 var(--ff-text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+/* qog'oz donadorligi — juda yengil, faqat fon (matnni xiralashtirmaydi) */
+.app{position:relative;max-width:480px;margin:0 auto;min-height:100vh;padding:0 var(--gut) 120px;background:var(--paper);isolation:isolate}
+.app::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.num{font-family:var(--ff-num);font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum","lnum"}
+.mut{color:var(--ink-2)}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* sarlavha — tiniq: soya, shaffoflik va filter YO'Q, butun piksel o'lcham */
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s3);padding:var(--s5) 0 var(--s4)}
+.hd small{display:block;font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);margin-bottom:8px}
+.hd h1{margin:0;font:600 var(--fs-title)/1.1 var(--ff-num);letter-spacing:-.01em;color:var(--ink)}
+.av{width:44px;height:44px;border-radius:var(--r-full);border:1.5px solid var(--line-2);display:grid;place-items:center;color:var(--ink)}
+
+/* hafta */
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:0 -6px var(--s2)}
+.wk button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 4px;min-height:58px;border-radius:var(--r-m)}
+.wk i{font-style:normal;font-size:var(--fs-xs);font-weight:600;color:var(--ink-3)}
+.wk b{font:500 17px/1 var(--ff-num);width:34px;height:34px;display:grid;place-items:center;border-radius:var(--r-full)}
+.wk .td b{background:var(--accent);color:var(--on-accent);font-weight:600}.wk .td i{color:var(--accent-ink)}
+.wk .fu b{color:var(--ink-3)}
+.wk u{width:6px;height:6px;border-radius:50%;text-decoration:none}.wk u.ok{background:var(--ok)}.wk u.hi{background:var(--accent)}.wk u.lo{box-shadow:inset 0 0 0 1.5px var(--ink-2)}
+
+/* asosiy: kosa (halqa + to'lqin) */
+.hero{display:flex;flex-direction:column;align-items:center;padding:var(--s3) 0 var(--s2)}
+.bowl{position:relative;width:min(66vw,252px);aspect-ratio:1}
+.bowl svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.bowl .trk{fill:none;stroke:var(--paper-3);stroke-width:9}
+.bowl .arc{fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round}
+.bowl .inner{fill:var(--paper-2)}
+.bowl .w1{fill:var(--accent-soft)}.bowl .w2{fill:var(--accent-wash)}
+.bowl .lvl{transform:translateY(0);transition:transform 520ms var(--ease)}
+.bowl .wv{animation:wave var(--wave-t) linear infinite}.bowl .wv.b{animation-duration:calc(var(--wave-t) * 1.6);animation-direction:reverse}
+@keyframes wave{to{transform:translateX(-120px)}}
+.bowl .msk{transition:transform var(--mo-slow) var(--ease)}
+.bowl .txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:6%}
+.bowl .txt small{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);letter-spacing:.02em}
+.bowl .txt b{font:600 var(--fs-hero)/1 var(--ff-num);letter-spacing:-.02em;margin:.27em 0 .26em;color:var(--ink)}
+.bowl .txt span{font-size:var(--fs-sm);font-weight:600;color:var(--ink-2)}
+.tot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--s4);width:100%;max-width:320px;margin-top:var(--s4)}
+.tot div{text-align:center}.tot b{display:block;font:500 var(--fs-num-m)/1.1 var(--ff-num)}.tot small{font-size:var(--fs-xs);font-weight:600;color:var(--ink-2)}
+.tot hr{width:1px;height:30px;border:0;background:var(--line-2);margin:0}
+
+/* makroslar — bitta ko'rinish: ingichka chiziqlar */
+.mac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin:var(--s5) 0 0}
+.mac div{min-width:0}
+.mac small{display:block;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2)}
+.mac b{font:500 20px/1.35 var(--ff-num)}.mac em{font-style:normal;font-size:var(--fs-xs);color:var(--ink-3);font-weight:600;white-space:nowrap}
+.bar{position:relative;height:4px;border-radius:var(--r-full);background:var(--paper-3);margin-top:6px;overflow:hidden}
+.bar i{position:absolute;inset:0;border-radius:inherit;transform-origin:0 50%;transform:scaleX(var(--v,0));transition:transform var(--mo-slow) var(--ease)}
+.mac .p i{background:var(--mac-p)}.mac .f i{background:var(--mac-f)}.mac .c i{background:var(--mac-c)}
+/* kletchatka · ovqat sifati — bir xil to'r, tekis */
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5em),1fr));gap:var(--s4);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line)}
+.kv div{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);min-width:0}
+.kv span{font-size:var(--fs-sm);font-weight:600;color:var(--ink-2)}.kv b{font:500 17px/1.2 var(--ff-num);white-space:nowrap}.kv b em{font-style:normal;color:var(--ink-3);font-size:var(--fs-sm)}
+
+/* maslahatchi — personaj ko'rinib turadi */
+.adv{display:grid;grid-template-columns:clamp(48px,16vw,68px) minmax(0,1fr);gap:var(--s3);align-items:start;margin-top:var(--s5)}
+.adv .ch{width:100%;height:auto}
+.adv .bub{position:relative;background:var(--paper-2);border-radius:4px var(--r-l) var(--r-l) var(--r-l);padding:var(--s3) var(--s4) var(--s3)}
+.adv .bub p{overflow-wrap:anywhere;margin:0 0 var(--s2);font-size:var(--fs-body);font-weight:600;line-height:1.45}
+.adv .who{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2);font-size:var(--fs-xs);font-weight:700;color:var(--ink-2)}
+.adv .who a{color:var(--accent-ink);text-decoration:none;display:inline-flex;align-items:center;gap:2px;min-height:32px}
+.ch .bl{animation:blink 5.5s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.ch .bl{transform-box:fill-box;transform-origin:50% 50%}
+
+/* tezkor harakatlar */
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:var(--s5)}
+.qa button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:var(--s3) var(--s4) var(--s4);border:1.5px solid var(--line-2);border-radius:var(--r-m);min-height:96px;transition:transform var(--mo-fast) var(--ease)}
+.qa button:active{transform:scale(.98)}
+.qa .ic{color:var(--accent);width:26px;height:26px}
+.qa b{font-size:15.5px;font-weight:800;line-height:1.25}.qa small{font-size:var(--fs-xs);font-weight:600;color:var(--ink-2);line-height:1.3}
+
+/* bir qatorli bildirishnoma (chap hoshiyali karta o'rniga) */
+.nt{display:flex;align-items:center;gap:var(--s3);width:100%;text-align:left;margin-top:var(--s5);padding:var(--s3) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);min-height:52px}
+.nt i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.nt span{flex:1;min-width:0;font-size:var(--fs-sm);font-weight:700}
+.nt em{font-style:normal;font-size:var(--fs-sm);font-weight:800;color:var(--accent-ink);display:inline-flex;align-items:center}
+
+/* ovqatlar — karta ichida karta yo'q: bo'sh joy + ingichka chiziq */
+.sec{margin-top:var(--s6)}
+.sec>h2{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin:0 0 var(--s2);font:600 var(--fs-h2)/1.2 var(--ff-num)}
+.sec>h2 small{font:600 var(--fs-sm) var(--ff-text);color:var(--ink-2);white-space:nowrap}.sec>h2 small b{font:600 16px var(--ff-num);color:var(--ink)}
+.ml{border-top:1px solid var(--line);padding:var(--s3) 0 var(--s2)}
+.ml>header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);min-height:44px}
+.ml>header h3{margin:0;flex:1 1 8em;min-width:0;font-size:var(--fs-body);font-weight:800}
+.ml>header .k{font:500 17px var(--ff-num)}.ml>header .k small{font:600 var(--fs-xs) var(--ff-text);color:var(--ink-3);margin-left:2px}
+.pl{width:40px;height:40px;border-radius:var(--r-full);border:1.5px solid var(--line-2);display:grid;place-items:center;color:var(--accent);flex:none;transition:transform var(--mo-fast) var(--ease)}
+.pl:active{transform:scale(.92)}
+.it{display:grid;grid-template-columns:48px 1fr auto;gap:var(--s3);align-items:center;padding:6px 0}
+.it svg{width:48px;height:48px}
+.it b{display:block;font-weight:700;line-height:1.25}.it small{font-size:var(--fs-xs);font-weight:600;color:var(--ink-2)}
+.it .k{font:500 17px var(--ff-num);text-align:right}.it .k small{display:block;font-family:var(--ff-text)}
+.ml.empty>header h3 small{display:block;font-size:var(--fs-xs);font-weight:600;color:var(--ink-3)}
+.chip{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border-radius:var(--r-full);background:var(--paper-2);font-size:var(--fs-xs);font-weight:800;color:var(--ink)}
+
+/* kun yakuni — matn to'liq */
+.de{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);padding:var(--s4) 0;border-top:1px solid var(--line)}
+.de .ic{color:var(--accent);margin-top:2px}.de b{font-weight:800}.de p{margin:4px 0 0;font-weight:600;color:var(--ink-2);line-height:1.5}
+
+/* harakat va suv — bir xil uslub */
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:var(--s3);align-items:center;padding:var(--s3) 0;border-top:1px solid var(--line);min-height:64px}
+.row .ic{color:var(--ink-2)}
+.row b{font-weight:800}.row small{display:block;font-size:var(--fs-xs);font-weight:600;color:var(--ink-3)}
+.row .v{font:500 18px var(--ff-num);text-align:right;white-space:nowrap}.row .v em{font-style:normal;color:var(--ink-3);font-size:var(--fs-sm)}
+.row .bar{grid-column:2/4;margin-top:0}.row .bar i{background:var(--ok)}
+.btn-s{min-height:40px;padding:0 14px;border-radius:var(--r-full);border:1.5px solid var(--line-2);font-size:var(--fs-sm);font-weight:800;white-space:nowrap;transition:transform var(--mo-fast) var(--ease)}
+.btn-s:active{transform:scale(.96)}
+
+/* pastki panel — chiziqli ikonkalar, bitta rang */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:end}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:54px;justify-content:flex-end;color:var(--ink-3);font-size:11.5px;font-weight:700;padding-bottom:2px}
+.nav button.on{color:var(--accent-ink)}
+.nav .add span{width:54px;height:54px;border-radius:var(--r-full);background:var(--accent);color:var(--on-accent);display:grid;place-items:center;margin-top:-22px}
+.nav .add{color:var(--ink)}
+
+/* qo'shildi — qisqa tasdiq */
+.toast{position:fixed;left:50%;bottom:96px;z-index:30;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:var(--r-full);background:var(--ink);color:var(--paper);font-weight:800;font-size:var(--fs-sm);opacity:0;transform:translate(-50%,12px);transition:opacity var(--mo-base) var(--ease),transform var(--mo-base) var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:20px;height:20px;stroke:var(--accent-soft);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.4);transition:opacity var(--mo-base) var(--ease) 80ms,transform var(--mo-base) var(--ease) 80ms}
+.toast.on svg{opacity:1;transform:none}
+.pop{animation:pop 360ms var(--ease)}@keyframes pop{40%{transform:scale(1.06)}}
+
+/* kirish: bo'limlar ketma-ket paydo bo'ladi (faqat opacity/transform) */
+.in{opacity:0;transform:translateY(8px);animation:inUp var(--mo-slow) var(--ease) forwards;animation-delay:calc(var(--d,0) * 60ms)}
+@keyframes inUp{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.in{opacity:1;transform:none}}
+@media (max-width:360px){:root{--gut:16px;--fs-hero:60px;--fs-title:30px}.mac{gap:var(--s3)}}

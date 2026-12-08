@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="uz"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F4ECDF">
+<title>KalkiFit — A «Dasturxon» (prototip)</title>
+<link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shrift.css">
+<link rel="stylesheet" href="a.css">
+<script src="../assets/translit.js"></script>
+<script src="dz.js"></script>
+</head><body>
+<div class="app" id="app"></div>
+<nav class="nav" id="nav"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+  var Z = window.DZ, t = Z.t, D = Z.DAY, fmt = Z.fmt, ic = Z.ic;
+  /* Qo'lda chizilgandek illyustratsiyalar: ingichka siyoh chizig'i + 1,5 px siljigan rang dog'i (bosma «qochish» effekti) */
+  var INK = 'stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  var ILL = {
+    non: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="25.5" cy="25.5" r="18" fill="var(--mac-f)" opacity=".55"/><circle cx="25" cy="25" r="9.5" fill="var(--accent-wash)"/>' +
+      '<path ' + INK + ' d="M24 6.2c10.4-.3 18 7.6 17.8 17.9-.2 10.2-8 17.9-18 17.8C13.6 41.8 6 34 6.2 23.7 6.4 13.7 14 6.5 24 6.2z"/><path ' + INK + ' d="M24 14.6c5.3-.2 9.6 4 9.5 9.4-.1 5.3-4.3 9.3-9.6 9.3-5.2 0-9.3-4.3-9.2-9.5.1-5 4.2-9 9.3-9.2z"/>' +
+      '<g fill="var(--ink)"><circle cx="21" cy="21" r=".95"/><circle cx="27" cy="20.4" r=".95"/><circle cx="24" cy="25" r=".95"/><circle cx="20.4" cy="27.6" r=".95"/><circle cx="27.6" cy="27.4" r=".95"/></g>' +
+      '<path ' + INK + ' d="M11.5 17.5l2 .8M10 25.5h2.2M12.4 32.6l1.8-1.1M35.8 16.6l-1.9 1M37.8 25h-2.2M35.4 33l-1.7-1.3M24 9.6v2M24.4 36.4v2"/></svg>',
+    tvorog: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8.5 25.5h33a16.5 14 0 0 1-33 0z" fill="var(--accent-soft)" opacity=".8" transform="translate(1.5 1.5)"/>' +
+      '<path ' + INK + ' d="M7 24.5h34c-.6 8.6-7.6 14.7-17 14.7S7.6 33.1 7 24.5z"/><path ' + INK + ' d="M18 39l-.6 3.2h13.2L30 39"/>' +
+      '<path ' + INK + ' d="M10 24.4c-.4-2.6 1.6-4.4 3.8-3.9.5-2.6 3.6-3.4 5.2-1.6 1.2-2.6 5-2.8 6.2-.2 1.6-1.8 4.8-1.2 5.2 1.3 2.4-.6 4.3 1.5 3.6 4.4"/>' +
+      '<path ' + INK + ' d="M15.5 22.6c.6-.7 1.4-.8 2.2-.4M23.8 21.4c.7-.5 1.6-.4 2.2.2M30.6 22.4c.7-.4 1.5-.2 2 .4"/></svg>',
+    choy: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9.5 21.5h31c-.8 9-6.8 14.5-15.5 14.5S10.3 30.5 9.5 21.5z" fill="var(--ok-soft)" transform="translate(1.4 1.4)"/>' +
+      '<path ' + INK + ' d="M8 20.5h32c-.8 9.3-7 15-16 15S8.8 29.8 8 20.5z"/><path ' + INK + ' d="M18.5 35.2l-.4 3.3h11.8l-.4-3.3"/>' +
+      '<path stroke="var(--ok)" stroke-width="1.6" fill="none" stroke-linecap="round" d="M10.6 25.4c3.2 1.6 6.3-1.6 9.4 0s6.3 1.6 9.4 0 6.2-1.4 8.2 0"/>' +
+      '<path ' + INK + ' d="M19 16c-1.6-2 1.6-3.4 0-5.6M24.4 16c-1.6-2.2 1.8-3.6 0-6.4M29.8 16c-1.6-2 1.6-3.4 0-5.6" opacity=".7"/></svg>',
+    osh: '<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="25.5" cy="30.8" rx="20" ry="8.6" fill="var(--paper-3)"/><path d="M11 29c1.4-8 7.4-12.6 13-12.6S35.6 21 37 29z" fill="var(--mac-f)" opacity=".6" transform="translate(1.2 1)"/>' +
+      '<path ' + INK + ' d="M4.5 29.4c.2 4.8 8.8 8.6 19.5 8.6s19.3-3.8 19.5-8.6"/><path ' + INK + ' d="M4.5 29.4c.6-2.4 3.4-3.4 6.4-4M43.5 29.4c-.6-2.4-3.4-3.4-6.4-4"/>' +
+      '<path ' + INK + ' d="M10.5 29.6c1.2-8.4 7.5-13.4 13.5-13.4s12.3 5 13.5 13.4c-4.4 1.6-22.6 1.6-27 0z"/>' +
+      '<path stroke="var(--accent)" stroke-width="1.8" fill="none" stroke-linecap="round" d="M18 22.4l3 1.8M24.6 20.4l.4 3.4M29.4 22.6l-2.6 2.2M20.6 26.4l2.8-.4M30.8 26.6l-2.6-1"/>' +
+      '<path ' + INK + ' d="M22.4 14.6c.4-1.6 2.6-2.4 3.8-1 1.2-.4 2.4.6 2 1.8"/></svg>'
+  };
+  /* Maslahatchi personaji (Lola — lola guli bilan) — 1-bosqichda «xursand» holati; qolgan 4 holat Maslahat bosqichida */
+  var LOLA = '<svg class="ch" viewBox="0 0 68 76" aria-hidden="true"><circle cx="35.6" cy="49.6" r="23" fill="var(--accent-soft)"/>' +
+    '<path ' + INK + ' d="M34 26.4c12.6-.3 22.6 9.4 22.4 22.2-.2 12.4-10 22.2-22.4 22.2S11.4 61 11.6 48.4C11.8 36 21.6 26.7 34 26.4z" stroke-width="1.8"/>' +
+    '<path stroke="var(--ok)" stroke-width="1.8" fill="none" stroke-linecap="round" d="M34 26.2c.2-4.4-.4-8.2.3-12"/><path d="M34.2 21.4c-4.6-.8-7.4-3.6-8.4-7.6 4.8.6 7.6 3 8.4 7.6z" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.4" stroke-linejoin="round"/>' +
+    '<path d="M28.2 6.8c1.8 1.4 3.2 2 5.8 2s4.2-.8 5.8-2c.6 4.4-1.6 7.6-5.8 7.6s-6.4-3.2-5.8-7.6z" fill="var(--accent)"/><path d="M31.2 4.6c1 1.6 1.8 2.4 2.8 2.4s1.8-.8 2.8-2.4c1.4 2.2 1.2 4.4 0 5.8h-5.6c-1.2-1.4-1.4-3.6 0-5.8z" fill="var(--accent-ink)"/>' +
+    '<ellipse class="bl" cx="27" cy="46" rx="2" ry="2.6" fill="var(--ink)"/><ellipse class="bl" cx="41" cy="46" rx="2" ry="2.6" fill="var(--ink)"/>' +
+    '<circle cx="22" cy="53" r="3.4" fill="var(--accent)" opacity=".28"/><circle cx="46" cy="53" r="3.4" fill="var(--accent)" opacity=".28"/>' +
+    '<path ' + INK + ' d="M28.6 54.4c3.2 3.6 7.6 3.6 10.8 0" stroke-width="1.8"/></svg>';
+
+  var left = D.goal - D.eaten, ratio = Math.min(1, D.eaten / D.goal);
+  function mac(k, cls) { var v = D.mac[k]; return '<div class="' + cls + '"><small>' + t(k) + '</small><b class="num">' + v[0] + '</b> <em>/ ' + v[1] + ' ' + t('g') + '</em><div class="bar"><i style="--v:0" data-v="' + Math.min(1, v[0] / v[1]).toFixed(3) + '"></i></div></div>'; }
+  function meal(m) {
+    var sum = m.items.reduce(function (a, x) { return a + x[1]; }, 0), mi = { b: 'sun', l: 'bowl', d: 'moon', s: 'apple' }[m.k];
+    if (!m.items.length) return '<section class="ml empty"><header>' + ic(mi, 'mut') + '<h3>' + t(m.k) + '<small>' + t('notYet') + '</small></h3><button class="chip" type="button">' + ic('redo') + t('yest') + '</button><button class="pl" type="button" data-add="' + m.k + '" aria-label="' + t('add') + '">' + ic('plus') + '</button></header></section>';
+    return '<section class="ml"><header>' + ic(mi, 'mut') + '<h3>' + t(m.k) + '</h3><span class="k num">' + fmt(sum) + '<small>' + t('kcal') + '</small></span><button class="pl" type="button" data-add="' + m.k + '" aria-label="' + t('add') + '">' + ic('plus') + '</button></header>' +
+      m.items.map(function (x) { return '<div class="it">' + ILL[x[0]] + '<div><b>' + Z.tf('food', x[0]) + '</b><small>' + Z.tf('unit', x[0]) + '</small></div><span class="k num">' + fmt(x[1]) + '<small>' + t('kcal') + '</small></span></div>'; }).join('') + '</section>';
+  }
+  function week() {
+    var d = new Date(), wd = (d.getDay() + 6) % 7, wk = Z.arr('wk'), h = '';
+    for (var i = 0; i < 7; i++) { var dd = new Date(d); dd.setDate(d.getDate() - wd + i); var st = i < wd ? (i === wd - 1 ? 'lo' : 'ok') : '', cls = i === wd ? 'td' : i > wd ? 'fu' : '';
+      h += '<button type="button" class="' + cls + '"' + (i === wd ? ' aria-current="date"' : '') + '><i>' + wk[i] + '</i><b>' + dd.getDate() + '</b><u class="' + st + '"></u></button>'; }
+    return '<div class="wk in" style="--d:1">' + h + '</div>';
+  }
+  var bowl = '<div class="bowl"><svg viewBox="0 0 200 200">' +
+    '<defs><clipPath id="ci"><circle cx="100" cy="100" r="82"/></clipPath><clipPath id="rh"><rect x="100" y="-10" width="110" height="220"/></clipPath><clipPath id="lh"><rect x="-10" y="-10" width="110" height="220"/></clipPath>' +
+    '<mask id="rv"><g clip-path="url(#rh)"><rect class="msk" id="m1" x="-10" y="-10" width="110" height="220" fill="#fff" style="transform-origin:100px 100px"/></g><g clip-path="url(#lh)"><rect class="msk" id="m2" x="100" y="-10" width="110" height="220" fill="#fff" style="transform-origin:100px 100px"/></g><circle id="mc" cx="100" cy="8" r="6" fill="#fff"/></mask></defs>' +
+    '<circle class="trk" cx="100" cy="100" r="92"/><circle class="inner" cx="100" cy="100" r="82"/>' +
+    '<g clip-path="url(#ci)"><g class="lvl" id="lvl" style="transform:translateY(' + (164 * ratio).toFixed(1) + 'px)"><g transform="translate(0 ' + (182 - 164 * ratio).toFixed(1) + ')">' +
+    '<path class="w2 wv b" d="M-20 -3q15-10 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V220H-20z"/><path class="w1 wv" d="M-20 2q15-9 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V220H-20z"/></g></g></g>' +
+    '<circle cx="100" cy="8" r="4.5" fill="var(--accent)"/><g mask="url(#rv)"><circle class="arc" cx="100" cy="100" r="92" transform="rotate(-90 100 100)"/></g>' +
+    '<circle id="cap" cx="100" cy="8" r="4.5" fill="var(--accent)" style="transform-origin:100px 100px;opacity:0;transition:opacity 200ms"/></svg>' +
+    '<div class="txt"><small>' + t('left') + '</small><b class="num" id="left">' + fmt(left) + '</b><span>' + t('kcal') + '</span></div></div>';
+
+  document.getElementById('app').innerHTML =
+    '<header class="hd in"><div><small>' + Z.dateLine() + '</small><h1>' + t('title') + '</h1></div><button class="av" type="button" aria-label="' + t('prof') + '">' + ic('user') + '</button></header>' +
+    week() +
+    '<div class="hero in" style="--d:2">' + bowl + '<div class="tot"><div><b class="num">' + fmt(D.eaten) + '</b><small>' + t('eaten') + '</small></div><hr><div><b class="num">' + fmt(D.goal) + '</b><small>' + t('goal') + '</small></div></div></div>' +
+    '<div class="mac in" style="--d:3">' + mac('p', 'p') + mac('f', 'f') + mac('c', 'c') + '</div>' +
+    '<div class="kv in" style="--d:3"><div><span>' + t('fib') + '</span><b class="num">' + Z.fmt1(D.fib[0]) + ' <em>/ ' + D.fib[1] + ' ' + t('g') + '</em></b></div><div><span>' + t('qual') + '</span><b class="num">' + D.qual + ' <em>/ 100</em></b></div></div>' +
+    '<div class="qa in" style="--d:4"><button type="button">' + ic('bowl') + '<b>' + t('qa1') + '</b><small>' + t('qa1h') + '</small></button><button type="button">' + ic('ask') + '<b>' + t('qa2') + '</b><small>' + t('qa2h') + '</small></button></div>' +
+    '<div class="adv in" style="--d:5">' + LOLA + '<div class="bub"><p>' + t('advSay') + '</p><div class="who"><span>' + t('adv') + ' · ' + t('advRole') + '</span><a href="#">' + t('advMore') + ic('chev') + '</a></div></div></div>' +
+    '<button class="nt in" style="--d:6" type="button"><i></i><span>' + t('note') + '</span><em>' + t('open') + ic('chev') + '</em></button>' +
+    '<div class="sec in" style="--d:6"><h2>' + t('meals') + '<small><b class="num">' + fmt(D.eaten) + '</b> / ' + fmt(D.goal) + ' ' + t('kcal') + '</small></h2>' + D.meals.map(meal).join('') +
+    '<div class="de">' + ic('day') + '<div><b>' + t('dayEnd') + '</b><p>' + t('dayEndT') + '</p></div></div></div>' +
+    '<div class="sec in" style="--d:7"><h2>' + t('move') + '</h2>' +
+    '<div class="row">' + ic('step') + '<div><b>' + t('steps') + '</b><small>' + t('stepsH') + '</small></div><span class="v num">' + fmt(D.steps[0]) + ' <em>/ ' + fmt(D.steps[1]) + '</em></span><div class="bar"><i data-v="' + (D.steps[0] / D.steps[1]).toFixed(3) + '"></i></div></div>' +
+    '<div class="row">' + ic('dumb') + '<div><b>' + t('ex') + '</b><small>' + t('exH') + '</small></div><button class="btn-s" type="button">+ ' + t('add') + '</button></div>' +
+    '<div class="row" id="wrow">' + ic('drop') + '<div><b>' + t('water') + '</b><small>' + t('waterH') + '</small></div><button class="btn-s" type="button" id="wadd">+250 ' + t('ml') + '</button><div class="bar"><i id="wbar" data-v="' + (D.water[0] / D.water[1]).toFixed(3) + '"></i></div></div>' +
+    '<p class="mut" style="margin:6px 0 0;font-size:var(--fs-xs);font-weight:700"><span class="num" id="wv">' + fmt(D.water[0]) + '</span> / ' + fmt(D.water[1]) + ' ' + t('ml') + '</p></div>';
+
+  var nv = Z.arr('nav');
+  document.getElementById('nav').innerHTML = '<div><button class="on" type="button">' + ic('home') + nv[0] + '</button><button type="button">' + ic('bars') + nv[1] + '</button><button class="add" type="button" aria-label="' + nv[2] + '"><span>' + ic('plus') + '</span>' + nv[2] + '</button><button type="button">' + ic('spark') + nv[3] + '</button><button type="button">' + ic('grid') + nv[4] + '</button></div>';
+
+  /* Kirish harakati: halqa to'lishi + raqam sanash (bir marta), to'lqin ko'tarilishi, chiziqlar */
+  var a1 = Math.min(ratio, .5) * 360, a2 = Math.max(0, ratio - .5) * 360, m1 = document.getElementById('m1'), m2 = document.getElementById('m2'), cap = document.getElementById('cap');
+  var share = ratio <= .5 ? 1 : .5 / ratio, dur = 500;
+  m1.style.transition = 'transform ' + Math.round(dur * share) + 'ms ' + (ratio > .5 ? 'linear' : 'var(--ease)');
+  m2.style.transition = 'transform ' + Math.round(dur * (1 - share)) + 'ms var(--ease) ' + Math.round(dur * share) + 'ms';
+  cap.style.transform = 'rotate(' + (ratio * 360).toFixed(1) + 'deg)';
+  function go() {
+    m1.style.transform = 'rotate(' + a1 + 'deg)'; m2.style.transform = 'rotate(' + a2 + 'deg)';
+    document.getElementById('lvl').style.transform = 'translateY(0)';
+    Array.prototype.forEach.call(document.querySelectorAll('.bar i[data-v]'), function (el) { el.style.setProperty('--v', el.getAttribute('data-v')); });
+    Z.countUp(document.getElementById('left'), left, dur);
+    setTimeout(function () { cap.style.opacity = 1; }, Z.REDUCE ? 0 : dur - 60);
+  }
+  if (Z.REDUCE) go(); else requestAnimationFrame(function () { requestAnimationFrame(go); });
+
+  /* Qo'shildi — qisqa tasdiq + yengil vibratsiya */
+  var toast = document.getElementById('toast'), tt;
+  function ok(msg) { toast.innerHTML = '<svg viewBox="0 0 24 24">' + '<path d="m5 12.5 4.3 4.3L19 7.2"/></svg>' + msg; toast.classList.remove('on'); void toast.offsetWidth; toast.classList.add('on'); Z.haptic(); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 1600); }
+  var water = D.water[0];
+  document.getElementById('wadd').addEventListener('click', function () { water += 250; document.getElementById('wv').textContent = fmt(water); document.getElementById('wbar').style.setProperty('--v', Math.min(1, water / D.water[1])); this.classList.remove('pop'); void this.offsetWidth; this.classList.add('pop'); ok(t('added') + ' · +250 ' + t('ml')); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-add]'), function (b) { b.addEventListener('click', function () { ok(t('added')); }); });
+  Z.langBar(Z.LANG);
+}());
+</script>
+</body></html>
