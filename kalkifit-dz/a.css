@@ -74,9 +74,9 @@ svg.ic{width:var(--ic);height:var(--ic);fill:none;stroke:currentColor;stroke-wid
 .cup .txt>span:not(.odo){font-size:var(--fs-sm);font-weight:600;color:var(--ink-2)}
 /* hisoblagich g'ildiragi: har raqam — alohida ustun (faqat transform) */
 .odo{display:inline-flex;align-items:flex-start;font:600 var(--fs-hero)/1.24 var(--ff-num);letter-spacing:-.02em;margin:.08em 0;color:var(--ink)}
-.odo .c{display:inline-block;height:1.24em;overflow:hidden;position:relative}
+.odo .c{display:inline-block;height:1.24em;overflow:hidden;position:relative;clip-path:inset(0);-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);transform:translateZ(0)}          /* har ustun — bitta raqam oynasi (Safari'da ham kesiladi) */
 .odo .c>span{display:flex;flex-direction:column;will-change:transform}
-.odo .c>span>i{font-style:normal;display:block;height:1.24em;text-align:center}
+.odo .c>span>i{font-style:normal;display:block;height:2.2em;line-height:2.2em;text-align:center}
 .odo .c>span>i:not(.on){visibility:hidden}
 .odo.roll .c>span>i{visibility:visible}
 .odo .sp{width:.22em}
@@ -197,6 +197,8 @@ svg.ic{width:var(--ic);height:var(--ic);fill:none;stroke:currentColor;stroke-wid
 /* ovqat tanlash oynasi (2 bosish: «+» → taom) */
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(20,16,12,.36);opacity:0;pointer-events:none;transition:opacity var(--mo-base) var(--ease)}
 .scrim.on{opacity:1;pointer-events:auto}
+.scrim[hidden],.sheet[hidden]{display:none}
+.adv.zz .who a{display:none}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:480px;margin:0 auto;background:var(--card);border-radius:var(--r-l) var(--r-l) 0 0;padding:var(--s3) var(--gut) calc(var(--s5) + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform 380ms var(--ease)}
 .sheet.on{transform:none}
 .sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line-2);margin:0 auto var(--s3)}
