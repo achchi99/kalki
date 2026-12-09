@@ -68,7 +68,7 @@
     function showBanner(items) {                             // cfg.banner: bir qatorli tepa xabar «Yangi: … [Ko'rish] ✕» (ro'yxat — Profil → Yangiliklar)
       closePop(); var t = L(), lg = (cfg.lang ? cfg.lang() : 'uz') === 'ru' ? 'ru' : 'uz', e = sorted(list)[0] || {}, tx = (e.bn && e.bn[lg]) || (items[0] && (items[0][lg] || items[0].uz)) || '';
       popEl = document.createElement('div'); popEl.className = 'yg-pop yg-bn'; popEl.id = 'ygPop'; popEl.setAttribute('role', 'status'); popEl.setAttribute('aria-label', t.bnNew);
-      popEl.innerHTML = '<span class="yg-bt"><b>' + esc(t.bnNew) + '</b> ' + esc(tx) + '</span><button type="button" class="rz-btn sm" data-act="ygopen" data-yg="bn">' + esc(t.bnSee) + '</button><button type="button" class="rz-x" data-act="ygok" id="ygOk" aria-label="' + esc(t.bnX) + '"><svg class="rz-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      popEl.innerHTML = '<span class="yg-bt">' + ((e.bn && e.bn[lg] && e.np) ? '<b>' + esc(tx) + '</b>' : '<b>' + esc(t.bnNew) + '</b> ' + esc(tx)) + '</span><button type="button" class="rz-btn sm" data-act="ygopen" data-yg="bn">' + esc(t.bnSee) + '</button><button type="button" class="rz-x" data-act="ygok" id="ygOk" aria-label="' + esc(t.bnX) + '"><svg class="rz-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
       cfg.root.appendChild(popEl); mark(latest(list), null);
     }
     function showPop(items) {

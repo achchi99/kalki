@@ -2302,8 +2302,8 @@
     var base = st0 === 'wait' ? say('s_wait', { n: 2 - n }) || T('advWait', { n: 2 - n }) : st0 === 'day1' ? say('s_day1', {}) || T('advDay1') : say('s_ok', { k: fmt(Math.round(tot.kcal)), l: fmt(lim), left: fmt(Math.max(0, Math.round(lim - tot.kcal))) }) || T('advOk');
     var body = w ? (w.kind === 'care' ? (say('c_noon', {}) ? lolaB(say('c_noon', {})) : '') : lolaWordHtml(w)) : ''; if (!body) { w = null; body = lolaB(((lolaPre ? '' : lolaGreet()) + ' ' + base).trim()); }
     if (w && w.kind === 'ev' && st0 === 'wait') body += lolaB(base, { cls: 'lola-b2' });
-    var hr = new Date().getHours(), night = hr >= 23 || hr < 6;          // A: «uxlayotgan» — faqat tunda va maslahat (qoida/javob) ko'rsatilmayotganda
-    return advShell(st0, base, null, n ? advFoot(t, full) : go, { mood: w ? (w.typing ? 'think' : w.mood) : (night && !full ? 'sleep' : st0 === 'ok' ? 'happy' : 'think'), tone: TONE[w ? w.mood : 'think'], body: body });
+    var hr = new Date().getHours(), night = hr >= 23 || hr < 6;          // A: «uxlayotgan» — faqat tunda va maslahat matni yo'q paytda (kutish holati); maslahat ko'rsatilsa — o'ychan
+    return advShell(st0, base, null, n ? advFoot(t, full) : go, { mood: w ? (w.typing ? 'think' : w.mood) : (night && !full && st0 === 'wait' ? 'sleep' : st0 === 'ok' ? 'happy' : 'think'), tone: TONE[w ? w.mood : 'think'], body: body });
   }
   function advMacroHtml(t) {
     var x = S.dayOf(st, t) || { food: [] }, f = x.food || [], tot = S.sumEntries(f), pl = planNow(), mk = MS.makro(tot, pl.macros), K = { p: 'mP', f: 'mF', c: 'mC' };
