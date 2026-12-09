@@ -3202,5 +3202,7 @@ html[lang=ru] .rz.sl :is(.mk-row .mk-w,.sl-bju .mh,.m>small,.sl-type small){hyph
 :root .rz .sl-vessel .kv-ctr.kp-txt{position:static;inset:auto;height:auto;padding:0 0 2px;order:1;justify-content:flex-start}
 :root .rz .sl-vessel .kp-cup{position:relative;inset:auto;order:2;height:calc(var(--kpw) * .57);margin-top:calc(var(--kpw) * -.14);flex:none}:root .rz .sl-vessel .kv-ctr.kp-txt{position:relative;z-index:1}          /* canvas yozuv ostiga 14 % kiradi (shaffof) — choy oqimi o'ngdan uzluksiz tushadi */
 :root .rz .kp-liq{inset:0;width:100%;height:100%;border-radius:0}
-:root .rz.sl .kv-ctr.kp-txt .kp-odo,:root .rz.sl .kv-ctr.kp-txt .kp-n #kLeft{font-size:calc(var(--kpw) * .19)}
+:root .rz.sl .kv-ctr.kp-txt .kp-odo,:root .rz.sl .kv-ctr.kp-txt .kp-n #kLeft{font-size:min(var(--a-fs-hero),var(--kpw) * .232)}
 :root .rz .kp-spill i:nth-child(1){left:5%;top:33%}:root .rz .kp-spill i:nth-child(2){left:95%;top:34%}:root .rz .kp-spill i:nth-child(3){left:97%;top:31%}
+:root .rz .sl-vessel::before{inset:0;border-radius:inherit}          /* v131: eski halqaning kattalashtirilgan bosish doirasi (−50 px) — piyola qutisidan chiqib, 360 px da gorizontal aylanish berardi */
+@media (max-height:700px){:root .rz.sl .sl-big{--kpw:min(74vw,268px,31vh,100vw - 72px)}}          /* past ekran (360×640): piyola balandlikka qarab kichrayadi — makrolar birinchi ekranda qoladi */
