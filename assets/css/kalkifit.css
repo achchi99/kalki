@@ -2392,6 +2392,7 @@ html[data-theme=dark] .rz.sl .sl-adv.lola .sl-adv-go{color:color-mix(in srgb,var
 @media (max-height:780px){.rz.sl[data-view=today] .sl-big:not(.fc-on) .sl-bju{margin-top:8px}}
 @media (max-height:700px){.rz.sl[data-view=today] .sl-big:not(.fc-on) .sl-bju{margin-top:2px}.rz.sl[data-view=today] .sl-big:not(.fc-on){--k:.56}}
 html.fs-big .hk-s{gap:6px;padding-top:calc(env(safe-area-inset-top,0px) + 64px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}          /* v97: «Haftangiz» makro slaydi katta shriftda 360×800 ga 12 px ortiq (kletchatka qatori qo'shilgach) */
+html.fs-big .hk .hk-mbars{gap:10px;margin:2px 0 0}html.fs-big .hk .hk-mb{gap:6px}html.fs-big .hk .hk-mline{margin:2px 0 0}html.fs-big .hk .hk-sw p{margin-top:4px}          /* makro slaydi katta shriftda: maslahatchi jumlalari uzun chiqqan haftada 360×800 ga 4 px ortiq edi — shrift emas, oraliqlar zichlanadi (~40 px zaxira) */
 
 /* ===================== v112: Tahlil grafiklari, haftalik byudjet, yutuqlar, maktub — assets/kalkifit-grafik.js ===================== */
 /* ranglar: rang + naqsh/shakl (rang-ko'r uchun): me'yorda — yaxlit yashil, ko'p — iliq to'q sariq + qiya chiziq + uchburchak qalpoq, kam — ko'k + nuqtalar,.bd-card,.sn-card{margin-bottom:var(--g-sec)}
