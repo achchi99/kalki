@@ -2037,7 +2037,7 @@
   }
   /* ---------- A «Dasturxon»: tezkor kartalar va piyola hodisalari ---------- */
   function kpQaHtml(t, over, n) {          // «Nima yesam ekan?» (birinchi, to'q) · «Buni yesam-chi?» — Imkoniyatlardagi o'sha funksiyalar, 1 bosishda
-    var fl = featList(), has = function (k) { return fl.some(function (z) { return z.k === k; }); }; if (!KP) return '';
+    var kfl = featList(), has = function (k) { return kfl.some(function (z) { return z.k === k; }); }; if (!KP) return '';
     var b = function (k, ic, sub, pri) { return '<button type="button" class="kp-qb' + (pri ? ' pri' : '') + '" data-act="feat" data-fk="' + k + '"><span class="ic" aria-hidden="true">' + ico(ic) + '</span>' + ico('chev', 'go') + '<b>' + esc(T('ft_' + k)) + '</b><small>' + esc(sub) + '</small></button>'; };
     var h = (has('yeymiz') ? b('yeymiz', 'zfork', !over && n > 0 ? T('kpQaLeft', { n: fmt(n) }) : T('ft_yeymizH'), true) : '') + (has('yesam') ? b('yesam', 'qmark', T('kpQaYesam'), !has('yeymiz')) : '');
     return h ? '<div class="kp-qa">' + h + '</div>' : '';
@@ -3503,7 +3503,7 @@
   }
   function taClamp() {          // C: uzun paragraflar — 2 qator, bosilsa ochiladi (Bugun, Maslahat)
     if (!TA || (view !== 'today' && view !== 'advice')) return;
-    $$('#rzMain .rz-p, #rzMain .msl-b, #rzMain .lola-tx, #rzMain .adv-tip, #rzMain .kx-list li, #rzMain .bd-l, #rzMain .bd-lola > span').forEach(function (p) { if (p.__cl || p.closest('.rz-sheet') || p.closest('.fk-card')) return; p.__cl = 1; var cs = getComputedStyle(p), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.45; var L3 = p.classList.contains('msl-b') ? 3 : 2; if (p.offsetHeight > lh * (L3 + 0.6)) { if (L3 === 3) p.classList.add('ta-cl3'); var pb = parseFloat(cs.paddingBottom) || 0; if (pb > 0) p.style.setProperty('--pb', pb + 'px'); p.classList.add('ta-cl'); if (!p.closest('[data-act]')) { p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-expanded', 'false'); } } });
+    $$('#rzMain .rz-p, #rzMain .msl-b, #rzMain .lola-tx, #rzMain .adv-tip, #rzMain .kx-list li, #rzMain .bd-l, #rzMain .bd-lola > span').forEach(function (p) { if (p.__cl || p.closest('.rz-sheet') || p.closest('.fk-card')) return; p.__cl = 1; var cs = getComputedStyle(p), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.45; var L3 = p.classList.contains('msl-b') ? 3 : 2; if (p.offsetHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0) > lh * (L3 + 0.6)) {          /* matn balandligi (padding'siz): to'g'ri 3 qatorli matn yolg'on qisqartirilmasin */ if (L3 === 3) p.classList.add('ta-cl3'); var pb = parseFloat(cs.paddingBottom) || 0; if (pb > 0) p.style.setProperty('--pb', pb + 'px'); p.classList.add('ta-cl'); if (!p.closest('[data-act]')) { p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-expanded', 'false'); } } });
   }
   function swLines(end) {          // haftalik xulosa jumlalari (Haftangiz + Tahlil)
     if (!Q) return []; var days = sqFull(sqDays(end, 7)); if (days.length < 3) return [];

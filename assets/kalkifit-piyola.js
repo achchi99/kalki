@@ -176,8 +176,8 @@
 
   /* ---------- maslahatchi qiyofasi: neytral yuz + tanlangan qiyofa bezagi (soch/qulq/do'ppi…); 5 holat: happy · think · joke · worry · sleep ---------- */
   var INK = 'stroke="var(--a-ch-ink)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
-  function charSvg(mood, deco) {
-    return '<svg class="kp-ch" viewBox="0 0 80 84" aria-hidden="true" data-m="' + (mood || 'happy') + '"><g class="body">'
+  function charSvg(md, deco) {
+    return '<svg class="kp-ch" viewBox="0 0 80 84" aria-hidden="true" data-m="' + (md || 'happy') + '"><g class="body">'
       + '<path d="M43 15c21 0 33 16 33 37 0 20-14 30-33 30S10 72 10 52c0-21 12-37 33-37z" fill="var(--a-ch-blob)"/>'
       + '<path d="M40 12c21 0 33 16 33 37 0 20-14 30-33 30S7 69 7 49c0-21 12-37 33-37z" fill="var(--a-ch-body)" stroke="var(--a-ch-ink)" stroke-width="2"/>'
       + (deco ? '<g class="deco" transform="translate(-5.9 -2.8) scale(2.87)">' + deco + '</g>' : '<path d="M33 13.5c1-4 4.6-6.4 8.6-5.6" ' + INK + '/>')
