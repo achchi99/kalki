@@ -79,7 +79,7 @@
       this.svg = sv; this.box = box; this.tea = $('.kp-tea', sv); this.stm = $('.kp-stm', sv); this.rp = $('.kp-rp', sv); this.cup = sv.parentNode;
       this.place(this.tgt, false); getComputedStyle(this.tea).transform;          // qayta chizilgan SVG — avvalgi sathdan boshlanadi (o'tish noldan/to'liqdan emas)
       var self = this; if (this.io) this.io.disconnect();
-      if (window.ResizeObserver) { if (this.ro) this.ro.disconnect(); (this.ro = new ResizeObserver(function () { self.fit(); })).observe(box); }
+      if (window.ResizeObserver) { if (this.ro) this.ro.disconnect(); (this.ro = new ResizeObserver(function () { if (self.rf) return; self.rf = requestAnimationFrame(function () { self.rf = 0; self.fit(); }); })).observe(box); }
       if (window.IntersectionObserver) (this.io = new IntersectionObserver(function (es) { self.vis = es[es.length - 1].isIntersecting; if (self.vis) self.wake(); else self.sleep(); })).observe(box);
       if (!box.__kpT) { box.__kpT = 1; box.addEventListener('pointerdown', function (e) { touchAt(box, e); }, { passive: true }); }          // bosish — shu nuqtadan halqa to'lqin; hisob oynasini ham ochadi (ilova 'xkcal')
       return true;
@@ -96,10 +96,10 @@
       var bx = [], txt = $('.kp-txt', this.box); if (txt) [].forEach.call(txt.querySelectorAll('small,#kLeft,.kp-txt>span:last-child'), function (e) { var r = document.createRange(); r.selectNodeContents(e); var b = r.getBoundingClientRect(); if (b.width) bx.push(b); });
       var ws = $$('.kp-sw', this.svg), y0 = sr.top + (q.y - 3) * k;
       STM.forEach(function (a, i) {
-        var w = ws[i]; if (!w) return; var x0 = 100 + a.dx * q.s, l = sr.left + Math.min(x0, x0 + a.sx) * k - 9 * k, rr = sr.left + Math.max(x0, x0 + a.sx) * k + 9 * k, R = 70;
-        bx.forEach(function (b) { if (b.right + 4 > l && b.left - 4 < rr) R = Math.min(R, (y0 - b.bottom - 3) / k); });
-        R = Math.max(6, R); var sy = Math.min(1.3, R / 45), ty = -(R - 30 * sy);
-        w.setAttribute('transform', 'translate(' + x0.toFixed(1) + ',0)'); var g = w.firstChild; g.style.setProperty('--sy', sy.toFixed(3)); g.style.setProperty('--ty', ty.toFixed(1) + 'px'); g.style.setProperty('--sx', a.sx + 'px');
+        var w = ws[i]; if (!w) return; var x0 = 100 + a.dx * q.s, l = sr.left + Math.min(x0, x0 + a.sx) * k - 9 * k, rr = sr.left + Math.max(x0, x0 + a.sx) * k + 9 * k, mr = 70;
+        bx.forEach(function (b) { if (b.right + 4 > l && b.left - 4 < rr) mr = Math.min(mr, (y0 - b.bottom - 3) / k); });
+        mr = Math.max(6, mr); var sy = Math.min(1.3, mr / 45), my = -(mr - 30 * sy);
+        w.setAttribute('transform', 'translate(' + x0.toFixed(1) + ',0)'); var g = w.firstChild; g.style.setProperty('--sy', sy.toFixed(3)); g.style.setProperty('--ty', my.toFixed(1) + 'px'); g.style.setProperty('--sx', a.sx + 'px');
       });
     },
     set: function (ratio, o) {

@@ -3204,6 +3204,7 @@ html[lang=ru] .rz.sl :is(.mk-row .mk-w,.sl-bju .mh,.m>small,.sl-type small){hyph
 :root .rz.sl .sl-big{--kpw:min(54vw,240px,30vh,100vw - 120px)}
 @media (max-height:700px){:root .rz.sl .sl-big{--kpw:min(54vw,240px,15vh,100vw - 120px)}:root .rz.sl .kv-ctr.kp-txt .kp-odo,:root .rz.sl .kv-ctr.kp-txt .kp-n #kLeft{font-size:min(52px,(100vw - 72px) * .25)}}          /* past ekran: piyola va raqam biroz kichrayadi — makrolar birinchi ekranda, «kkal»–gardish 15 px saqlanadi */          /* past ekran (360×640): piyola mutanosib kichrayadi — makrolar birinchi ekranda qoladi */
 :root .rz.sl[data-view=today] .rz-main .sl-big:not(.x) .sl-vessel{width:100%;max-width:340px;height:auto;aspect-ratio:auto;margin:28px auto 0;border-radius:16px;display:flex;flex-direction:column;align-items:center}          /* quti «i» tugmasidan pastda boshlanadi; raqam piyola enidan keng bo'lishi mumkin */
+:root .rz.sl[data-view=today] .rz-main .sl-big.fc-on:not(.x) .sl-vessel{margin-top:8px}          /* birinchi ovqat kartasi: karta iPhone ekraniga to'liq sig'sin */
 :root .rz .sl-vessel .kv-ctr.kp-txt{position:relative;z-index:1;inset:auto;height:auto;padding:0;order:1;justify-content:flex-start}
 :root .rz .sl-vessel .kp-cup{position:relative;inset:auto;order:2;width:var(--kpw);height:calc(var(--kpw) * .64);margin-top:15px;flex:none}          /* «kkal» bilan gardish orasida 15 px — bug' shu zonada ko'tariladi */
 :root .rz .kp-liq{position:absolute;inset:0;width:100%;height:100%;border-radius:0;overflow:visible}
