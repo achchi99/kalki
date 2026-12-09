@@ -2,6 +2,25 @@
  "app": "kalkifit",
  "items": [
   {
+   "v": 129,
+   "d": "2026-12-09",
+   "np": true,
+   "bn": {
+    "uz": "Yangilanish: piyola va issiq choy",
+    "ru": "Обновление: пиала и горячий чай"
+   },
+   "items": [
+    {
+     "uz": "Piyola yangi ko'rinishda: ichida issiq choy, ustida bug'",
+     "ru": "Пиала в новом виде: внутри горячий чай, над ним пар"
+    },
+    {
+     "uz": "Yegan sari choy to'lib boradi, piyolani bossangiz yuzasida to'lqin tarqaladi",
+     "ru": "Чем больше съели, тем полнее пиала; нажмите — по чаю пойдёт волна"
+    }
+   ]
+  },
+  {
    "v": 128,
    "d": "2026-12-09",
    "np": true,
