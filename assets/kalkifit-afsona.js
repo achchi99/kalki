@@ -109,7 +109,7 @@
     }
     function next() { if (!sess) return; sess.ans = null; sess.i++; if (sess.n > 0 && sess.n % PER === 0) sess.sum = true; draw(); }
     function confetti() {
-      if (rm() || me._cf) return; me._cf = 1; var box = el && el.querySelector('#afCf'); if (!box) return; var cols = ['#E4572E', '#6D4AE0', '#0E8F63', '#E8B23A'], h = '';
+      if (rm() || me._cf) return; me._cf = 1; var box = el && el.querySelector('#afCf'); if (!box) return; var cols = ['#B4512C', '#C9965A', '#2F5E46', '#E0966F'], h = '';
       for (var i = 0; i < 14; i++) h += '<i style="left:' + (8 + i * 6.3).toFixed(1) + '%;background:' + cols[i % 4] + ';--r:' + ((i * 47) % 180 - 90) + 'deg;--d:' + (i % 5) * 60 + 'ms"></i>';
       box.innerHTML = h; setTimeout(function () { if (box) box.innerHTML = ''; me._cf = 0; }, 1300);
     }
@@ -133,7 +133,7 @@
     function shareCanvas(c, ch) {
       var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; var x = cv.getContext('2d'), L = c[lg()], v = c.j === 'afsona' ? 'A' : (c.j === 'haqiqat' ? 'H' : 'Q');
       var tr = function (s) { try { return document.documentElement.getAttribute('data-script') === 'cyr' && window.KalkiTranslit ? window.KalkiTranslit.translit(s) : s; } catch (e) { return s; } };
-      var g = x.createLinearGradient(0, 0, 1080, 1350); g.addColorStop(0, '#6D4AE0'); g.addColorStop(1, '#4E34C4'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+      var g = x.createLinearGradient(0, 0, 1080, 1350); g.addColorStop(0, '#B4512C'); g.addColorStop(1, '#7A3E22'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
       x.fillStyle = '#FFFFFF'; x.beginPath(); if (x.roundRect) x.roundRect(70, 160, 940, 1020, 56); else x.rect(70, 160, 940, 1020); x.fill();
       x.fillStyle = 'rgba(255,255,255,.92)'; x.font = '600 40px Manrope, system-ui, sans-serif'; x.fillText(tr(T('kicker')), 70, 110);
       var col = v === 'A' ? '#C8402B' : (v === 'H' ? '#0E8F63' : '#9A6700'); x.fillStyle = col; x.font = '800 44px Manrope, system-ui, sans-serif'; var vt = tr(T('v' + v)), vw = x.measureText(vt).width + 48;

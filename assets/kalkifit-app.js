@@ -1503,7 +1503,7 @@
   }
   /* ---------- MASLAHATCHI («jonli nutritsiolog»): ovqat qo'shilgandan keyin BITTA kontekstli karta — assets/kalkifit-maslahat.js qoidalari (AI yo'q) ---------- */
   var MS = window.KalkiMaslahat || null;
-  var KP = window.KalkiPiyola || null, kpAv = false, kpSt = { d: null, n: -1, key: null };          // A «Dasturxon»: Bugun ko'rinishi (assets/kalkifit-piyola.js) — faqat ko'rinish, hisob ilovada
+  var KP = window.KalkiPiyola || null, kpSt = { d: null, n: -1, key: null };          // A «Dasturxon»: Bugun ko'rinishi (assets/kalkifit-piyola.js) — faqat ko'rinish, hisob ilovada
   /* v95: makro holati belgisi — YAGONA manba MS.holat/MS.belgi (▾ kam/deyarli · ✓ bajarildi · ▴ oshdi) */
   /* v95: Lola matnlari — tanlangan uslubda (MS.say), variant: bir «slot» (kun yoki hodisa) ichida barqaror, ketma-ket takrorlanmaydi. Xotira — faqat shu qurilmada (kalki_lola) */
   var LOLA_LS = 'kalki_lola', lolaS = null;
@@ -1594,7 +1594,7 @@
     worry: '<path d="M9.6 11.3l3.8 1.1M22.4 11.3l-3.8 1.1"/><circle cx="12.2" cy="14.8" r="1.3" class="fl"/><circle cx="19.8" cy="14.8" r="1.3" class="fl"/><path d="M12.8 21.2q3.2-2.4 6.4 0"/>'
   };
   function lolaAv(mood, av) {
-    av = av || lolaCfg().av; if (kpAv && KP) return '<span class="adv-av lola-av kp-av av-' + av + '" data-mood="' + (mood || 'happy') + '" aria-hidden="true">' + KP.charSvg(mood || 'happy', LOLA_DECO[av] || '') + '</span>';
+    av = av || lolaCfg().av; if (KP) return '<span class="adv-av lola-av kp-av av-' + av + '" data-mood="' + (mood || 'happy') + '" aria-hidden="true">' + KP.charSvg(mood || 'happy', LOLA_DECO[av] || '') + '</span>';
     return '<span class="adv-av lola-av av-' + av + '" data-mood="' + (mood || 'happy') + '" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="17" r="11.5" class="lf"/>' + (LOLA_DECO[av] || '')
       + Object.keys(LOLA_FACE).map(function (k) { return '<g class="lfc lf-' + k + '">' + LOLA_FACE[k] + '</g>'; }).join('') + '<circle cx="10" cy="18.6" r="1.6" class="lch"/><circle cx="22" cy="18.6" r="1.6" class="lch"/></svg><i></i></span>';
   }
@@ -2079,7 +2079,7 @@
     h += fcVis ? '' : weekStripHtml(t0);
     h += '<section class="sl-big' + (over ? ' ovr' : '') + (fcVis ? ' fc-on' : '') + '"><div class="kc-vw"><button type="button" class="sl-vessel" id="kcalBtn" data-act="xkcal" aria-label="' + esc(!x.food.length ? T('vAriaE', { k: fmt(n) }) : (over ? T('vAriaO', { k: fmt(n) }) : T('vAria', { p: pct, k: fmt(n) }))) + '">' + (KP ? KP.cupHtml({ n: n, s: fmt(n), a: !x.food.length ? T('rgGoal') : (over ? T('rgOverA') : T('rgRest')), b: (ygOn() && over ? '+' : '') + fmt(curN), pre: ygOn() && over ? '+' : '', c: over ? T('rgOverC') : T('kcal') }) : vesselSvg({ ratio: ratio, fromR: fromR, ty: ty, fromTy: fromTy, upd: upd, begin: el0, swEl: swEl, n: n, a: !x.food.length ? T('rgGoal') : (over ? T('rgOverA') : T('rgRest')), b: (ygOn() && over ? '+' : '') + fmt(curN), pre: ygOn() && over ? '+' : '', spill: ygSpill(over, isPast, t), c: over ? [T('rgOverC')] : [T('kcal')] })) + '</button></div><button type="button" class="kc-i" id="kcalI" data-act="xkcal" aria-label="' + esc(T('kcInfoA')) + '"><span aria-hidden="true">i</span></button>' + (over ? '<p class="sl-over rz-sr" id="kOver">' + esc(T('cOver', { x: fmt(n) })) + '</p>' : '') +
       kcChipsHtml(tot.kcal, t) + taxChipHtml() + bjuHtml(tot, pl, t) + '</section>';          // v123: «Ovqat sifati N/100» — halqa burchagida emas (320–375 px da sig'masdi): BJU kartasining kletchatka qatorida (bosh ekran uzaymaydi)
-    if (!isPast) mslEval(t); h += fcVis || isPast ? '' : kpQaHtml(t, over, n); kpAv = !!KP; var advH = isPast ? daySumHtml(t, x, tot, pl, info) : advCardHtml(t); kpAv = false;
+    if (!isPast) mslEval(t); h += fcVis || isPast ? '' : kpQaHtml(t, over, n); var advH = isPast ? daySumHtml(t, x, tot, pl, info) : advCardHtml(t);
     h += fcVis ? fcHtml() : ('<div class="cs" id="cardSlot">' + advH + '</div>' + (isPast ? '' : bdCardHtml('today')));          // A: tezkor kartalar halqadan keyin, maslahatchi ulardan keyin
     h += fcVis ? '' : slotHtml(t, x);          // A: bir qatorli bildirishnoma — maslahatchidan keyin (ovqatlar ro'yxatidan oldin)          // v93: halqadan keyin DOIM «Maslahat» kartasi; v75: birinchi ovqat kartasi (halqa ostida); ko'rinib tursa kontekst chiplar/karta o'rniga ALMASHADI          // v70: halqa + BJU — bitta ixcham blok          // v68: halqa ostida «kiritilgan ovqatlar bo'yicha»; «Keyinroq» — «Vaqtinchalik hisob»
     var stp = S.stepsStats(st, x.steps), rs = routeShort(stp.km), wiInfo = S.weightInfo(st, t);
@@ -2226,7 +2226,7 @@
   /* ================= v96: kun almashish va ovqat qo'shish — YAGONA animatsiya qatlami (Web Animations; transform/opacity/stroke-dasharray; reduced-motion'da o'chadi) ================= */
   var FX = { dur: 450, ease: 'cubic-bezier(.22,1,.36,1)' }, fxPre = null;
   function canFx() { return !reduce && typeof Element !== 'undefined' && !!Element.prototype.animate; }
-  function tweenNum(el, from, to, dur) { if (!el) return; var t0 = performance.now(); (function tick(t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(tick); })(t0); }
+  function tweenNum(el, from, to, dur) { if (!el) return; var t0 = performance.now(); (function tick(t) { var k = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(tick); })(t0); }
   function ghostGone(g) { if (g && g.parentNode) g.parentNode.removeChild(g); }
   function dayPre() {          // render'dan OLDIN: eski sarlavha (ghost), kartalar o'rni balandligi, tasma belgisi
     var wk = $('#wkStrip'), cs = $('#cardSlot'); fxPre = { cs: cs ? cs.offsetHeight : null, pill: wk ? +wk.style.getPropertyValue('--i') || 0 : null };
@@ -3472,7 +3472,7 @@
   }
   function taHistory() { var g = taGate(); return taGateHtml(g) + '<div class="ta-wrap' + (taDone || reduce ? ' ta-in' : '') + '" id="taWrap">' + (g.open ? taHero() + taTarkib() : '') + taYol() + '</div>' + taMore(g); }
   function taCount(scope) {          // raqamlar 0 dan sanaladi (bir marta; reduced-motion — darhol)
-    if (reduce) return; $$('[data-cnt]', scope).forEach(function (b) { var v = +b.getAttribute('data-cnt'); if (!(v > 0) || b.__c) return; b.__c = 1; var t0 = performance.now(), d = 900, tx = b.firstChild; if (!tx || tx.nodeType !== 3) return; (function st(now) { var k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); tx.nodeValue = String(Math.round(v * e)); if (k < 1) requestAnimationFrame(st); })(t0); }); /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
+    if (reduce) return; $$('[data-cnt]', scope).forEach(function (b) { var v = +b.getAttribute('data-cnt'); if (!(v > 0) || b.__c) return; b.__c = 1; var t0 = performance.now(), d = 900, tx = b.firstChild; if (!tx || tx.nodeType !== 3) return; (function st(now) { var k = Math.max(0, Math.min(1, (now - t0) / d)), e = 1 - Math.pow(1 - k, 3); tx.nodeValue = String(Math.round(v * e)); if (k < 1) requestAnimationFrame(st); })(t0); }); /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
   }
   function taPagesInit() {          // surish: o'ngga — oldingi hafta, chapga — keyingi (tugmalar ham bor)
     var p = $('#taPages'); if (!p || p.__sw) return; p.__sw = 1; var x0 = null, y0 = 0;
@@ -5234,7 +5234,7 @@
     var el = $('#rzOnb'); if (!el) return;
     var cur = isCyr() ? 'cyr' : lang;
     el.className = 'rz-onb sl-ob sl-lp'; el.hidden = false; el.classList.remove('out');
-    el.innerHTML = '<div class="sl-ob-body" data-cyr="skip"><div class="sl-ob-in"><div class="sl-lp-logo" aria-hidden="true">K</div>' +
+    el.innerHTML = '<div class="sl-ob-body" data-cyr="skip"><div class="sl-ob-in"><div class="sl-lp-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><clipPath id="lpCupC"><circle cx="32" cy="38" r="15"/></clipPath></defs><path class="st" d="M27 16q-3 -4 0 -8M37 16q-3 -4 0 -8"/><circle cx="32" cy="38" r="15" class="cin"/><g clip-path="url(#lpCupC)"><path class="liq" d="M10 40q6 -3 11 0t11 0t11 0t11 0V60H10Z"/></g><circle cx="32" cy="38" r="18" class="rim"/></svg></div>' +
       '<h1 class="sl-lp-t"><span lang="uz">Tilni tanlang</span><span lang="uz-Cyrl">Тилни танланг</span><span lang="ru">Выберите язык</span></h1>' +
       [['uz', 'O\u2018zbekcha (lotin)', 'uz'], ['cyr', 'Ўзбекча (кирилл)', 'uz-Cyrl'], ['ru', 'Русский', 'ru']].map(function (x) {
         return '<button type="button" class="rz-opt big sl-lp-b' + (cur === x[0] ? ' cur' : '') + '" data-act="lppick" data-l="' + x[0] + '" lang="' + x[2] + '"><b>' + x[1] + '</b></button>';

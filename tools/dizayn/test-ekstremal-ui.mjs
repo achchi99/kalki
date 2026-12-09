@@ -52,7 +52,7 @@ try {
     MSG['kx.uz'] = li.join(' | '); assert.deepEqual(p.errs, []); await p.context().close(); ok('kun xulosasi: «' + li[0].slice(0, 70) + '…»'); }
   /* 6. 3 kun ketma-ket (hazil) — jiddiyroq kalit (_3, jiddiy matn) */
   { const p = await open(br, BASE, { w: 390, lang: 'uz', st: mk(CHIPS, { mode: 'hazil', past: [[1, CHIPS], [2, CHIPS]] }), hour: 22, settle: 900, reduced: true }); const c = await card(p);
-    assert.equal(c.k, 'ex_bosh_p_3', '3 kun → _3: ' + c.k); assert.ok(/3 kun/.test(c.b), 'seriya soni matnda: ' + c.b); assert.ok(!/\p{Extended_Pictographic}/u.test(c.b), 'jiddiyroq ohang — emojisiz: ' + c.b); MSG['seriya.uz'] = c.t + '. ' + c.b; await p.context().close();
+    assert.equal(c.k, 'ex_bosh_p_3', '3 kun → _3: ' + c.k); assert.ok(/3[- ]kun/.test(c.b), 'seriya soni matnda: ' + c.b);          /* variantlardan biri «{sd}-kun …» — tanlov sanaga bog'liq */ assert.ok(!/\p{Extended_Pictographic}/u.test(c.b), 'jiddiyroq ohang — emojisiz: ' + c.b); MSG['seriya.uz'] = c.t + '. ' + c.b; await p.context().close();
     const r = await open(br, BASE, { w: 390, lang: 'ru', st: mk(CHIPS, { mode: 'qattiq', past: [[1, CHIPS], [2, CHIPS]] }), hour: 22, settle: 900, reduced: true }); const cr = await card(r); assert.ok(/3 дня/.test(cr.b), cr.b); MSG['seriya.ru.qattiq'] = cr.t + '. ' + cr.b; await r.context().close();
     ok('3 kun ketma-ket: hazil uslubida ham jiddiyroq matn (ex_*_3: emojisiz, seriya kunlari bilan); ru qattiq — «3 дня»'); }
   /* 7. 3 kun yog'li — yog' signali */

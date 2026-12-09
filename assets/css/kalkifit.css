@@ -144,7 +144,14 @@ html.fs-big .sl{--fs-page:32px;--fs-sec:20px;--fs-body:18px;--fs-aux:15px;--fs-n
 @media (prefers-color-scheme:dark){html:not([data-theme=light]) .sl{--a-bg:#1C1A18;--a-card:#252220;--a-card-2:#2F2B28;--a-line:#37322E;--a-line-2:#4B4540;--a-ink:#F2ECE6;--a-ink-2:#C9BEB3;--a-ink-3:#AEA296;--a-accent:#D27A55;--a-accent-ink:#E8997A;--a-accent-wash:#3A2A22;--a-on-accent:#1C1310;--a-ok:#8CC3A4;--a-ok-wash:#243229;--a-mac-p:#D27A55;--a-mac-f:#C9A170;--a-mac-c:#A69482;--a-liq-a:214,124,88;--a-liq-b:190,110,80;--a-liq-over:150,86,52;--a-liq-k:1.15;--a-steam:200,185,170;--a-cup-in:#2A2623;--a-cup-trk:#34302C;--a-ch-body:#2E2A27;--a-ch-blob:#5A3B2D;--a-ch-ink:#F2ECE6;--a-ch-cheek:rgba(226,138,104,.4)}}
 html[data-theme=dark] .sl{--a-bg:#1C1A18;--a-card:#252220;--a-card-2:#2F2B28;--a-line:#37322E;--a-line-2:#4B4540;--a-ink:#F2ECE6;--a-ink-2:#C9BEB3;--a-ink-3:#AEA296;--a-accent:#D27A55;--a-accent-ink:#E8997A;--a-accent-wash:#3A2A22;--a-on-accent:#1C1310;--a-ok:#8CC3A4;--a-ok-wash:#243229;--a-mac-p:#D27A55;--a-mac-f:#C9A170;--a-mac-c:#A69482;--a-liq-a:214,124,88;--a-liq-b:190,110,80;--a-liq-over:150,86,52;--a-liq-k:1.15;--a-steam:200,185,170;--a-cup-in:#2A2623;--a-cup-trk:#34302C;--a-ch-body:#2E2A27;--a-ch-blob:#5A3B2D;--a-ch-ink:#F2ECE6;--a-ch-cheek:rgba(226,138,104,.4)}
 html.fs-big .sl{--a-fs-hero:64px;--a-fs-title:36px;--a-fs-h2:23px;--a-fs-body:18px;--a-fs-sm:15.5px;--a-fs-xs:14.5px}
-.sl{--a-steam-c:rgba(var(--a-steam),.8);--a-spill:rgb(var(--a-liq-over))}          /* v127: bug' va toshish tomchisi rangi (uchlik tokenlardan) */
+.sl{--a-steam-c:rgba(var(--a-steam),.8);--a-spill:rgb(var(--a-liq-over));--a-liq-ca:rgb(var(--a-liq-a));--a-liq-cb:rgb(var(--a-liq-b))}          /* v127: bug' va toshish tomchisi rangi (uchlik tokenlardan) */
+.sl{--a-sqmid:#8C6A3A}@media (prefers-color-scheme:dark){html:not([data-theme=light]) .sl{--a-sqmid:var(--a-mac-f)}}html[data-theme=dark] .sl{--a-sqmid:var(--a-mac-f)}          /* v128: sifat «o'rta» — yorug'da to'qroq oltin (yoy ↔ fon ≥ 3:1) */
+html:has(.rz.sl){--a-page:#FAF8F5}@media (prefers-color-scheme:dark){html:not([data-theme=light]):has(.rz.sl){--a-page:#1C1A18}}html[data-theme=dark]:has(.rz.sl){--a-page:#1C1A18}          /* v128: ilova atrofi foni (.rz.sl dan tashqarida --a-* yo'q) */
+/* v128: «Hafta xulosasi» hikoyasi (body ichida, .rz.sl dan tashqarida) — A qiymatlari; lavanda (vazn slaydi) yo'q */
+.hk.hk{--hk-over:#9A4322;--hk-mp:#B4512C;--hk-mf:#C9965A;--hk-mc:#7C6A55;--hk-ink:#211A15;--hk-mut:#54483F;--hk-acc:#B4512C;--hk-acc2:#B4512C;--hk-ok:#2F5E46;--hk-warn:#9A6A2E;--hk-bg:#FAF8F5;--hk-card:#FFFFFF;--hk-line:#ECE5DD;--hk-water:#2F5E46;font-family:'KF Manrope','Manrope',system-ui,sans-serif}
+.hk.hk.dk{--hk-over:#E8997A;--hk-mp:#D27A55;--hk-mf:#C9A170;--hk-mc:#A69482;--hk-ink:#F2ECE6;--hk-mut:#C9BEB3;--hk-acc:#D27A55;--hk-acc2:#E8997A;--hk-ok:#8CC3A4;--hk-warn:#D9B07A;--hk-bg:#1C1A18;--hk-card:#252220;--hk-line:#37322E;--hk-water:#8CC3A4}
+.hk.hk .hk-sl{--a:#FBEEE7;--b:#FAF8F5}.hk.hk .hk-sl:is([data-k=lost],[data-k=move],[data-k=water]){--a:#E5EFE8}.hk.hk .hk-sl:is([data-k=weight],[data-k=days],[data-k=vs]){--a:#F1EAE2}
+.hk.hk.dk .hk-sl{--a:#3A2A22;--b:#1C1A18}.hk.hk.dk .hk-sl:is([data-k=lost],[data-k=move],[data-k=water]){--a:#243229}.hk.hk.dk .hk-sl:is([data-k=weight],[data-k=days],[data-k=vs]){--a:#2F2B28}
 /* v112 grafik/byudjet tokenlari — assets/kalkifit-grafik.js */
 .sl{--yg-ok:#0E8F63;--yg-hi:#D9730D;--yg-hi2:#9E4E05;--yg-lo:#7C9CD0;--yg-lo2:#2C4F86;--yg-pt:#E3D0BD;--yg-q:#6A4FC9;--yg-goal:#2A1F17;--yg-grid:#EFE1D2;--yg-ax:#6B5A4C;--yg-mf2:#A86F00;--yg-w:#C83E10;--yg-wp:rgba(200,62,16,.13);--yg-wg:#0E8F63;--yg-sp1:#FFC27A;--yg-sp2:#F59A3C;--yg-ovt:#A34E06;--yg-man:#F08A24;--yg-onb:#2A1F17;--yg-onw:#FFFFFF}
 @media (prefers-color-scheme:dark){html:not([data-theme=light]) .sl{--yg-ok:#34C98B;--yg-hi:#FFA24D;--yg-hi2:#B8640F;--yg-lo:#8FB0E0;--yg-lo2:#2E4C7E;--yg-pt:#4A3C2F;--yg-q:#B9A6FF;--yg-goal:#F7EFE6;--yg-grid:#382D23;--yg-ax:#BBAC9C;--yg-mf2:#9A6A10;--yg-w:#FF9A5C;--yg-wp:rgba(255,154,92,.16);--yg-wg:#34C98B;--yg-ovt:#FFB061}}
@@ -2833,8 +2840,7 @@ html[data-theme=dark] .bd-cut{color:var(--yg-hi)}@media (prefers-color-scheme:da
 .rz.sl[data-view=today] .rz-main .sl-big.ovr{background:var(--a-card)}
 .rz.sl[data-view=today] .sl-vessel{width:min(64vw,244px);height:auto;aspect-ratio:1;border-radius:50%;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .rz.sl[data-view=today] .rz-main .sl-big:not(.x) .sl-vessel{transform:none;margin:2px auto 0;width:min(64vw,244px,34vh,100vw - 150px)}          /* v127: piyola o'z o'lchamida (eski halqaning scale(--k) chekkalari bekor); past ekranda balandlikka qarab kichrayadi */
-.rz.sl[data-view=today] .rz-main .sl-big.fc-on .sl-vessel{width:min(36vw,148px)}          /* birinchi ovqat kartasi ko'rinsa — piyola ixcham (karta birinchi ekranga sig'adi) */
-.rz.sl[data-view=today] .rz-main .sl-big.fc-on{padding-top:10px;padding-bottom:10px;gap:0}          /* birinchi ovqat kartasi: ixcham xulosa — karta iPhone ekraniga to'liq sig'adi */
+.rz.sl[data-view=today] .rz-main .sl-big.fc-on .kc-vw{transform:none;height:auto;margin-bottom:0}          /* v128: bo'sh kun (birinchi ovqat kartasi) — piyola ham to'liq o'lchamda, raqam ichiga sig'adi (eski halqaning scale(.58) siqishi bekor) */
 .rz.sl[data-view=today] .rz-main .sl-fishchip{min-height:44px}
 .rz .kp-cup{position:absolute;inset:0;display:block;pointer-events:none}
 .rz .kp-liq{position:absolute;inset:7%;width:86%;height:86%;border-radius:50%}
@@ -2922,7 +2928,7 @@ html[data-theme=dark] .bd-cut{color:var(--yg-hi)}@media (prefers-color-scheme:da
 .rz.sl[data-view=today] .rz-main .kp-grp{margin-bottom:calc(var(--a-s3) - var(--a-sec))}
 .rz.sl[data-view=today] .rz-main .sl-secv{color:var(--a-ink-2)}.rz.sl[data-view=today] .rz-main .sl-secv b{font-family:var(--a-ff-num);color:var(--a-ink)}
 .rz.sl[data-view=today] .rz-main .ml-ic{color:var(--a-ink-2);background:none}
-.rz.sl[data-view=today] .rz-main .tl-dot{background:var(--a-line-2)}
+
 .rz.sl[data-view=today] .rz-main .ml-add{background:var(--a-card);border:1px solid var(--a-line-2);color:var(--a-accent)}
 .rz.sl[data-view=today] .rz-main .ml-yb{background:var(--a-ok-wash);color:var(--a-ok)}
 .rz.sl[data-view=today] .rz-main .sl-meal.empty{border-style:dashed;border-color:var(--a-line-2)}
@@ -2957,3 +2963,62 @@ html[data-theme=dark] .bd-cut{color:var(--yg-hi)}@media (prefers-color-scheme:da
 .rz .kp-spill i:nth-child(1){left:9%;top:30%;--sx:-9px}.rz .kp-spill i:nth-child(2){left:91%;top:36%;--sx:9px;animation-delay:.2s}.rz .kp-spill i:nth-child(3){left:78%;top:14%;--sx:7px;animation-delay:.38s}
 @keyframes kpSpill{0%{opacity:0;transform:translate(0,-4px) scale(.5)}20%{opacity:.95;transform:translate(calc(var(--sx) * .4),0) scale(1)}100%{opacity:0;transform:translate(var(--sx),34px) scale(.8)}}
 @media (prefers-reduced-motion:reduce){.rz .kp-spill{display:none}}
+/* ===================== v128 A «Dasturxon» — BUTUN ILOVA (Tahlil, Qo'shish, Maslahat, Yana, Profil, til, tanishtiruv, oynalar) =====================
+   Joylashuv o'zgarmaydi — faqat uslub: eski tokenlar butun ilova ildizida (.rz.sl) --a-* ga ulanadi (yorug'/Tun — --a-* o'zi almashadi).
+   Selektor «html body .rz.sl» — eski tokenlarning qorong'i bloklaridan (html:not([data-theme=light]) .sl) kuchliroq. Binafsha/lavanda yo'q. */
+html body .rz.sl{--bg:var(--a-bg);--page-bg:var(--a-bg);--card:var(--a-card);--soft:var(--a-card-2);--field:var(--a-card-2);--imk:var(--a-card-2);--photo-bg:var(--a-card-2);--vessel:var(--a-card-2);--btn:var(--a-card);--nav:var(--a-card);
+  --line:var(--a-line);--line2:var(--a-line-2);--track:var(--a-line);--navline:var(--a-line);--ink:var(--a-ink);--mut:var(--a-ink-2);--mut2:var(--a-ink-3);
+  --fill:var(--a-accent);--man2:var(--a-accent);--bline:var(--a-accent);--flame:var(--a-accent);--av1:var(--a-accent);--av2:var(--a-accent-ink);--hero1:var(--a-accent);--hero2:var(--a-accent);--hero3:var(--a-accent-ink);--onhero:var(--a-on-accent);
+  --acc:var(--a-accent-ink);--acc2:var(--a-accent-ink);--accink:var(--a-accent-ink);--toast-acc:var(--a-accent);--accsoft:var(--a-accent-wash);--sel-bg:var(--a-accent-wash);--onacc:var(--a-on-accent);--on:var(--a-on-accent);--onbtn:var(--a-ink);
+  --gr:var(--a-accent);--ongr:var(--a-on-accent);--pbtn:var(--a-accent);--onpbtn:var(--a-on-accent);--segon-bg:var(--a-card);--segon-ink:var(--a-ink);--segon-line:var(--a-line-2);
+  --liq1:var(--a-liq-cb);--liq2:var(--a-liq-ca);--liq3:var(--a-accent-wash);
+  --p:var(--a-mac-p);--f:var(--a-mac-f);--c:var(--a-mac-c);--pink:var(--a-mac-p);--fink:var(--a-ink-2);--cink:var(--a-accent-ink);--gold:var(--a-mac-f);
+  --ok:var(--a-ok);--step:var(--a-ok);--water:var(--a-ok);--waterink:var(--a-ok);--over:var(--a-accent-ink);--sqhi:var(--a-ok);--sqmid:var(--a-sqmid);--sqlo:var(--a-accent-ink);
+  --dg:var(--a-ok);--db:var(--a-mac-c);--da:var(--a-mac-f);--vi:var(--a-accent-ink);--vi-bg:var(--a-accent-wash);--ml-b:var(--a-accent);--ml-l:var(--a-ok);--ml-d:var(--a-mac-c);--ml-s:var(--a-mac-f);
+  --fcpk:var(--a-accent-wash);--fccy:var(--a-ok-wash);--fcpu:var(--a-card-2);--fcye:color-mix(in srgb,var(--a-mac-f) 20%,var(--a-card));--fcgr:color-mix(in srgb,var(--a-ok) 9%,var(--a-card));--fcbl:color-mix(in srgb,var(--a-mac-c) 14%,var(--a-card));--fcpui:var(--a-ink-2);--fcyei:var(--a-accent-ink);--fcgri:var(--a-ok);--fcbli:var(--a-ink-2);
+  --ftic1:var(--a-accent);--ftic2:var(--a-accent);--ftb1:var(--a-accent-wash);--ftb2:var(--a-accent-wash);--ftnew:var(--a-accent);--ftnewi:var(--a-on-accent);--ftq1a:var(--a-accent);--ftq1b:var(--a-accent-ink);--ftq2a:var(--a-mac-c);--ftq2b:var(--a-ink-2);--ftq3a:var(--a-ok);--ftq3b:var(--a-ok);
+  --af1:var(--a-accent);--af2:var(--a-accent-ink);--afsoft:var(--a-accent-wash);--afink:var(--a-accent-ink);
+  --yg-ok:var(--a-ok);--yg-hi:var(--a-accent);--yg-hi2:var(--a-accent-ink);--yg-lo:var(--a-mac-c);--yg-lo2:var(--a-ink-2);--yg-pt:var(--a-line-2);--yg-q:var(--a-accent-ink);--yg-goal:var(--a-ink);--yg-grid:var(--a-line);--yg-ax:var(--a-ink-2);--yg-w:var(--a-accent);--yg-wg:var(--a-ok);--yg-man:var(--a-accent);--yg-onb:var(--a-ink);
+  --ta-mint:var(--a-ok);--ta-mint2:var(--a-ok-wash);--ta-sun:var(--a-mac-f);--ta-sun2:color-mix(in srgb,var(--a-mac-f) 22%,var(--a-card));--ta-lav:var(--a-mac-c);--ta-lav2:var(--a-card-2);--ta-peach:var(--a-accent);--ta-peach2:var(--a-accent-wash);
+  --ta-trk:var(--a-line);--ta-g1:var(--a-ok-wash);--ta-g2:var(--a-card-2);--ta-g3:var(--a-accent-wash);--ta-n1:var(--a-ink-3);--ta-n2:var(--a-line-2);--ta-ink2:var(--a-ink);--ta-onc:var(--a-on-accent);--ta-sh:none;
+  --ff-h:var(--a-ff-num);--ff-b:var(--a-ff-text);--bd-c:1px solid var(--a-line);--shadow:none;--sh-c:none;--sh-hero:none;--r-c:var(--a-r-l);--fs-page:var(--a-fs-title);--fs-sec:var(--a-fs-h2);
+  font-family:var(--a-ff-text);background:var(--a-bg);color:var(--a-ink)}
+/* 'Manrope' nomi bilan yozilgan eski qoidalar ham haqiqiy Manrope'ni olsin (avval yuklanmagan — tizim shrifti chiqardi); fayllar KF Manrope bilan bir xil (kesh bitta) */
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(../fonts/manrope-cyrillic-ext.woff2) format('woff2-variations');unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(../fonts/manrope-cyrillic.woff2) format('woff2-variations');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(../fonts/manrope-latin-ext.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(../fonts/manrope-latin.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root:root:has(.rz.sl),:root:root:has(.rz.sl) body,:root:root:has(.rz.sl) .rz-stage{--page-bg:var(--a-page);background:var(--a-page)}          /* ilova atrofi (kenglik > 480 px, status paneli) ham A foni — --a-page tokenlar blokida */
+.rz.sl :is(.sl-grp,.sl-sech h3,.ft-sec,.kq-sec,.ny-lb){font-family:var(--a-ff-text);font-weight:700;letter-spacing:.06em;color:var(--a-ink-2)}          /* KATTA HARFLI guruh yorliqlari — matn shrifti (Literata faqat raqam va sarlavhada) */
+/* Bugun'dagi umumiy uslublar — barcha ekranlarda (kartalar, sarlavha, profil tugmasi, maslahatchi kartasi) */
+.rz.sl .rz-main :is(.rz-card,.sl-card,.sl-meal){background:var(--a-card);border:1px solid var(--a-line);box-shadow:none;border-radius:var(--a-r-l)}
+.rz.sl .rz-main .sl-h1{font:600 var(--a-fs-title)/1.4 var(--a-ff-num);letter-spacing:-.01em;color:var(--a-ink)}
+.rz.sl .hd-av{background:var(--a-card);border:1px solid var(--a-line-2);color:var(--a-ink)}.rz.sl .hd-av.on{background:var(--a-card-2)}
+.rz.sl .rz-main .sl-adv{background:var(--a-card);border:1px solid var(--a-line-2);box-shadow:none}
+.rz.sl .rz-main .lola-h .lola-n b{font-weight:700;line-height:1.35;color:var(--a-ink)}.rz.sl .rz-main .lola-h .lola-n small{line-height:1.35;color:var(--a-ink-2)}
+.rz.sl .rz-main .lola-b{color:var(--a-ink);font-weight:600}
+.rz.sl .rz-main :is(.sl-adv-go,.lola-chg){color:var(--a-accent-ink)}
+.rz.sl .rz-main .sl-pill{background:var(--a-card);border:1px solid var(--a-line-2);color:var(--a-ink)}
+.rz.sl .rz-nav{background:var(--a-card);border-top:1px solid var(--a-line);box-shadow:none}
+/* v128: tanishtiruv — halqa o'rniga piyola; til ekrani — «K» o'rniga piyola belgisi; savol sarlavhalari Literata */
+.rz .in-ring.in-cup{width:150px;height:150px}
+.rz .in-ring.in-cup svg{transform:none}
+.rz .in-cup .cin{fill:var(--a-cup-in);stroke:none}
+.rz .in-cup .liq{fill:var(--a-liq-ca);opacity:.92;animation:inLiq 2.4s ease-in-out .2s 2}
+@keyframes inLiq{50%{transform:translateX(-20px)}}
+.rz .in-cup .bg{stroke:var(--a-cup-trk);stroke-width:8}.rz .in-cup .fg{stroke:var(--a-accent);stroke-width:8}
+.rz .in-cup b{position:relative;font:600 30px/1.15 var(--a-ff-num);color:var(--a-ink);margin-top:-14px}.rz .in-cup small{position:relative;font:600 var(--a-fs-xs)/1.3 var(--a-ff-text);color:var(--a-ink-2)}
+@media (prefers-reduced-motion:reduce){.rz .in-cup .liq{animation:none}}
+.sl-lp-logo{width:72px;height:72px;border-radius:24px;background:var(--a-accent-wash);display:flex;align-items:center;justify-content:center}
+.sl-lp-logo svg{width:60px;height:60px;overflow:visible}
+.sl-lp-logo .rim{fill:none;stroke:var(--a-accent);stroke-width:3.4}.sl-lp-logo .cin{fill:var(--a-cup-in)}.sl-lp-logo .liq{fill:var(--a-liq-ca)}
+.sl-lp-logo .st{fill:none;stroke:var(--a-accent);stroke-width:2.6;stroke-linecap:round;opacity:.7}
+@media (max-height:640px){.sl-lp-logo{width:52px;height:52px}.sl-lp-logo svg{width:44px;height:44px}}
+.rz.sl :is(.sl-lp-t,.rz-q,.in-h,.kq-t){font-family:var(--a-ff-num);font-weight:600;letter-spacing:-.01em;color:var(--a-ink)}
+.rz.sl .sl-lp-t span:not(:first-child){font-family:var(--a-ff-text)}
+/* v128: «Hafta xulosasi» hikoyasi (body ichida, .rz.sl dan tashqarida — A qiymatlari shu yerda): A ranglari, Literata sarlavha/raqam, lavanda (vazn slaydi) yo'q */
+.hk.hk :is(.hk-big,.hk-num){font-family:'KF Literata',Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.rz.sl .yt-b.yt-s{width:3.36em;height:3.36em}.rz.sl .yt-cb{width:58px;height:58px}          /* yulduz nishon: Manrope raqami (avval tizim shrifti) shakl ichiga sig'ishi uchun shakl biroz kattaroq */
+.rz.sl :is(.ta-scn,.ta-big,.oq-big,.rj-big) b{line-height:1.4}.rz.sl .kq-hero .sl-pn{font-family:var(--a-ff-text);line-height:1.3}
+.rz.sl .tl-dot.ml-b{background:var(--ml-b)}.rz.sl .tl-dot.ml-l{background:var(--ml-l)}.rz.sl .tl-dot.ml-d{background:var(--ml-d)}.rz.sl .tl-dot.ml-s{background:var(--ml-s)}          /* har ovqat vaqtining o'z rangi (A palitrasi) */
+.rz.sl .pw-rows .sl-type.pw-row b{min-width:min-content}.rz.sl .pw-rows .sl-type.pw-row small{flex:0 1 auto;min-width:0;white-space:normal;text-align:right;overflow-wrap:anywhere}          /* «Turi va hajmi»: nom kesilmaydi, qiymat kerak bo'lsa 2 qatorga o'tadi (320 px, ×1,3, RU) */          /* Literata raqam balandligi (ascent+descent ~1,35em) — ostidagi yorliqqa tegmasin */          /* Manrope/Literata balandligi: ball raqami «sifat» yorlig'iga, taom nomi variant yozuviga tegmasin */

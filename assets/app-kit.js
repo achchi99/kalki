@@ -71,7 +71,7 @@
       if (from == null || from === to || kit.reduce) { el.textContent = txt; return; }
       el.textContent = f(from);
       var t0 = performance.now(), dur = o.dur || 400, tok = el._tok = {};
-      (function step(now) { if (el._tok !== tok) return; var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = p < 1 ? f(o.round === false ? from + (to - from) * e : Math.round(from + (to - from) * e)) : txt; if (p < 1) requestAnimationFrame(step); })(t0);
+      (function step(now) { if (el._tok !== tok) return; var p = Math.max(0, Math.min(1, (now - t0) / dur))          /* rAF vaqti t0 dan oldin bo'lishi mumkin — sanash manfiydan boshlanmasin (0 → −46 → 300) */, e = 1 - Math.pow(1 - p, 3); el.textContent = p < 1 ? f(o.round === false ? from + (to - from) * e : Math.round(from + (to - from) * e)) : txt; if (p < 1) requestAnimationFrame(step); })(t0);
     };
 
     /* ---------- pastki panel (sheet) ---------- */

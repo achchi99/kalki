@@ -25,7 +25,7 @@
   function esc(s) { return A.esc(s); }
   var N = 2;          // v123: 2 ekran (ilova nima beradi · ovqatni qanday yozish); maslahatchi tanlash kirishda yo'q
   function art(i) {
-    if (i === 0) return '<div class="in-a in-a0" aria-hidden="true"><div class="in-scr"><div class="in-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" pathLength="100"/></svg><b>1 240</b><small>' + esc(T('inLeft')) + '</small></div>' +
+    if (i === 0) return '<div class="in-a in-a0" aria-hidden="true"><div class="in-scr"><div class="in-ring in-cup"><svg viewBox="0 0 120 120"><defs><clipPath id="inCupC"><circle cx="60" cy="60" r="46"/></clipPath></defs><circle cx="60" cy="60" r="46" class="cin"/><g clip-path="url(#inCupC)"><path class="liq" d="M-20 88Q0 82 20 88T60 88T100 88T140 88V130H-20Z"/></g><circle cx="60" cy="60" r="54" class="bg"/><circle cx="60" cy="60" r="54" class="fg" pathLength="100" transform="rotate(-90 60 60)"/></svg><b>1 240</b><small>' + esc(T('inLeft')) + '</small></div>' +
       '<div class="in-mac">' + [['inP', 0.62], ['inF', 0.48], ['inC', 0.55]].map(function (m) { return '<span><small>' + esc(T(m[0])) + '</small><i><em style="--w:' + m[1] + '"></em></i></span>'; }).join('') + '</div>' +
       '<div class="in-r r2"><b>' + esc(T('inM1')) + '</b><span>475 ' + esc(A.T('kcal')) + '</span></div></div></div>';
     return '<div class="in-a in-a1"><div class="in-trio"><span class="in-c">' + A.ico('pen') + '</span><span class="in-c mic">' + A.ico('mic') + '</span><span class="in-c">' + A.ico('cam') + '</span></div>' +

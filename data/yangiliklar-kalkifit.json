@@ -2,6 +2,24 @@
  "app": "kalkifit",
  "items": [
   {
+   "v": 127,
+   "d": "2026-12-09",
+   "bn": {
+    "uz": "Yangilanish: yangi ko'rinish",
+    "ru": "Обновление: новый вид"
+   },
+   "items": [
+    {
+     "uz": "KalkiFit yangi ko'rinishda: kunlik kaloriya endi piyolada to'ladi, maslahatchi yangi qiyofada",
+     "ru": "KalkiFit в новом виде: дневные калории теперь наполняют пиалу, у советника новый образ"
+    },
+    {
+     "uz": "Barcha ekranlar bir xil uslubda, qorong'i ko'rinish ham hamma joyda ishlaydi",
+     "ru": "Все экраны в едином стиле, тёмная тема тоже работает везде"
+    }
+   ]
+  },
+  {
    "v": 126,
    "d": "2026-12-07",
    "bn": {
