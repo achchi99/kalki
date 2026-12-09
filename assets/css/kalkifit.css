@@ -3195,14 +3195,42 @@ html[lang=ru] .rz.sl :is(.mk-row .mk-w,.sl-bju .mh,.m>small,.sl-type small){hyph
 .rz.sl[data-view] .rz-main .ml-h>.ml-k{flex:0 1 auto;min-width:min-content}.rz.sl[data-view] .rz-main .ml-h .ml-sub,.rz.sl[data-view] .rz-main .ml-h .ml-sub>.ct{white-space:normal}          /* v130: «2 та маҳсулот» so'z bo'yicha o'raladi — «800 ккал» siqilmaydi */
 .rz.sl[data-view] .rz-main .ml-h>.ml-k>*{flex:0 0 auto;min-width:min-content;overflow:visible}          /* raqam va «ккал» siqilmaydi — tor bo'lsa «ккал» raqam ostiga */
 
-/* v131 «Haqiqiy piyola» (yagona ko'rinish): yozuv yuqorida (HTML oqimida), ostida kosa canvas'i; suyuqlik yozuvga chiqmaydi */
-.rz .kv-ctr.kp-txt :is(#kOdo,small,span:last-child){text-shadow:0 0 2px var(--a-card),0 0 6px var(--a-card)}          /* fon rangidagi halo */
-:root .rz.sl .sl-big{--kpw:min(74vw,268px,38vh,100vw - 72px)}
-:root .rz.sl[data-view=today] .rz-main .sl-big:not(.x) .sl-vessel{width:var(--kpw);height:auto;aspect-ratio:auto;margin:28px auto 0;border-radius:16px;display:flex;flex-direction:column;align-items:stretch}          /* «Haqiqiy piyola»: yozuv yuqorida (oqimda — har shriftda sig'adi), ostida kosa; quti «i» tugmasidan pastda boshlanadi */
-:root .rz .sl-vessel .kv-ctr.kp-txt{position:static;inset:auto;height:auto;padding:0 0 2px;order:1;justify-content:flex-start}
-:root .rz .sl-vessel .kp-cup{position:relative;inset:auto;order:2;height:calc(var(--kpw) * .57);margin-top:calc(var(--kpw) * -.14);flex:none}:root .rz .sl-vessel .kv-ctr.kp-txt{position:relative;z-index:1}          /* canvas yozuv ostiga 14 % kiradi (shaffof) — choy oqimi o'ngdan uzluksiz tushadi */
-:root .rz .kp-liq{inset:0;width:100%;height:100%;border-radius:0}
-:root .rz.sl .kv-ctr.kp-txt .kp-odo,:root .rz.sl .kv-ctr.kp-txt .kp-n #kLeft{font-size:min(var(--a-fs-hero),var(--kpw) * .232)}
-:root .rz .kp-spill i:nth-child(1){left:5%;top:33%}:root .rz .kp-spill i:nth-child(2){left:95%;top:34%}:root .rz .kp-spill i:nth-child(3){left:97%;top:31%}
-:root .rz .sl-vessel::before{inset:0;border-radius:inherit}          /* v131: eski halqaning kattalashtirilgan bosish doirasi (−50 px) — piyola qutisidan chiqib, 360 px da gorizontal aylanish berardi */
-@media (max-height:700px){:root .rz.sl .sl-big{--kpw:min(74vw,268px,31vh,100vw - 72px)}}          /* past ekran (360×640): piyola balandlikka qarab kichrayadi — makrolar birinchi ekranda qoladi */
+/* v132 piyola (3/4 ko'rinish, SVG): «Qoldi / raqam / kkal» va piyola — bitta markaziy kompozitsiya; piyola eni ~ karta ichki enining 62 % (390 da ~210 px), balandligi viewBox bo'yicha (200 × 128) */
+.rz .kv-ctr.kp-txt :is(#kOdo,small,span:last-child){text-shadow:0 0 2px var(--a-card),0 0 6px var(--a-card)}          /* fon rangidagi halo — bug' tolasi raqam yonidan o'tsa ham raqam toza */
+:root .rz.sl .sl-big{--kpw:min(54vw,240px,30vh,100vw - 120px)}
+@media (max-height:700px){:root .rz.sl .sl-big{--kpw:min(54vw,240px,21vh,100vw - 120px)}}          /* past ekran (360×640): piyola mutanosib kichrayadi — makrolar birinchi ekranda qoladi */
+:root .rz.sl[data-view=today] .rz-main .sl-big:not(.x) .sl-vessel{width:100%;max-width:340px;height:auto;aspect-ratio:auto;margin:28px auto 0;border-radius:16px;display:flex;flex-direction:column;align-items:center}          /* quti «i» tugmasidan pastda boshlanadi; raqam piyola enidan keng bo'lishi mumkin */
+:root .rz .sl-vessel .kv-ctr.kp-txt{position:relative;z-index:1;inset:auto;height:auto;padding:0;order:1;justify-content:flex-start}
+:root .rz .sl-vessel .kp-cup{position:relative;inset:auto;order:2;width:var(--kpw);height:calc(var(--kpw) * .64);margin-top:4px;flex:none}
+:root .rz .kp-liq{position:absolute;inset:0;width:100%;height:100%;border-radius:0;overflow:visible}
+:root .rz.sl .kv-ctr.kp-txt .kp-odo,:root .rz.sl .kv-ctr.kp-txt .kp-n #kLeft{font-size:min(var(--a-fs-hero),(100vw - 72px) * .25)}
+:root .rz .sl-vessel::before{inset:0;border-radius:inherit}          /* v131: eski halqaning kattalashtirilgan bosish doirasi (−50 px) bekor — 360 px da gorizontal aylanish berardi */
+/* chinni (iliq oq; Tun'da och kulrang-krem — fondan aniq ajraladi), naqsh hoshiyasi (kobalt), soya, bug' */
+.sl{--a-glint:#FFFFFF;--a-pc:#FFFDF8;--a-pc-hi:#FFFFFF;--a-pc-sh:#E7DED2;--a-pc-in:#F6F0E7;--a-pc-fl:#E4D9CB;--a-cup-edge:#8A7B6E;--a-cup-pat:#2F5C9C;--a-cup-sha:rgba(60,40,20,.2);--a-stm:rgba(150,135,120,1)}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .sl{--a-pc:#E6E0D6;--a-pc-hi:#F1ECE4;--a-pc-sh:#BDB3A6;--a-pc-in:#D6CEC2;--a-pc-fl:#B9AE9F;--a-cup-edge:#6E6459;--a-cup-pat:#3E6BAE;--a-cup-sha:rgba(0,0,0,.55);--a-stm:rgba(236,228,218,1)}}
+html[data-theme=dark] .sl{--a-pc:#E6E0D6;--a-pc-hi:#F1ECE4;--a-pc-sh:#BDB3A6;--a-pc-in:#D6CEC2;--a-pc-fl:#B9AE9F;--a-cup-edge:#6E6459;--a-cup-pat:#3E6BAE;--a-cup-sha:rgba(0,0,0,.55);--a-stm:rgba(236,228,218,1)}
+.rz .kp-liq .kp-ft{fill:var(--a-pc-sh);stroke:var(--a-cup-edge);stroke-width:1.3;stroke-linejoin:round}
+.rz .kp-liq .kp-bo{fill:none;stroke:var(--a-cup-edge);stroke-width:1.5;stroke-linejoin:round}
+.rz .kp-liq .kp-pat path{fill:none;stroke:var(--a-cup-pat)}.rz .kp-liq .kp-pat .l{stroke-width:1.1}.rz .kp-liq .kp-pat .m{stroke-width:2.6;stroke-linecap:round;stroke-dasharray:0 6.2}
+.rz .kp-liq .kp-lip{fill:var(--a-pc);stroke:var(--a-cup-edge);stroke-width:1.7}
+.rz .kp-liq .kp-in{fill:none;stroke:var(--a-cup-edge);stroke-width:.9;opacity:.55}
+.rz .kp-liq .kp-fl{fill:var(--a-pc-fl);opacity:.55}
+.rz .kp-liq .kp-tea{transition:none}.rz .kp-cup.kp-anim .kp-tea,.rz .kp-cup.kp-anim .kp-stm{transition:transform 700ms cubic-bezier(.22,1,.36,1),opacity 300ms ease}
+.rz .kp-liq .kp-hl path{fill:none;stroke:var(--a-glint);stroke-opacity:var(--a-tea-hl);stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.rz .kp-liq .kp-rp ellipse{fill:none;stroke:var(--a-glint);stroke-opacity:.55;stroke-width:1.2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center}
+.rz .kp-liq .kp-dome{opacity:0;transition:opacity 600ms ease}.rz .kp-cup.ovr .kp-dome{opacity:1}          /* me'yordan oshdi — choy gardishdan biroz ko'tariladi */
+.rz .kp-liq .kp-s{fill:none;stroke:var(--a-stm);stroke-width:5.2;stroke-linecap:round;opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.rz .kp-liq .kp-stm{opacity:1;transition:opacity 1.5s ease}.rz .kp-cup:is(.kp-empty,.kp-off) .kp-stm{opacity:0}.rz .kp-cup.kp-cool .kp-stm{opacity:0}
+.rz .kp-cup.kp-on .kp-s{animation:kpStm var(--d,5s) cubic-bezier(.35,.1,.45,1) var(--dl,0s) infinite}
+.rz .kp-liq .kp-s.s0{--d:4.6s;--dl:.2s;--sx:-5px}.rz .kp-liq .kp-s.s1{--d:6.8s;--dl:1.9s;--sx:4px}.rz .kp-liq .kp-s.s2{--d:5.7s;--dl:1.1s;--sx:6px}
+.rz .kp-cup{--so:.2}.rz .kp-cup.kp-boost{--so:.35}
+@keyframes kpStm{0%{opacity:0;transform:translate(0,3px) scale(.6,.55)}22%{opacity:var(--so)}50%{transform:translate(calc(var(--sx) * -.6),-4px) scale(1.15,.85)}100%{opacity:0;transform:translate(var(--sx),-9px) scale(1.8,1)}}          /* yuqoriga chiqqan sari kengayadi, S-tebranish, erib yo'qoladi — raqamga yetmaydi */
+.rz .kp-cup.kp-on .kp-hl{animation:kpHl 9s ease-in-out infinite alternate}@keyframes kpHl{from{transform:translateX(-7px)}to{transform:translateX(8px)}}          /* yaltiroq juda sekin siljiydi */
+.rz .kp-liq .kv-spill{fill:var(--a-spill);transform:translate(194px,33px);animation:kpDrip 3.4s cubic-bezier(.45,0,.6,1) .5s both}          /* bitta tomchi tashqi devor bo'ylab sekin oqadi */
+@keyframes kpDrip{0%{opacity:0;transform:translate(194px,30px) scale(1)}12%{opacity:1;transform:translate(196px,35px) scale(1.7)}55%{transform:translate(192px,54px) scale(1.7)}85%{opacity:1}100%{opacity:0;transform:translate(182px,74px) scale(1.4)}}
+@media (prefers-reduced-motion:reduce){.rz .kp-cup .kp-s{animation:none!important;opacity:.12;transform:none}.rz .kp-cup:not(.kp-empty) .kp-stm{opacity:1}.rz .kp-cup .kp-hl{animation:none!important}.rz .kp-cup .kp-tea,.rz .kp-liq .kp-dome,.rz .kp-liq .kp-stm{transition:none!important}}          /* statik: bug' qotgan, xira */
+/* v132: «Bugun» sarlavhasi va tepadagi til/profil tugmalari iPhone'da xira — iOS 26 Safari status bar ostidagi zonani yumshoq xiralashtiradi («scroll edge effect»),
+   aylantiruvchi blok ichki bo'lgani uchun sarlavha shu zonaga juda yaqin edi. Chora: status bar zonasini to'liq fon rangidagi QATTIQ (fixed) qatlam yopadi —
+   Safari rangini shundan oladi va ostidagi kontentni xiralashtirmaydi; sarlavha esa zonadan qo'shimcha 8 px pastda boshlanadi (faqat safe-area bor qurilmada). */
+.rz.sl::after{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--a-bg);z-index:60;pointer-events:none}
+.rz.sl .rz-main{padding-top:calc(8px + clamp(0px,env(safe-area-inset-top,0px) * 1000,8px))}
