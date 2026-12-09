@@ -63,7 +63,7 @@ try {
   p = await open({ st: seed({ age: 0.01 }), now: at(8, 0, 2) }); assert.equal(await p.locator('#fcCard').count(), 0, '3-kun — yo\'q'); await p.context().close();
   log('Eski foydalanuvchi (ovqati bor), ovqat yozgan yangi, 3+ kunlik ovqatsiz — karta chiqmaydi');
   /* 6. tillar */
-  p = await open({ lang: 'ru', now: at(8, 30) }); assert.equal(await txt(p, '#fcCard h3'), 'Запишите первый приём пищи'); assert.deepEqual(await p.locator('#fcCard .fc-b span').allInnerTexts(), ['Сфотографировать', 'Сказать голосом', 'Найти']); assert.equal(await txt(p, '#fcCard .fc-later'), 'Позже'); await p.click('#fcCard .fc-chip >> nth=1'); await p.waitForTimeout(700); assert.match(await txt(p, '#rzToast'), /Отличное начало! Сегодня ещё/); await p.context().close();
+  p = await open({ lang: 'ru', now: at(8, 30) }); assert.equal(await txt(p, '#fcCard h3'), 'Запишите первый приём пищи'); assert.deepEqual(await p.locator('#fcCard .fc-b span').allInnerTexts(), ['Фото', 'Голосом', 'Найти']          /* v130: qisqa — 3 ustunga so'z bo'linmasdan sig'adi */); assert.equal(await txt(p, '#fcCard .fc-later'), 'Позже'); await p.click('#fcCard .fc-chip >> nth=1'); await p.waitForTimeout(700); assert.match(await txt(p, '#rzToast'), /Отличное начало! Сегодня ещё/); await p.context().close();
   p = await open({ lang: 'cyr', now: at(8, 30) }); assert.equal(await txt(p, '#fcCard h3'), 'Биринчи овқатингизни ёзинг'); assert.equal(await txt(p, '#fcCard .fc-later'), 'Кейинроқ'); await p.context().close();
   log('Tillar: UZ, RU («Запишите первый приём пищи», «Отличное начало!»), ЎЗ (kirill)');
   /* 7. ko'rinish: 360 px, katta shrift, qorong'i — sig'adi, tugmalar ≥ 44 px, gorizontal skroll yo'q */

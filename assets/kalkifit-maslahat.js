@@ -75,7 +75,9 @@
     m.forEach(function (ph) { var kind = ph.charAt(3), one = ph.length === 6, r = T ? T.opts(kind, gap, L, { seed: num(i) + key.length, n: one ? 1 : 2 }) : null; out['op' + kind + (one ? '1' : '')] = r ? (one ? r.first : r.text) : ''; }); /* eslint-disable-line no-shadow -- asos v122: ichki nom tashqarisida ishlatilmaydi */
     return out;
   }
-  function fillD(s, o, g) { o = o || {}; return String(s).replace(/\{([^{}|]+)\|([^{}|]+)\}/g, function (m, f, mm) { return g === 'm' ? mm : f; }).replace(/\{(\w+)\}/g, function (m, k) { var v = o[k]; if (v == null && k === 'Src' && o.src != null) { v = String(o.src); v = v.charAt(0).toUpperCase() + v.slice(1); } return v != null ? v : ''; }).replace(/\s+([,.!?])/g, '$1').replace(/\s{2,}/g, ' ').trim().replace(/(^|[.!?]\s+)([a-zа-яё])/g, function (m, p, c) { return p + c.toUpperCase(); }); }          // gap boshi — katta harf ({name} boshida bo'lsa ham)
+  /* v130: taom nomida qavs bo'lsa — «лепёшка (нон) (514 ккал)» emas, «лепёшка (нон) — 514 ккал» (barcha tillar) */
+  function dblPar(x) { return x.replace(/(\([^()]*\))\s+\((\d[^()]*?(?:ккал|kkal|kcal))\)/g, '$1 — $2'); }
+  function fillD(s, o, g) { o = o || {}; s = String(s).replace(/\{([^{}|]+)\|([^{}|]+)\}/g, function (m, f, mm) { return g === 'm' ? mm : f; }).replace(/\{(\w+)\}/g, function (m, k) { var v = o[k]; if (v == null && k === 'Src' && o.src != null) { v = String(o.src); v = v.charAt(0).toUpperCase() + v.slice(1); } return v != null ? v : ''; }).replace(/\s+([,.!?])/g, '$1').replace(/\s{2,}/g, ' ').trim().replace(/(^|[.!?]\s+)([a-zа-яё])/g, function (m, p, c) { return p + c.toUpperCase(); }); return dblPar(s); }          // gap boshi — katta harf ({name} boshida bo'lsa ham)
   /* o = { lang, mode, i | pick(key, n) } */
   function ruN(n, a, b, c) { n = Math.abs(n) % 100; var m = n % 10; return n > 10 && n < 20 ? c : m === 1 ? a : m >= 2 && m <= 4 ? b : c; }
   function plRu(t) { return String(t).replace(/(\d+)(\s+)(дней|дня|день)(?![а-яё])/g, function (x, n, sp) { return n + sp + ruN(+n, 'день', 'дня', 'дней'); }).replace(/(\d+)(\s+)(раз|раза)(?![а-яё])/g, function (x, n, sp) { return n + sp + ruN(+n, 'раз', 'раза', 'раз'); }); }          // v103: «4 дней» → «4 дня»
@@ -138,7 +140,7 @@
       va: ' и ', chipT: 'Вместо этого:'
     }
   };
-  function fill(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }); }
+  function fill(s, o) { return dblPar(String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m; })); }
   function srcText(src, L) { var nm = (src || []).map(function (x) { return String(x.name).replace(/\s*\([^)]*\)/g, '').trim().toLowerCase(); }); return nm.length ? nm.join(TX[L].va) : (L === 'ru' ? 'еда' : 'ovqat'); }
   /* variant tanlash: jiddiy — 0–2; hazil — 0–5; oxirgi ishlatilgani takrorlanmaydi (last — oxirgi indeks) */
   function variant(id, mode, last, seed) { var n = list('r_' + id, 'uz', mode).length; if (n <= 1) return 0; var i = Math.abs(num(seed)) % n; if (i === last) i = (i + 1) % n; return i; }
