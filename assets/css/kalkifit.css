@@ -150,6 +150,10 @@ html.fs-big .sl{--a-fs-hero:64px;--a-fs-title:36px;--a-fs-h2:23px;--a-fs-body:18
 .sl{--g-lo:#B4512C;--g-mid:#B8860B;--g-hi:#2F5E46;--g-off:.42}
 @media (prefers-color-scheme:dark){html:not([data-theme=light]) .sl{--g-lo:#E28A62;--g-mid:#E4B24C;--g-hi:#7CC59C;--g-off:.45}}
 html[data-theme=dark] .sl{--g-lo:#E28A62;--g-mid:#E4B24C;--g-hi:#7CC59C;--g-off:.45}
+/* v131: «Haqiqiy piyola» — choy rangi (iliq, tiniq; Tun'da yorqinroq), kosa chizig'i */
+.sl{--a-tea-a:172,88,26;--a-tea-b:208,132,58;--a-tea-k:1.18;--a-cup-line:var(--a-ink-3)}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .sl{--a-tea-a:222,146,62;--a-tea-b:238,178,96;--a-tea-k:1.45}}
+html[data-theme=dark] .sl{--a-tea-a:222,146,62;--a-tea-b:238,178,96;--a-tea-k:1.45}
 html:has(.rz.sl){--a-page:#FAF8F5}@media (prefers-color-scheme:dark){html:not([data-theme=light]):has(.rz.sl){--a-page:#1C1A18}}html[data-theme=dark]:has(.rz.sl){--a-page:#1C1A18}          /* v128: ilova atrofi foni (.rz.sl dan tashqarida --a-* yo'q) */
 /* v128: «Hafta xulosasi» hikoyasi (body ichida, .rz.sl dan tashqarida) — A qiymatlari; lavanda (vazn slaydi) yo'q */
 .hk.hk{--hk-over:#9A4322;--hk-mp:#B4512C;--hk-mf:#C9965A;--hk-mc:#7C6A55;--hk-ink:#211A15;--hk-mut:#54483F;--hk-acc:#B4512C;--hk-acc2:#B4512C;--hk-ok:#2F5E46;--hk-warn:#9A6A2E;--hk-bg:#FAF8F5;--hk-card:#FFFFFF;--hk-line:#ECE5DD;--hk-water:#2F5E46;font-family:'KF Manrope','Manrope',system-ui,sans-serif}
@@ -3198,3 +3202,16 @@ html[lang=ru] .rz.sl :is(.mk-row .mk-w,.sl-bju .mh,.m>small,.sl-type small){hyph
 .rz.sl .sl-type>#fdTSum{flex-shrink:0;max-width:100%;padding-inline-end:3px}          /* WebKit: zaxira shrift (қ) min-content dan 1–2 px keng — so'z bo'linmasin */
 .rz.sl[data-view] .rz-main .ml-h>.ml-k{flex:0 1 auto;min-width:min-content}.rz.sl[data-view] .rz-main .ml-h .ml-sub,.rz.sl[data-view] .rz-main .ml-h .ml-sub>.ct{white-space:normal}          /* v130: «2 та маҳсулот» so'z bo'yicha o'raladi — «800 ккал» siqilmaydi */
 .rz.sl[data-view] .rz-main .ml-h>.ml-k>*{flex:0 0 auto;min-width:min-content;overflow:visible}          /* raqam va «ккал» siqilmaydi — tor bo'lsa «ккал» raqam ostiga */
+
+/* v131: piyola ko'rinishlari — html[data-piyola] (1 «Haqiqiy piyola» | 2 «Toza halqa»); suyuqlik hech qachon raqam/yozuv zonasiga chiqmaydi (kalkifit-piyola.js lim()) */
+.rz .kv-ctr.kp-txt :is(#kOdo,small,span:last-child){text-shadow:0 0 2px var(--a-card),0 0 6px var(--a-card)}          /* fon rangidagi halo */
+html[data-piyola="1"] .rz .kp-liq{inset:0;width:100%;height:100%;border-radius:0}
+html[data-piyola="1"] .rz :is(.kp-rim,.kp-steam){display:none}
+html[data-piyola="1"] .rz .sl-vessel .kv-ctr.kp-txt{inset:0 0 auto 0;height:54.5%;padding:0;justify-content:flex-end}
+html[data-piyola="1"] .rz.sl .sl-big{--kpw:min(74vw,268px,38vh,100vw - 72px)}html[data-piyola="1"] .rz.sl[data-view=today] .rz-main .sl-big:not(.x) .sl-vessel{width:var(--kpw);border-radius:16px}          /* piyola keng: halqaning «100vw − 150px» chegarasi kerak emas */
+html[data-piyola="1"] .rz.sl .kv-ctr.kp-txt .kp-odo,html[data-piyola="1"] .rz.sl .kv-ctr.kp-txt .kp-n #kLeft{font-size:calc(var(--kpw) * .19)}
+html[data-piyola="1"] .rz .kp-spill i:nth-child(1){left:5%;top:59%}html[data-piyola="1"] .rz .kp-spill i:nth-child(2){left:95%;top:60%}html[data-piyola="1"] .rz .kp-spill i:nth-child(3){left:86%;top:58%}
+#kpVar{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 4px);transform:translateX(-50%);z-index:9000;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(33,26,21,.86);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#kpVar button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#F2ECE6;font:600 14px/1 'KF Manrope','Manrope',system-ui,sans-serif;cursor:pointer}
+#kpVar button[aria-pressed=true]{background:#B4512C;color:#fff}
+@media (max-width:359px){html:not([data-piyola="1"]) .rz.sl[data-view=today] .rz-main .sl-big:not(.x) .sl-vessel{width:min(66vw,100vw - 104px,34vh)}}          /* v131 «Toza halqa», 320 px: yozuv halqa ichiga sig'sin (katta shriftda ham) */
