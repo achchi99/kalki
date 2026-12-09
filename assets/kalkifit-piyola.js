@@ -13,10 +13,10 @@
     if (!/\.pages\.dev$/.test(location.hostname) && !/[?&]piyola=/.test(location.search)) return; if (document.getElementById('kpVar')) return;
     var d = document.createElement('div'); d.id = 'kpVar'; d.setAttribute('data-cyr', 'skip'); d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Piyola varianti');
     d.innerHTML = '<button type="button" data-v="1">1 · Piyola</button><button type="button" data-v="2">2 · Halqa</button>';
-    Array.prototype.forEach.call(d.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === PV)); b.addEventListener('click', function () { try { localStorage.setItem('kalki_piyola', b.getAttribute('data-v')); } catch (e) {} location.reload(); }); });
-    document.body.appendChild(d);
+    Array.prototype.forEach.call(d.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === PV)); b.addEventListener('click', function () { var v = b.getAttribute('data-v'); try { localStorage.setItem('kalki_piyola', v); } catch (e) {} if (/[?&]piyola=/.test(location.search)) location.search = location.search.replace(/([?&]piyola=)[12]/, '$1' + v); else location.reload(); }); });
+    (document.querySelector('.rz.sl') || document.body).appendChild(d);          // ilova ichida — A tokenlari (--a-*) ishlaydi
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', panel); else panel();
+  var pT = setInterval(function () { if (document.querySelector('.rz.sl') || document.readyState === 'complete') { clearInterval(pT); panel(); } }, 300);
   try { R = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { R = false; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function $(s, r) { return (r || document).querySelector(s); }
@@ -73,10 +73,10 @@
       }
       return true;
     },
-    size: function () { if (!this.cv) return; var r = this.cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); this.W = Math.max(10, r.width); this.cv.width = Math.round(this.W * d); this.cv.height = Math.round(this.W * d); this.ctx.setTransform(d, 0, 0, d, 0, 0); this.lim(); },
+    size: function () { if (!this.cv) return; var r = this.cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); this.W = Math.max(10, r.width); this.H = this.v === 1 ? Math.max(10, r.height) : this.W; this.cv.width = Math.round(this.W * d); this.cv.height = Math.round(this.H * d); this.ctx.setTransform(d, 0, 0, d, 0, 0); this.lim(); },          // 1: past canvas (faqat kosa; yozuv uning ustida oqimda)
     lim: function () {          // suyuqlik chegaralari (canvas koordinatasida): yB — tub, yTop — eng yuqori sath (bundan tepaga hech qachon chiqmaydi)
       var W = this.W; if (!W) return;
-      if (this.v === 1) { this.yM = W * .59; this.yB = W * .895; this.yTop = this.yM + W * .014; return; }
+      if (this.v === 1) { this.yM = W * .186; this.yB = this.yM + W * .305; this.yTop = this.yM + W * .014; return; }
       var b = 0, cr = this.cv.getBoundingClientRect(), sc = cr.width ? W / cr.width : 1;
       if (this.txt) Array.prototype.forEach.call(this.txt.children, function (e) { var r = e.getBoundingClientRect(); if (r.height) b = Math.max(b, r.bottom); });
       this.yB = W; this.yTop = clamp(b ? (b - cr.top) * sc + W * .035 : W * .7, W * .55, W * .92);          // «kkal» yozuvining ostidan pastda
@@ -135,11 +135,11 @@
       if (!this.ctx || !this.W) return; var c = this.ctx, W = this.W, k = this.ov, dk = this.dk || 1, i, one = this.v === 1;
       var fr = this.pts(tt, false), bk = this.pts(tt, true), ko = one ? k * .45 : k, lA = this.mix(this.cA, this.cO, ko), lB = this.mix(this.cB, this.cO, ko); this.cur = fr;
       var aB = one ? .34 * dk : .08 * dk + .1 * k, aF = one ? .5 * dk + .12 * k : .11 * dk + .2 * k;
-      c.clearRect(0, 0, W, W); c.save();
+      var H = this.H || W; c.clearRect(0, 0, W, H); c.save();
       if (one) { c.fillStyle = 'rgba(0,0,0,' + (.07 * dk) + ')'; c.beginPath(); c.ellipse(W / 2, this.yB + W * .056, W * .2, W * .014, 0, 0, Math.PI * 2); c.fill(); this.bowl(c, W); c.fillStyle = this.bg; c.fill(); c.clip(); }
       else { c.beginPath(); c.arc(W / 2, W / 2, W / 2, 0, Math.PI * 2); c.clip(); c.fillStyle = this.bg; c.fillRect(0, 0, W, W); }
       if (this.lv > .003) {
-        [[bk, lB, aB], [fr, lA, aF]].forEach(function (L) { c.beginPath(); c.moveTo(-2, W + 2); for (i = 0; i <= N; i++) c.lineTo(W * i / N, L[0][i]); c.lineTo(W + 2, W + 2); c.closePath(); c.fillStyle = 'rgba(' + L[1] + ',' + L[2].toFixed(3) + ')'; c.fill(); });
+        [[bk, lB, aB], [fr, lA, aF]].forEach(function (L) { c.beginPath(); c.moveTo(-2, H + 2); for (i = 0; i <= N; i++) c.lineTo(W * i / N, L[0][i]); c.lineTo(W + 2, H + 2); c.closePath(); c.fillStyle = 'rgba(' + L[1] + ',' + L[2].toFixed(3) + ')'; c.fill(); });
         c.beginPath(); for (i = 0; i <= N; i++) c[i ? 'lineTo' : 'moveTo'](W * i / N, fr[i]); c.strokeStyle = 'rgba(' + lA + ',' + ((one ? .7 : .42) + .2 * k).toFixed(3) + ')'; c.lineWidth = one ? 1.6 : 1.4; c.stroke();
       }
       if (one) {          // nozik milliy naqsh: gardish ostidagi ingichka belbog' (ikki chiziq + kichik ravoqlar)
