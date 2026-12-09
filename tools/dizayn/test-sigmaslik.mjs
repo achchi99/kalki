@@ -33,6 +33,8 @@ const SC = [
   { n: 'bugun-bosh', st: () => seed({}), scope: '#rzMain' },
   { n: 'bugun-to\'la', st: () => seed({ food: FULL, steps: 12000, ex: 90, water: 6 }), scope: '#rzMain' },
   { n: 'bugun-makro-oshdi', st: () => seed({ food: OVER, steps: 0, ex: 0 }), scope: '#rzMain' },
+  { n: 'piyola-v1', st: () => seed({ food: FULL }), scope: '.sl-big' },          // v131: «Haqiqiy piyola» — yozuv piyola ustida, kesilmaydi
+  { n: 'piyola-v1-ortiq', st: () => seed({ food: OVER, steps: 0, ex: 0 }), scope: '.sl-big' },
   { n: 'bugun-qadam0-mashq90', st: () => seed({ food: FULL, steps: 0, ex: 90 }), scope: '#rzMain' },
   { n: 'bugun-qadam12000-mashq0', st: () => seed({ food: FULL, steps: 12000, ex: 0 }), scope: '#rzMain' },
   /* v94: iPhone web — qo'lda qadam rejimi («Введите шаги» tugmasi) va mashq 0 («Добавить тренировку»): karta ekran tagida (sticky tugma ishga tushadi) va ekranning o'rtasida; 390 px */

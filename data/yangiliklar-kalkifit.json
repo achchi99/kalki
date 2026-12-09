@@ -2,6 +2,25 @@
  "app": "kalkifit",
  "items": [
   {
+   "v": 128,
+   "d": "2026-12-09",
+   "np": true,
+   "bn": {
+    "uz": "Yangilanish: piyola",
+    "ru": "Обновление: пиала"
+   },
+   "items": [
+    {
+     "uz": "Kaloriya endi haqiqiy piyolada: yegan sari choy to'lib boradi",
+     "ru": "Калории теперь в настоящей пиале: чем больше съели, тем полнее чай"
+    },
+    {
+     "uz": "Piyolani bossangiz choy chayqaladi — telefonni qiyshaytirish ruxsati endi so'ralmaydi",
+     "ru": "Нажмите на пиалу — чай колыхнётся; разрешение на наклон телефона больше не запрашивается"
+    }
+   ]
+  },
+  {
    "v": 127,
    "d": "2026-12-09",
    "np": true,

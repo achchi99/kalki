@@ -327,14 +327,8 @@
   function toast(msg) { var el = $('#toast'); el.textContent = msg; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('on'); }, 1700); }
   function bindAdd() { $$('[data-add]').forEach(function (b) { b.onclick = function () { sheet(true, b.getAttribute('data-add')); }; }); }
 
-  /* ---------- telefon qiyshayishi (iOS: birinchi bosishda ruxsat) ---------- */
-  var orientOK = false;
-  function orient() {
-    if (orientOK || R) return;
-    var on = function () { orientOK = true; window.addEventListener('deviceorientation', function (e) { if (e.gamma == null) return; Cup.sensor = true; Cup.tiltT = clamp(-e.gamma, -32, 32) * Math.PI / 180; Cup.wake(); }); panelNote(); };
-    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') DeviceOrientationEvent.requestPermission().then(function (s) { if (s === 'granted') on(); else panelNote('yoq'); }).catch(function () { panelNote('yoq'); });
-    else if ('DeviceOrientationEvent' in window) on();
-  }
+  /* v131: telefon qiyshayishi va ruxsat so'rovi olib tashlandi (iOS har ochilishda so'rardi) */
+  function orient() {}
 
   /* ---------- prototip paneli: fon, tun, ism, holat, «Qayta ko'rish» ---------- */
   function panel() {
@@ -345,7 +339,7 @@
       '<div class="tools"><div class="g"><span class="lb">Qayta ko\'rish</span>' + [['open', 'Ochilish'], ['add', 'Ovqat qo\'shish'], ['days', 'Kunlar'], ['goal', 'Maqsadga yetish'], ['over', 'Me\'yordan oshish'], ['draw', 'Chizilish'], ['mac', 'Makro'], ['reset', 'Asl holat']].map(function (x) { return '<button type="button" data-p="re" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       '<div class="g"><span class="lb">Maslahatchi</span>' + [['auto', 'Avto'], ['happy', 'Xursand'], ['think', 'O\'ychan'], ['joke', 'Hazilkash'], ['worry', 'Tashvishli'], ['sleep', 'Uxlayotgan']].map(function (x) { return P('mood', x[0], x[1], moodSel === x[0]); }).join('') + '</div>' +
       '<div class="g"><span class="lb">Ism</span>' + Z.arr('names').map(function (n, j) { return P('ism', j, n, j === nameI); }).join('') + '</div>' +
-      '<div class="g"><span class="lb">Qiyshayish</span><button type="button" data-p="tilt">Ruxsat so\'rash</button><span class="lb" id="tiltNote">' + (R ? 'reduced-motion yoqilgan — animatsiya o\'chiq' : 'piyolani bosing') + '</span></div></div>';
+      '</div>';
     document.body.insertBefore(b, document.body.firstChild);
     b.addEventListener('click', function (e) {
       var x = e.target.closest('[data-p]'); if (!x) return; var p = x.getAttribute('data-p'), v = x.getAttribute('data-v');
@@ -354,7 +348,6 @@
       if (p === 'tun') { theme = theme === 'dark' ? 'light' : 'dark'; ls('theme', theme); H.setAttribute('data-theme', theme); $('meta[name=theme-color]').setAttribute('content', theme === 'dark' ? '#1C1A18' : '#FAF8F5'); }
       if (p === 'mood') { moodSel = v; ls('mood', v); mood(true); }
       if (p === 'ism') { nameI = +v; ls('ism', v); $('#nm').textContent = Z.arr('names')[nameI]; talk(); }
-      if (p === 'tilt') orient();
       if (p === 're') replay(v);
       $$('[data-p="' + p + '"]', b).forEach(function (y) { if (y.hasAttribute('aria-pressed')) y.setAttribute('aria-pressed', p === 'tun' ? String(theme === 'dark') : String(y === x)); });
       if (p === 'fon' || p === 'tun') { Cup.colors(); Cup.draw(performance.now() / 1000); }
