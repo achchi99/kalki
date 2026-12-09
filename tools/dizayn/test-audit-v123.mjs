@@ -96,7 +96,7 @@ try {
     const p = await open(br, BASE, { lang: 'uz', st, hour: 14, settle: 1200 });
     try {
       assert.equal(await p.locator('#rzToast.show').count(), 0, 'ochilganda toast');
-      const sq = (await p.innerText('#sqChip')).replace(/\s+/g, ' ').trim(); assert.match(sq, /^Ovqat sifati \d+ (Yaxshi|O'rtacha|Yaxshilash mumkin)$/, 'sifat yorlig\'i: ' + sq);          // v129: nom · raqam · bir so'zli baho
+      const sq = (await p.innerText('#sqChip')).replace(/\s+/g, ' ').trim(); assert.match(sq, /^Ovqat sifati \d+ \/ 100 (Yaxshi|O'rtacha|Yaxshilash mumkin)$/, 'sifat yorlig\'i: ' + sq);          // v129: nom · raqam · bir so'zli baho
       await p.click('#wkStrip [data-d="' + D.addDays(T0, -1) + '"]'); await p.waitForTimeout(900);
       await p.evaluate(() => { window.__s = []; const f = () => { const e = document.getElementById('kLeft'); if (e) window.__s.push(e.textContent); if (window.__s.length < 80) requestAnimationFrame(f); }; requestAnimationFrame(f); });
       await p.click('[data-act=wktoday]'); await p.waitForTimeout(1500); const s0 = await p.evaluate(() => window.__s), s = s0.slice(Math.max(0, s0.findIndex((x) => x !== s0[0])));          // bosishdan oldingi (kechagi) kadrlar hisobga olinmaydi

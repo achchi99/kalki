@@ -146,6 +146,10 @@ html[data-theme=dark] .sl{--a-bg:#1C1A18;--a-card:#252220;--a-card-2:#2F2B28;--a
 html.fs-big .sl{--a-fs-hero:64px;--a-fs-title:36px;--a-fs-h2:23px;--a-fs-body:18px;--a-fs-sm:15.5px;--a-fs-xs:14.5px}
 .sl{--a-steam-c:rgba(var(--a-steam),.8);--a-spill:rgb(var(--a-liq-over));--a-liq-ca:rgb(var(--a-liq-a));--a-liq-cb:rgb(var(--a-liq-b))}          /* v127: bug' va toshish tomchisi rangi (uchlik tokenlardan) */
 .sl{--a-sqmid:#8C6A3A}@media (prefers-color-scheme:dark){html:not([data-theme=light]) .sl{--a-sqmid:var(--a-mac-f)}}html[data-theme=dark] .sl{--a-sqmid:var(--a-mac-f)}          /* v128: sifat «o'rta» — yorug'da to'qroq oltin (yoy ↔ fon ≥ 3:1) */
+/* v130: «Ovqat sifati» o'lchagichi zonalari — terrakota · oltin · chuqur yashil (yorug'da fonga ≥ 3:1); --g-off — faol bo'lmagan zona */
+.sl{--g-lo:#B4512C;--g-mid:#B8860B;--g-hi:#2F5E46;--g-off:.42}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .sl{--g-lo:#E28A62;--g-mid:#E4B24C;--g-hi:#7CC59C;--g-off:.45}}
+html[data-theme=dark] .sl{--g-lo:#E28A62;--g-mid:#E4B24C;--g-hi:#7CC59C;--g-off:.45}
 html:has(.rz.sl){--a-page:#FAF8F5}@media (prefers-color-scheme:dark){html:not([data-theme=light]):has(.rz.sl){--a-page:#1C1A18}}html[data-theme=dark]:has(.rz.sl){--a-page:#1C1A18}          /* v128: ilova atrofi foni (.rz.sl dan tashqarida --a-* yo'q) */
 /* v128: «Hafta xulosasi» hikoyasi (body ichida, .rz.sl dan tashqarida) — A qiymatlari; lavanda (vazn slaydi) yo'q */
 .hk.hk{--hk-over:#9A4322;--hk-mp:#B4512C;--hk-mf:#C9965A;--hk-mc:#7C6A55;--hk-ink:#211A15;--hk-mut:#54483F;--hk-acc:#B4512C;--hk-acc2:#B4512C;--hk-ok:#2F5E46;--hk-warn:#9A6A2E;--hk-bg:#FAF8F5;--hk-card:#FFFFFF;--hk-line:#ECE5DD;--hk-water:#2F5E46;font-family:'KF Manrope','Manrope',system-ui,sans-serif}
@@ -3127,3 +3131,49 @@ html.fs-big .sl{--a-ty-stat:27px;--a-ty-metric:23px;--a-ty-label:17px;--a-ty-cap
 @media (max-width:360px){.rz.sl[data-view=today] .rz-main .sl-bju{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);column-gap:var(--a-s2)}}
 .rz.sl[data-view=today] .rz-main .sl-bju .mh{overflow-wrap:anywhere}          /* oxirgi chora: 320 px × 1,3 RU «Углеводы» */
 .rz.sl[data-view=today] .rz-main .kv-ctr.kp-txt>span:last-child{text-shadow:0 0 2px var(--a-card),0 0 5px var(--a-card),0 0 9px var(--a-card)}          /* «kkal» suyuqlik chizig'i ustida ham o'qiladi */
+/* ===== v130: «Ovqat sifati» o'lchagichi va «Kletchatka» — bitta qolip: nom → rasm (60 px) → qiymat (bir xil shrift, baseline) → baho so'zi; ustunlar markazda ===== */
+.rz.sl[data-view=today] .rz-main .sl-bju.bj3 .bj-duo{grid-template-rows:auto 60px auto auto;row-gap:6px}
+.rz.sl[data-view=today] .rz-main .sl-bju.bj3 .bj-duo>.bj-cell{grid-row:1/5;grid-template-rows:subgrid;row-gap:6px;justify-items:center;text-align:center}
+.rz.sl[data-view=today] .rz-main .bj-duo>.bj-cell>.bc-l{align-self:start;justify-self:center;text-align:center}
+.rz.sl[data-view=today] .rz-main .bj-duo>.bj-cell>.sq-md,.rz.sl[data-view=today] .rz-main .bj-duo>.bj-cell>.fb-lv{align-self:end;justify-self:center}
+.rz.sl[data-view=today] .rz-main .bj-duo>.bj-cell>.bj-v{align-self:baseline;justify-self:center;display:block;white-space:nowrap}
+.rz.sl[data-view=today] .rz-main .bj-duo>.bj-cell>.bj-w{align-self:start;justify-self:center}
+.rz.sl[data-view=today] .rz-main .bj-duo .bj-v b{position:static;display:inline;font:700 var(--a-ty-metric)/1.25 var(--a-ff-text);color:var(--a-ink);letter-spacing:-.01em}
+.rz.sl[data-view=today] .rz-main .bj-duo .bj-v small{font:500 var(--a-ty-caption)/1.25 var(--a-ff-text);color:var(--a-ink-2)}
+.rz.sl[data-view=today] .rz-main .bj-duo .bj-w{display:block;margin:0;font:500 var(--a-ty-caption)/1.3 var(--a-ff-text);color:var(--a-ink-2);white-space:normal;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.rz.sl[data-view=today] .rz-main .kc-sq .sq-md{width:108px;height:60px}
+.rz.sl[data-view=today] .rz-main .kc-sq .sq-md svg{display:block;width:108px;height:60px;overflow:visible}
+.rz.sl[data-view=today] .rz-main .kc-sq .sq-z{stroke-width:8;opacity:var(--g-off);transition:opacity 500ms cubic-bezier(.22,1,.36,1)}
+.rz.sl[data-view=today] .rz-main .kc-sq .sq-zl{stroke:var(--g-lo)}.rz.sl[data-view=today] .rz-main .kc-sq .sq-zm{stroke:var(--g-mid)}.rz.sl[data-view=today] .rz-main .kc-sq .sq-zh{stroke:var(--g-hi)}
+.rz.sl[data-view=today] .rz-main .kc-sq.sq-lo .sq-zl,.rz.sl[data-view=today] .rz-main .kc-sq.sq-mid .sq-zm,.rz.sl[data-view=today] .rz-main .kc-sq.sq-hi .sq-zh{opacity:1}
+.rz.sl[data-view=today] .rz-main .kc-sq .sq-nd line{stroke:var(--a-ink);stroke-width:2.6;stroke-linecap:round}
+.rz.sl[data-view=today] .rz-main .kc-sq .sq-hub{fill:var(--a-ink)}.rz.sl[data-view=today] .rz-main .kc-sq .sq-hub2{fill:var(--a-card)}
+.rz.sl[data-view=today] .rz-main .kc-sq.sq-off .sq-hub,.rz.sl[data-view=today] .rz-main .kc-sq.sq-off .sq-hub2{display:none}
+.rz.sl[data-view=today] .rz-main .bj-fb .fb-lv{height:60px;justify-content:center;padding-bottom:6px}
+.rz.sl[data-view=today] .rz-main .bj-fb .lf{width:16px;height:30px}
+.rz.sl[data-view=today] .rz-main .bj-fb.ok .fbv{color:var(--a-ink)}
+@media (prefers-reduced-motion:reduce){.rz.sl[data-view=today] .rz-main .kc-sq .sq-z,.rz.sl[data-view=today] .rz-main .kc-sq .sq-nd{transition:none}}
+/* v130: so'z o'rtasidan defissiz bo'linmasin — RU da brauzer defis bilan bo'ladi; UZ/ЎЗ da so'z butun qoladi (joy tuzilma bilan beriladi) */
+html[lang=ru] body{hyphens:auto;-webkit-hyphens:auto}
+.rz.sl .ml-h .m{min-width:auto}.rz.sl .ml-h .m b{overflow-wrap:normal;word-break:normal}
+.rz.sl[data-view=today] .rz-main .ml-k{flex-wrap:wrap;row-gap:0;min-width:0}
+.rz.sl .mr .mv{display:block;white-space:normal;min-width:0}.rz.sl .mr .mv b{display:inline}.rz.sl .mr .mv small{display:inline;white-space:nowrap}
+/* v130: tor ekran + katta matn — so'z butun qoladi: qiymat/tugma kerak bo'lsa keyingi qatorga o'tadi (tuzilma), so'z ichidan bo'linmaydi */
+.rz.sl .rz-row{flex-wrap:wrap;row-gap:2px}
+.rz.sl .rz-row>.m{flex:1 1 8em;min-width:min-content}.rz.sl .rz-row>.m>b{overflow-wrap:normal;word-break:normal}
+.rz.sl .rz-row>.v{flex:0 1 auto;margin-left:auto;min-width:min-content;overflow-wrap:normal;word-break:normal;text-align:right}
+.rz.sl .ta-ml{overflow-wrap:normal;word-break:normal}
+.rz.sl .pl-per{flex-wrap:wrap}.rz.sl .pl-pc{flex:1 1 auto;min-width:min-content;overflow-wrap:normal;padding:4px 8px}
+.rz.sl .fc-big{grid-template-columns:repeat(auto-fit,minmax(min(100%,5.5em),1fr))}.rz.sl .fc-b span{overflow-wrap:normal;word-break:normal}
+.rz.sl .tt-cb .m b{overflow-wrap:normal;word-break:normal}
+@media (max-width:360px){.rz.sl .tt-cb{padding:12px 44px 12px 12px;gap:10px}.rz.sl .tt-cb .sl-ci{width:32px;height:32px;flex:none}}
+.rz.sl .sl-sec2{flex-wrap:wrap;row-gap:2px}.rz.sl .sl-sec2>.sl-secv{margin-left:auto}
+.rz.sl .m>b,.rz.sl .m>span,.rz.sl .ta-ml{overflow-wrap:break-word;word-break:normal}          /* «anywhere» min-content'ni harfgacha kichraytiradi — flex nomni so'z ichidan bo'lib yuborardi */
+.rz.sl .ta-mxb .ta-m{grid-template-columns:minmax(min-content,7.2em) minmax(24px,1fr) auto;column-gap:8px}          /* nom ustuni eng uzun so'zdan tor bo'lmaydi */
+.rz.sl :is(.tl-card,.sl-hkc){flex-wrap:wrap;row-gap:8px}.rz.sl :is(.tl-card,.sl-hkc)>.m{flex:1 1 9em}          /* tor ekran + katta matn: nom ikonka/grafik yonida sig'masa — ostiga tushadi */
+.rz.sl .sl-sec2.sl-sec2k>h3{flex:1 1 auto;min-width:min-content}.rz.sl .sl-sec2.sl-sec2k>.sl-secv{flex:0 0 auto;margin-left:auto}          /* «Еда за сегодня» + jami: sig'masa jami keyingi qatorga */
+.rz.sl .sl-sec2.sl-sec2k{row-gap:8px}
+.rz .in-scr .in-r{animation:none;opacity:1;transform:none}          /* v130: tanishtiruv kartasining pastki qatori («Плов · 1 тарелка · 475 ккал») darhol ko'rinadi — kechikkan fadeUp ba'zi qurilmalarda boshlanmay bo'sh joy qoldirardi */
+.rz.sl .tl-card>.m{flex-basis:11em}
+.rz.sl .ml-h>.ml-k{flex:0 1 auto;min-width:0;white-space:normal}.rz.sl .ml-h>.ml-k>*{white-space:nowrap}
+.rz.sl[data-view=today] .rz-main .bj-duo .bj-v>small{display:inline;margin:0;flex-direction:initial;white-space:nowrap}.rz.sl[data-view=today] .rz-main .bj-duo .bj-w{display:block;margin:0}          /* v130: «43 / 100» bitta qatorda (eski .kc-sq small — ustun edi) */

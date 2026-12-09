@@ -12,7 +12,7 @@ try {
     const W = lang === 'ru' ? { fb: 'Клетчатка', g: 'г', unk: 'нет данных', tef: /\+\d+ ккал/ } : { fb: 'Kletchatka', g: 'g', unk: "ma'lumot yo'q", tef: /\+\d+ kkal/ };
     /* 1. Bugun qatori, ≈, «i» */
     let p = await open(br, BASE, { w: 390, h: 844, lang, st: seed({ food: week }), hour: 20, reduced: true, settle: 500 });
-    const row = await txt(p, '#fbRow'); assert.match(row, new RegExp('^' + W.fb + ' \\d+(,\\d)? / \\d+ ' + W.g + '$'), row); assert.ok(!row.includes('≈'), 'ma\'lum taomlar — ≈ yo\'q: ' + row);
+    const row = await txt(p, '#fbRow'); assert.match(row, new RegExp('^' + W.fb + ' \\d+(,\\d)? / \\d+ ' + W.g + ' ' + (lang === 'ru' ? '(Мало|Средне|Достаточно)' : "(Kam|O'rtacha|Yetarli)") + '$')          /* v130: ostida baho so'zi */, row); assert.ok(!row.includes('≈'), 'ma\'lum taomlar — ≈ yo\'q: ' + row);
     const cols = await p.locator('#bjuCard .mk-row').count(); assert.equal(cols, 3, 'BJU — 3 ustun (kletchatka 4-makro emas)');
     await p.click('#fbRow'); await p.waitForSelector('#rzSheet'); const sh = await txt(p, '#rzSheet'); assert.match(sh, lang === 'ru' ? /пищевые волокна/ : /hazm bo'lmaydigan tola/); assert.match(sh, lang === 'ru' ? /14 г на каждые 1000 ккал/ : /14 g, kamida 25 g/); assert.equal(await p.locator('#fbUnk').count(), 0);
     assert.deepEqual(p.errs, []); await p.context().close();
