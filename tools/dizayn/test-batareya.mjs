@@ -35,8 +35,9 @@ try {
   ok('Oddiy qayta chizish (tab, suv) — piyola qaytadan quyilmaydi; ovqat qo\'shilsa daraja ko\'tariladi');
   /* 4. v132: 23 s dan keyin Bugun ekranida birorta animatsiya yoki sikl yurmaydi (bo'sh holat — CPU ~0) */
   await p.waitForTimeout(23000); const run = await p.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').map((a) => (a.animationName || a.constructor.name) + ' @' + (a.effect && a.effect.target ? (a.effect.target.id || a.effect.target.className.baseVal || a.effect.target.className) : '')));
-  assert.deepEqual(run, [], 'bo\'sh Bugun — yurayotgan animatsiya yo\'q'); assert.equal((await cup(p)).run, false, 'piyola sikli to\'xtagan'); assert.deepEqual(p.errs, []); await p.context().close();
-  ok('v132: 20 s tinchlikdan keyin bug\' so\'nadi — Bugun ekranida birorta animatsiya yurmaydi (bo\'sh holatda CPU ~0)');
+  const other = run.filter((s) => !/^kpStm /.test(s)); assert.deepEqual(other, [], 'bo\'sh Bugun — bug\'dan boshqa yurayotgan animatsiya yo\'q'); assert.ok(run.length <= 4, 'bug\' — ko\'pi bilan 4 tola (CSS transform/opacity): ' + run);          /* v132 pardoz: bug\' piyola ko\'rinib turganda doimiy (foydalanuvchi tanlovi) */
+  await p.evaluate(() => { const m = document.querySelector('.rz-main'); m.lastElementChild.scrollIntoView({ block: 'end' }); }); c = await kut(() => cup(p), (x) => !x.run); assert.equal(c.run, false, 'piyola ekrandan chiqdi — bug\' to\'xtadi'); assert.equal(await p.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.animationName === 'kpStm').length), 0, 'ekrandan chiqqanda kpStm yurmaydi'); assert.deepEqual(p.errs, []); await p.context().close();
+  ok('v132: 23 s dan keyin faqat bug\' (≤ 4 CSS tola) yuradi, boshqa animatsiya yo\'q; piyola ekrandan chiqsa bug\' ham to\'xtaydi');
   /* 5. reduced-motion — siklsiz, suyuqlik darhol o'z darajasida */
   p = await open({ reduced: true }); c = await cup(p); assert.ok(!c.run && Math.abs(c.lv - c.tgt) < .001 && c.tgt > 0, 'reduced-motion: sikl yo\'q, daraja darhol: ' + JSON.stringify(c)); assert.equal(await p.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length), 0); await p.context().close();
   ok('prefers-reduced-motion — piyola harakatsiz, suyuqlik darhol o\'z darajasida');

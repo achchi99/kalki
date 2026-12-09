@@ -1,6 +1,6 @@
 /* kalki.uz — KalkiFit «Dasturxon» (A) Bugun ekrani: piyola (3/4 ko'rinish, ichida choy va bug'), raqam g'ildiragi, ovqat uchib tushishi, maslahatchi qiyofasi.
  * Faqat KO'RINISH: hech narsa hisoblamaydi va saqlamaydi — qiymatlarni ilova (assets/kalkifit-app.js renderToday) beradi.
- * Qoidalar: SVG + faqat transform/opacity (CSS); sahifa yashirilsa, piyola ekrandan chiqsa yoki 20 s tinch tursa — to'xtaydi;
+ * Qoidalar: SVG + faqat transform/opacity (CSS); bug' piyola ko'rinib turganda doimiy, yaltiroq 20 s tinchlikdan keyin to'xtaydi; sahifa yashirilsa yoki piyola ekrandan chiqsa — hammasi to'xtaydi;
  * reduced-motion — statik; sensor/ruxsat YO'Q (v131) — bosishda yuzada halqa to'lqin. Prototip: /kalkifit-dz/a.html */
 (function (root, f) { root.KalkiPiyola = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -42,18 +42,22 @@
   /* ---------- piyola (v132): o'zbek piyolasi, biroz tepadan (3/4) — bitta izchil perspektiva; SVG + CSS (faqat transform/opacity, canvas va rAF sikli yo'q).
      Geometriya (viewBox 200 × 128): og'iz — to'liq ellips (rx 100, ry 24 — balandligi enining 24 %), umumiy balandlik ~118 (eni : balandlik ≈ 1,7 : 1), tag halqasi eni 40 %.
      Choy faqat og'iz ichida: yuzasi — og'iz ellipsi bilan bir xil nisbatdagi ellips; sath (yeyilgan ulush) uni pastdagi tubdan gardishgacha ko'taradi va kattalashtiradi (transform).
-     Bug' — 3 ta CSS tola; harakat 20 s tinchlikdan keyin so'nadi (batareya), ekran/piyola ko'rinmasa — to'xtaydi; reduced-motion — statik.
+     Bug' — 4 ta CSS tola (raqam/«kkal» ustiga chiqmaydi — fit()), piyola ko'rinib turganda doimiy; ekran/piyola ko'rinmasa — to'xtaydi; reduced-motion — statik.
      Telefon qiyshayishi/sensor/ruxsat YO'Q (v131) — bosish nuqtasidan yuzada halqa to'lqin. ---------- */
   var NS = 'http://www.w3.org/2000/svg', IDLE = 20000, uid = 0;
-  function lvl(t) { var e = clamp(t, 0, 1); return { s: (44 + 51 * e) / 95, y: 36 - 11.5 * e }; }          // sath → choy ellipsi masshtabi va markazi (tub: rx 44, y 36 · gardish: rx 95, y 24,5)
+  function lvl(t) { var e = clamp(t, 0, 1); return { s: (40 + 55 * e) / 95, y: 38 - 13.5 * e }; }          // sath → choy ellipsi masshtabi va markazi (tub: rx 40, y 38 — og'izning pastki-markaziy qismi · gardish: rx 95, y 24,5)
+  var STM = [{ dx: -84, sx: -20 }, { dx: -27, sx: -6 }, { dx: 25, sx: 7 }, { dx: 84, sx: 20 }];          // bug' tolalari: choy markazidan og'ish (masshtab bilan) va yuqorida chetga siljish (viewBox birligida)
   function svgHtml() {
     var u = 'kp' + (++uid), body = 'M0,24C1,31 3,42 9,54C20,78 40,96 66,103Q100,111 134,103C160,96 180,78 191,54C197,42 199,31 200,24A100,24 0 0 1 0,24Z', inner = 'M5,25A95,21.5 0 1 0 195,25A95,21.5 0 1 0 5,25Z';
-    var st = [[52, 0], [74, 1], [140, 2]].map(function (a) { return '<path class="kp-s s' + a[1] + '" d="M' + a[0] + ',0c-3.5,-5 3.5,-9 0,-14c-3.5,-5 3.5,-9 0,-14"/>'; }).join('');
+    var sd = 'M0,0c-4.5,-5 4.5,-10 0,-15c-4.5,-5 4.5,-10 0,-15', st = STM.map(function (a, i) { return '<g class="kp-sw"><g class="kp-s s' + i + '"><path class="h" d="' + sd + '" stroke="url(#' + u + 'g)"/><path class="c" d="' + sd + '" stroke="url(#' + u + 'g)"/></g></g>'; }).join('');
     return '<svg class="kp-liq" viewBox="0 0 200 128" focusable="false"><defs>'
       + '<linearGradient id="' + u + 'b" x1="0" x2="1"><stop offset="0" style="stop-color:var(--a-pc-sh)"/><stop offset=".3" style="stop-color:var(--a-pc-hi)"/><stop offset=".62" style="stop-color:var(--a-pc)"/><stop offset="1" style="stop-color:var(--a-pc-sh)"/></linearGradient>'
       + '<linearGradient id="' + u + 'i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a-pc-in)"/><stop offset="1" style="stop-color:var(--a-pc-fl)"/></linearGradient>'
       + '<radialGradient id="' + u + 't" cx=".5" cy=".42" r=".62"><stop offset="0" style="stop-color:rgb(var(--a-tea-b))"/><stop offset=".55" style="stop-color:rgb(var(--a-tea-a))"/><stop offset="1" style="stop-color:rgb(var(--a-tea-d))"/></radialGradient>'
       + '<radialGradient id="' + u + 'h"><stop offset="0" style="stop-color:var(--a-cup-sha)"/><stop offset="1" style="stop-color:var(--a-cup-sha);stop-opacity:0"/></radialGradient>'
+      + '<linearGradient id="' + u + 'g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--a-stm);stop-opacity:0"/><stop offset=".28" style="stop-color:var(--a-stm)"/><stop offset=".7" style="stop-color:var(--a-stm);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--a-stm);stop-opacity:0"/></linearGradient>'
+      + '<radialGradient id="' + u + 'w"><stop offset=".8" style="stop-color:var(--a-tea-sh)"/><stop offset="1" style="stop-color:var(--a-tea-sh);stop-opacity:0"/></radialGradient>'
+      + '<clipPath id="' + u + 's"><path d="M-120,-300H320V25H195A95,21.5 0 0 1 5,25H-120Z"/></clipPath>'
       + '<clipPath id="' + u + 'c"><path d="' + inner + '"/></clipPath><clipPath id="' + u + 'k"><path d="' + body + '"/></clipPath></defs>'
       + '<ellipse class="kp-sh" cx="100" cy="119" rx="70" ry="7" fill="url(#' + u + 'h)"/>'
       + '<path class="kp-ft" d="M63,103C63,108 64,111 67,112.5A33,6.5 0 0 0 133,112.5C136,111 137,108 137,103Z"/>'
@@ -61,11 +65,11 @@
       + '<g clip-path="url(#' + u + 'k)" class="kp-pat"><path class="l" d="M0,31A100,24 0 0 0 200,31"/><path class="m" d="M2,35.5A98,24 0 0 0 198,35.5"/><path class="l" d="M3,40A97,24 0 0 0 197,40"/></g>'
       + '<path class="kp-bo" d="' + body + '"/>'
       + '<ellipse class="kp-lip" cx="100" cy="24" rx="100" ry="24"/>'
-      + '<g clip-path="url(#' + u + 'c)"><path d="' + inner + '" fill="url(#' + u + 'i)"/><ellipse class="kp-fl" cx="100" cy="36" rx="44" ry="10.5"/>'
-      + '<g class="kp-tea"><ellipse rx="95" ry="21.5" fill="url(#' + u + 't)"/><g class="kp-hl"><path d="M-60,-9Q-18,-18 28,-15"/></g><g class="kp-rp"></g></g></g>'
+      + '<g clip-path="url(#' + u + 'c)"><path d="' + inner + '" fill="url(#' + u + 'i)"/><ellipse class="kp-fl" cx="100" cy="38" rx="40" ry="9.6"/>'
+      + '<g class="kp-tea"><ellipse class="kp-tsh" cy="1.6" rx="111" ry="28" fill="url(#' + u + 'w)"/><ellipse rx="95" ry="21.5" fill="url(#' + u + 't)"/><g class="kp-hl"><path d="M-60,-9Q-18,-18 28,-15"/></g><g class="kp-rp"></g></g></g>'
       + '<ellipse class="kp-dome" cx="100" cy="23.2" rx="97" ry="22.6" fill="url(#' + u + 't)"/>'
       + '<path class="kp-in" d="' + inner + '"/>'
-      + '<g class="kp-stm">' + st + '</g></svg>';
+      + '<g clip-path="url(#' + u + 's)"><g class="kp-stm">' + st + '</g></g></svg>';          // bug' old devor ortida qolmaydi: faqat gardish chizig'idan yuqorida va og'iz ichida ko'rinadi
   }
   var Cup = {
     lv: 0, tgt: 0, ov: 0, pour: null, run: false, vis: true, W: 200, box: null, svg: null, t0: 0,
@@ -75,6 +79,7 @@
       this.svg = sv; this.box = box; this.tea = $('.kp-tea', sv); this.stm = $('.kp-stm', sv); this.rp = $('.kp-rp', sv); this.cup = sv.parentNode;
       this.place(this.tgt, false); getComputedStyle(this.tea).transform;          // qayta chizilgan SVG — avvalgi sathdan boshlanadi (o'tish noldan/to'liqdan emas)
       var self = this; if (this.io) this.io.disconnect();
+      if (window.ResizeObserver) { if (this.ro) this.ro.disconnect(); (this.ro = new ResizeObserver(function () { self.fit(); })).observe(box); }
       if (window.IntersectionObserver) (this.io = new IntersectionObserver(function (es) { self.vis = es[es.length - 1].isIntersecting; if (self.vis) self.wake(); else self.sleep(); })).observe(box);
       if (!box.__kpT) { box.__kpT = 1; box.addEventListener('pointerdown', function (e) { touchAt(box, e); }, { passive: true }); }          // bosish — shu nuqtadan halqa to'lqin; hisob oynasini ham ochadi (ilova 'xkcal')
       return true;
@@ -83,8 +88,19 @@
       if (!this.tea) return; var q = lvl(t), cl = this.cup.classList;
       cl.toggle('kp-anim', !!anim && !R);
       this.tea.style.transform = 'translate(100px,' + q.y.toFixed(2) + 'px) scale(' + q.s.toFixed(4) + ')'; this.tea.style.opacity = t > .004 ? 1 : 0;
-      this.stm.style.transform = 'translate(0,' + (q.y - 24.5 + 10.5 * (1 - q.s)).toFixed(2) + 'px)';
+      this.stm.style.transform = 'translate(0,' + (q.y - 3).toFixed(2) + 'px)'; this.fit(t);
       cl.toggle('kp-empty', t <= .004); cl.toggle('ovr', this.tgt > 1.0001);
+    },
+    fit: function (t) {          // har tola qancha ko'tarilishi mumkin: raqam/«kkal»/yorliq ustiga chiqmaydi (yonidan yoki ostidagi zonada), eng ko'pi ~60 % piyola balandligi
+      if (!this.svg) return; var q = lvl(Math.min(1, t == null ? this.tgt : t)), sr = this.svg.getBoundingClientRect(), k = sr.width / 200; if (!k) return;
+      var bx = [], txt = $('.kp-txt', this.box); if (txt) [].forEach.call(txt.querySelectorAll('small,#kLeft,.kp-txt>span:last-child'), function (e) { var r = document.createRange(); r.selectNodeContents(e); var b = r.getBoundingClientRect(); if (b.width) bx.push(b); });
+      var ws = $$('.kp-sw', this.svg), y0 = sr.top + (q.y - 3) * k;
+      STM.forEach(function (a, i) {
+        var w = ws[i]; if (!w) return; var x0 = 100 + a.dx * q.s, l = sr.left + Math.min(x0, x0 + a.sx) * k - 9 * k, rr = sr.left + Math.max(x0, x0 + a.sx) * k + 9 * k, R = 70;
+        bx.forEach(function (b) { if (b.right + 4 > l && b.left - 4 < rr) R = Math.min(R, (y0 - b.bottom - 3) / k); });
+        R = Math.max(6, R); var sy = Math.min(1.3, R / 45), ty = -(R - 30 * sy);
+        w.setAttribute('transform', 'translate(' + x0.toFixed(1) + ',0)'); var g = w.firstChild; g.style.setProperty('--sy', sy.toFixed(3)); g.style.setProperty('--ty', ty.toFixed(1) + 'px'); g.style.setProperty('--sx', a.sx + 'px');
+      });
     },
     set: function (ratio, o) {
       o = o || {}; this.tgt = clamp(ratio, 0, 1.2); this.ov = this.tgt > 1 ? 1 : 0; var self = this;
@@ -95,11 +111,10 @@
     wake: function () {
       if (!this.cup) return; var cl = this.cup.classList;
       if (R || !this.vis || document.hidden || this.tgt <= .004) { this.sleep(); return; }
-      cl.remove('kp-off', 'kp-cool'); cl.add('kp-on'); this.run = true;
-      clearTimeout(this.tmI); var self = this; this.tmI = setTimeout(function () { self.cool(); }, IDLE);
+      cl.remove('kp-off'); cl.add('kp-on', 'kp-hlon'); this.run = true;          // bug' — piyola ko'rinib turgan paytda doimiy (faqat CSS transform/opacity)
+      clearTimeout(this.tmI); this.tmI = setTimeout(function () { cl.remove('kp-hlon'); }, IDLE);          // boshqa harakat (yaltiroq siljishi) — 20 s tinchlikdan keyin to'xtaydi (batareya)
     },
-    cool: function () { if (!this.cup) return; var cl = this.cup.classList, self = this; cl.add('kp-cool'); clearTimeout(this.tmO); this.tmO = setTimeout(function () { self.sleep(); }, 1600); },          // 20 s tinch — bug' sekin so'nadi, keyin animatsiyalar to'xtaydi (batareya)
-    sleep: function () { clearTimeout(this.tmI); clearTimeout(this.tmO); this.run = false; if (this.cup) { this.cup.classList.remove('kp-on', 'kp-cool', 'kp-boost'); this.cup.classList.add('kp-off'); } },
+    sleep: function () { clearTimeout(this.tmI); this.run = false; if (this.cup) { this.cup.classList.remove('kp-on', 'kp-hlon', 'kp-boost'); this.cup.classList.add('kp-off'); } },          // piyola ekrandan chiqdi / sahifa yashirildi / bo'sh — hammasi to'xtaydi
     settle: function () {},
     draw: function () {},
     boost: function () { if (R || !this.cup) return; var cl = this.cup.classList; cl.add('kp-boost'); clearTimeout(this.tmB); this.tmB = setTimeout(function () { cl.remove('kp-boost'); }, 2600); },          // ovqat qo'shildi — bug' 2–3 s kuchayadi
