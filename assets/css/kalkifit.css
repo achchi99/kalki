@@ -154,6 +154,10 @@ html[data-theme=dark] .sl{--g-lo:#E28A62;--g-mid:#E4B24C;--g-hi:#7CC59C;--g-off:
 .sl{--a-tea-a:182,98,34;--a-tea-b:218,156,84;--a-tea-d:128,58,16;--a-tea-al:.86;--a-tea-hl:.6;--a-cup-line:var(--a-ink-2)}          /* yuzasi · o'rtasi · tubi (to'q), shaffoflik, yaltiroq */
 @media (prefers-color-scheme:dark){html:not([data-theme=light]) .sl{--a-tea-a:214,136,58;--a-tea-b:240,184,108;--a-tea-d:150,80,28;--a-tea-al:.9;--a-tea-hl:.32}}
 html[data-theme=dark] .sl{--a-tea-a:214,136,58;--a-tea-b:240,184,108;--a-tea-d:150,80,28;--a-tea-al:.9;--a-tea-hl:.32}
+/* v132 piyola: chinni (iliq oq; Tun'da och kulrang-krem — fondan aniq ajraladi), naqsh hoshiyasi (kobalt), soya, bug' */
+.sl{--a-glint:#FFFFFF;--a-pc:#FFFDF8;--a-pc-hi:#FFFFFF;--a-pc-sh:#E7DED2;--a-pc-in:#F6F0E7;--a-pc-fl:#E4D9CB;--a-cup-edge:#8A7B6E;--a-cup-pat:#2F5C9C;--a-cup-sha:rgba(60,40,20,.2);--a-stm:rgba(150,135,120,1)}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .sl{--a-pc:#E6E0D6;--a-pc-hi:#F1ECE4;--a-pc-sh:#BDB3A6;--a-pc-in:#D6CEC2;--a-pc-fl:#B9AE9F;--a-cup-edge:#6E6459;--a-cup-pat:#3E6BAE;--a-cup-sha:rgba(0,0,0,.55);--a-stm:rgba(236,228,218,1)}}
+html[data-theme=dark] .sl{--a-pc:#E6E0D6;--a-pc-hi:#F1ECE4;--a-pc-sh:#BDB3A6;--a-pc-in:#D6CEC2;--a-pc-fl:#B9AE9F;--a-cup-edge:#6E6459;--a-cup-pat:#3E6BAE;--a-cup-sha:rgba(0,0,0,.55);--a-stm:rgba(236,228,218,1)}
 html:has(.rz.sl){--a-page:#FAF8F5}@media (prefers-color-scheme:dark){html:not([data-theme=light]):has(.rz.sl){--a-page:#1C1A18}}html[data-theme=dark]:has(.rz.sl){--a-page:#1C1A18}          /* v128: ilova atrofi foni (.rz.sl dan tashqarida --a-* yo'q) */
 /* v128: «Hafta xulosasi» hikoyasi (body ichida, .rz.sl dan tashqarida) — A qiymatlari; lavanda (vazn slaydi) yo'q */
 .hk.hk{--hk-over:#9A4322;--hk-mp:#B4512C;--hk-mf:#C9965A;--hk-mc:#7C6A55;--hk-ink:#211A15;--hk-mut:#54483F;--hk-acc:#B4512C;--hk-acc2:#B4512C;--hk-ok:#2F5E46;--hk-warn:#9A6A2E;--hk-bg:#FAF8F5;--hk-card:#FFFFFF;--hk-line:#ECE5DD;--hk-water:#2F5E46;font-family:'KF Manrope','Manrope',system-ui,sans-serif}
@@ -3198,17 +3202,13 @@ html[lang=ru] .rz.sl :is(.mk-row .mk-w,.sl-bju .mh,.m>small,.sl-type small){hyph
 /* v132 piyola (3/4 ko'rinish, SVG): «Qoldi / raqam / kkal» va piyola — bitta markaziy kompozitsiya; piyola eni ~ karta ichki enining 62 % (390 da ~210 px), balandligi viewBox bo'yicha (200 × 128) */
 .rz .kv-ctr.kp-txt :is(#kOdo,small,span:last-child){text-shadow:0 0 2px var(--a-card),0 0 6px var(--a-card)}          /* fon rangidagi halo — bug' tolasi raqam yonidan o'tsa ham raqam toza */
 :root .rz.sl .sl-big{--kpw:min(54vw,240px,30vh,100vw - 120px)}
-@media (max-height:700px){:root .rz.sl .sl-big{--kpw:min(54vw,240px,21vh,100vw - 120px)}}          /* past ekran (360×640): piyola mutanosib kichrayadi — makrolar birinchi ekranda qoladi */
+@media (max-height:700px){:root .rz.sl .sl-big{--kpw:min(54vw,240px,17.5vh,100vw - 120px)}:root .rz .sl-vessel .kp-cup{margin-top:0}}          /* past ekran (360×640): piyola mutanosib kichrayadi — makrolar birinchi ekranda qoladi */
 :root .rz.sl[data-view=today] .rz-main .sl-big:not(.x) .sl-vessel{width:100%;max-width:340px;height:auto;aspect-ratio:auto;margin:28px auto 0;border-radius:16px;display:flex;flex-direction:column;align-items:center}          /* quti «i» tugmasidan pastda boshlanadi; raqam piyola enidan keng bo'lishi mumkin */
 :root .rz .sl-vessel .kv-ctr.kp-txt{position:relative;z-index:1;inset:auto;height:auto;padding:0;order:1;justify-content:flex-start}
 :root .rz .sl-vessel .kp-cup{position:relative;inset:auto;order:2;width:var(--kpw);height:calc(var(--kpw) * .64);margin-top:4px;flex:none}
 :root .rz .kp-liq{position:absolute;inset:0;width:100%;height:100%;border-radius:0;overflow:visible}
 :root .rz.sl .kv-ctr.kp-txt .kp-odo,:root .rz.sl .kv-ctr.kp-txt .kp-n #kLeft{font-size:min(var(--a-fs-hero),(100vw - 72px) * .25)}
 :root .rz .sl-vessel::before{inset:0;border-radius:inherit}          /* v131: eski halqaning kattalashtirilgan bosish doirasi (−50 px) bekor — 360 px da gorizontal aylanish berardi */
-/* chinni (iliq oq; Tun'da och kulrang-krem — fondan aniq ajraladi), naqsh hoshiyasi (kobalt), soya, bug' */
-.sl{--a-glint:#FFFFFF;--a-pc:#FFFDF8;--a-pc-hi:#FFFFFF;--a-pc-sh:#E7DED2;--a-pc-in:#F6F0E7;--a-pc-fl:#E4D9CB;--a-cup-edge:#8A7B6E;--a-cup-pat:#2F5C9C;--a-cup-sha:rgba(60,40,20,.2);--a-stm:rgba(150,135,120,1)}
-@media (prefers-color-scheme:dark){html:not([data-theme=light]) .sl{--a-pc:#E6E0D6;--a-pc-hi:#F1ECE4;--a-pc-sh:#BDB3A6;--a-pc-in:#D6CEC2;--a-pc-fl:#B9AE9F;--a-cup-edge:#6E6459;--a-cup-pat:#3E6BAE;--a-cup-sha:rgba(0,0,0,.55);--a-stm:rgba(236,228,218,1)}}
-html[data-theme=dark] .sl{--a-pc:#E6E0D6;--a-pc-hi:#F1ECE4;--a-pc-sh:#BDB3A6;--a-pc-in:#D6CEC2;--a-pc-fl:#B9AE9F;--a-cup-edge:#6E6459;--a-cup-pat:#3E6BAE;--a-cup-sha:rgba(0,0,0,.55);--a-stm:rgba(236,228,218,1)}
 .rz .kp-liq .kp-ft{fill:var(--a-pc-sh);stroke:var(--a-cup-edge);stroke-width:1.3;stroke-linejoin:round}
 .rz .kp-liq .kp-bo{fill:none;stroke:var(--a-cup-edge);stroke-width:1.5;stroke-linejoin:round}
 .rz .kp-liq .kp-pat path{fill:none;stroke:var(--a-cup-pat)}.rz .kp-liq .kp-pat .l{stroke-width:1.1}.rz .kp-liq .kp-pat .m{stroke-width:2.6;stroke-linecap:round;stroke-dasharray:0 6.2}

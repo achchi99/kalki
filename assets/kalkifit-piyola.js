@@ -73,6 +73,7 @@
       if (!box) return false; var sv = $('svg.kp-liq', box); if (!sv) return false;
       if (sv === this.svg) return true;
       this.svg = sv; this.box = box; this.tea = $('.kp-tea', sv); this.stm = $('.kp-stm', sv); this.rp = $('.kp-rp', sv); this.cup = sv.parentNode;
+      this.place(this.tgt, false); getComputedStyle(this.tea).transform;          // qayta chizilgan SVG — avvalgi sathdan boshlanadi (o'tish noldan/to'liqdan emas)
       var self = this; if (this.io) this.io.disconnect();
       if (window.IntersectionObserver) (this.io = new IntersectionObserver(function (es) { self.vis = es[es.length - 1].isIntersecting; if (self.vis) self.wake(); else self.sleep(); })).observe(box);
       if (!box.__kpT) { box.__kpT = 1; box.addEventListener('pointerdown', function (e) { touchAt(box, e); }, { passive: true }); }          // bosish — shu nuqtadan halqa to'lqin; hisob oynasini ham ochadi (ilova 'xkcal')
