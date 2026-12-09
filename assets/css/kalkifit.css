@@ -3177,3 +3177,24 @@ html[lang=ru] body{hyphens:auto;-webkit-hyphens:auto}
 .rz.sl .tl-card>.m{flex-basis:11em}
 .rz.sl .ml-h>.ml-k{flex:0 1 auto;min-width:0;white-space:normal}.rz.sl .ml-h>.ml-k>*{white-space:nowrap}
 .rz.sl[data-view=today] .rz-main .bj-duo .bj-v>small{display:inline;margin:0;flex-direction:initial;white-space:nowrap}.rz.sl[data-view=today] .rz-main .bj-duo .bj-w{display:block;margin:0}          /* v130: «43 / 100» bitta qatorda (eski .kc-sq small — ustun edi) */
+/* v130: makrolar — joy yetmasa (320 px × katta matn) ustunlar soni kamayadi, so'z bo'linmaydi; raqam va birlik orasida qator bo'linishi mumkin */
+.rz.sl[data-view=today] .rz-main .sl-bju.bj3{display:flex;flex-wrap:wrap;align-items:flex-start}
+.rz.sl[data-view=today] .rz-main .sl-bju.bj3>.mk-row{flex:1 1 5.2em;min-width:min-content}
+.rz.sl[data-view=today] .rz-main .sl-bju.bj3>.bj-duo,.rz.sl[data-view=today] .rz-main .sl-bju.bj3>.bj-tip{flex:1 0 100%}
+.rz.sl[data-view=today] .rz-main .sl-bju .mv{white-space:normal}.rz.sl[data-view=today] .rz-main .sl-bju .mv>small{white-space:nowrap}
+.rz.sl .mk-row .mk-w,.rz.sl .sl-bju .mh,.rz.sl .m>small,.rz.sl .sl-type small{overflow-wrap:break-word;word-break:normal;hyphens:manual}
+html[lang=ru] .rz.sl :is(.mk-row .mk-w,.sl-bju .mh,.m>small,.sl-type small){hyphens:auto}
+.rz.sl .ml-h>.ml-k{min-width:min-content}
+.rz.sl .sl-stc{flex-wrap:wrap;row-gap:8px}.rz.sl .sl-stc>.m{flex:1 1 8em;min-width:min-content}          /* seriya kartasi: «Рекордингиз» hafta nuqtalari yonida sig'masa — nuqtalar pastga */
+.rz.sl[data-view=today] .rz-main .sl-bju.bj3>.mk-row[data-m=p]{flex-grow:1.25}          /* v127: oqsil ustuni kengroq */
+.rz.sl[data-view] .rz-main .wk-leg{flex-wrap:wrap!important;row-gap:6px}.rz.sl[data-view] .rz-main .wk-leg>.sl-txtbtn{margin-left:auto;flex:none}          /* nuqtalar izohi: «Tushunarli» sig'masa — keyingi qatorga (katta shrift, 360 px) */
+.rz.sl[data-view=today] .rz-main .sl-bju .mv>small{margin-right:3px}          /* WebKit: birlik katakka 2 px chiqib qolmasin — tor bo'lsa keyingi qatorga */
+.rz.sl[data-view] .rz-main .wk-leg>.wk-legx{display:inline-grid;place-items:center;width:32px;height:32px;min-height:32px;margin:-6px -6px -6px auto;padding:0;border-radius:50%;text-decoration:none;color:var(--a-ink-3)}.rz.sl .wk-legx .rz-i{width:16px;height:16px}
+.rz.sl .wk-legx::after{content:'';position:absolute;inset:-6px}.rz.sl .wk-legx{position:relative}          /* bosish maydoni ≥ 44 px */
+/* v130 (WebKit, ЎЗ, 320 px × 1,3): sarlavha/xulosa sig'masa — element keyingi qatorga o'tadi, so'z bo'linmaydi */
+.rz.sl .ml-h>.m{min-width:min-content}          /* v130: nom qirqilmaydi */
+.rz.sl .ml-empty{flex-wrap:wrap;row-gap:4px}.rz.sl .ml-empty>.m{min-width:min-content}
+.rz.sl .sl-type{flex-wrap:wrap;row-gap:4px}.rz.sl .sl-type>*{min-width:min-content}.rz.sl #fdTSum{overflow-wrap:break-word;word-break:normal}
+.rz.sl .sl-type>#fdTSum{flex-shrink:0;max-width:100%;padding-inline-end:3px}          /* WebKit: zaxira shrift (қ) min-content dan 1–2 px keng — so'z bo'linmasin */
+.rz.sl[data-view] .rz-main .ml-h>.ml-k{flex:0 1 auto;min-width:min-content}.rz.sl[data-view] .rz-main .ml-h .ml-sub,.rz.sl[data-view] .rz-main .ml-h .ml-sub>.ct{white-space:normal}          /* v130: «2 та маҳсулот» so'z bo'yicha o'raladi — «800 ккал» siqilmaydi */
+.rz.sl[data-view] .rz-main .ml-h>.ml-k>*{flex:0 0 auto;min-width:min-content;overflow:visible}          /* raqam va «ккал» siqilmaydi — tor bo'lsa «ккал» raqam ostiga */
