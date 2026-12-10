@@ -68,6 +68,7 @@ const ALL = [
   T('sarlavha', D + 'test-sarlavha.mjs', { t: 90 }),
   T('v2', D + 'test-v2.mjs', { t: 150, shots: true }),
   T('cyr', D + 'test-cyr.mjs', { t: 60 }),
+  T('pwa', D + 'test-pwa.mjs', { t: 40, shots: true }),
   T('sw', D + 'test-sw.mjs', { t: 40 }),
   
   T('404', D + 'test-404.mjs', { t: 30 }),

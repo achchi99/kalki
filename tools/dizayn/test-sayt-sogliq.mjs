@@ -2,11 +2,11 @@
 // 50 ta taom kaloriya sahifasi (/kaloriya/<taom>, RU), indeks, sitemap, deep link /kalkifit?taom=<id>, «Manba» → «Batafsil».   node tools/dizayn/test-sayt-sogliq.mjs
 import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
 import { chromium } from 'playwright'; import { track } from '../test-cleanup.cjs';
-const require = createRequire(import.meta.url); const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
-const S = require(path.join(ROOT, 'assets/kalkifit-core.js')), M = require(path.join(ROOT, 'assets/meyor-core.js')), D = S.dates, T0 = D.today();
+const require = createRequire(import.meta.url); const KFR = require('../kalkifit-repo.cjs');          /* KalkiFit — alohida repo (proksi taqlidi) */ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
+const S = require(KFR.kf('kalkifit/assets/kalkifit-core.js')), M = require(path.join(ROOT, 'assets/meyor-core.js')), D = S.dates, T0 = D.today();
 const OUT = process.env.SKRINSHOT_DIR || ''; let n = 0; const log = (m) => { n++; console.log('OK  ', n + '.', m); };
 const MT = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
-const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index'; const f = [path.join(ROOT, p), path.join(ROOT, p + '.html')].find((c) => fs.existsSync(c) && fs.statSync(c).isFile()); if (!f) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': MT[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index'; const f = [path.join(ROOT, p), path.join(ROOT, p + '.html')].find((c) => fs.existsSync(c) && fs.statSync(c).isFile()) || KFR.kfFayl(p); if (!f) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': MT[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise((ok) => srv.listen(0, ok)); const BASE = 'http://localhost:' + srv.address().port; const b = track(await chromium.launch());
 async function open(url, { w = 360, st = null, ls = {} } = {}) {
   const c = await b.newContext({ viewport: { width: w, height: 800 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
@@ -58,7 +58,7 @@ try {
   log('Suv me\'yori = KalkiFit S.water().goal (48 / 62,5 / 75 / 93 kg) — butun stakanga yaxlitlangan');
 
   /* 6. taom sahifalari: 50 × UZ/RU, majburiy bloklar, raqamlar bazadan, sitemap, indeks */
-  const DB = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/ovqatlar.json'), 'utf8')).foods, FB = Object.fromEntries(DB.map((f) => [f.i, f])), IDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/taom-sahifalar.json'), 'utf8')).ids, SM = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  const DB = JSON.parse(fs.readFileSync(KFR.kf('kalkifit/data/ovqatlar.json'), 'utf8')).foods, FB = Object.fromEntries(DB.map((f) => [f.i, f])), IDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/taom-sahifalar.json'), 'utf8')).ids, SM = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   assert.equal(IDS.length, 50); const { mainUnit } = require(path.join(ROOT, 'tools/taom-sahifa-yasa.js'));
   for (const id of IDS) for (const L of ['uz', 'ru']) {
     const f = FB[id], h = fs.readFileSync(path.join(ROOT, (L === 'ru' ? 'ru/' : '') + 'kaloriya/' + id + '.html'), 'utf8'), u = mainUnit(f), kp = Math.round(f.k * u[1] / 100);

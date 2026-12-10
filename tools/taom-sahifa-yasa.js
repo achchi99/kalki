@@ -10,7 +10,7 @@
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8'), wr = (f, s) => { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), s); };
 const QURU = process.argv.includes('--quru');
-const DB = JSON.parse(rd('data/ovqatlar.json')), F = Object.fromEntries(DB.foods.map((f) => [f.i, f]));
+const DB = JSON.parse(fs.readFileSync(require('./kalkifit-repo.cjs').kf('kalkifit/data/ovqatlar.json'), 'utf8'))          /* KalkiFit bazasi — kalkifit repo'si */, F = Object.fromEntries(DB.foods.map((f) => [f.i, f]));
 /* tanlov: milliy taomlar ustuvor, keyin non, sut mahsulotlari, shirinliklar, ko'cha taomlari, salat, meva — hammasi KalkiFit'da «top» (eng ko'p yoziladigan) ro'yxatidan */
 const TOIFA = [
   ['milliy', 'Milliy taomlar', 'Национальные блюда', ['osh', 'somsa', 'manti', 'chuchvara', 'lagmon', 'shurva', 'mastava', 'moshxorda', 'moshkichiri', 'norin', 'dimlama', 'qozon-kabob', 'shashlik', 'jigar-kabob', 'lyulya', 'tandir-gosht', 'qovurdoq', 'dolma', 'qazi', 'sumalak', 'halim', 'xonim', 'beshbarmoq', 'jiz', 'jarkop', 'shovla', 'shirguruch', 'ugra-osh', 'chalop']],

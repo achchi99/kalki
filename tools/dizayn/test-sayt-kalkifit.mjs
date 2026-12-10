@@ -6,11 +6,11 @@
 //  · server: /api/stat {sb,h} → stat_kun; manba sayt-<joy> → admin voronkasi; sinonimlar.   node tools/dizayn/test-sayt-kalkifit.mjs
 import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright'; import { track } from '../test-cleanup.cjs'; import { d1 } from './d1-sqlite.mjs'; import { kut } from './kut.mjs';
-const require = createRequire(import.meta.url); const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
-const S = require(path.join(ROOT, 'assets/kalkifit-core.js')), K = require(path.join(ROOT, 'assets/stat-kun.js')); const D = S.dates, T0 = D.today();
+const require = createRequire(import.meta.url); const KFR = require('../kalkifit-repo.cjs');          /* KalkiFit — alohida repo (proksi taqlidi) */ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
+const S = require(KFR.kf('kalkifit/assets/kalkifit-core.js')), K = require(KFR.kf('kalkifit/assets/stat-kun.js')); const D = S.dates, T0 = D.today();
 const OUT = process.env.SKRINSHOT_DIR || ''; let n = 0; const log = (m) => { n++; console.log('OK  ', n + '.', m); };
 const MT = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
-const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/' || p === '/ru/') p += 'index'; const f = [path.join(ROOT, p), path.join(ROOT, p + '.html')].find((c) => fs.existsSync(c) && fs.statSync(c).isFile()); if (!f) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': MT[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/' || p === '/ru/') p += 'index'; const f = [path.join(ROOT, p), path.join(ROOT, p + '.html')].find((c) => fs.existsSync(c) && fs.statSync(c).isFile()) || KFR.kfFayl(p); if (!f) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': MT[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise((ok) => srv.listen(0, ok)); const BASE = 'http://localhost:' + srv.address().port; const b = track(await chromium.launch());
 async function open(url, { w = 360, ls = {}, dnt = false, st = null } = {}) {
   const c = await b.newContext({ viewport: { width: w, height: 780 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
@@ -127,7 +127,7 @@ try {
   log('Server: {sb,h} → stat_kun (joy whitelist, DNT — yozilmaydi); voronka: kaloriya — ko\'rsatildi 2 → bosildi 1 → onboarding 2 → birinchi ovqat 1; admin «kalki.uz → KalkiFit» jadvali');
 
   /* 10. sinonimlar */
-  const DB = S.normFoods(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/ovqatlar.json'), 'utf8')).foods); S.buildIndex(DB); const top = (s) => S.search(DB, s, { limit: 3 }).map((f) => f.id);
+  const DB = S.normFoods(JSON.parse(fs.readFileSync(KFR.kf('kalkifit/data/ovqatlar.json'), 'utf8')).foods); S.buildIndex(DB); const top = (s) => S.search(DB, s, { limit: 3 }).map((f) => f.id);
   const same = (s, canon) => { const a = top(s)[0], c0 = top(canon)[0]; assert.ok(a && a === c0, s + ' → ' + top(s) + ' (kutilgan: «' + canon + '» natijasi ' + c0 + ')'); };          // oila taomlari (omlet — «tuxum» oilasi varianti) — kanonik so'rov natijasi bilan bir xil
   for (const [s, canon] of [['amlit', 'omlet'], ['amlet', 'omlet'], ['tuxumli amlit', 'omlet'], ["tuxum sarig'isiz", 'tuxum oqi'], ['қайнатилган жўхори', "makkajo'xori qaynatilgan"], ["qaynatilgan jo'xori", "makkajo'xori qaynatilgan"], ["shakarli yeryong'oqcha", "shakarli yeryong'oq"]]) same(s, canon);
   assert.equal(top('tuxum oqi')[0], 'tuxum-oqi'); assert.equal(top("makkajo'xori qaynatilgan")[0], 'makkajoxori'); assert.equal(top("shakarli yeryong'oq")[0], 'yeryongoq-shakarli');
