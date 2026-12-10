@@ -6,7 +6,7 @@ import { track } from '../test-cleanup.cjs';
 const require = createRequire(import.meta.url); const KFR = require('../kalkifit-repo.cjs');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const KF = require(KFR.kf('kalkifit/assets/kalkifit-core.js')); const RZ = require(path.join(ROOT, 'assets/rozgor-core.js')); const NW = require(path.join(ROOT, 'assets/app-yangilik.js')); const TODAY = KF.dates.today();
-const DB = KF.normFoods(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/ovqatlar.json'), 'utf8')).foods);
+const DB = KF.normFoods(JSON.parse(fs.readFileSync(KFR.kf('kalkifit/data/ovqatlar.json'), 'utf8')).foods);
 const NEWS = { kalkifit: JSON.parse(fs.readFileSync(KFR.kf('kalkifit/data/yangiliklar-kalkifit.json'), 'utf8')), rozgor: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/yangiliklar-rozgor.json'), 'utf8')) };
 let n = 0; const log = (m) => console.log('OK  ', ++n + '.', m);
 /* ---- 0. sof mantiq va JSON sxemasi ---- */

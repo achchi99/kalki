@@ -50,7 +50,7 @@ try {
     assert.deepEqual(p.errs, []); await p.context().close(); }
   log('Bosh sahifa: hero ostida «Yangi ilovalar» — KalkiFit va Ro\'zg\'or katta kartalar (ikonka, jumla, «Ochish»), UZ/ЎЗ/RU, 390 va 1280, havolalar (RU: /ru/…), gorizontal scroll yo\'q');
   /* KalkiFit kartasi: «Android uchun yuklash» — ikkinchi darajali tugma, havola versiya.json dan; iPhone/iPad'da yashirin */
-  const ver = JSON.parse(fs.readFileSync(path.join(ROOT, 'ilova/versiya.json'), 'utf8')); assert.match(ver.apk, /^\/ilova\/kalkifit-[\d.]+\.apk$/); assert.ok(fs.existsSync(path.join(ROOT, ver.apk.slice(1))), 'versiya.json ko\'rsatgan APK fayli bor');
+  const ver = JSON.parse(fs.readFileSync(KFR.kf('ilova/versiya.json'), 'utf8')); assert.match(ver.apk, /^\/ilova\/kalkifit-[\d.]+\.apk$/); assert.ok(fs.existsSync(path.join(ROOT, ver.apk.slice(1))), 'versiya.json ko\'rsatgan APK fayli bor');
   for (const [url, lang, txt] of [['/', 'uz', 'Android uchun yuklash'], ['/?lang=cyr', 'cyr', 'Android учун юклаш'], ['/ru/', 'ru', 'Скачать для Android']]) for (const dev of ['Pixel 7', 'Galaxy S9+']) {
     const c = await b.newContext({ ...devices[dev], serviceWorkers: 'block' }); const p = await c.newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e))); await p.route(/googlesyndication|googletagmanager|google-analytics|fonts\.g|ga\.js/, (r) => r.abort()); await p.goto(BASE + url, { waitUntil: 'networkidle' }); await p.waitForTimeout(900);
     const a = p.locator('#appApk'); assert.equal(await a.isVisible(), true, lang + ' ' + dev); assert.equal((await a.innerText()).trim(), txt, lang); assert.equal(new URL(await a.evaluate((x) => x.href)).pathname, ver.apk, lang + ': havola versiya.json dan'); assert.equal(await a.getAttribute('download') !== null, true);

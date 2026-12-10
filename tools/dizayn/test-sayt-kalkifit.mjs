@@ -112,7 +112,7 @@ try {
 
   /* 9. server: {sb,h} → stat_kun (id yo'q); voronka sayt-<joy> */
   const SQL = ['stat.sql', 'admin-stat.sql', 'manba.sql', 'aktivatsiya.sql'].map((f) => fs.readFileSync(path.join(ROOT, 'migrations', f), 'utf8')), db = d1(SQL);
-  const API = await import(pathToFileURL(path.join(ROOT, 'functions/api/stat.js')).href), env = { KALKIFIT_DB: db, STAT_ALLOW_LOCAL: '1', IP_HASH_SALT: 'sir-tuz', STAT_PRUNE_P: '0' };
+  const API = await import(pathToFileURL(KFR.kf('functions/api/stat.js')).href), env = { KALKIFIT_DB: db, STAT_ALLOW_LOCAL: '1', IP_HASH_SALT: 'sir-tuz', STAT_PRUNE_P: '0' };
   const post = (bo, h = {}) => API.qabul(new Request('https://kalki.uz/api/stat', { method: 'POST', headers: Object.assign({ Origin: 'https://kalki.uz', 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile' }, h), body: JSON.stringify(bo) }), env, Date.now());
   for (const x of [['kaloriya', 'k'], ['kaloriya', 'k'], ['kaloriya', 'b'], ['menyu', 'b'], ['yomon', 'k'], ['kaloriya', 'x']]) await post({ sb: x[0], h: x[1] });
   await post({ sb: 'bosh', h: 'k' }, { DNT: '1' });
@@ -123,7 +123,7 @@ try {
   await post({ q: q(3), p: 'veb', t: 'uz', h: [['yangi_foydalanuvchi', 'sayt-zz', 1]] });
   const t = D.today(), sb0 = await API.saytBloklar(db, D.addDays(t, -2), D.addDays(t, 1)), sb = sb0.joylar, kal = sb.find((x) => x.joy === 'kaloriya');
   assert.deepEqual([kal.korsatildi, kal.bosildi, kal.yangi, kal.ob, kal.ovqat], [2, 1, 2, 2, 1], JSON.stringify(kal)); assert.equal(sb.length, 10); void k1;
-  const adm = fs.readFileSync(path.join(ROOT, 'admin/kalkifit-statistika.html'), 'utf8'); assert.match(adm, /function saytHtml\(r\)/); assert.match(adm, /manHtml\(r\)\+saytHtml\(r\)/);
+  const adm = fs.readFileSync(KFR.kf('admin/kalkifit-statistika.html'), 'utf8'); assert.match(adm, /function saytHtml\(r\)/); assert.match(adm, /manHtml\(r\)\+saytHtml\(r\)/);
   log('Server: {sb,h} → stat_kun (joy whitelist, DNT — yozilmaydi); voronka: kaloriya — ko\'rsatildi 2 → bosildi 1 → onboarding 2 → birinchi ovqat 1; admin «kalki.uz → KalkiFit» jadvali');
 
   /* 10. sinonimlar */
