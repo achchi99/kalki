@@ -19,6 +19,7 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const { load, loadHtml, sitePages, SPECIAL_PAGES } = require('./render');
 const { RU_PAGES, CYR_PAGES } = require('./prerender');
+const KF_PROKSI = require('./kalkifit-proksi.cjs');
 const { DEFAULT_ABBR } = require('./translit');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -26,7 +27,7 @@ const FAST = process.argv.indexOf('--fast') > -1;
 /* bo'laklash (tools/testlar.js, TEST_BOLAK=i/n): bandlar mustaqil; render keshini baham ko'radigan 3/13/22 — bitta «render» bo'limi.
    «24. tools/ hech nima yozmadi» HAR bo'lakda yuradi (o'z bo'lagidagi tool chaqiruvlari repoga yozmaganini tekshiradi).
    VAQT — bandlar vaqti (soniya, oxirgi o'lchov: hisobot oxiridagi «bo'limlar vaqti» qatori). */
-const VAQT = { '1': 1, '2': 1, 'render': 1, '4': 1, '5': 1, '6': 1, '7': 1, '8': 1, '9': 1, '10': 1, '11': 1, '12': 1, '21': 1, 'ctr': 1, '25': 1, '26': 1, '27': 1, '28': 1, '29': 1, '30': 1, '31': 1, '32': 1, '34': 1, '35': 1, '36': 1, '37': 1, '38': 1, '39': 1, '40': 1 };
+const VAQT = { '44': 1, '1': 1, '2': 1, 'render': 1, '4': 1, '5': 1, '6': 1, '7': 1, '8': 1, '9': 1, '10': 1, '11': 1, '12': 1, '21': 1, 'ctr': 1, '25': 1, '26': 1, '27': 1, '28': 1, '29': 1, '30': 1, '31': 1, '32': 1, '34': 1, '35': 1, '36': 1, '37': 1, '38': 1, '39': 1, '40': 1 };
 const B = require('./bolak.cjs').bolim(VAQT);
 const LAT = /[a-zA-Z]/, CYR = /[Ѐ-ӿ]/;
 
@@ -323,6 +324,7 @@ function runTool(args) {
     const bad = [];
     for (const f of RU_PAGES) {
       const ruFile = path.join(ROOT, 'ru', f);
+      if (KF_PROKSI.proksida('/' + f.replace(/\.html$/, ''))) continue;          // KalkiFit — alohida repo, proksi orqali
       if (!fs.existsSync(ruFile)) { bad.push(f + ': ru/' + f + ' yo\'q'); continue; }
       const uzHtml = fs.readFileSync(path.join(ROOT, f), 'utf8');
       const ruHtml = fs.readFileSync(ruFile, 'utf8');
@@ -1306,6 +1308,29 @@ function runTool(args) {
       if (/^Disallow:\s*\/(data|ilova|.*\.(json|apk|xlsx|docx))/m.test(fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'))) why.push('robots.txt fayllarni bloklaydi (noindex ko\'rinmaydi)');
     } catch (e) { why.push(String(e.message || e).slice(0, 120)); }
     add(!why.length, '43. SEO gigiyenasi: ichki havolalar absolyut, ?lang= va /cyr/ havolasi yo\'q, canonical toza, hreflang uz/ru/x-default, SearchAction yo\'q, sitemap toza, fayllar noindex', why.slice(0, 6).join(' | '));
+  }
+
+  /* ---------- 44. KalkiFit proksisi: middleware, sw.js va tekshiruvlar bir xil yo'llarni KalkiFit deb biladi ----------
+     KalkiFit alohida repo/loyiha (kalkifit.pages.dev); kalki.uz/kalkifit manzili functions/_middleware.js proksisi orqali. */
+  if (B('44')) {
+    const why = [];
+    try {
+      const mw = await import(require('url').pathToFileURL(path.join(ROOT, 'functions', '_middleware.js')).href);
+      const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'), m = swSrc.match(/const KF_YOL = (\/.*\/);/);
+      const swRe = m ? eval(m[1]) : null; /* eslint-disable-line no-eval -- sw.js dagi regex literal */
+      if (!swRe) why.push('sw.js: KF_YOL topilmadi');
+      const KF = ['/kalkifit', '/kalkifit/', '/ru/kalkifit', '/kalkifit-sw.js', '/kalkifit.webmanifest', '/kalkifit/assets/kalkifit-app.js', '/kalkifit-dz/a.html', '/admin', '/admin/kalkifit-statistika', '/ilova/', '/ru/ilova', '/api/kalkifit', '/api/push/obuna', '/api/stat', '/api/kalkifit-quota', '/assets/kalkifit-app.js', '/assets/ovqat/osh-128.webp'];
+      const SAYT = ['/', '/ru/', '/rozgor', '/ru/rozgor', '/kaloriya-kalkulyator', '/ilovalar', '/assets/lang.js', '/assets/app-kit.js', '/assets/css/appkit.css', '/api/zaxira', '/api/akkaunt/kirish', '/api/ariza', '/sw.js', '/kaloriya/osh'];
+      KF.forEach((p) => { if (!mw.kfYol(p)) why.push('middleware uzatmaydi: ' + p); if (swRe && !swRe.test(p)) why.push('sw.js ushlab qoladi: ' + p); });
+      SAYT.forEach((p) => { if (mw.kfYol(p)) why.push('middleware sayt yo\'lini uzatadi: ' + p); if (swRe && swRe.test(p)) why.push('sw.js sayt yo\'lini o\'tkazib yuboradi: ' + p); if (KF_PROKSI.proksida(p)) why.push('kalkifit-proksi.cjs: ' + p); });
+      ['/kalkifit', '/ru/kalkifit', '/ilova/', '/admin'].forEach((p) => { if (!KF_PROKSI.proksida(p)) why.push('kalkifit-proksi.cjs bilmaydi: ' + p); });
+      if (/'\/kalkifit|'\/assets\/kalkifit-|'\/ru\/kalkifit/.test(swSrc.slice(swSrc.indexOf('const ASSETS = ['), swSrc.indexOf('];', swSrc.indexOf('const ASSETS = ['))))) why.push('sw.js precache\'da KalkiFit fayli');
+      if (!/k\.indexOf\('kalkifit-'\) !== 0/.test(swSrc)) why.push('sw.js activate kalkifit-* keshlarini o\'chiradi');
+      const routes = JSON.parse(fs.readFileSync(path.join(ROOT, '_routes.json'), 'utf8')).include;
+      ['/kalkifit*', '/ru/kalkifit*', '/admin/*', '/ilova/*', '/api/*', '/data/*', '/assets/kalkifit-*'].forEach((r) => { if (routes.indexOf(r) < 0) why.push('_routes.json: ' + r + ' yo\'q'); });
+      if (routes.length > 100) why.push('_routes.json: ' + routes.length + ' qoida (Pages chegarasi 100)');
+    } catch (e) { why.push(String(e.message || e).slice(0, 160)); }
+    add(!why.length, '44. KalkiFit proksisi: middleware/sw.js/tekshiruvlar yo\'llari mos, sw.js KalkiFit\'ni keshlamaydi, _routes.json qamrovi', why.join(' | '));
   }
 
   /* ---------- hisobot ---------- */

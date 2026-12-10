@@ -256,8 +256,8 @@ const PWA_HEAD = '<link rel="manifest" href="/manifest.webmanifest" id="pwamf"><
 // Alohida PWA ilovalar (o'z manifesti, nomi, ikonkasi: bosh ekrandan ochilganda umumiy Kalki sayti emas, aynan ilova ochilsin).
 // RU variant (data-ru-*) — tools/prerender.js RU chiqishda manifest va nomni almashtiradi.
 const PWA_APPS = {
-  'rozgor.html': { manifest: '/rozgor.webmanifest', ruManifest: '/ru/rozgor.webmanifest', icon: '/assets/icons/rozgor-apple-180.png', title: 'Ro\'zg\'or', ruTitle: 'Рузгор' },
-  'kalkifit.html': { manifest: '/kalkifit.webmanifest', ruManifest: '/kalkifit.webmanifest', icon: '/assets/icons/kalkifit-apple-180.png', title: 'KalkiFit', ruTitle: 'KalkiFit' }
+  'rozgor.html': { manifest: '/rozgor.webmanifest', ruManifest: '/ru/rozgor.webmanifest', icon: '/assets/icons/rozgor-apple-180.png', title: 'Ro\'zg\'or', ruTitle: 'Рузгор' }
+  // KalkiFit — alohida repo (kalkifit), sahifasi proksi orqali (functions/_middleware.js)
 };
 function pwaHeadFor(f) {
   const a = PWA_APPS[f]; if (!a) return PWA_HEAD;

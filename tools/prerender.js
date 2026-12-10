@@ -239,6 +239,7 @@ function rewriteAssetPaths(html) {
 /* Cloudflare Pages tartibi bilan manzil haqiqiy faylga yechiladimi: p, p.html, p/index.html. */
 function pageExists(p) {
   p = p.split('#')[0].split('?')[0];
+  if (require('./kalkifit-proksi.cjs').proksida(p)) return true;          // KalkiFit — alohida loyiha, kalki.uz proksisi orqali
   const base = p.replace(/\/$/, '');
   const cands = [p, base + '.html', base + '/index.html'];
   if (p === '/') cands.unshift('/index.html');

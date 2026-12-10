@@ -52,7 +52,7 @@ const TYPE = Object.fromEntries(PAGES.map((p) => [p.slug, p.tur]));
    t: taxminiy vaqt (soniya) — katta tartibida boshlanadi; mutex: bir vaqtda ishlamasligi kerak bo'lganlar («ketma-ket» guruh: hozir bo'sh —
    ilgari sticky/v2/pwa docs/ ga yozardi, endi SKRINSHOT_DIR); shard: slug bo'laklari; bolak: bo'lim bo'laklari (TEST_BOLAK); noRetry: qayta urinilmaydi
    (deterministik: golden, verify-all). */
-const nodeJs = ['tools/test-avto.js', 'tools/test-doc-checks.js', 'tools/test-doc-handoff.js', 'tools/test-elektr-tarif.js', 'tools/test-gaz-tarif.js', 'tools/test-konditsioner-tanlash.js', 'tools/test-prognoz.js', 'tools/translit-test.js', 'tools/test-baza-hisob.js'];
+const nodeJs = ['tools/test-avto.js', 'tools/test-doc-checks.js', 'tools/test-doc-handoff.js', 'tools/test-elektr-tarif.js', 'tools/test-gaz-tarif.js', 'tools/test-konditsioner-tanlash.js', 'tools/test-prognoz.js', 'tools/translit-test.js'];
 const T = (id, file, o) => Object.assign({ id, cmd: ['node', file], t: 60 }, o || {});
 const ALL = [
   T('verify-all', 'tools/verify-all.js', { t: 560, note15b: true, bolak: 3, noRetry: true }),          // repo barmoq izi (24-band) — testlar repoga yozmaydi; bo'limlar bo'yicha 3 bo'lak

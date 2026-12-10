@@ -30,6 +30,7 @@ const GIZLI = (() => {
 function resolves(u) {
   let p = decodeURIComponent(u.split('?')[0].split('#')[0]);
   if (p === '') p = '/';
+  if (require('./kalkifit-proksi.cjs').proksida(p)) return true;          // KalkiFit — proksi orqali (alohida loyiha)
   if (GIZLI && GIZLI.test(p)) return false;
   const base = p.replace(/\/$/, '');
   const cand = [p, base + '.html', base + '/index.html'];

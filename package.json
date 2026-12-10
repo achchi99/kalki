@@ -12,8 +12,7 @@
     "check:chrome": "node tools/site-chrome.js",
     "check:visual": "node tools/visual-check.js",
     "test:tez": "node tools/testlar.js tez",
-    "test:toliq": "node tools/testlar.js toliq",
-    "lint:kalkifit": "eslint assets/kalkifit-*.js && node tools/test-eslint-kalkifit.js"
+    "test:toliq": "node tools/testlar.js toliq"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
