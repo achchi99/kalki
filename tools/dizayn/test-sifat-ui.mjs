@@ -24,7 +24,7 @@ const CLOCK = () => {
     return { off: 100 - (ang + 90) / 1.8, n: parseInt(c.querySelector('.sq-n').textContent, 10), b: +c.dataset.b, up: c.classList.contains('sq-up'), star: c.classList.contains('sq-star'), sp: an('.sq-sp'), st: an('.sq-st'), md: an('.sq-md'), cls: c.className }; };
   const at = (T) => { disc(); while (vt - t0 < T) { vt = Math.min(vt + 16, t0 + T); const cbs = q; q = []; cbs.forEach(([, cb]) => cb(vt)); disc(); sync(); } sync(); return grab(); };
   window.__clk = { arm: () => { on = true; vt = real.now(); t0 = vt; seen.clear(); q = []; }, at, grab,
-    end: async (T) => { at(T); const fa = [...seen.keys()]; fa.forEach((a) => { try { a.finish(); } catch (e) { } }); await Promise.all(fa.map((a) => a.finished.then(() => 0, () => 0))); on = false; return grab(); } };
+    end: async (T) => { at(T); const fa = [...seen.keys()].filter((a) => { try { return a.effect.getComputedTiming().endTime !== Infinity; } catch (e) { return true; } }); /* v133: cheksiz animatsiya (piyola bug'i) hech qachon tugamaydi — kutilmaydi */ fa.forEach((a) => { try { a.finish(); } catch (e) { } }); await Promise.all(fa.map((a) => a.finished.then(() => 0, () => 0))); on = false; return grab(); } };
   window.__add = (f) => { const K = window.__kalkifit; K.S.addFood(K.state, K.S.dates.today(), Object.assign({ ts: Date.now() }, f)); K.render(); };
 };
 const lum = (c) => { const m = c.match(/[\d.]+/g).slice(0, 3).map((v) => +v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4))); return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]; };
