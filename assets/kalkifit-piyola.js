@@ -71,8 +71,9 @@
       + '<path class="kp-in" d="' + inner + '"/>'
       + '<g clip-path="url(#' + u + 's)"><g class="kp-stm">' + st + '</g></g></svg>';          // bug' old devor ortida qolmaydi: faqat gardish chizig'idan yuqorida va og'iz ichida ko'rinadi
   }
-  var Cup = {
-    lv: 0, tgt: 0, ov: 0, pour: null, run: false, vis: true, W: 200, box: null, svg: null, t0: 0,
+  var ALL = [];          // hamma piyola nusxalari (Bugun + tanishtiruv): sahifa yashirilsa/ochilsa — hammasi
+  function CupC() { this.lv = 0; this.tgt = 0; this.ov = 0; this.pour = null; this.run = false; this.vis = true; this.W = 200; this.box = null; this.svg = null; this.t0 = 0; this.sd = 0; ALL.push(this); }
+  CupC.prototype = {
     bind: function (box) {
       if (!box) return false; var sv = $('svg.kp-liq', box); if (!sv) return false;
       if (sv === this.svg) return true;
@@ -81,7 +82,7 @@
       var self = this; if (this.io) this.io.disconnect();
       if (window.ResizeObserver) { if (this.ro) this.ro.disconnect(); (this.ro = new ResizeObserver(function () { if (self.rf) return; self.rf = requestAnimationFrame(function () { self.rf = 0; self.fit(); }); })).observe(box); }
       if (window.IntersectionObserver) (this.io = new IntersectionObserver(function (es) { self.vis = es[es.length - 1].isIntersecting; if (self.vis) self.wake(); else self.sleep(); })).observe(box);
-      if (!box.__kpT) { box.__kpT = 1; box.addEventListener('pointerdown', function (e) { touchAt(box, e); }, { passive: true }); }          // bosish — shu nuqtadan halqa to'lqin; hisob oynasini ham ochadi (ilova 'xkcal')
+      box.__kpC = this; if (!box.__kpT) { box.__kpT = 1; box.addEventListener('pointerdown', function (e) { touchAt(box, e); }, { passive: true }); }          // bosish — shu nuqtadan halqa to'lqin; hisob oynasini ham ochadi (ilova 'xkcal')
       return true;
     },
     place: function (t, anim) {          // choy sathi (transform) + bug' choy yuzasidan chiqadi
@@ -93,7 +94,7 @@
     },
     fit: function (t) {          // har tola qancha ko'tarilishi mumkin: raqam/«kkal»/yorliq ustiga chiqmaydi (yonidan yoki ostidagi zonada), eng ko'pi ~60 % piyola balandligi
       if (!this.svg) return; var q = lvl(Math.min(1, t == null ? this.tgt : t)), sr = this.svg.getBoundingClientRect(), k = sr.width / 200; if (!k) return;
-      var bx = [], txt = $('.kp-txt', this.box); if (txt) [].forEach.call(txt.querySelectorAll('small,#kLeft,.kp-txt>span:last-child'), function (e) { var r = document.createRange(); r.selectNodeContents(e); var b = r.getBoundingClientRect(); if (b.width) bx.push(b); });
+      var bx = [], txt = $('.kp-txt', this.box); if (txt) [].forEach.call(txt.querySelectorAll('small,.kp-n>b,.kp-txt>span:last-child'), function (e) { var r = document.createRange(); r.selectNodeContents(e); var b = r.getBoundingClientRect(); if (b.width) bx.push(b); });
       var ws = $$('.kp-sw', this.svg), y0 = sr.top + (q.y - 3) * k;
       STM.forEach(function (a, i) {
         var w = ws[i]; if (!w) return; var x0 = 100 + a.dx * q.s, l = sr.left + Math.min(x0, x0 + a.sx) * k - 9 * k, rr = sr.left + Math.max(x0, x0 + a.sx) * k + 9 * k, mr = 70;
@@ -111,10 +112,11 @@
     wake: function () {
       if (!this.cup) return; var cl = this.cup.classList;
       if (R || !this.vis || document.hidden || this.tgt <= .004) { this.sleep(); return; }
+      if (this.sd > Date.now()) { var me = this; clearTimeout(this.tmS); this.tmS = setTimeout(function () { me.wake(); }, this.sd - Date.now()); return; }          // tanishtiruv: avval choy ko'tariladi, keyin bug'
       cl.remove('kp-off'); cl.add('kp-on', 'kp-hlon'); this.run = true;          // bug' — piyola ko'rinib turgan paytda doimiy (faqat CSS transform/opacity)
       clearTimeout(this.tmI); this.tmI = setTimeout(function () { cl.remove('kp-hlon'); }, IDLE);          // boshqa harakat (yaltiroq siljishi) — 20 s tinchlikdan keyin to'xtaydi (batareya)
     },
-    sleep: function () { clearTimeout(this.tmI); this.run = false; if (this.cup) { this.cup.classList.remove('kp-on', 'kp-hlon', 'kp-boost'); this.cup.classList.add('kp-off'); } },          // piyola ekrandan chiqdi / sahifa yashirildi / bo'sh — hammasi to'xtaydi
+    sleep: function () { clearTimeout(this.tmI); clearTimeout(this.tmS); this.run = false; if (this.cup) { this.cup.classList.remove('kp-on', 'kp-hlon', 'kp-boost'); this.cup.classList.add('kp-off'); } },          // piyola ekrandan chiqdi / sahifa yashirildi / bo'sh — hammasi to'xtaydi
     settle: function () {},
     draw: function () {},
     boost: function () { if (R || !this.cup) return; var cl = this.cup.classList; cl.add('kp-boost'); clearTimeout(this.tmB); this.tmB = setTimeout(function () { cl.remove('kp-boost'); }, 2600); },          // ovqat qo'shildi — bug' 2–3 s kuchayadi
@@ -126,11 +128,14 @@
       this.wake();
     },
     drop: function () { this.ripple(100); this.boost(); this.wake(); },
-    screenPt: function () { if (!this.svg || !this.svg.isConnected) return null; var r = this.svg.getBoundingClientRect(), k = r.width / 200; return { x: r.left + 100 * k, y: r.top + lvl(Math.min(1, this.tgt)).y * k }; }
+    screenPt: function () { if (!this.svg || !this.svg.isConnected) return null; var r = this.svg.getBoundingClientRect(), k = r.width / 200; return { x: r.left + 100 * k, y: r.top + lvl(Math.min(1, this.tgt)).y * k }; },
+    destroy: function () { if (this.io) this.io.disconnect(); if (this.ro) this.ro.disconnect(); this.sleep(); var i = ALL.indexOf(this); if (i >= 0) ALL.splice(i, 1); }          // nusxa olib tashlandi (tanishtiruv yopildi)
   };
+  var Cup = new CupC();          // Bugun ekranidagi asosiy piyola
 
   /* ---------- piyola belgilanishi (#kcalBtn ichida). Raqam: ko'rinadigan g'ildirak (#kOdo, aria-hidden) + haqiqiy matn #kLeft (shaffof, ustida — o'qish va sanash uchun) ---------- */
   function cupHtml(o) {
+    if (o.plain) return '<span class="kp-cup kp-off" aria-hidden="true">' + svgHtml() + '</span><span class="kv-ctr kp-txt">' + (o.a ? '<small>' + esc(o.a) + '</small>' : '') + '<span class="kp-n"><b>' + esc(o.b) + '</b></span><span>' + esc(o.c) + '</span></span>';          // tanishtiruv: o'sha piyola, oddiy raqam (g'ildiraksiz)
     return '<span class="kp-cup kp-off" aria-hidden="true">' + svgHtml() + '</span>'
       + '<span class="kv-ctr kp-txt"><small>' + esc(o.a) + '</small><span class="kp-n"><span class="kp-odo' + (o.pre ? ' pre' : '') + '" id="kOdo" aria-hidden="true" data-s="' + esc(o.s) + '">' + odoHtml(o.s, o.pre) + '</span><b id="kLeft" data-n="' + o.n + '"' + (o.pre ? ' data-pre="' + o.pre + '"' : '') + '>' + esc(o.b) + '</b></span><span>' + esc(o.c) + '</span></span>';
   }
@@ -170,7 +175,7 @@
   }
 
   /* ---------- bosish/surish: shu nuqtadan prujinali to'lqin. DeviceOrientation/DeviceMotion va ruxsat so'rovi YO'Q (v131) ---------- */
-  function touchAt(box, e) { if (R || Cup.box !== box || !Cup.svg) return; var r = Cup.svg.getBoundingClientRect(); if (!r.width) return; Cup.ripple(clamp((e.clientX - r.left) * 200 / r.width, 0, 200)); }
+  function touchAt(box, e) { var c = box.__kpC; if (R || !c || c.box !== box || !c.svg) return; var r = c.svg.getBoundingClientRect(); if (!r.width) return; c.ripple(clamp((e.clientX - r.left) * 200 / r.width, 0, 200)); }
   function poke() { Cup.wake(); }          // klaviatura (Enter) / bosish — bug' va yaltiroq qayta jonlanadi
 
   /* ---------- maslahatchi qiyofasi: neytral yuz + tanlangan qiyofa bezagi (soch/qulq/do'ppi…); 5 holat: happy · think · joke · worry · sleep ---------- */
@@ -208,7 +213,37 @@
   }
   document.addEventListener('pointerdown', function (e) { if (e.target && e.target.closest && e.target.closest('.kp-ch,.sl-adv')) look(e.clientX, e.clientY); }, { passive: true });
   document.addEventListener('pointermove', function (e) { if (e.buttons && e.target && e.target.closest && e.target.closest('.sl-adv')) look(e.clientX, e.clientY); }, { passive: true });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) Cup.sleep(); else Cup.wake(); });
+  document.addEventListener('visibilitychange', function () { ALL.forEach(function (c) { if (document.hidden) c.sleep(); else c.wake(); }); });
 
-  return { cupHtml: cupHtml, show: show, colors: colors, fly: fly, poke: poke, charSvg: charSvg, look: look, talk: talk, mood: mood, blink: blink, setReduce: function (v) { R = !!v; }, get reduce() { return R; }, _cup: Cup };
+  /* ---------- bitta komponentning boshqa joylardagi nusxalari ----------
+     mini(box, ratio): box ichida cupHtml({plain}) bo'lsa — alohida nusxa: choy pastdan ko'tariladi (700 ms), keyin bug' chiqadi. Qaytaradi: nusxa (destroy — olib tashlash).
+     image(ratio, cb): kun kartasi (canvas) uchun — o'sha SVG ekrandan tashqarida chiziladi, hisoblangan ranglar/shakllar atributga ko'chiriladi va rasm (Image) bo'ladi. */
+  function mini(box, ratio, o) {
+    o = o || {}; var c = new CupC(); if (!c.bind(box)) { c.destroy(); return null; }
+    c.sd = R ? 0 : Date.now() + (o.steamAfter == null ? 900 : o.steamAfter); c.set(ratio, { from: 0 }); return c;
+  }
+  var SP = ['fill', 'fill-opacity', 'stroke', 'stroke-opacity', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray', 'opacity', 'stop-color', 'stop-opacity'];
+  function image(ratio, cb, host) {
+    var h = host || document.querySelector('.rz.sl') || document.querySelector('.sl') || document.body,          // tokenlar (--a-pc*, --a-tea*) .sl ichida
+        w = document.createElement('span'); w.className = 'kp-img'; w.setAttribute('aria-hidden', 'true');
+    w.style.cssText = 'position:fixed;left:-9999px;top:0;width:400px;height:256px;visibility:hidden;pointer-events:none';
+    w.innerHTML = '<span class="kp-cup kp-off" style="position:absolute;inset:0;display:block">' + svgHtml() + '</span>'; h.appendChild(w);
+    var c = new CupC(); c.box = w; c.svg = w.querySelector('svg'); c.tea = w.querySelector('.kp-tea'); c.stm = w.querySelector('.kp-stm'); c.rp = w.querySelector('.kp-rp'); c.cup = c.svg.parentNode;
+    c.tgt = clamp(ratio, 0, 1.2); c.place(c.tgt, false); c.cup.classList.toggle('kp-empty', c.tgt <= .004);
+    var all = [c.svg].concat($$('*', c.svg));
+    var vals = all.map(function (e) { var cs = getComputedStyle(e); return SP.map(function (k) { return cs.getPropertyValue(k); }); });          // avval hammasi o'lchanadi (klasslar hali joyida), keyin atributga yoziladi
+    all.forEach(function (e, ei) {
+      SP.forEach(function (k, ki) { var v = vals[ei][ki]; if (/^url/.test(v) || /^url/.test(e.getAttribute(k) || '')) return; if (v && v !== 'none' || k === 'fill' || k === 'stroke') e.setAttribute(k, v); });
+      if (e.classList && e.classList.contains('kp-s')) { e.setAttribute('opacity', .45); e.setAttribute('transform', 'translate(' + (parseFloat(e.style.getPropertyValue('--sx')) * .4 || 0) + ',' + (parseFloat(e.style.getPropertyValue('--ty')) * .5 || -14) + ') scale(1.1,' + (parseFloat(e.style.getPropertyValue('--sy')) || 1) + ')'); e.removeAttribute('style'); }          // bug' — bitta qotgan kadr
+      var tf = e.style && e.style.transform; if (tf && /translate/.test(tf)) { var m = /translate\(([-\d.]+)(?:px)?,\s*([-\d.]+)px\)(?:\s*scale\(([-\d.]+)\))?/.exec(tf); if (m) e.setAttribute('transform', 'translate(' + m[1] + ',' + m[2] + ')' + (m[3] ? ' scale(' + m[3] + ')' : '')); }
+      if (e.removeAttribute && e !== c.svg && !(e.classList && e.classList.contains('kp-s'))) e.removeAttribute('style');
+      if (e.removeAttribute) e.removeAttribute('class');
+    });
+    var stm = c.svg.querySelector('g[clip-path] > g'); if (c.tgt <= .004 && stm) stm.setAttribute('opacity', 0);
+    c.svg.setAttribute('xmlns', NS); c.svg.setAttribute('width', 400); c.svg.setAttribute('height', 256); c.svg.removeAttribute('style'); c.svg.removeAttribute('class');
+    var src = new XMLSerializer().serializeToString(c.svg); c.destroy(); w.remove();
+    var im = new Image(); im.onload = function () { cb(im); }; im.onerror = function () { cb(null); }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src);
+  }
+
+  return { cupHtml: cupHtml, mini: mini, image: image, svgHtml: function () { return svgHtml(); }, show: show, colors: colors, fly: fly, poke: poke, charSvg: charSvg, look: look, talk: talk, mood: mood, blink: blink, setReduce: function (v) { R = !!v; }, get reduce() { return R; }, _cup: Cup };
 });

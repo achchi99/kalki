@@ -139,7 +139,10 @@ try {
     if (quick) { await p.click('#fdRes .sl-pl >> nth=0'); await p.waitForTimeout(700); assert.equal(await p.evaluate(() => !document.getElementById('rzSheet').hidden), true, 'varaq ochiq qoldi'); assert.equal((await p.evaluate(() => JSON.parse(localStorage.getItem('kalki_fit_hazil') || '{}'))).jfl.n, 1, 'hazil tanlandi');
       await p.waitForTimeout(4500); assert.equal(await p.locator('#jLine').count(), 0, how + ': varaq ochiq paytda pufak ko\'rsatilmaydi (u ko\'rinmas edi) va kutadi'); await p.keyboard.press('Escape'); }
     else { await p.click('[data-act=pickfood] >> nth=0'); await p.waitForTimeout(250); await p.click('#fsave'); }
-    await p.waitForTimeout(700); const j = await p.evaluate(() => { const e = document.querySelector('.sl-big #jLine'); if (!e) return null; const r = e.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { txt: e.textContent.trim(), onTop: !!hit && (hit === e || e.contains(hit)), inView: r.top >= 0 && r.bottom <= innerHeight && r.width > 100 }; });
+    /* v133: qat'iy kutish (700 ms) emas — varaq HAQIQATAN yashiringuncha va pufak paydo bo'lguncha, so'ng pufakning kirish animatsiyasi tugaguncha (hodisa bilan) */
+    await p.waitForFunction(() => document.getElementById('rzSheet').hidden && document.querySelector('.sl-big #jLine'), null, { timeout: 10000 });
+    await p.locator('.sl-big #jLine').evaluate((e) => Promise.all(e.getAnimations().map((a) => a.finished)));
+    const j = await p.evaluate(() => { const e = document.querySelector('.sl-big #jLine'); if (!e) return null; const r = e.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { txt: e.textContent.trim(), onTop: !!hit && (hit === e || e.contains(hit)), inView: r.top >= 0 && r.bottom <= innerHeight && r.width > 100 }; });
     assert.ok(j && j.txt.length > 8, how + ': hazil varaq yopilgach ko\'rinadi'); assert.ok(j.onTop && j.inView, how + ': pufak boshqa narsa ostida emas: ' + JSON.stringify(j));
     await p.waitForTimeout(8500); assert.equal(await p.locator('#jLine').count(), 0, how + ': 8 soniyadan keyin yo\'qoladi'); await p.context().close();
   }

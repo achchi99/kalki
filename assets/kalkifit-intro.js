@@ -1,6 +1,6 @@
 /* kalki.uz — KalkiFit: TANISHTIRUV (v123) — 2 ekran, har birida bitta rasm (CSS) va bitta jumla.
  * Birinchi ochilishda til tanlangandan KEYIN, profil savollaridan OLDIN (bir marta: localStorage kalki_intro_v2); Profil → «Tanishtiruvni qayta ko'rish»; ?demo=1&intro=1.
- *   1) ilova nima beradi — bitta jumla + Bugun ekranining kichik nusxasi (halqa, oqsil/yog'/uglevod, ovqat qatori)
+ *   1) ilova nima beradi — bitta jumla + Bugun ekranining kichik nusxasi (piyola — Bugun'dagi o'sha komponent, oqsil/yog'/uglevod, ovqat qatori)
  *   2) ovqatni qanday yozish — yozing · ayting · suratga oling
  * v123: «Choy suvga qo'shiladi» va «Hamma imkoniyat Yana'da» slaydlari olib tashlandi — ular kerakli joyda bir martalik maslahat (kalkifit-app.js hintOnce);
  *   maslahatchi tanlash ham kirishda YO'Q (standart maslahatchi; birinchi maslahat kartasida «Maslahatchini o'zgartirish»). Test: test-kalkifit-tanishtiruv (≤ 2 ekran).
@@ -8,15 +8,15 @@
  * kalkifit-app.js dan OLDIN yuklanadi: window.KalkiIntroUI = { init, show, isOpen, act }. */
 (function () {
   'use strict';
-  var A = null, open = false, idx = 0, fin = null, last = null;
+  var A = null, open = false, idx = 0, fin = null, last = null, mc = null;          // mc — Bugun'dagi o'sha piyola komponentining nusxasi (KalkiPiyola.mini)
   var D = {
     uz: {
-      inT0: "Kuniga qancha yeyish kerakligini hisoblaydi va har bir ovqatni sanab boradi", inT1: "Markazdagi «+»: yozing, ayting yoki suratga oling", inLeft: 'kkal qoldi', inP: 'Oqsil', inF: "Yog'", inC: 'Uglevod',
+      inT0: "Kuniga qancha yeyish kerakligini hisoblaydi va har bir ovqatni sanab boradi", inT1: "Markazdagi «+»: yozing, ayting yoki suratga oling", inLeftA: 'Qoldi', inLeft: 'kkal', inP: 'Oqsil', inF: "Yog'", inC: 'Uglevod',
       inNext: 'Keyingi', inGo: 'Boshlash', inSkip: "O'tkazib yuborish", inOf: '{i}-ekran, {n} tadan',
       inM1: 'Osh · 1 kosa', inM1b: "Sho'rva · 1 kosa", inSay: "«bir kosa sho'rva va non»"
     },
     ru: {
-      inT0: 'Считает, сколько вам нужно есть в день, и учитывает каждый приём пищи', inT1: 'Центральная «+»: напишите, скажите или сфотографируйте', inLeft: 'ккал осталось', inP: 'Белки', inF: 'Жиры', inC: 'Углеводы',
+      inT0: 'Считает, сколько вам нужно есть в день, и учитывает каждый приём пищи', inT1: 'Центральная «+»: напишите, скажите или сфотографируйте', inLeftA: 'Осталось', inLeft: 'ккал', inP: 'Белки', inF: 'Жиры', inC: 'Углеводы',
       inNext: 'Дальше', inGo: 'Начать', inSkip: 'Пропустить', inOf: 'Экран {i} из {n}',
       inM1: 'Плов · 1 тарелка', inM1b: 'Суп · 1 тарелка', inSay: '«тарелка супа и хлеб»'
     }
@@ -25,7 +25,8 @@
   function esc(s) { return A.esc(s); }
   var N = 2;          // v123: 2 ekran (ilova nima beradi · ovqatni qanday yozish); maslahatchi tanlash kirishda yo'q
   function art(i) {
-    if (i === 0) return '<div class="in-a in-a0" aria-hidden="true"><div class="in-scr"><div class="in-ring in-cup"><svg viewBox="0 0 120 120"><defs><clipPath id="inCupC"><circle cx="60" cy="60" r="46"/></clipPath></defs><circle cx="60" cy="60" r="46" class="cin"/><g clip-path="url(#inCupC)"><path class="liq" d="M-20 88Q0 82 20 88T60 88T100 88T140 88V130H-20Z"/></g><circle cx="60" cy="60" r="54" class="bg"/><circle cx="60" cy="60" r="54" class="fg" pathLength="100" transform="rotate(-90 60 60)"/></svg><b>1 240</b><small>' + esc(T('inLeft')) + '</small></div>' +
+    var KP = window.KalkiPiyola, cup = KP ? '<div class="in-pc" id="inCup">' + KP.cupHtml({ plain: true, a: T('inLeftA'), b: '1 240', c: T('inLeft') }) + '</div>' : '<div class="in-pc"><b>1 240</b> <small>' + esc(T('inLeft')) + '</small></div>';          // v133: Bugun'dagi piyola (bitta komponent), kichikroq; halqa YO'Q
+    if (i === 0) return '<div class="in-a in-a0" aria-hidden="true"><div class="in-scr">' + cup +
       '<div class="in-mac">' + [['inP', 0.62], ['inF', 0.48], ['inC', 0.55]].map(function (m) { return '<span><small>' + esc(T(m[0])) + '</small><i><em style="--w:' + m[1] + '"></em></i></span>'; }).join('') + '</div>' +
       '<div class="in-r r2"><b>' + esc(T('inM1')) + '</b><span>475 ' + esc(A.T('kcal')) + '</span></div></div></div>';
     return '<div class="in-a in-a1"><div class="in-trio"><span class="in-c">' + A.ico('pen') + '</span><span class="in-c mic">' + A.ico('mic') + '</span><span class="in-c">' + A.ico('cam') + '</span></div>' +
@@ -42,7 +43,8 @@
   }
   function lock(on) { ['#rzMain', '.rz-nav', '.rz-top', '#rzOnb'].forEach(function (s) { var e = A.$(s); if (e) { e.inert = on; if (on) e.setAttribute('aria-hidden', 'true'); else e.removeAttribute('aria-hidden'); } }); }
   function draw(first) {
-    var el = A.$('#rzIntro'); if (!el) return; el.innerHTML = html(); el.hidden = false;
+    var el = A.$('#rzIntro'); if (!el) return; if (mc) { mc.destroy(); mc = null; } el.innerHTML = html(); el.hidden = false;
+    var bx = A.$('#inCup'); if (bx && window.KalkiPiyola) mc = window.KalkiPiyola.mini(bx, .56, { steamAfter: 800 });          // ochilishda choy pastdan ko'tariladi, keyin bug'
     if (first) { el.setAttribute('tabindex', '-1'); try { el.focus({ preventScroll: true }); } catch (e) {} }      // fokus oynaning o'ziga (tugmada halqa chiqmasin)
   }
   function show(done) {
@@ -50,7 +52,7 @@
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'inH'); lock(true); draw(true);
   }
   function close() {
-    if (!open) return; open = false; var el = A.$('#rzIntro'); if (el) { el.hidden = true; el.innerHTML = ''; } lock(false);
+    if (!open) return; open = false; if (mc) { mc.destroy(); mc = null; } var el = A.$('#rzIntro'); if (el) { el.hidden = true; el.innerHTML = ''; } lock(false);
     var f = fin; fin = null; if (last && last.focus) try { last.focus({ preventScroll: true }); } catch (e) {} if (f) f();
   }
   function act(a) {

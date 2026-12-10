@@ -21,6 +21,7 @@ function rzState() { const st = RZ.emptyState(); st.prefs = { tipsDone: true }; 
 const APPS = { kalkifit: { key: 'kalki_fit', st: kfState, tab: 'profile', name: 'KalkiFit' }, rozgor: { key: 'kalki_rozgor', st: rzState, tab: 'set', name: "Ro'zg'or" } };
 async function open(app, { ua = UA.ios, state, standalone = false, lang = '', ls = {}, clip = '' } = {}) {
   const A = APPS[app]; const c = await b.newContext({ userAgent: ua, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  await c.clock.setSystemTime(new Date(TODAY + 'T12:00:00'));          // v133: vaqt qotirilgan (soat 12:00) — soatga bog'liq kontekst chiplar (17:00 dan keyin «kechki ovqat», qadam eslatmasi) har yurishda bir xil
   try { await c.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE }); } catch (e) {}
   await c.addInitScript((o) => { try { if (o.state && !localStorage.getItem(o.key)) localStorage.setItem(o.key, JSON.stringify(o.state)); for (const k in o.ls) localStorage.setItem(k, o.ls[k]); } catch (e) {}
     if (o.standalone) { const mm = window.matchMedia.bind(window); window.matchMedia = (q) => /display-mode:\s*standalone/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : mm(q); Object.defineProperty(navigator, 'standalone', { get: () => true }); } }, { state, key: A.key, standalone, ls });

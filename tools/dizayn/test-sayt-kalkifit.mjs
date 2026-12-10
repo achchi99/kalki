@@ -44,7 +44,7 @@ try {
   await p.click('#calcBtn'); await p.waitForTimeout(300); assert.deepEqual(p.sb, ['kaloriya.k'], 'qayta hisob — qayta sanalmaydi');
   await shot(p, 'keyin-v90-1-kaloriya-light.png', '#normBanner');
   await Promise.all([p.waitForURL(/\/kalkifit\?utm_source=sayt-kaloriya#boshlash$/), p.click('#btnKalkiFit')]);
-  assert.doesNotMatch(p.url(), /75|weight|vazn|sex|age/i, 'URL\'da shaxsiy ma\'lumot yo\'q: ' + p.url()); assert.ok(p.sb.includes('kaloriya.b'), 'bosildi: ' + p.sb);
+  { const u = new URL(p.url()), tail = u.pathname + u.search + u.hash; assert.doesNotMatch(tail, /75|weight|vazn|sex|age/i, 'URL\'da shaxsiy ma\'lumot yo\'q: ' + tail); }          // v133: faqat yo'l/so'rov/hash — host:port tasodifiy (masalan :38751 ichida «75» bor edi → beqaror) assert.ok(p.sb.includes('kaloriya.b'), 'bosildi: ' + p.sb);
   await p.waitForSelector('#rzOnb:not([hidden])'); await p.waitForSelector('#obImp');
   assert.match(await p.locator('#obImp').innerText(), /Kalkulyatordagi ma'lumotlaringiz olindi — qolganini to'ldiring/, 'yosh/bo\'y taxminiy edi — qolgani so\'raladi');
   assert.equal(await imp(p), null, 'import o\'qilgan zahoti o\'chdi (bir marta)'); assert.deepEqual(p.errs, []); await p.context().close();

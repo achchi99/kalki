@@ -1,11 +1,11 @@
 // «Keyinroq» yo'li: Bugun ochilgach kulrang parda ekranni qoplab qolmasin (iPhone Safari xatosi). 1 s ichida «Ovqat qo'shish» ko'rinadi va bosiladi; ochiq qatlam (yo'l-yo'riq) kartasi ekran ichida;
 // parda yoki Escape bosilsa yopiladi; nishon ekrandan tashqarida bo'lsa qadam o'tkaziladi; skroll 0.   node tools/dizayn/test-onboarding-parda.mjs   (WEBKIT=1 — o'rnatilgan WebKit'ni sinaydi, bo'lmasa Chromium)
-import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { chromium, webkit } from 'playwright'; import { track } from '../test-cleanup.cjs';
+import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { chromium, webkit } from 'playwright'; import { track } from '../test-cleanup.cjs'; import { wkEnv } from './wk-env.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const MT = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json' };
 const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); const f = [path.join(ROOT, p), path.join(ROOT, p + '.html')].find((x) => fs.existsSync(x) && fs.statSync(x).isFile()); if (!f) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': MT[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise((ok) => srv.listen(0, ok)); const BASE = 'http://localhost:' + srv.address().port;
-let b, eng = 'chromium'; if (process.env.WEBKIT) { try { b = track(await webkit.launch()); eng = 'webkit'; } catch (e) { console.log('WebKit ishga tushmadi → Chromium:', String(e).split('\n')[0]); } } if (!b) b = track(await chromium.launch());
+let b, eng = 'chromium'; if (process.env.WEBKIT) { try { b = track(await webkit.launch({ env: wkEnv() })); eng = 'webkit'; } catch (e) { console.log('WebKit ishga tushmadi → Chromium:', String(e).split('\n')[0]); } } if (!b) b = track(await chromium.launch());
 let n = 0; const log = (m) => { n++; console.log('OK  ', n + '.', m); };
 async function mk(o) {
   const c = await b.newContext({ colorScheme: o.dark ? 'dark' : 'light', reducedMotion: o.reduce ? 'reduce' : 'no-preference', viewport: { width: o.w, height: o.h }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });

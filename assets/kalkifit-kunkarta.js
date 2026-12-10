@@ -1,4 +1,4 @@
-/* kalki.uz — KalkiFit: «Kun kartasi» (kun yakuni rasmi, 1080×1350 PNG). Faqat kun natijasi: sana, iste'mol/maqsad halqasi, suv, qadam, eng katta taom ikonkasi, bitta hazil.
+/* kalki.uz — KalkiFit: «Kun kartasi» (kun yakuni rasmi, 1080×1350 PNG). Faqat kun natijasi: sana, iste'mol/maqsad (Bugun'dagi piyola rasmi — d.cup, KalkiPiyola.image), suv, qadam, eng katta taom ikonkasi, bitta hazil.
    Vazn, yosh va boshqa shaxsiy ma'lumot RASMGA TUSHMAYDI. DOM'siz chizish (canvas 2D) — brauzerda window.KalkiKunKarta, Node'da require() (test: ma'lumot tuzilishi). */
 (function (root) {
   'use strict';
@@ -10,7 +10,7 @@
   /* d: { dark, date (matn), eaten, limit, ml, mlGoal, steps, stepGoal, food (taom nomi), img (Image|null), letter, joke, L: { eaten, goal, water, steps, kcal, ml, top } } */
   function card(d) {
     return { dark: !!d.dark, date: String(d.date || ''), eaten: Math.max(0, Math.round(+d.eaten || 0)), limit: Math.max(1, Math.round(+d.limit || 0)), ml: Math.max(0, Math.round(+d.ml || 0)), mlGoal: Math.max(1, Math.round(+d.mlGoal || 0)),
-      steps: Math.max(0, Math.round(+d.steps || 0)), stepGoal: Math.max(1, Math.round(+d.stepGoal || 0)), food: d.food ? String(d.food) : '', img: d.img || null, letter: String(d.letter || '').slice(0, 1).toUpperCase(), joke: d.joke ? String(d.joke) : '', L: d.L || {} };
+      steps: Math.max(0, Math.round(+d.steps || 0)), stepGoal: Math.max(1, Math.round(+d.stepGoal || 0)), food: d.food ? String(d.food) : '', img: d.img || null, cup: d.cup || null, letter: String(d.letter || '').slice(0, 1).toUpperCase(), joke: d.joke ? String(d.joke) : '', L: d.L || {} };
   }
   function nf(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
@@ -26,13 +26,12 @@
     c.textBaseline = 'alphabetic'; c.textAlign = 'left';
     c.fillStyle = P.acc; c.font = '800 56px ' + F; c.fillText('KalkiFit', 80, 140);
     c.fillStyle = P.mut; c.font = '600 40px ' + F; c.fillText(d.date, 80, 200);
-    /* halqa: iste'mol / maqsad */
-    var cx = W / 2, cy = 470, R = 210, lw = 44, ratio = Math.min(1, d.eaten / d.limit), over = d.eaten > d.limit;
-    c.lineCap = 'round'; c.lineWidth = lw; c.strokeStyle = P.ring; c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
-    if (ratio > 0) { c.strokeStyle = P.acc; c.beginPath(); c.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio); c.stroke(); }
-    c.textAlign = 'center'; c.fillStyle = P.ink; c.font = '800 104px ' + F; c.fillText(nf(d.eaten), cx, cy + 18);
-    var gl = (L.goal || '') + ' ' + nf(d.limit) + ' ' + (L.kcal || ''), fs = 34; c.font = '600 ' + fs + 'px ' + F; while (fs > 22 && c.measureText(gl).width > 300) { fs -= 2; c.font = '600 ' + fs + 'px ' + F; } c.fillStyle = P.mut; c.fillText(gl, cx, cy + 74);
-    if (over) { c.fillStyle = P.acc; c.font = '700 32px ' + F; c.fillText('+' + nf(d.eaten - d.limit), cx, cy - 92); }
+    /* v133: iste'mol / maqsad — raqam piyola ustida (Bugun kompozitsiyasi), piyola — o'sha SVG komponentning rasmi; halqa YO'Q */
+    var cx = W / 2, over = d.eaten > d.limit;
+    c.textAlign = 'center'; c.fillStyle = P.ink; c.font = '800 104px ' + F; c.fillText(nf(d.eaten), cx, 345);
+    var gl = (L.goal || '') + ' ' + nf(d.limit) + ' ' + (L.kcal || ''), fs = 34; c.font = '600 ' + fs + 'px ' + F; while (fs > 22 && c.measureText(gl).width > 600) { fs -= 2; c.font = '600 ' + fs + 'px ' + F; } c.fillStyle = P.mut; c.fillText(gl, cx, 398);
+    if (over) { c.fillStyle = P.acc; c.font = '700 32px ' + F; c.fillText('+' + nf(d.eaten - d.limit), cx, 252); }
+    if (d.cup && d.cup.width) { try { c.drawImage(d.cup, cx - 260, 412, 520, 333); } catch (e) {} }
     /* suv va qadam — ikki karta */
     var y0 = 760, cw = 440, ch = 170;
     [[80, L.water || '', nf(d.ml) + ' ' + (L.ml || ''), Math.min(1, d.ml / d.mlGoal), P.water], [560, L.steps || '', nf(d.steps), Math.min(1, d.steps / d.stepGoal), P.steps]].forEach(function (b) {

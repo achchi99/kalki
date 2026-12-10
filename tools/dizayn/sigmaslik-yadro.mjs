@@ -2,7 +2,7 @@
 // ustma-ust tushish / gorizontal chiqish / kesilish tekshiruvi (CHECK). ::before/::after matni HAM tekshiriladi (v92 xatosi: «Жиры · выше нормы» — ::after matni oddiy
 // matn-tugun emas edi, eski tekshiruv uni ko'rmagan).
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
-import { chromium, webkit } from 'playwright'; import { track } from '../test-cleanup.cjs';
+import { chromium, webkit } from 'playwright'; import { track } from '../test-cleanup.cjs'; import { wkEnv } from './wk-env.mjs';
 const require = createRequire(import.meta.url); export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 export const S = require(path.join(ROOT, 'assets/kalkifit-core.js')); export const D = S.dates; export const T0 = D.today();
 const MT = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
@@ -13,9 +13,8 @@ export async function server() {
 /* brauzerlar: Chromium har doim; WebKit (Safari) — ishga tushsa (source ~/wk-env.sh), aks holda null */
 export async function brauzerlar() {
   const out = { chromium: track(await chromium.launch()), webkit: null };
-  /* WebKit bu mashinada ~/wk-libs (foydalanuvchi kutubxonalari + Mesa) bilan ishlaydi — ~/wk-env.sh ni qo'lda `source` qilmasdan ham ishga tushsin */
-  if (fs.existsSync((process.env.HOME || '') + '/wk-libs')) process.env.PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = '1';
-  const H = process.env.HOME || '', wk = H + '/wk-libs'; const env = fs.existsSync(wk) ? Object.assign({}, process.env, { PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS: '1', LD_LIBRARY_PATH: wk + '/usr/lib/x86_64-linux-gnu:' + wk + '/lib/x86_64-linux-gnu:' + (process.env.LD_LIBRARY_PATH || ''), GST_PLUGIN_SYSTEM_PATH: wk + '/usr/lib/x86_64-linux-gnu/gstreamer-1.0', __EGL_VENDOR_LIBRARY_DIRS: wk + '/usr/share/glvnd/egl_vendor.d', LIBGL_DRIVERS_PATH: wk + '/usr/lib/x86_64-linux-gnu/dri', LIBGL_ALWAYS_SOFTWARE: '1', GALLIUM_DRIVER: 'llvmpipe', EGL_PLATFORM: 'surfaceless', WPE_BACKEND_FDO_DISABLE: '' }) : process.env;
+  /* WebKit bu mashinada ~/wk-libs bilan — muhit bitta joyda: wk-env.mjs (GIO TLS moduli bilan, HTTPS ham ochiladi) */
+  const env = wkEnv();
   try { out.webkit = track(await webkit.launch({ env })); } catch (e) { out.wkXato = String(e.message || e).split('\n')[0]; }
   return out;
 }
