@@ -18,7 +18,7 @@ T(/kalki-static-/.test(keys), 'SW o\'rnatildi, kesh yaratildi', keys);
 const cached = await p.evaluate(async () => { const k = (await caches.keys()).find((x) => x.startsWith('kalki-static-')); const ca = await caches.open(k); return Promise.all(['/assets/css/site.css', '/assets/css/tokens.css', '/assets/icons.svg', '/assets/nav.js', '/kredit-kalkulyator', '/offline'].map(async (u) => [u, !!(await ca.match(u))])); });
 cached.forEach(([u, ok]) => T(ok, 'precache: ' + u));
 await c.setOffline(true);
-for (const u of ['/kredit-kalkulyator', '/ru/hujjatlar', '/cyr/kredit-kalkulyator', '/qqs-2026']) {
+for (const u of ['/kredit-kalkulyator', '/ru/hujjatlar', '/qqs-2026']) {          // 2026-12: /cyr/ statik nusxasi yo'q (301 → /<sahifa>)
   const rsp = await p.goto(BASE + u, { waitUntil: 'load' }).catch((e) => null); await p.waitForTimeout(500);
   const m = await p.evaluate(() => ({ v2: document.body.classList.contains('v2'), hdr: getComputedStyle(document.getElementById('sitebar') || document.body).position, bg: getComputedStyle(document.body).backgroundColor, svg: !!document.querySelector('svg.ic use') }));
   T(!!rsp && m.v2 && m.bg === 'rgb(241, 242, 238)', 'oflayn ochiladi va V2 uslubi bor: ' + u, JSON.stringify(m));

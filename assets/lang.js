@@ -76,8 +76,19 @@
     var ruPath = targetLang === 'ru' && (isRu || hasRuPair());   // RU juftligi bo'lmasa /ru/ 404 bo'lardi
     var target = ruPath ? ('/ru' + rest) : rest;
     var q = stripLangParam(w.location.search);
-    if (targetLang === 'cyr' || (isCyr() && !ruPath)) q.push('lang=' + targetLang);
+    // v2026-12 (SEO): til URL'ga YOZILMAYDI — tanlov localStorage'da, sahifa o'sha toza manzilda qayta yuklanadi (Google ?lang= nusxalarini
+    // topmasin). Faqat namuna rejimi (?demo=1, ?maktub=demo — tanlov saqlanmaydi) yoki localStorage bloklangan bo'lsa — eski usul: ?lang=.
+    if ((demoUrl() || noStore()) && (targetLang === 'cyr' || (isCyr() && !ruPath))) q.push('lang=' + targetLang);
     return target + (q.length ? '?' + q.join('&') : '') + (w.location.hash || '');
+  }
+  function noStore() {
+    if (/[?&]maktub=demo\b/.test(w.location.search || '')) return true;
+    try { localStorage.setItem('__kl', '1'); localStorage.removeItem('__kl'); return false; } catch (e) { return true; }
+  }
+  // Til almashganda o'tish: manzil o'zgarmasa (ЎЗ ↔ UZ bitta sahifada) — qayta yuklash, aks holda navigatsiya
+  function go(url) {
+    var cur = w.location.pathname + (w.location.search || '');
+    if (url.split('#')[0] === cur) w.location.reload(); else w.location.href = url;
   }
   function cleanUrl() {
     if (!fromUrl()) return;
@@ -182,7 +193,7 @@
           try { if (typeof gtag === 'function') gtag('event', 'lang_switch', { lang: l }); } catch (e00) {}
         }
         if (l === 'cyr' && isCyr() && fromPath() !== 'ru') return;
-        w.location.href = crossLangUrl(l);
+        go(crossLangUrl(l));
         return;
       }
       // Alohida RU URL'ga ega sahifada boshqa tilga o'tish — repaint emas,
@@ -192,7 +203,7 @@
           userChose = true;
           try { if (typeof gtag === 'function') gtag('event', 'lang_switch', { lang: l }); } catch (e0) {}
         }
-        w.location.href = crossLangUrl(l);
+        go(crossLangUrl(l));
         return;
       }
       markHtml(l);
@@ -226,7 +237,7 @@
       userChose = true;
       write(l);
       try { if (typeof gtag === 'function') gtag('event', 'lang_switch', { lang: l }); } catch (e4) {}
-      w.location.href = crossLangUrl(l);
+      go(crossLangUrl(l));
       return;
     }
     if (hasRuPair() && l !== diskLang()) {
@@ -235,7 +246,7 @@
       userChose = true;
       write(l);
       try { if (typeof gtag === 'function') gtag('event', 'lang_switch', { lang: l }); } catch (e3) {}
-      w.location.href = crossLangUrl(l);
+      go(crossLangUrl(l));
       return;
     }
     userChose = true;

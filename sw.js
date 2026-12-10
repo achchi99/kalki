@@ -5,7 +5,7 @@
  * Qo'lda oshiriladigan raqam ertami-kechmi unutiladi va shunda foydalanuvchi
  * brauzerida eski kod muzlab qoladi.
  */
-const SW_VERSION = '1c7dafa5';   /* sw-version:auto */
+const SW_VERSION = 'e811de66';   /* sw-version:auto */
 
 const STATIC = 'kalki-static-' + SW_VERSION;    // HTML qobiq + assets
 const RUNTIME = 'kalki-runtime-' + SW_VERSION;  // rasm, og, boshqa
@@ -179,7 +179,6 @@ const ASSETS = [
   '/ga.js',
   '/aliment-kalkulyator',
   '/ru/aliment-kalkulyator',
-  '/cyr/aliment-kalkulyator',
   '/alkogol-kalkulyator',
   '/suv-meyori-kalkulyator',
   '/ru/suv-meyori-kalkulyator',
@@ -190,7 +189,6 @@ const ASSETS = [
   '/ru/alkogol-kalkulyator',
   '/ariza-namunasi',
   '/ru/ariza-namunasi',
-  '/cyr/ariza-namunasi',
   '/avto-bojxona-2026',
   '/avto-oldi-sotdi-shartnomasi-namunasi',
   '/avto-rasmiylashtirish',
@@ -199,7 +197,6 @@ const ASSETS = [
   '/ru/avto-xarajat-kalkulyator',
   '/beton-kalkulyator',
   '/ru/beton-kalkulyator',
-  '/cyr/beton-kalkulyator',
   '/biz-haqimizda',
   '/blog',
   '/bojxona-kalkulyator',
@@ -264,7 +261,6 @@ const ASSETS = [
   '/ru/konditsioner-kalkulyator',
   '/kredit-kalkulyator',
   '/ru/kredit-kalkulyator',
-  '/cyr/kredit-kalkulyator',
   '/kredit-limit-kalkulyator',
   '/ru/kredit-limit-kalkulyator',
   '/maktab-kalkulyator',

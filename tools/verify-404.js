@@ -181,11 +181,17 @@ function local() {
   // h) _redirects: har bir nishon haqiqiy sahifaga yechilsin; Search Console 404 bergan URL'lar yo'naltirilgan bo'lsin
   const rb = redirectRules().filter((r) => !/^https?:/.test(r.dst) && r.src.indexOf('*') < 0 && !/:splat/.test(r.dst) && !resolves(r.dst.split('?')[0])).map((r) => r.src + ' → ' + r.dst);
   T(rb.length === 0, 'h1) _redirects nishonlari haqiqiy sahifaga yechiladi', rb.slice(0, 4).join(', '));
-  const GSC = ['/m²', '/m%C2%B2', '/cyr/tavsifnoma-namunasi', '/cyr/tolov-hisobi-namunasi', '/cyr/kafolat-xati-namunasi'];
+  const GSC = ['/m²', '/m%C2%B2', '/cyr/tavsifnoma-namunasi', '/cyr/tolov-hisobi-namunasi', '/cyr/kafolat-xati-namunasi', '/cyr/yoqilgi-kalkulyator', '/100g',
+    '/ru/ru/shartlar', '/ru/ru/kafolat-xati-namunasi', '/ru/ru/avto-oldi-sotdi-shartnomasi-namunasi', '/ru/ru/xizmat-korsatish-shartnomasi-namunasi', '/ru/ru/shablonlar', '/ru/ru/topshirish-qabul-dalolatnomasi-namunasi', '/ru/ru/qurilish-pudrat-shartnomasi-namunasi'];
   const gb = GSC.filter((u) => resolves(u) || !redirectTarget(u) || !resolves(redirectTarget(u).split('?')[0]));
   T(gb.length === 0, 'h2) Search Console 404 bergan URL\'lar 301 orqali haqiqiy sahifaga boradi', gb.join(', '));
-  const nocyr = fs.readdirSync(ROOT).filter((f) => /\.html$/.test(f) && !/^(404|offline|index)\.html$/.test(f) && !fs.existsSync(path.join(ROOT, 'cyr', f))).map((f) => '/cyr/' + f.replace(/\.html$/, '')).filter((u) => !redirectTarget(u));
-  T(nocyr.length === 0, 'h3) /cyr/<sahifa> (statik nusxasi yo\'q) har biri ?lang=cyr ga yo\'naltirilgan (node tools/cyr-redirects.js --write)', nocyr.slice(0, 4).join(', '));
+  // h3) 2026-12: /cyr/ statik nusxasi YO'Q; har /cyr/<sahifa> BITTA hop bilan toza kanonik /<sahifa> ga (parametrsiz; nishon yana yo'naltirilmaydi)
+  const cyrBad = fs.readdirSync(ROOT).filter((f) => /\.html$/.test(f) && !/^(404|offline|yandex)/.test(f)).map((f) => f === 'index.html' ? '' : f.replace(/\.html$/, ''))
+    .filter((sl) => { const t = redirectTarget('/cyr/' + sl); return t !== '/' + sl || redirectTarget(t) || !resolves(t); }).map((sl) => '/cyr/' + sl);
+  T(!fs.existsSync(path.join(ROOT, 'cyr')) && cyrBad.length === 0, 'h3) /cyr/<sahifa> → /<sahifa> 301, bitta hop, ?lang yo\'q (node tools/cyr-redirects.js --write)', cyrBad.slice(0, 4).join(', '));
+  // h4) /ru/ru/<x> → /ru/<x> (yoki ildizdagi fayl) — bitta hop
+  const rr = ['shablonlar', 'shartlar', 'kafolat-xati-namunasi'].filter((x) => redirectTarget('/ru/ru/' + x) !== '/ru/' + x || redirectTarget('/ru/' + x));
+  T(rr.length === 0, 'h4) /ru/ru/<sahifa> → /ru/<sahifa> 301, bitta hop', rr.join(', '));
   return out;
 }
 

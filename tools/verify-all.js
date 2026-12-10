@@ -1103,7 +1103,7 @@ function runTool(args) {
         if (secs !== 'ariza,mehnat,mulk,biznes') why.push(f + ': bloklar tartibi ' + secs + ' (kutilgan ariza,mehnat,mulk,biznes)');
         const filt = [...h.matchAll(/data-filter="(\w+)"/g)].map((m) => m[1]).join(',');
         if (filt !== 'all,ariza,mehnat,mulk,biznes') why.push(f + ': filtr tartibi ' + filt);
-        const cards = [...h.slice(h.indexOf('<div id="catalog">')).matchAll(/<a class="doc-card" href="([^"]+)"/g)].map((m) => m[1]);
+        const cards = [...h.slice(h.indexOf('<div id="catalog">')).matchAll(/<a class="doc-card" href="([^"]+)"/g)].map((m) => m[1].split('/').pop());          // 2026-12: havolalar absolyut (/x, /ru/x)
         let ld = []; try { ld = JSON.parse(h.match(/id="coll-ld">(.*?)<\/script>/s)[1]).mainEntity.itemListElement.map((i) => i.url.split('/').pop()); } catch (e) { why.push(f + ': coll-ld o\'qilmadi'); }
         if (JSON.stringify(ld) !== JSON.stringify(cards)) why.push(f + ': ItemList tartibi sahifa kartochkalariga teng emas');
       }
@@ -1160,9 +1160,9 @@ function runTool(args) {
       if (rd('index.html').indexOf("href:'gaz-xarajat-kalkulyator'") < 0) why.push('index.html katalogida gaz kartochkasi yo\'q');
       for (const f of ['elektr-xarajat-kalkulyator.html', 'ru/elektr-xarajat-kalkulyator.html', 'gaz-xarajat-kalkulyator.html', 'ru/gaz-xarajat-kalkulyator.html']) {
         const h = rd(f), rel = (h.match(/<section class="section" id="related">[\s\S]*?<\/section>/) || [''])[0];
-        if (rel.indexOf(/gaz-/.test(f) ? 'href="elektr-xarajat-kalkulyator"' : 'href="gaz-xarajat-kalkulyator"') < 0) why.push(f + ': "tegishli" blokda ' + (/gaz-/.test(f) ? 'elektr' : 'gaz') + ' havolasi yo\'q');
+        if (!new RegExp('href="(/ru)?/?' + (/gaz-/.test(f) ? 'elektr' : 'gaz') + '-xarajat-kalkulyator"').test(rel)) why.push(f + ': "tegishli" blokda ' + (/gaz-/.test(f) ? 'elektr' : 'gaz') + ' havolasi yo\'q');
       }
-      for (const f of ['aliment-kalkulyator.html', 'ru/aliment-kalkulyator.html']) if (rd(f).indexOf('href="gaz-xarajat-kalkulyator"') < 0) why.push(f + ': "Barcha kalkulyatorlar" (xnav) da gaz yo\'q');
+      for (const f of ['aliment-kalkulyator.html', 'ru/aliment-kalkulyator.html']) if (!/href="(\/ru)?\/?gaz-xarajat-kalkulyator"/.test(rd(f))) why.push(f + ': "Barcha kalkulyatorlar" (xnav) da gaz yo\'q');
       // gaz tarifi boshqa sahifalarda qaytadan yozilmagan (mavsumli gaz narxi faqat gaz sahifasida)
       for (const f of sitePages().concat(sitePages().map((x) => 'ru/' + x)).filter((x) => fs.existsSync(path.join(ROOT, x)))) {
         if (/gaz-xarajat/.test(f) || /^(ru\/)?(index|404)\.html$/.test(f)) continue;
@@ -1228,7 +1228,7 @@ function runTool(args) {
       const SKIP = new Set(['offline.html']);
       const pages = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/dizayn/pages.json'), 'utf8'));
       const files = [];
-      for (const dir of ['', 'ru/', 'cyr/']) for (const f of fs.readdirSync(path.join(ROOT, dir))) {
+      for (const dir of ['', 'ru/', 'cyr/'].filter((d) => fs.existsSync(path.join(ROOT, d)))) for (const f of fs.readdirSync(path.join(ROOT, dir))) {
         if (!f.endsWith('.html') || SKIP.has(f) || /^yandex_|^google/.test(f)) continue;
         if (dir && !fs.statSync(path.join(ROOT, dir, f)).isFile()) continue;
         files.push(dir + f);
@@ -1261,15 +1261,51 @@ function runTool(args) {
     const why = [];
     try {
       const files = [];
-      for (const dir of ['', 'ru/', 'cyr/']) for (const f of fs.readdirSync(path.join(ROOT, dir))) if (f.endsWith('.html') && fs.statSync(path.join(ROOT, dir, f)).isFile()) files.push(dir + f);
+      for (const dir of ['', 'ru/', 'cyr/'].filter((d) => fs.existsSync(path.join(ROOT, d)))) for (const f of fs.readdirSync(path.join(ROOT, dir))) if (f.endsWith('.html') && fs.statSync(path.join(ROOT, dir, f)).isFile()) files.push(dir + f);
       for (const f of fs.readdirSync(path.join(ROOT, 'assets')).filter((x) => x.endsWith('.js'))) files.push('assets/' + f);
       files.push('tools/site-chrome.js', 'tools/og-images.js');
       for (const f of files) { const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); if (/Hayotiy|Ҳаётий|ҳаётий/.test(h)) why.push(f); else if (/["'>]Жизнь["'<]/.test(h)) why.push(f + ' (RU: "Жизнь" -> "Повседневная жизнь")'); }
-      for (const f of ['ru/index.html', 'cyr/kredit-kalkulyator.html']) { const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); if (/Kundalik hayot/.test(h.replace(/data-lf-uz="[^"]*"/g, '')) && f.startsWith('ru/')) { /* RU sahifada o'zbekcha yorliq faqat data-lf-uz/lug'atda bo'lishi mumkin */ } }
+      for (const f of ['ru/index.html', 'cyr/kredit-kalkulyator.html'].filter((x) => fs.existsSync(path.join(ROOT, x)))) { const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); if (/Kundalik hayot/.test(h.replace(/data-lf-uz="[^"]*"/g, '')) && f.startsWith('ru/')) { /* RU sahifada o'zbekcha yorliq faqat data-lf-uz/lug'atda bo'lishi mumkin */ } }
       const ru = fs.readFileSync(path.join(ROOT, 'ru/index.html'), 'utf8');
       if (!/hayot:"Повседневная жизнь"/.test(ru)) why.push('ru/index.html: catNames.hayot "Повседневная жизнь" emas');
     } catch (e) { why.push(String(e.message || e).slice(0, 120)); }
     add(!why.length, '42. kategoriya nomi bitta: ko\'rinadigan matnda "Hayotiy"/"Ҳаётий" yo\'q (RU: "Повседневная жизнь")', why.slice(0, 8).join(' | '));
+  }
+
+  /* 43. SEO gigiyenasi (2026-12, GSC: /ru/ru/… va /cyr/… 404, ?lang= «canonical variant» 77 ta, «переадресация»):
+         statik HTML'da (skriptlardan tashqari) ?lang= va /cyr/ havolasi yo'q, ichki <a href> nisbiy emas (/ bilan), canonical toza (parametrsiz),
+         hreflang faqat uz / ru / x-default (uz-Cyrl va /cyr/ yo'q), WebSite JSON-LD'da SearchAction yo'q, sitemap'da /cyr/ va «?» yo'q,
+         _headers: fayllar (json/apk/xlsx/docx, /data/) — X-Robots-Tag: noindex; robots.txt ularni bloklamaydi. */
+  {
+    const why = [];
+    try {
+      const files = [];
+      for (const dir of ['', 'ru/', 'kaloriya/', 'ru/kaloriya/', 'ilova/']) { if (!fs.existsSync(path.join(ROOT, dir))) continue; for (const f of fs.readdirSync(path.join(ROOT, dir))) if (f.endsWith('.html') && !/^(yandex|admin)/.test(f)) files.push(dir + f); }
+      const rel = [], lang = [], cyr = [], canon = [], hl = [];
+      for (const f of files) {
+        const h = fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/<script[\s\S]*?<\/script>/gi, '');
+        for (const m of h.matchAll(/<a\b[^>]*?\shref="([^"]*)"/gi)) {
+          const v = m[1];
+          if (/[?&]lang=/.test(v)) lang.push(f + ': ' + v);
+          if (/^(https:\/\/kalki\.uz)?\/cyr(\/|$)/.test(v)) cyr.push(f + ': ' + v);
+          if (v && !/^([a-z][a-z0-9+.\-]*:|\/|#|\?)/i.test(v) && f !== '404.html') rel.push(f + ': ' + v);
+        }
+        const c = /<link rel="canonical" href="([^"]*)"/.exec(h); if (c && /[?#]/.test(c[1])) canon.push(f + ': ' + c[1]);
+        for (const m of h.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/g)) if (!/^(uz|ru|x-default)$/.test(m[1]) || /\/cyr\/|[?]/.test(m[2])) hl.push(f + ': ' + m[1] + ' ' + m[2]);
+      }
+      if (rel.length) why.push('nisbiy havola ' + rel.length + ' (' + rel.slice(0, 2).join('; ') + ')');
+      if (lang.length) why.push('?lang= havola ' + lang.length + ' (' + lang.slice(0, 2).join('; ') + ')');
+      if (cyr.length) why.push('/cyr/ havola ' + cyr.length + ' (' + cyr.slice(0, 2).join('; ') + ')');
+      if (canon.length) why.push('canonical parametrli: ' + canon.slice(0, 2).join('; '));
+      if (hl.length) why.push('hreflang (faqat uz/ru/x-default): ' + hl.slice(0, 2).join('; '));
+      for (const f of ['index.html', 'ru/index.html']) if (/SearchAction|search_term_string/.test(fs.readFileSync(path.join(ROOT, f), 'utf8'))) why.push(f + ': SearchAction');
+      const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+      if (/<loc>[^<]*(\/cyr\/|\?)[^<]*<\/loc>/.test(sm)) why.push('sitemap: /cyr/ yoki parametrli URL');
+      const hd = fs.readFileSync(path.join(ROOT, '_headers'), 'utf8');
+      for (const r of ['/data/*', '/*.json', '/*.apk', '/*.xlsx', '/*.docx']) if (!new RegExp('^' + r.replace(/[.*]/g, '\\$&') + '\\n  X-Robots-Tag: noindex', 'm').test(hd)) why.push('_headers: ' + r + ' noindex yo\'q');
+      if (/^Disallow:\s*\/(data|ilova|.*\.(json|apk|xlsx|docx))/m.test(fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'))) why.push('robots.txt fayllarni bloklaydi (noindex ko\'rinmaydi)');
+    } catch (e) { why.push(String(e.message || e).slice(0, 120)); }
+    add(!why.length, '43. SEO gigiyenasi: ichki havolalar absolyut, ?lang= va /cyr/ havolasi yo\'q, canonical toza, hreflang uz/ru/x-default, SearchAction yo\'q, sitemap toza, fayllar noindex', why.slice(0, 6).join(' | '));
   }
 
   /* ---------- hisobot ---------- */

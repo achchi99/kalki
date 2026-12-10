@@ -102,7 +102,7 @@ function shell(L) {
 const SH = { uz: shell('uz'), ru: shell('ru') };
 function langSeg(sb, L, slug) {          // UZ | ЎЗ | RU — shu sahifaning juftlariga
   const uz = '/kaloriya/' + slug, ru = '/ru/kaloriya/' + slug;
-  return sb.replace(/<div class="lang-seg[\s\S]*?<\/div>/, '<div class="lang-seg lang-seg-3" role="group" aria-label="Til / Язык" data-cyr="skip"><button type="button" id="langUz"' + (L === 'uz' ? ' class="on"' : '') + '>UZ</button><a id="langCyr" href="' + uz + '?lang=cyr" rel="nofollow" hreflang="uz-Cyrl" lang="uz-Cyrl">ЎЗ</a><button type="button" id="langRu"' + (L === 'ru' ? ' class="on"' : '') + '>RU</button></div>');
+  return sb.replace(/<div class="lang-seg[\s\S]*?<\/div>/, '<div class="lang-seg lang-seg-3" role="group" aria-label="Til / Язык" data-cyr="skip"><button type="button" id="langUz"' + (L === 'uz' ? ' class="on"' : '') + '>UZ</button><button type="button" id="langCyr" lang="uz-Cyrl">ЎЗ</button><button type="button" id="langRu"' + (L === 'ru' ? ' class="on"' : '') + '>RU</button></div>');
 }
 const CSS = `.tk-main{max-width:760px;padding-top:8px;padding-bottom:40px}.tk-bc{display:flex;flex-wrap:wrap;gap:4px;font-size:var(--t-xs,14px);font-weight:600;color:var(--t-muted,#3F4F46);margin:14px 0 6px}.tk-bc a{color:#33403A;text-decoration:none}.tk-bc a:hover{text-decoration:underline}.tk-bc .sep{color:#B9C2BC}
 .tk-main h1{font-size:clamp(1.5rem,5vw,2rem);line-height:1.2;margin:6px 0 10px;color:var(--ink,#0E3B2E)}.tk-lead{color:var(--text,#1A2822);max-width:62ch;margin:0 0 16px}
