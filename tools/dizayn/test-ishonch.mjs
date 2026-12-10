@@ -78,7 +78,7 @@ for (const [name, url] of [['UZ', '/hujjatlar'], ['RU', '/ru/hujjatlar'], ['ЎЗ
   const { ctx, p, errs } = await open(url);
   const g = await p.evaluate(() => {
     const cards = [...document.querySelectorAll('a.doc-card[href]')];
-    return { n: cards.length, free: cards.filter((c) => c.querySelector('.free-tag')).length, hs: !!document.querySelector('a.doc-card[href^="hisob-siyosati"] .free-tag'),
+    return { n: cards.length, free: cards.filter((c) => c.querySelector('.free-tag')).length, hs: !!document.querySelector('a.doc-card[href*="/hisob-siyosati"] .free-tag'),
       stats: [...document.querySelectorAll('.stat')].map((x) => x.innerText.replace(/\s+/g, ' ')).join(' | '), body: document.body.innerText,
       over: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1, freeTxt: (document.querySelector('.free-tag') || {}).innerText || '' };
   });

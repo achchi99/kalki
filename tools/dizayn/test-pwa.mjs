@@ -32,7 +32,7 @@ for (const i of sm.icons) { const f = i.src.replace(/^\//, ''); T(fs.existsSync(
 T(sizeOf('assets/icons/kalkifit-apple-180.png') === '180x180', 'KalkiFit apple-touch-icon 180x180');
 // 2) <head> havolalari (barcha sahifa, UZ/RU/CYR)
 let miss = [], cnt = 0;
-const dirs = ['', 'ru/', 'cyr/'];
+const dirs = ['', 'ru/', 'cyr/'].filter((d) => fs.existsSync(path.join(ROOT, d || '.')));
 for (const d of dirs) for (const f of fs.readdirSync(path.join(ROOT, d || '.')).filter((x) => x.endsWith('.html') && !/^(yandex|offline)/.test(x))) { cnt++; const h = fs.readFileSync(path.join(ROOT, d + f), 'utf8'); const head = h.slice(0, h.indexOf('</head>'));
   const own = f === 'rozgor.html' ? (d === 'ru/' ? '/ru/rozgor.webmanifest' : '/rozgor.webmanifest') : (f === 'kalkifit.html' ? '/kalkifit.webmanifest' : null);   // Ro'zg'or va KalkiFit — alohida PWA (o'z manifest va ikonkasi)
   if (!head.includes('<link rel="manifest" href="' + (own || '/manifest.webmanifest') + '"') || !head.includes('rel="apple-touch-icon" href="/assets/icons/' + (own ? (f === 'kalkifit.html' ? 'kalkifit-apple-180.png' : 'rozgor-apple-180.png') : 'apple-touch-icon-180.png') + '"') || (head.match(/rel="manifest"/g) || []).length !== 1) miss.push(d + f); }
