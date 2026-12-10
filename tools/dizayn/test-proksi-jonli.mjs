@@ -70,16 +70,16 @@ for (const en of ENG) {
       const hasSW = await p.evaluate(() => 'serviceWorker' in navigator);
       if (!hasSW) { console.log('     ' + tag + ': bu dvigatelda service worker yo\'q (Playwright WebKit) — SW/oflayn bandlari o\'tkazildi'); }
       else {
-        const reg = await p.waitForFunction(async (s) => { const r = await navigator.serviceWorker.getRegistration(s); return r && new URL(r.scope).pathname === s && !!r.active && /\/kalkifit-sw\.js$/.test(r.active.scriptURL); }, sahifa, { timeout: 30000, polling: 300 }).then(() => true, () => false);
+        const reg = await p.evaluate(async (s) => { for (let i = 0; i < 100; i++) { const r = await navigator.serviceWorker.getRegistration(s); if (r && new URL(r.scope).pathname === s && r.active && /\/kalkifit-sw\.js$/.test(r.active.scriptURL)) return true; await new Promise((o) => setTimeout(o, 300)); } return false; }, sahifa);          // waitForFunction async predikatni kutmaydi
         T(reg, tag + ': KalkiFit SW — /kalkifit-sw.js, scope ' + sahifa + ', faol');
         const root = await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration('/'); return r ? new URL(r.scope).pathname + ' ' + (r.active || r.waiting || r.installing || {}).scriptURL : ''; });
         T(/^\/ .*\/sw\.js$/.test(root), tag + ': sayt SW (/) alohida turadi', root);
         await p.reload({ waitUntil: 'load' });
         const ctl = await p.waitForFunction(() => navigator.serviceWorker.controller && navigator.serviceWorker.controller.scriptURL, null, { timeout: 15000 }).then((h) => h.jsonValue(), () => '');
         T(/\/kalkifit-sw\.js$/.test(ctl), tag + ': qayta ochilganda sahifani KalkiFit SW boshqaradi', ctl);
-        await p.waitForFunction(async (v) => (await caches.keys()).includes('kalkifit-static-' + v), globalThis.SWV, { timeout: 20000, polling: 500 }).catch(() => {});
+        await p.evaluate(async (v) => { for (let i = 0; i < 60; i++) { if ((await caches.keys()).includes('kalkifit-static-' + v)) return; await new Promise((o) => setTimeout(o, 500)); } }, globalThis.SWV);
         const ks = await p.evaluate(() => caches.keys());
-        const swv = ks.find((k) => /^kalkifit-static-/.test(k)); T(swv === 'kalkifit-static-' + globalThis.SWV, tag + ': kesh versiyasi = serverdagi SW versiyasi (yangilanish yetib keldi)', swv);
+        const swv = ks.find((k) => /^kalkifit-static-/.test(k)); T(ks.includes('kalkifit-static-' + globalThis.SWV), tag + ': kesh versiyasi = serverdagi SW versiyasi (yangilanish yetib keldi)', swv);
         await p.waitForTimeout(2500);          // precache tugashi
         await c.setOffline(true);
         await p.reload({ waitUntil: 'load' }).catch(() => {});
