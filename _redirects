@@ -21,12 +21,7 @@
 /ru/salomat  /ru/kalkifit  301
 /salomat.webmanifest  /kalkifit.webmanifest  301
 
-# Admin: /admin → statistika sahifasi (vaqtinchalik yo'naltirish)
-/admin   /admin/kalkifit-statistika  302
-/admin/  /admin/kalkifit-statistika  302
-
-# KalkiFit Android ilovasi yuklab olish sahifasi (bitta sahifa, UZ/ЎЗ/RU)
-/ru/ilova  /ilova/?lang=ru  302
+# /admin, /ilova, /ru/ilova, /kalkifit* — KalkiFit loyihasi (functions/_middleware.js proksisi); ularning yo'naltirishlari kalkifit repo'sidagi _redirects da.
 
 # Noto'g'ri URL: kaloriya-kalkulyator JS satridagi 'kkal/100g' (2026-10-22 gacha) Google'da havola bo'lib qolgan — manba sahifaga
 /100g  /kaloriya-kalkulyator  301

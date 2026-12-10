@@ -6,33 +6,10 @@
 /manifest.webmanifest
   Content-Type: application/manifest+json; charset=utf-8
 
-/kalkifit.webmanifest
-  Content-Type: application/manifest+json; charset=utf-8
-
-/admin/*
-  X-Robots-Tag: noindex, nofollow, noarchive
-  Cache-Control: no-store
-  Referrer-Policy: no-referrer
-  X-Frame-Options: DENY
-
-/api/admin/*
-  X-Robots-Tag: noindex, nofollow
-  Cache-Control: no-store
-
-/ilova/*.apk
-  Content-Type: application/vnd.android.package-archive
-  Content-Disposition: attachment
-  Cache-Control: no-cache
-
-/ilova/versiya.json
-  Cache-Control: no-store
-
-/ilova/ovqatlar-versiya.json
-  Cache-Control: no-store
+# /kalkifit*, /admin/*, /ilova/*, /api/admin/* — KalkiFit loyihasining o'z _headers fayli (kalkifit repo; proksi javob sarlavhalarini o'zgartirmaydi).
 
 # 2026-12 (GSC «Просканирована, но не проиндексирована»): fayllar qidiruvda ko'rinmasin — X-Robots-Tag: noindex.
 # robots.txt da BLOKLANMAYDI: Google noindex'ni ko'rishi uchun kezish ochiq qoladi; yuklab olish odatdagidek ishlaydi.
-# /ilova/ (yuklab olish sahifasi, HTML) — indekslanadi; uning ichidagi .apk va .json — yo'q (quyidagi /*.apk, /*.json).
 /data/*
   X-Robots-Tag: noindex
 

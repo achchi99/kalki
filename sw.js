@@ -45,118 +45,17 @@ const ASSETS = [
   '/assets/rozgor-core.js',
   '/assets/app-kit.js',
   '/assets/app-install.js',
-  '/assets/app-native.js',
   '/assets/app-backup.js',
   '/assets/app-akkaunt.js',
   '/assets/app-yangilik.js',
   '/assets/rozgor-app.js',
   '/assets/meyor-core.js',
   '/assets/kf-blok.js',
-  '/assets/kalkifit-core.js',
-  '/assets/kalkifit-app.js',
-  '/assets/kalkifit-piyola.js',
-  '/assets/fonts/literata-latin.woff2',
   '/assets/fonts/manrope-latin.woff2',
-  '/assets/kalkifit-gaplar.js',
-  '/assets/kalkifit-kunkarta.js',
-  '/assets/kalkifit-hafta.js',
-  '/assets/kalkifit-sifat.js',
-  '/assets/kalkifit-toifa.js',
-  '/assets/kalkifit-ekstremal.js',
-  '/assets/kalkifit-faollik.js',
-  '/assets/kalkifit-grafik.js',
-  '/assets/kalkifit-oqibat.js',
-  '/assets/kalkifit-tahlil.js',
-  '/assets/kalkifit-reja.js',
-  '/assets/kalkifit-maqsad.js',
-  '/assets/kalkifit-hikoya.js',
-  '/assets/kalkifit-plato.js',
-  '/assets/kalkifit-maslahat-matn.js',
-  '/assets/kalkifit-tavsiya.js',
-  '/assets/kalkifit-ism.js',
-  '/assets/kalkifit-maslahat.js',
-  '/assets/kalkifit-afsona.js',
-  '/assets/kalkifit-menyu.js',
-  '/assets/kalkifit-dokon.js',
-  '/assets/kalkifit-ovoz.js',
-  '/assets/orinbosar-core.js',
-  '/assets/cheklov-core.js',
-  '/assets/yeymiz-core.js',
-  '/assets/uyda-core.js',
-  '/assets/uyda-pp-core.js',
-  '/assets/hisob-kun.js',
-  '/assets/stat-kun.js',
-  '/assets/num-slider.js',
-  '/assets/kalkifit-yeymiz.js',
-  '/assets/kalkifit-shtrix.js',
-  '/assets/kalkifit-demo.js',
-  '/assets/retsept-core.js',
-  '/assets/kalkifit-retsept.js',
-  '/assets/kalkifit-intro.js',
-  '/data/orinbosar.json',
-  '/data/oqsil-manba.json',
-  '/data/cheklov-teglar.json',
-  '/data/yeymiz.json',
-  '/data/uyda.json',
-  '/data/uyda-pp.json',
-  '/data/retsept-masalliq.json',
-  '/data/masofalar.json',
-  '/data/yangiliklar-kalkifit.json',
-  '/data/hazillar.json',
-  '/data/afsonalar.json',
-  '/data/suv-ulush.json',
   '/data/yangiliklar-rozgor.json',
-  '/data/qoshimchalar.json',
   '/assets/css/appkit.css',
   '/assets/css/rozgor.css',
-  '/assets/css/kalkifit.css',
-  '/assets/ovqat/achchiq-chuchuk-128.webp',
-  '/assets/ovqat/anor-128.webp',
-  '/assets/ovqat/ayron-128.webp',
-  '/assets/ovqat/banan-128.webp',
-  '/assets/ovqat/burger-128.webp',
-  '/assets/ovqat/chak-chak-128.webp',
-  '/assets/ovqat/chuchvara-128.webp',
-  '/assets/ovqat/dimlama-128.webp',
-  '/assets/ovqat/guruch-128.webp',
-  '/assets/ovqat/holva-128.webp',
-  '/assets/ovqat/hot-dog-128.webp',
-  '/assets/ovqat/kartoshka-fri-128.webp',
-  '/assets/ovqat/kok-choy-128.webp',
-  '/assets/ovqat/lagmon-128.webp',
-  '/assets/ovqat/lavash-128.webp',
-  '/assets/ovqat/manti-128.webp',
-  '/assets/ovqat/mastava-128.webp',
-  '/assets/ovqat/moshxorda-128.webp',
-  '/assets/ovqat/navvot-128.webp',
-  '/assets/ovqat/norin-128.webp',
-  '/assets/ovqat/obi-non-128.webp',
-  '/assets/ovqat/olivye-128.webp',
-  '/assets/ovqat/olma-128.webp',
-  '/assets/ovqat/osh-128.webp',
-  '/assets/ovqat/patir-128.webp',
-  '/assets/ovqat/pitsa-128.webp',
-  '/assets/ovqat/qatiq-128.webp',
-  '/assets/ovqat/qatlama-128.webp',
-  '/assets/ovqat/qora-choy-128.webp',
-  '/assets/ovqat/qovun-128.webp',
-  '/assets/ovqat/qovurdoq-128.webp',
-  '/assets/ovqat/qozon-kabob-128.webp',
-  '/assets/ovqat/shashlik-128.webp',
-  '/assets/ovqat/shorva-128.webp',
-  '/assets/ovqat/somsa-gosht-128.webp',
-  '/assets/ovqat/somsa-qovoq-128.webp',
-  '/assets/ovqat/suzma-128.webp',
-  '/assets/ovqat/tarvuz-128.webp',
-  '/assets/ovqat/tovuq-128.webp',
-  '/assets/ovqat/tuxum-128.webp',
-  '/assets/ovqat/uzum-128.webp',
-  '/assets/ovqat/xurmo-128.webp',
-  '/data/ovqatlar.json',
-  '/kalkifit.webmanifest',
   '/assets/icons/kalkifit-192.png',
-  '/assets/icons/kalkifit-512.png',
-  '/assets/icons/kalkifit-apple-180.png',
   '/rozgor.webmanifest',
   '/ru/rozgor.webmanifest',
   '/assets/icons/rozgor-192.png',
@@ -220,8 +119,6 @@ const ASSETS = [
   '/ru/naqd-nasiya-kredit-kalkulyator',
   '/rozgor',
   '/ru/rozgor',
-  '/kalkifit',
-  '/ru/kalkifit',
   '/gisht-kalkulyator',
   '/ru/gisht-kalkulyator',
   '/grant-ololmadim',
@@ -361,13 +258,15 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((ks) => Promise.all(ks.filter((k) => KEEP.indexOf(k) === -1).map((k) => caches.delete(k))))
+      .then((ks) => Promise.all(ks.filter((k) => KEEP.indexOf(k) === -1 && k.indexOf('kalkifit-') !== 0).map((k) => caches.delete(k))))          // kalkifit-* — KalkiFit SW'siniki (/kalkifit-sw.js), tegilmaydi
       .then(() => self.clients.claim())
   );
 });
 
 /* Faqat 200 (ok) va yo'naltirilmagan javob keshlanadi: noma'lum manzilning 404 sahifasi (404.html)
    hech qachon keshga tushmaydi va precache ro'yxatida ham YO'Q. */
+/* KalkiFit yo'llari — functions/_middleware.js dagi KF_YOL/KF_API/KF_ESKI bilan bir xil (u yerda o'zgarsa, shu yerda ham) */
+const KF_YOL = /^\/(ru\/)?kalkifit|^\/(admin|ilova)(\/|$)|^\/ru\/ilova\/?$|^\/api\/(admin\/|hisob$|kalkifit(-[a-z]+)?$|ovoz$|push\/|qidiruv$|retsept$|shtrix$|stat$)|^\/assets\/(kalkifit-[^/]+|ovqat\/|splash\/|vendor\/|css\/(ilova|kalkifit)\.css)/;
 function cacheable(r) { return r && r.ok && !r.redirected; }
 
 /* Navigatsiyaga redirected:true javob BERILMAYDI: Safari (ayniqsa bosh ekrandan
@@ -454,6 +353,14 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return;
 
   const p = url.pathname;
+
+  // v134: KalkiFit — alohida loyiha va o'z SW'si (/kalkifit-sw.js, scope /kalkifit). Bu SW KalkiFit so'rovlarini KESHLAMAYDI va ushlab qolmaydi:
+  // to'g'ridan-to'g'ri tarmoq (kalki.uz proksisi). Faqat tarmoq yo'q bo'lsa — KalkiFit SW'si keshidan (kalkifit-*), ochilmay qolmasin.
+  if (KF_YOL.test(p)) {
+    e.respondWith(fetch(e.request).catch(() => caches.keys().then((ks) => ks.filter((k) => k.indexOf('kalkifit-static-') === 0)).then((ks) => ks.reduce((pr, k) => pr.then((m) => m || caches.open(k).then((c) => c.match(p))), Promise.resolve(null)))
+      .then((m) => m || Response.error())));
+    return;
+  }
 
   // APK va versiya.json (/ilova/): HECH QACHON keshlanmaydi (katta fayl; versiya tekshiruvi har doim yangi bo'lsin) — brauzer to'g'ridan-to'g'ri tarmoqdan oladi.
   if (/^\/ilova\/.+\.(apk|json)$/i.test(p)) return;
