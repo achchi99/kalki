@@ -70,6 +70,7 @@ const ALL = [
   T('cyr', D + 'test-cyr.mjs', { t: 60 }),
   T('pwa', D + 'test-pwa.mjs', { t: 40, shots: true }),
   T('install', D + 'test-install.mjs', { t: 90 }), T('migrate', D + 'test-migrate.mjs', { t: 120, noRetry: true }), T('yangilik', D + 'test-yangilik.mjs', { t: 200 }), T('yangilik-qoida', D + 'test-yangilik-qoida.mjs', { t: 5 }),          /* Ro'zg'or (KalkiFit qismlari — kalkifit repo'sida) */
+  T('zaxira', D + 'test-zaxira.mjs', { t: 300 }), T('akkaunt-ui', D + 'test-akkaunt-ui.mjs', { t: 300 }), T('akkaunt-b-ui', D + 'test-akkaunt-b-ui.mjs', { t: 500 }), T('tema', D + 'test-tema.mjs', { t: 400 }),          /* Ro'zg'or (ma'lumot xavfsizligi, tema) — KalkiFit qismlari kalkifit repo'sida */
   T('sw', D + 'test-sw.mjs', { t: 40 }),
   
   T('404', D + 'test-404.mjs', { t: 30 }),
@@ -122,7 +123,7 @@ const MODULE_TESTS = {
   'assets/datanote.js': [], 'assets/partners.js': [], 'assets/tgcta.js': [], 'assets/crosslink.js': ['links-runtime']
 };
 /* sahifaning o'ziga xos testi: sahifa o'zgarsa shu test ham tanlanadi */
-const PAGE_TESTS = { 'index': ['ilovalar-ui'], 'rozgor': ['rozgor', 'rozgor-core', 'install', 'migrate', 'yangilik'], 'kalkifit': ['kalkifit', 'kalkifit-core', 'kalkifit-qidiruv', 'kalkifit-porsiya', 'kalkifit-odatdagi', 'kalkifit-baza', 'kalkifit-idish', 'kalkifit-soddalik', 'kalkifit-hazil', 'kalkifit-tuzatish'], 'kaloriya-kalkulyator': ['kalkifit'], 'oila-byudjet-kalkulyator': ['sodda', 'rozgor'], 'naqd-nasiya-kredit-kalkulyator': ['nasiya'] };
+const PAGE_TESTS = { 'index': ['ilovalar-ui'], 'rozgor': ['rozgor', 'rozgor-core', 'install', 'migrate', 'yangilik', 'zaxira', 'akkaunt-ui', 'akkaunt-b-ui', 'tema'], 'kalkifit': ['kalkifit', 'kalkifit-core', 'kalkifit-qidiruv', 'kalkifit-porsiya', 'kalkifit-odatdagi', 'kalkifit-baza', 'kalkifit-idish', 'kalkifit-soddalik', 'kalkifit-hazil', 'kalkifit-tuzatish'], 'kaloriya-kalkulyator': ['kalkifit'], 'oila-byudjet-kalkulyator': ['sodda', 'rozgor'], 'naqd-nasiya-kredit-kalkulyator': ['nasiya'] };
 /* Bularning birortasi o'zgarsa — umumiy ta'sir: test:toliq (CLAUDE.md) */
 const UMUMIY = [/^tools\/site-chrome\.js$/, /^assets\/css\/(?!rozgor\.css|appkit\.css|kalkifit\.css)/, /^sw\.js$/, /^tools\/prerender\.js$/, /^assets\/tarif-core\.js$/, /^assets\/(nav|lang|footer-lang|calc-v2|answerbox|docgen|icons)\./, /^tools\/render\.js$/, /^tools\/chunked\.js$/, /^tools\/test-cleanup\.cjs$/, /^tools\/dizayn\/parallel\.mjs$/, /^package\.json$/];
 const slugOf = (f) => { const m = /^(?:ru\/|cyr\/)?([a-z0-9-]+)\.html$/.exec(f); return m ? m[1] : null; };
