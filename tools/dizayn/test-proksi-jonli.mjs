@@ -26,7 +26,7 @@ const KF = (r) => r.h.get('x-kalkifit') === '1';
   r = await get('/assets/kalkifit-app.js'); T(r.s === 200 && KF(r), 'eski yo\'l /assets/kalkifit-app.js — 200 (eski keshdagi sahifa uchun)', r.s);
   r = await get('/ilova'); T((r.s === 200 || r.s === 301 || r.s === 302 || r.s === 308) && KF(r), '/ilova — KalkiFit loyihasidan', r.s);
   r = await get('/api/push/kalit'); T(r.s === 200 && KF(r) && /"yoqilgan"/.test(r.t), '/api/push/kalit — KalkiFit API (proksi)', r.s + ' ' + r.t.slice(0, 80));
-  r = await get('/api/akkaunt/sessiya', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: BASE }, body: '{}' });
+  r = await get('/api/akkaunt/sessiya', { headers: { Origin: BASE } });
   T(r.s === 200 && !KF(r) && /"yoqilgan"/.test(r.t), '/api/akkaunt/sessiya — kalki.uz\'ning o\'zi (proksisiz, umumiy akkaunt)', r.s + ' ' + KF(r));
   r = await get('/'); T(r.s === 200 && !KF(r), 'bosh sahifa — kalki.uz (proksisiz)', r.s);
   r = await get('/sw.js'); T(r.s === 200 && !KF(r) && !/'\/kalkifit\/assets\//.test(r.t) && /kalkifit-/.test(r.t), 'sayt sw.js — KalkiFit fayllarini precache qilmaydi, kalkifit-* keshlariga tegmaydi', r.s);
@@ -87,18 +87,19 @@ for (const en of ENG) {
         T(off && await dat(), tag + ': oflayn — ilova ochiladi, ma\'lumot joyida');
         await c.setOffline(false);
       }
-      if (cookie) { const s = await p.evaluate(async () => (await (await fetch('/api/akkaunt/sessiya', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' })).json())); T(s.kirgan === true, tag + ': akkaunt sessiyasi KalkiFit sahifasidan ko\'rinadi (cookie bir origin)', JSON.stringify(s).slice(0, 100)); }
+      if (cookie) { const s = await p.evaluate(async () => (await (await fetch('/api/akkaunt/sessiya', { credentials: 'same-origin' })).json())); T(s.kirgan === true, tag + ': akkaunt sessiyasi KalkiFit sahifasidan ko\'rinadi (cookie bir origin)', JSON.stringify(s).slice(0, 100)); }
       T(errs.length === 0, tag + ': sahifa xatosiz', errs.join(' | '));
       await c.close();
     }
     /* ---- 3. kalkulyator → KalkiFit ---- */
     { const c = await b.newContext({ viewport: { width: 390, height: 844 } }); await c.route(BLOK, (r) => r.abort());
+      await c.addInitScript(() => { try { if (!sessionStorage.getItem('__t')) { sessionStorage.setItem('__t', '1'); localStorage.setItem('kalki_intro_v2', '1'); localStorage.setItem('kalki_lang', 'uz'); } } catch (e) {} });          // til/tanishtiruv ekranlarisiz — uzatilgan ma'lumot ko'rinadigan qadamga
       const p = await c.newPage(); await p.goto(BASE + '/kaloriya-kalkulyator', { waitUntil: 'load' });
       await p.fill('#weight', '75'); await p.click('#calcBtn'); await p.waitForSelector('#kfBlok:not([hidden]) #btnKalkiFit', { timeout: 15000 });
       await Promise.all([p.waitForURL(/\/kalkifit\?utm_source=sayt-kaloriya#boshlash$/, { timeout: 30000 }), p.click('#btnKalkiFit')]);
-      const imp = await p.evaluate(() => localStorage.getItem('kalki_fit_import'));
       const ob = await p.waitForSelector('#obImp', { timeout: 30000 }).then(() => true, () => false);
-      T(!!imp && JSON.parse(imp).weight === 75 && ob, en + ': kalkulyator → KalkiFit — ma\'lumot uzatildi (kalki_fit_import, vazn 75), tanishtiruvda ko\'rinadi', imp);
+      const txt = ob ? await p.locator('#obImp').innerText() : ''; const imp = await p.evaluate(() => localStorage.getItem('kalki_fit_import'));
+      T(ob && /Kalkulyatordagi ma'lumotlaringiz olindi/.test(txt) && imp === null, en + ': kalkulyator → KalkiFit — ma\'lumot uzatildi (bir origin localStorage), tanishtiruvda «olindi», import bir marta o\'qildi', txt.slice(0, 80) + ' / ' + imp);
       await c.close(); }
   } finally { await b.close(); }
 }
