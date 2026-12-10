@@ -23,10 +23,27 @@
   Content-Type: application/vnd.android.package-archive
   Content-Disposition: attachment
   Cache-Control: no-cache
-  X-Robots-Tag: noindex
 
 /ilova/versiya.json
   Cache-Control: no-store
 
 /ilova/ovqatlar-versiya.json
   Cache-Control: no-store
+
+# 2026-12 (GSC «Просканирована, но не проиндексирована»): fayllar qidiruvda ko'rinmasin — X-Robots-Tag: noindex.
+# robots.txt da BLOKLANMAYDI: Google noindex'ni ko'rishi uchun kezish ochiq qoladi; yuklab olish odatdagidek ishlaydi.
+# /ilova/ (yuklab olish sahifasi, HTML) — indekslanadi; uning ichidagi .apk va .json — yo'q (quyidagi /*.apk, /*.json).
+/data/*
+  X-Robots-Tag: noindex
+
+/*.json
+  X-Robots-Tag: noindex
+
+/*.apk
+  X-Robots-Tag: noindex
+
+/*.xlsx
+  X-Robots-Tag: noindex
+
+/*.docx
+  X-Robots-Tag: noindex

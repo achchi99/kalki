@@ -31,9 +31,9 @@ try {
   await p.goto(BASE + '/kalkifit', { waitUntil: 'networkidle' }); await settle(p); assert.equal(await lp(p), 0); assert.equal((await st(p)).dl, 'ru', '/kalkifit ham RU (saqlangan)'); await p.context().close();
   log('RU: /ru/kalkifit, saqlanadi, qayta so\'ralmaydi');
   /* 4. ЎЗ */
-  p = await mk('/kalkifit'); await p.click('#rzOnb .sl-lp-b[data-l=cyr]'); await p.waitForURL(/lang=cyr/); await settle(p); i = await st(p); assert.equal(i.stored, 'cyr'); assert.equal(i.sc, 'cyr'); assert.match(i.q, /Жинсингиз\?/); assert.equal(await lp(p), 0);
+  p = await mk('/kalkifit'); await Promise.all([p.waitForEvent('load'), p.click('#rzOnb .sl-lp-b[data-l=cyr]')]); await settle(p); i = await st(p); assert.equal(i.stored, 'cyr'); assert.equal(i.sc, 'cyr'); assert.match(i.q, /Жинсингиз\?/); assert.equal(await lp(p), 0);
   await p.goto(BASE + '/kalkifit', { waitUntil: 'networkidle' }); await settle(p); assert.equal(await lp(p), 0); assert.equal((await st(p)).sc, 'cyr'); await p.context().close();
-  log('ЎЗ: ?lang=cyr, saqlanadi, qayta so\'ralmaydi');
+  log('ЎЗ: toza URL (?lang yo\'q), saqlanadi, qayta so\'ralmaydi');
   /* 5. telefon tili RU/ЎЗ bo'lsa ham ekran chiqadi; joriy til bilan bir xil tugma bosilsa ham saqlanadi */
   p = await mk('/kalkifit', { locale: 'ru-RU' }); assert.equal(await lp(p), 1); await p.click('#rzOnb .sl-lp-b[data-l=ru]'); await p.waitForFunction(() => /Ваш пол/.test((document.querySelector('#rzOnb .rz-q') || {}).textContent || ''), null, { timeout: 8000 }).catch(() => {}); i = await st(p); assert.equal(i.stored, 'ru', 'avto-til ham bosilganda saqlanadi');          // yukda 500 ms yetmasdi — savol chiqishini kutamiz assert.equal(i.q, 'Ваш пол?'); await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(500); assert.equal(await lp(p), 0); await p.context().close();
   p = await mk('/kalkifit', { locale: 'uz-Cyrl-UZ' }); assert.equal(await lp(p), 1); await p.click('#rzOnb .sl-lp-b[data-l=cyr]'); i = await kut(() => st(p), (x) => x.stored === 'cyr' && /Жинсингиз/.test(x.q || '')); assert.equal(i.stored, 'cyr'); assert.match(i.q, /Жинсингиз/); await p.context().close();

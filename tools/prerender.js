@@ -214,12 +214,10 @@ const RU_PAGES = [
    bu ro'yxatda emas). Ro'yxat RU_PAGES'ning QISM to'plami bo'lishi
    shart — har bir CYR_PAGES a'zosi RU_PAGES'da ham bo'lishi kerak,
    chunki hreflang(uz-Latn/uz-Cyrl/ru/x-default) ru versiyani talab qiladi. */
-const CYR_PAGES = [
-  'aliment-kalkulyator.html',
-  'ariza-namunasi.html',
-  'kredit-kalkulyator.html',
-  'beton-kalkulyator.html',
-];
+/* 2026-12: pilot TO'XTATILDI — /cyr/<sahifa> statik nusxalari olib tashlandi, har /cyr/* 301 → /<sahifa> (_redirects, bitta hop).
+   Sabab (GSC): /cyr/ nusxalar va ulardagi ?lang=uz / ?lang=cyr havolalari «canonical variant» va «переадресация» hisobotlarini to'ldirdi.
+   ЎЗ — shu sahifaning o'zi brauzerda (assets/translit.js, tanlov localStorage'da). Ro'yxat bo'sh: cyr/ chiqishi va uz-Cyrl hreflang yo'q. */
+const CYR_PAGES = [];
 CYR_PAGES.forEach(function (n) {
   if (RU_PAGES.indexOf(n) === -1) throw new Error('CYR_PAGES: ' + n + ' RU_PAGES da yo\'q');
 });
@@ -263,6 +261,26 @@ function fixRelativeLinks(doc, dir) {
     if (!pageExists('/' + p)) return;                      // hech qayerga yechilmaydi: tegmaymiz (audit ushlaydi)
     const isPage = p === '' || /\.html$/.test(p) || !/\.[A-Za-z0-9]{2,5}$/.test(p);
     a.setAttribute('href', '/' + p + (dir === 'cyr' && isPage && !q ? '?lang=cyr' : q) + hash);
+  });
+}
+
+/* 2026-12 (GSC: /ru/ru/… 404): barcha ichki <a href> — ABSOLYUT. uz: «x» → /x, «./» → /, «./#h» → /#h.
+   ru: «x» va «/x» → /ru/x (shu sahifaning RU nusxasi bo'lsa), aks holda /x (UZ-only sahifa, fayl, shablon). Tashqi, #, ?, protokolli havolalar tegilmaydi. */
+function absLinks(doc, dir) {
+  doc.querySelectorAll('a[href]').forEach((a) => {
+    const h = a.getAttribute('href');
+    if (!h || /^([a-z][a-z0-9+.\-]*:|\/\/|#|\?)/i.test(h)) return;
+    const m = h.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);
+    const wasAbs = m[1].charAt(0) === '/';
+    const p = m[1].replace(/^\.\//, '').replace(/^\//, ''), q = m[2] || '', hash = m[3] || '';
+    let out = '/' + p;
+    if (dir === 'ru' && !/^ru(\/|$)/.test(p)) {
+      const isPage = p === '' || /\.html$/.test(p) || !/\.[A-Za-z0-9]{2,5}$/.test(p);
+      if (isPage && pageExists('/ru/' + p)) out = '/ru/' + p;
+      else if (wasAbs) return;
+    } else if (wasAbs) return;
+    out += q + hash;
+    if (out !== h) a.setAttribute('href', out);
   });
 }
 
@@ -376,6 +394,7 @@ async function renderOne(name, htmlIn) {
   doc.documentElement.removeAttribute('data-lang-ready');
 
   if (RU_PAGES.indexOf(name) > -1) injectSeoLinks(doc, name, 'uz');
+  absLinks(doc, 'uz');
 
   // Fayl oxiridagi '\n' qayta o'qilganda parser uni <body> ichiga ko'chiradi,
   // shuning uchun har prerenderda bitta bo'sh qator to'planib borardi va
@@ -434,7 +453,7 @@ async function renderOneRu(name) {
   doc.documentElement.setAttribute('lang', 'ru');
   doc.documentElement.setAttribute('data-lang', 'ru');
   doc.documentElement.removeAttribute('data-lang-ready');
-  fixRelativeLinks(doc, 'ru');
+  absLinks(doc, 'ru');
   injectSeoLinks(doc, name, 'ru');
 
   const body = doc.body;

@@ -37,6 +37,16 @@ function absolutize(s) {
   });
 }
 
+/* 2026-12 (GSC: /ru/ru/…, /cyr/… 404): sahifadagi BARCHA <a href> ichki havolalari absolyut («x» → «/x», «./» → «/», «./#h» → «/#h»).
+   Nisbiy havola sahifa boshqa yo'lda ochilganda (eski /cyr/x, /ru/ru/x) yangi «yolg'on» URL tug'diradi. <script> ichi TEGILMAYDI
+   (JS quradigan havolalar RU sahifada ham to'g'ri yechilsin); RU sahifalarni tools/prerender.js absLinks() /ru/… ga moslaydi. */
+function absAnchors(s) {
+  return s.split(/(<script\b[\s\S]*?<\/script>)/i).map((part, i) => (i % 2 ? part : part.replace(/(<a\b[^>]*?\shref=")([^"]*)(")/gi, (m, a, v, b) => {
+    if (!v || /^([a-z][a-z0-9+.\-]*:|\/|#|\?)/i.test(v)) return m;
+    return a + '/' + v.replace(/^\.\//, '') + b;
+  }))).join('');
+}
+
 /* ---------------- Kanonik footer ----------------
    Har havolada data-lf-uz / data-lf-ru bor: ilgari bu blokda hech qanday
    i18n atributi YO'Q edi, shuning uchun RU rejimda o'zbekcha qolib ketardi.
@@ -169,11 +179,11 @@ function headerV2Html(f) {
       + '<button type="button" class="tm2-chev" aria-expanded="false" aria-label="' + uz + '">' + CHEV + '</button>'
       + '<ul class="tm2-sub">' + sub.map(([h, u, r]) => '<li>' + v2A(h, u, r, '') + '</li>').join('') + '</ul></li>';
   }).join('');
-  // UZ | ЎЗ | RU — uchala segment HAR sahifada. ЎЗ oddiy <a href> (JS'siz ham ochiladi, rel=nofollow:
-  // bot ?lang=cyr nusxalarini kezmasin); assets/lang.js uni bosishda holatni (?p=) saqlab o'tkazadi.
+  // UZ | ЎЗ | RU — uchala segment HAR sahifada, hammasi <button> (havola EMAS): ЎЗ — shu sahifa kirillda (assets/lang.js: tanlov
+  // localStorage'da, sahifa o'sha toza URL'da qayta yuklanadi). Google ?lang=cyr nusxalarini topmasin — canonical-variant (GSC, 2026-12).
   const langSeg = '<div class="lang-seg lang-seg-3" role="group" aria-label="Til / Язык" data-cyr="skip">'
     + '<button type="button" id="langUz" class="on">UZ</button>'
-    + '<a id="langCyr" href="' + (f === '404.html' ? '?lang=cyr' : '/' + (slug === 'index' ? '' : slug) + '?lang=cyr') + '" rel="nofollow" hreflang="uz-Cyrl" lang="uz-Cyrl">ЎЗ</a>'
+    + '<button type="button" id="langCyr" lang="uz-Cyrl">ЎЗ</button>'
     + '<button type="button" id="langRu">RU</button></div>';
   // Shrift o'lchami (faqat mobil menyu ichida): Oddiy | Katta. localStorage 'kalki_fs', html.fs-big — assets/nav.js; langboot ichida miltillashsiz qo'llanadi.
   const fsRow = '<li class="tm2-fs"><span class="fs-l" data-lf-uz="Shrift o\'lchami" data-lf-ru="Размер шрифта">Shrift o\'lchami</span>'
@@ -409,7 +419,8 @@ function rebuild(f, src) {
     return { s: absolutize(r.s), notes: r.notes };
   }
   if (V2_PAGES.indexOf(f) < 0) throw new Error('tools/dizayn/v2-pages.json da yo\'q (barcha sahifalar V2 bo\'lishi kerak)');
-  return rebuildV2(f, src);
+  const r = rebuildV2(f, src);
+  return { s: absAnchors(r.s), notes: r.notes };
 }
 
 function main() {

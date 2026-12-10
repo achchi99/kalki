@@ -27,7 +27,7 @@ const shot = async (p, nm, sel) => { if (!OUT) return; try { if (sel) await p.lo
 const imp = (p) => p.evaluate(() => localStorage.getItem('kalki_fit_import'));
 try {
   /* 0. SEO: HTML manbasida utm yo'q (ichki havolalar toza), menyu va joylar belgilangan */
-  for (const f of ['index.html', 'ru/index.html', 'kaloriya-kalkulyator.html', 'ru/kaloriya-kalkulyator.html', 'alkogol-kalkulyator.html', 'blog.html']) { const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); assert.doesNotMatch(h, /utm_source=sayt/, f + ': HTML\'da utm yo\'q'); assert.match(h, /<a href="kalkifit" data-kf="menyu"[^>]*>KalkiFit<\/a>/, f + ': menyuda KalkiFit'); }
+  for (const f of ['index.html', 'ru/index.html', 'kaloriya-kalkulyator.html', 'ru/kaloriya-kalkulyator.html', 'alkogol-kalkulyator.html', 'blog.html']) { const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); assert.doesNotMatch(h, /utm_source=sayt/, f + ': HTML\'da utm yo\'q'); assert.match(h, /<a href="(?:\/ru)?\/kalkifit" data-kf="menyu"[^>]*>KalkiFit<\/a>/, f + ': menyuda KalkiFit'); }
   assert.match(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), /data-kf="bosh"/); assert.match(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), /data-kf-k="bosh"/);
   assert.equal(K.manbaOf('?utm_source=sayt-kaloriya', '', 'kalki.uz'), 'sayt-kaloriya'); assert.equal(K.manbaOf('?utm_source=sayt-menyu', '', 'kalki.uz'), 'sayt-menyu'); assert.equal(K.manbaOf('?utm_source=sayt-xyz', '', 'kalki.uz'), 'boshqa'); assert.equal(K.manbaOf('', 'https://kalki.uz/kredit', 'kalki.uz'), 'sayt');
   log("SEO: HTML'da utm yo'q (UZ/RU), menyuda «KalkiFit», bosh sahifa kartasi belgilangan; manba kodi sayt-<joy> (noma'lum — «boshqa»)");
@@ -93,7 +93,7 @@ try {
 
   /* 7. menyu, bosh sahifa kartasi, kategoriya kartasi — utm faqat bosilganda; ko'rsatildi (ko'rinsa) */
   p = await open('/kredit-kalkulyator', { w: 1200 }); await p.route('**/kalkifit*', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>ok</body></html>' }));
-  assert.equal(await p.locator('#topmenu a[data-kf=menyu]').getAttribute('href'), 'kalkifit', 'menyu havolasi toza');
+  assert.equal(await p.locator('#topmenu a[data-kf=menyu]').getAttribute('href'), '/kalkifit', 'menyu havolasi toza');
   await Promise.all([p.waitForURL(/\/kalkifit\?utm_source=sayt-menyu$/), p.click('#topmenu a[data-kf=menyu]')]); assert.deepEqual(p.sb, ['menyu.b'], 'menyu: faqat bosildi (ko\'rsatildi sanalmaydi)'); await p.context().close();
   p = await open('/'); await p.route('**/kalkifit*', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>ok</body></html>' }));
   await p.locator('#appKalkifit').scrollIntoViewIfNeeded(); await kut(() => p.sb.slice(), (x) => x.includes('bosh.k')); assert.ok(p.sb.includes('bosh.k'), 'bosh sahifa kartasi ko\'rsatildi: ' + p.sb);

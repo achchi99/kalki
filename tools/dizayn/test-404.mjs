@@ -71,7 +71,7 @@ await p.click('#langRu'); await settle();
 T((await h1()) === 'Страница не найдена' && new URL(p.url()).pathname === path0, 'RU: matn ruscha, manzil o\'zgarmadi', await h1());
 await p.click('#langCyr'); await settle();
 const cyrH = await h1();
-T(/^Саҳифа топилмади$/.test(cyrH) && new URL(p.url()).pathname === path0 && /lang=cyr/.test(p.url()), 'ЎЗ: matn kirillda (?lang=cyr), manzil o\'zgarmadi', cyrH);
+T(/^Саҳифа топилмади$/.test(cyrH) && new URL(p.url()).pathname === path0 && !/lang=/.test(p.url()), 'ЎЗ: matn kirillda (URL\'da ?lang yo\'q), manzil o\'zgarmadi', cyrH);
 const segTxt = await p.evaluate(() => [...document.querySelectorAll('.lang-seg > *')].map((e) => e.textContent).join('|'));
 T(segTxt === 'UZ|ЎЗ|RU', 'ЎЗ rejimida ham tugmalar "UZ | ЎЗ | RU"', segTxt);
 await p.click('#langUz'); await settle();

@@ -44,8 +44,12 @@ Faqat ko'rinish/imlo o'zgartirsangiz commit nomi `design:` yoki `matn:` bilan bo
 
 ## Til tizimi
 
-- UZ (lotin) va RU: `assets/lang.js`; ЎЗ (kirill) — shu sahifaning o'zi `?lang=cyr` bilan, matn brauzerda
-  `assets/translit.js` + `assets/cyr.js` orqali o'giriladi. Yangi sahifa YARATILMAYDI.
+- UZ (lotin) va RU: `assets/lang.js`; ЎЗ (kirill) — shu sahifaning o'zi, matn brauzerda `assets/translit.js` + `assets/cyr.js` orqali
+  o'giriladi. Yangi sahifa YARATILMAYDI. **SEO (2026-12, QAT'IY):** til tugmalari (UZ · ЎЗ · RU) — `<button>`, havola EMAS; tanlov localStorage'da,
+  ЎЗ ↔ UZ — o'sha toza URL'da qayta yuklash (`?lang=` YOZILMAYDI; eski `?lang=cyr` havolalari faqat o'qiladi). `/cyr/` statik nusxa yo'q —
+  `/cyr/*` 301 → `/<sahifa>` (bitta hop, `tools/cyr-redirects.js`). Ichki `<a href>` — doim absolyut (`/x`, RU'da `/ru/x`: site-chrome
+  `absAnchors`, prerender `absLinks`). hreflang faqat uz/ru/x-default; sitemap'da parametrli/`/cyr/` URL yo'q; fayllar (`json/apk/xlsx/docx`,
+  `/data/`) `_headers` da `X-Robots-Tag: noindex`. Tekshiruv: verify-all 43-band, `verify-404` h2–h4, `test-cyr`. Batafsil: `docs/seo-2026-12.md`.
 - Rus tilidan o'zlashgan "ц" so'zlar — `assets/translit.js` dagi `TS_DICT` lug'ati (qoida bilan emas).
 - Brend/format lotincha qoladi: `DEFAULT_ABBR` (Kalki.uz, Telegram, email, PDF, CSV, Word, Excel, AI, ID, URL, API, HTML, PWA, USD, OTP, LED, Wi-Fi, Claude, Apple, WhatsApp, cookie). Lotin `w` → `в` (web → веб); bitta so'zda aralash alifbo bo'lmasin — `tools/test-cyr-aralash.js` tekshiradi.
 - Til tugmalari `data-cyr="skip"`: har doim "UZ | ЎЗ | RU".
