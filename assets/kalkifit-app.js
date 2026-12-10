@@ -1925,20 +1925,26 @@
     e.style.height = e.offsetHeight + 'px'; void e.offsetWidth; e.classList.add('out'); e.style.height = '0px';          // balandligi silliq yig'iladi (sakramaydi)
     setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 320);
   }
+  function jkBlocked() { var sh = $('#rzSheet'); return !!(kit.sheetKind() || (sh && !sh.hidden)); }          // v133: varaq ochiq yoki yopilayotgan (260 ms) — pufak uning ostida chiqib, 4 s vaqti ko'rinmay o'tib ketardi
+  function jkUnderToast(el) { var tt = $('#rzToast'); if (!tt || tt.hidden) return false; var a = el.getBoundingClientRect(), b = tt.getBoundingClientRect(); return a.bottom > b.top - 16 && a.top < b.bottom && a.right > b.left && a.left < b.right; }          // v133: «Qo'shildi» xabari (5 s) pufak ustiga tushsa — pufak xabar yopilgach chiqadi (onToastHide)
+  kit.onToastHide = function () { if (jFlash && jFlash.pend && view === 'today') jokeShow(); };
   function jokeShow() {
     var big = $('.sl-big'), el = $('#jLine');
     if (jFlash && jFlash.pend) {                     // [+] bilan qo'shilganda varaq OCHIQ qoladi — hazil varaq yopilgach ko'rsatiladi (v35)
-      if (kit.sheetKind() || ($('#rzSheet') && !$('#rzSheet').hidden) || ftOpenNow() || !big) {          // v133: yopilayotgan varaq ham — onClose'da ko'rsatiladi
+      if (jkBlocked() || ftOpenNow() || !big) {          // v133: yopilayotgan varaq ham — onClose'da ko'rsatiladi
         if (el && el.parentNode) el.parentNode.removeChild(el); if (Date.now() - jFlash.t0 > 180000) jFlash = null; return; }
       jFlash.pend = false; jFlash.rem = JK_MS;
     }
     if (!jFlash || jFlash.rem <= 0 || !big) { if (el && el.parentNode && !el.classList.contains('out')) el.parentNode.removeChild(el); return; }
     if (el && el.parentNode === big) return;          // allaqachon turibdi (qayta chizishda animatsiya takrorlanmaydi)
     if (el && el.parentNode) el.parentNode.removeChild(el);
-    var fresh = !jFlash.seen; jFlash.seen = true;
+    var fresh = !jFlash.seen;
     el = document.createElement('div'); el.className = 'hz-card' + (fresh && !reduce ? ' in' : ''); el.id = 'jLine'; el.setAttribute('role', 'status');
     el.innerHTML = '<span class="hz-e" aria-hidden="true"></span><span class="hz-m"><p class="hz-t">' + esc(jFlash.text) + '</p><span class="hz-bar" aria-hidden="true"><i></i></span></span><button type="button" class="hz-x" data-act="jkx" aria-label="' + esc(T('close')) + '">' + ico('x') + '</button>';
     var bb = big.querySelector('#kChips'); if (bb && bb.parentNode === big) big.insertBefore(el, bb); else big.appendChild(el);          // v58: hazil — halqa ostida, chiplardan oldin (v50 joyi)
+    if (fresh && jkUnderToast(el)) {          // faqat birinchi ko'rsatishda (qayta chizishda vaqt qaytadan boshlanmasin)
+      el.parentNode.removeChild(el); jFlash.pend = true; jFlash.t0 = Date.now(); jFlash.rem = 0; return; }
+    jFlash.seen = true;
     var hold = function (e) { if (e.target.closest && e.target.closest('.hz-x')) return; jkPause(1); }, rel = function () { jkResume(1); };
     el.addEventListener('pointerdown', hold); el.addEventListener('pointerup', rel); el.addEventListener('pointercancel', rel); el.addEventListener('pointerleave', rel);
     el.addEventListener('touchstart', hold, { passive: true }); el.addEventListener('touchend', rel); el.addEventListener('touchcancel', rel);
@@ -1953,7 +1959,7 @@
     var pr = hazilStore(), t = todayStr(), now = Date.now(); if (!pr.jfl || pr.jfl.d !== t) pr.jfl = { d: t, n: 0, t: 0 }; if (pr.jfl.n >= 4 || now - (pr.jfl.t || 0) < 60000) return;
     if (kind === 'food') { var pf = prefs(); if (!pf.suvIntro && wInfo(t).drink > 0) { pf.suvIntro = 1; p = Object.assign({}, p || {}, { drink1: true }); save(); } }          // birinchi ichimlik → «ichimlik_suvga_qoshildi»
     var ctx = jokeCtx(true), l = G.eventLine(ctx, kind, p); if (!l || !l.text) return; pr.jfl.n++; pr.jfl.t = now; pr.last = { d: t, text: l.text }; saveQuiet();
-    var shOn = kit.sheetKind() || ($('#rzSheet') && !$('#rzSheet').hidden);          // v133: varaq yopilayotgan (260 ms) paytida ham kutadi — pufak varaq ostida chiqib, 4 s vaqti o'tib ketmasin
+    var shOn = jkBlocked();          // v133: varaq yopilayotgan (260 ms) paytida ham kutadi — pufak varaq ostida chiqib, 4 s vaqti o'tib ketmasin
     jkPrev(); jFlash = shOn ? { text: l.text, pend: true, t0: now, rem: 0 } : { text: l.text, rem: JK_MS }; if (view === 'today' && !shOn) jokeShow();          // varaq ochiq bo'lsa — yopilgach (kit.onClose)
   }
   function tyOf(L) { return L <= 0 ? 200 : Math.round((186 - 28 * Math.min(1, L)) * 10) / 10; }          // to'lqin sathi 186 → 158: raqam va «Qoldi/Iste'mol» yozuvi doim to'lqindan yuqorida

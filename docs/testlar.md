@@ -128,3 +128,16 @@ Qolgan CPU (≈ 120 CPU-daqiqa) bitta testda to'planmagan: kontrast + kontrast-k
 **Tashqi yuk haqida (muhim):** bu server boshqa loyihalar bilan bo'lishiladi (masalan kpgen `pytest -n 4` bir soatdan ko'p 3–4 yadroni band qiladi). To'liq to'plam CPU'ga tiralgan (≈ 167 CPU-daqiqa ≈ 8 yadroda 21 daqiqa + 85 % samaradorlik), shuning uchun tashqi yuk vaqtni to'g'ridan-to'g'ri oshiradi: bir xil kod 25 → 36 daqiqa. Runner buni ko'rsatadi: boshida `! Tashqi yuk: …`, oxirida «Mashina CPU (/proc/stat) … shundan testlar (cgroup) …» (farq = tashqi yuk). Kechasi 03:00 mashina bo'sh bo'ladi.
 
 **Yana tuzatildi:** `kalkifit` 15-bo'lim animatsiya tekshiruvi yuk ostida o'rtadagi `--r0` qiymatini o'qib OK* berardi — animatsiyalar oxiriga keltirilib o'qiladi.
+
+## Beqaror testlar (v133)
+
+Har test 20× ketma-ket va 20× yuk ostida (4 test parallel + 5 CPU yuklovchi) o'lchandi; tuzatilgach hammasi `noRetry: true` (`tools/testlar.js`).
+
+| Test | Oldin (yuk ostida) | Keyin | Sabab | Tuzatish |
+|---|---|---|---|---|
+| migrate | 30 % | 40/40 | KOD: `chipTry`/`chipSeenOd` o'qish yo'lida `chipPf()` chaqirib `prefs.chip={od:{}}` ni saqlamasdan yaratardi — xotiradagi holat localStorage'dan farq qilardi (soatga/vaqtga bog'liq) | o'qish uchun `chipRd()` (yaratmaydi); test soati `clock.setSystemTime` bilan 12:00 |
+| kalkifit-hazil | 30 % | 40/40 | KOD: hazil pufagi «Qo'shildi» xabari (5 s) ostida chiqardi (390×844 da har doim ustma-ust) va yopilayotgan varaq (260 ms) ostida — 8 s vaqti ko'rinmay o'tardi | yangi pufak xabar ustiga tushsa — xabar yopilgach (`kit.onToastHide`); yopilayotgan varaqni ham kutadi; testlar xabar/varaq yopilishini va kirish animatsiyasini hodisa bilan kutadi |
+| soddalik2 | 0–5 % | 40/40 | TEST: `.rzi` stagger atigi 1,9 s turadi, qat'iy kutishdan keyin tekshirilardi | init-script MutationObserver `.rzi` qo'yilishi/olinishini yozib oladi |
+| sayt-kalkifit | 10 % | 40/40 | TEST: `/75\|…/` regex tasodifiy port (`:38751`) bilan to'liq URL'ga qo'llanardi | faqat path + search + hash tekshiriladi |
+
+Naqsh: qat'iy `waitForTimeout` o'rniga — holat sharti (`waitForFunction`), animatsiya `getAnimations().finished`, vaqt `clock`. Element ustida nima turganini tekshirganda xato matnida `elementFromPoint` natijasini chiqaring (sababni darrov ko'rsatadi).

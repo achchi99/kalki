@@ -140,7 +140,7 @@
       el._undo = undo || null; el.hidden = false; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
       undoTimer = setTimeout(kit.hideToast, ms || 5000);
     };
-    kit.hideToast = function () { var el = $('#rzToast'); el.classList.remove('show'); setTimeout(function () { if (!el.classList.contains('show')) { el.hidden = true; el._undo = null; } }, 220); };
+    kit.hideToast = function () { var el = $('#rzToast'); el.classList.remove('show'); setTimeout(function () { if (!el.classList.contains('show')) { el.hidden = true; el._undo = null; if (kit.onToastHide) kit.onToastHide(); } }, 220); };          // v133: toast yopildi → kutayotgan narsa (KalkiFit hazili) chiqishi mumkin
 
     /* ---------- raqam klaviaturasi: kind 'int000' (000 tugmali) | 'int' | 'dec' (kasr uchun vergul) ---------- */
     kit.padHtml = function (kind) {
