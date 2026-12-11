@@ -5,7 +5,7 @@
  * Qo'lda oshiriladigan raqam ertami-kechmi unutiladi va shunda foydalanuvchi
  * brauzerida eski kod muzlab qoladi.
  */
-const SW_VERSION = 'efc27ec5';   /* sw-version:auto */
+const SW_VERSION = '064b0d05';   /* sw-version:auto */
 
 const STATIC = 'kalki-static-' + SW_VERSION;    // HTML qobiq + assets
 const RUNTIME = 'kalki-runtime-' + SW_VERSION;  // rasm, og, boshqa
@@ -42,25 +42,10 @@ const ASSETS = [
   '/assets/tier-bar.js',
   '/assets/prognoz.js',
   '/assets/nasiya-hisob.js',
-  '/assets/rozgor-core.js',
-  '/assets/app-kit.js',
-  '/assets/app-install.js',
-  '/assets/app-backup.js',
-  '/assets/app-akkaunt.js',
-  '/assets/app-yangilik.js',
-  '/assets/rozgor-app.js',
   '/assets/meyor-core.js',
   '/assets/kf-blok.js',
   '/assets/fonts/manrope-latin.woff2',
-  '/data/yangiliklar-rozgor.json',
-  '/assets/css/appkit.css',
-  '/assets/css/rozgor.css',
   '/assets/icons/kalkifit-192.png',
-  '/rozgor.webmanifest',
-  '/ru/rozgor.webmanifest',
-  '/assets/icons/rozgor-192.png',
-  '/assets/icons/rozgor-512.png',
-  '/assets/icons/rozgor-apple-180.png',
   '/assets/mode-tip.js',
   '/data/qadamlar.json',
   '/assets/konditsioner.js',
@@ -117,8 +102,6 @@ const ASSETS = [
   '/ru/gaz-xarajat-kalkulyator',
   '/naqd-nasiya-kredit-kalkulyator',
   '/ru/naqd-nasiya-kredit-kalkulyator',
-  '/rozgor',
-  '/ru/rozgor',
   '/gisht-kalkulyator',
   '/ru/gisht-kalkulyator',
   '/grant-ololmadim',
@@ -266,7 +249,7 @@ self.addEventListener('activate', (e) => {
 /* Faqat 200 (ok) va yo'naltirilmagan javob keshlanadi: noma'lum manzilning 404 sahifasi (404.html)
    hech qachon keshga tushmaydi va precache ro'yxatida ham YO'Q. */
 /* KalkiFit yo'llari — functions/_middleware.js dagi KF_YOL/KF_API/KF_ESKI bilan bir xil (u yerda o'zgarsa, shu yerda ham) */
-const KF_YOL = /^\/(ru\/)?kalkifit|^\/(admin|ilova)(\/|$)|^\/ru\/ilova\/?$|^\/api\/(admin\/|hisob$|kalkifit(-[a-z]+)?$|ovoz$|push\/|qidiruv$|retsept$|shtrix$|stat$)|^\/assets\/(kalkifit-[^/]+|ovqat\/|splash\/|vendor\/|css\/(ilova|kalkifit)\.css)/;
+const KF_YOL = /^\/(ru\/)?kalkifit|^\/(admin|ilova)(\/|$)|^\/ru\/ilova\/?$|^\/api\/(admin\/|hisob$|kalkifit(-[a-z]+)?$|ovoz$|push\/|qidiruv$|retsept$|shtrix$|stat$)|^\/assets\/(kalkifit-[^/]+|ovqat\/|splash\/|vendor\/|app-(kit|backup|akkaunt|install|yangilik)\.js|css\/(ilova|kalkifit|appkit)\.css)/;
 function cacheable(r) { return r && r.ok && !r.redirected; }
 
 /* Navigatsiyaga redirected:true javob BERILMAYDI: Safari (ayniqsa bosh ekrandan
@@ -393,10 +376,10 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // assets/*.js va *.css — stale-while-revalidate, lekin ILOVA fayllari (KalkiFit/Ro'zg'or JS+CSS) avval tarmoqdan:
+  // assets/*.js va *.css — stale-while-revalidate, lekin ILOVA fayllari (eski KalkiFit JS+CSS) avval tarmoqdan:
   // aks holda yangi CSS bilan eski JS aralashib qoladi (iPhone'da: yangi dizayn + eski belgilash).
   if (isAsset(p)) {
-    if (/^\/assets\/(css\/(kalkifit|appkit|rozgor)|kalkifit-|rozgor-|app-)/.test(p)) { e.respondWith(freshFirst(e.request, STATIC)); return; }
+    if (/^\/assets\/(css\/kalkifit|kalkifit-|app-)/.test(p)) { e.respondWith(freshFirst(e.request, STATIC)); return; }
     e.respondWith(staleWhileRevalidate(e.request, STATIC));
     return;
   }

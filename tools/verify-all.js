@@ -1319,8 +1319,8 @@ function runTool(args) {
       const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'), m = swSrc.match(/const KF_YOL = (\/.*\/);/);
       const swRe = m ? eval(m[1]) : null; /* eslint-disable-line no-eval -- sw.js dagi regex literal */
       if (!swRe) why.push('sw.js: KF_YOL topilmadi');
-      const KF = ['/kalkifit', '/kalkifit/', '/ru/kalkifit', '/kalkifit-sw.js', '/kalkifit.webmanifest', '/kalkifit/assets/kalkifit-app.js', '/kalkifit-dz/a.html', '/admin', '/admin/kalkifit-statistika', '/ilova/', '/ru/ilova', '/api/kalkifit', '/api/push/obuna', '/api/stat', '/api/kalkifit-quota', '/assets/kalkifit-app.js', '/assets/ovqat/osh-128.webp'];
-      const SAYT = ['/', '/ru/', '/rozgor', '/ru/rozgor', '/kaloriya-kalkulyator', '/ilovalar', '/assets/lang.js', '/assets/app-kit.js', '/assets/css/appkit.css', '/api/zaxira', '/api/akkaunt/kirish', '/api/ariza', '/sw.js', '/kaloriya/osh'];
+      const KF = ['/kalkifit', '/kalkifit/', '/ru/kalkifit', '/kalkifit-sw.js', '/kalkifit.webmanifest', '/kalkifit/assets/kalkifit-app.js', '/kalkifit-dz/a.html', '/admin', '/admin/kalkifit-statistika', '/ilova/', '/ru/ilova', '/api/kalkifit', '/api/push/obuna', '/api/stat', '/api/kalkifit-quota', '/assets/kalkifit-app.js', '/assets/ovqat/osh-128.webp', '/assets/app-kit.js', '/assets/css/appkit.css'];
+      const SAYT = ['/', '/ru/', '/kaloriya-kalkulyator', '/ilovalar', '/assets/lang.js', '/api/zaxira', '/api/akkaunt/kirish', '/api/ariza', '/sw.js', '/kaloriya/osh'];
       KF.forEach((p) => { if (!mw.kfYol(p)) why.push('middleware uzatmaydi: ' + p); if (swRe && !swRe.test(p)) why.push('sw.js ushlab qoladi: ' + p); });
       SAYT.forEach((p) => { if (mw.kfYol(p)) why.push('middleware sayt yo\'lini uzatadi: ' + p); if (swRe && swRe.test(p)) why.push('sw.js sayt yo\'lini o\'tkazib yuboradi: ' + p); if (KF_PROKSI.proksida(p)) why.push('kalkifit-proksi.cjs: ' + p); });
       ['/kalkifit', '/ru/kalkifit', '/ilova/', '/admin'].forEach((p) => { if (!KF_PROKSI.proksida(p)) why.push('kalkifit-proksi.cjs bilmaydi: ' + p); });

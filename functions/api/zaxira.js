@@ -10,7 +10,7 @@
 import { originOk, json, num } from './ariza.js';
 import { makeStore } from '../_lib/zaxira-store.js';
 
-export const MAX_BLOB = 1048576, ILOVALAR = ['kalkifit', 'rozgor'], ID_RE = /^[0-9a-f]{64}$/, BLOB_RE = /^[A-Za-z0-9_-]+$/;
+export const MAX_BLOB = 1048576, ILOVALAR = ['kalkifit'], ID_RE = /^[0-9a-f]{64}$/, BLOB_RE = /^[A-Za-z0-9_-]+$/;
 const KV_TTL = 172800;
 const E = { 400: "So'rov noto'g'ri.", 403: "Ruxsat yo'q.", 404: 'Topilmadi.', 405: 'GET, PUT yoki DELETE.', 409: 'Bulutda yangiroq nusxa bor.', 422: "Bulutdagi nusxa to'liqroq — ustidan yozilmadi.", 413: 'Ma\'lumot juda katta.', 415: 'JSON yuboring.', 429: "Limit tugadi. Keyinroq urinib ko'ring.", 502: 'Server javob bermadi.', 503: 'Xizmat sozlanmagan.' };
 const fail = (s, extra) => json(s, Object.assign({ xato: E[s] || 'Xato.' }, extra || {}), { 'Cache-Control': 'no-store' });

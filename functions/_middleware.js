@@ -40,7 +40,7 @@ async function sahifa404(ctx, url) {
 const KF_YOL = /^\/(ru\/)?kalkifit|^\/(admin|ilova)(\/|$)|^\/ru\/ilova\/?$/;
 const KF_API = /^\/api\/(admin\/|hisob$|kalkifit(-[a-z]+)?$|ovoz$|push\/|qidiruv$|retsept$|shtrix$|stat$)/;
 /* Eski (ajratishdan oldingi) KalkiFit fayl yo'llari: ochiq turgan eski sahifa yoki eski keshdagi HTML so'rasa — /kalkifit/... dan beriladi */
-const KF_ESKI = /^\/assets\/(kalkifit-[^/]+|ovqat\/.+|splash\/.+|vendor\/.+|app-native\.js|cheklov-core\.js|css\/(ilova|kalkifit)\.css|fonts\/literata-latin\.woff2|hisob-kun\.js|icons\/kalkifit-(512|apple-180|maskable-512)\.png|num-slider\.js|og\/kalkifit\.png|orinbosar-core\.js|retsept-core\.js|stat-kun\.js|stat-pr\.js|uyda-core\.js|uyda-pp-core\.js|yeymiz-core\.js)$|^\/data\/.+/;
+const KF_ESKI = /^\/assets\/(kalkifit-[^/]+|ovqat\/.+|splash\/.+|vendor\/.+|app-native\.js|app-(kit|backup|akkaunt|install|yangilik)\.js|cheklov-core\.js|css\/(ilova|kalkifit|appkit)\.css|fonts\/literata-latin\.woff2|hisob-kun\.js|icons\/kalkifit-(512|apple-180|maskable-512)\.png|num-slider\.js|og\/kalkifit\.png|orinbosar-core\.js|retsept-core\.js|stat-kun\.js|stat-pr\.js|uyda-core\.js|uyda-pp-core\.js|yeymiz-core\.js)$|^\/data\/.+/;
 
 export function kfYol(p) { return KF_YOL.test(p) || KF_API.test(p) ? p : KF_ESKI.test(p) ? '/kalkifit' + p : null; }
 

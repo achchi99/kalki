@@ -224,7 +224,7 @@ await T('dev kod ishonchliligi (preview xatosi): ketma-ket ikki so\'rovda OXIRGI
 });
 
 /* ================= B bosqich: gibrid (konvert) ================= */
-const { createRequire: cr } = await import('node:module'); const BK = cr(import.meta.url)(path.join(ROOT, 'assets/app-backup.js'));
+const { createRequire: cr } = await import('node:module'); const BK = cr(import.meta.url)(cr(import.meta.url)('../kalkifit-repo.cjs').kf('kalkifit/assets/app-backup.js'));          /* ilova kodi — KalkiFit repo'sida */ const KONV = await imp('functions/_lib/akkaunt-konvert.js');
 const ZAX = await imp('functions/api/zaxira.js'); const ZSQL = fs.readFileSync(path.join(ROOT, 'migrations/zaxira.sql'), 'utf8');
 const KOD = BK.genCode('kalkifit'), KOD2 = BK.genCode('kalkifit'), RZKOD = BK.genCode('rozgor');
 const ulash = (env, cookie, body) => call(env, 'ulash', { cookie, body });
@@ -243,7 +243,7 @@ await T('B: ulash/tiklash — kod server kaliti bilan o\'raladi; zaxira_id mijoz
   assert.equal(row.zaxira_id, keys.id, 'server hosilasi = ilova (app-backup.js) hosilasi'); assert.equal(row.rejim, 'konvert'); assert.equal(row.master_v, 1); assert.match(row.kod_konvert, /^[A-Za-z0-9_-]{40,}$/);
   const body = BK.parseCode('kalkifit', KOD).body; const dump = JSON.stringify(['akkaunt', 'akkaunt_ilova', 'kirish_kodi', 'sessiya', 'audit', 'limit_hisob'].map((t) => raw(env, 'SELECT * FROM ' + t))); assert.ok(!dump.includes(body) && !dump.includes(KOD), 'bazada tiklash kodi ochiq emas');
   const t = await tiklash(env, A.cookie, 'kalkifit'); assert.deepEqual(t.j, { rejim: 'konvert', kod: KOD }); assert.equal(t.h.get('Cache-Control'), 'no-store');
-  assert.deepEqual((await tiklash(env, A.cookie, 'rozgor')).j, { yoq: true }, 'boshqa ilova alohida');
+  assert.equal((await tiklash(env, A.cookie, 'rozgor')).s, 400, 'Ro\'zg\'or (2026-12-11 da olib tashlangan) — 400');
   assert.deepEqual((await call(env, 'sessiya', { cookie: A.cookie })).j.ilovalar, { kalkifit: 'konvert' }); assert.equal((await tiklash(env, A.cookie, 'x')).s, 400);
   const dl = (await call(env, 'yuklab', { cookie: A.cookie })).j; assert.deepEqual(dl.ilovalar.map((x) => [x.ilova, x.rejim]), [['kalkifit', 'konvert']]); assert.doesNotMatch(JSON.stringify(dl), /kod_konvert|KF-/);
 });
@@ -266,12 +266,12 @@ await T('B: akkaunt-zaxira almashtirish: boshqa kod 409 «boshqa» (almashtir:tr
   const r = await ulash(env, A.cookie, { ilova: 'kalkifit', rejim: 'konvert', kod: KOD2 }); assert.equal(r.s, 409); assert.equal(r.j.e, 'boshqa'); assert.equal((await tiklash(env, A.cookie, 'kalkifit')).j.kod, KOD, 'rad etilsa eskisi qoladi');
   assert.equal((await ulash(env, A.cookie, { ilova: 'kalkifit', rejim: 'konvert', kod: KOD, almashtir: false })).s, 200, 'o\'sha kodni qayta ulash — xato emas'); assert.equal((await ulash(env, A.cookie, { ilova: 'kalkifit', rejim: 'konvert', kod: KOD2, almashtir: true })).s, 200); assert.equal((await tiklash(env, A.cookie, 'kalkifit')).j.kod, KOD2);
   assert.equal(raw(env, 'SELECT COUNT(*) AS c FROM akkaunt_ilova')[0].c, 1);
-  await ulash(env, A.cookie, { ilova: 'rozgor', rejim: 'konvert', kod: RZKOD }); const B = await kirish(env, 'b@x.uz'); await ulash(env, B.cookie, { ilova: 'kalkifit', rejim: 'qatiy' });
+  assert.equal((await ulash(env, A.cookie, { ilova: 'rozgor', rejim: 'konvert', kod: RZKOD })).s, 400, 'Ro\'zg\'or ulanmaydi'); const B = await kirish(env, 'b@x.uz'); await ulash(env, B.cookie, { ilova: 'kalkifit', rejim: 'qatiy' });
   const ids = raw(env, 'SELECT id, email FROM akkaunt'); const idA = ids.find((x) => x.email === 'a@x.uz').id, idB = ids.find((x) => x.email === 'b@x.uz').id;
   const envA = raw(env, "SELECT kod_konvert FROM akkaunt_ilova WHERE akkaunt_id = ? AND ilova = 'kalkifit'", idA)[0].kod_konvert;
   env.KALKIFIT_DB._raw.prepare("UPDATE akkaunt_ilova SET kod_konvert = ?, rejim = 'konvert', zaxira_id = 'x' WHERE akkaunt_id = ? AND ilova = 'kalkifit'").run(envA, idB);       // A ning konvertini B ga ko'chirish (hujum)
   const bad = await tiklash(env, B.cookie, 'kalkifit'); assert.equal(bad.s, 503); assert.equal(bad.j.e, 'konvert'); assert.doesNotMatch(bad.txt, /KF-/);
-  const rz = raw(env, "SELECT kod_konvert FROM akkaunt_ilova WHERE akkaunt_id = ? AND ilova = 'rozgor'", idA)[0].kod_konvert; env.KALKIFIT_DB._raw.prepare("UPDATE akkaunt_ilova SET kod_konvert = ? WHERE akkaunt_id = ? AND ilova = 'kalkifit'").run(rz, idA); assert.equal((await tiklash(env, A.cookie, 'kalkifit')).s, 503, 'boshqa ilova konverti ham ochilmaydi (AAD)');
+  const rz = (await KONV.konvertYop(env, idA, 'rozgor', RZKOD)).konvert;          /* boshqa ilova nomi bilan o'ralgan konvert (eski Ro'zg'or yozuvi taqlidi) */ env.KALKIFIT_DB._raw.prepare("UPDATE akkaunt_ilova SET kod_konvert = ? WHERE akkaunt_id = ? AND ilova = 'kalkifit'").run(rz, idA); assert.equal((await tiklash(env, A.cookie, 'kalkifit')).s, 503, 'boshqa ilova konverti ham ochilmaydi (AAD)');
   // o'chirish
   const k = await BK.deriveKeys('kalkifit', BK.parseCode('kalkifit', KOD2).body); await zreq(env, 'PUT', '', { id: k.id, ilova: 'kalkifit', kutilgan: 0, blob: 'B'.repeat(40) }); adv(61000);
   await call(env, 'kod', { cookie: A.cookie, body: { maqsad: 'ochirish' } }); const dk = await devKod(env, 'a@x.uz'); assert.equal((await call(env, 'ochirish', { cookie: A.cookie, body: { kod: dk } })).s, 200);
@@ -285,8 +285,8 @@ await T('B: qat\'iy rejim — konvert ham, zaxira_id ham saqlanmaydi; tiklash «
   assert.ok(!JSON.stringify(raw(env, 'SELECT * FROM akkaunt_ilova')).includes(BK.parseCode('kalkifit', KOD).body), 'qat\'iy rejimda kod hech qayerda yo\'q');
   assert.deepEqual((await tiklash(env, A.cookie, 'kalkifit')).j, { rejim: 'qatiy' }); assert.deepEqual((await call(env, 'sessiya', { cookie: A.cookie })).j.ilovalar, { kalkifit: 'qatiy' });
   assert.equal((await ulash(env, A.cookie, { ilova: 'kalkifit', rejim: 'konvert', kod: KOD, almashtir: true })).s, 200); assert.equal((await tiklash(env, A.cookie, 'kalkifit')).j.kod, KOD);
-  await ulash(env, A.cookie, { ilova: 'rozgor', rejim: 'qatiy' }); await ulash(env, A.cookie, { ilova: 'rozgor', rejim: 'qatiy' }); assert.equal(raw(env, 'SELECT COUNT(*) AS c FROM akkaunt_ilova')[0].c, 2, 'takror qatiy ikkilanmaydi');
-  const B = await kirish(env, 'q2@x.uz'); await ulash(env, B.cookie, { ilova: 'kalkifit', rejim: 'qatiy' }); await ulash(env, B.cookie, { ilova: 'rozgor', rejim: 'qatiy' }); assert.equal(raw(env, 'SELECT COUNT(*) AS c FROM akkaunt_ilova')[0].c, 4, 'qat\'iy rejim (zaxira_id NULL) UNIQUE ni buzmaydi');
+  assert.equal((await ulash(env, A.cookie, { ilova: 'rozgor', rejim: 'qatiy' })).s, 400); await ulash(env, A.cookie, { ilova: 'kalkifit', rejim: 'qatiy' }); await ulash(env, A.cookie, { ilova: 'kalkifit', rejim: 'qatiy' }); assert.equal(raw(env, 'SELECT COUNT(*) AS c FROM akkaunt_ilova')[0].c, 1, 'takror qatiy ikkilanmaydi');
+  const B = await kirish(env, 'q2@x.uz'); await ulash(env, B.cookie, { ilova: 'kalkifit', rejim: 'qatiy' }); assert.equal(raw(env, 'SELECT COUNT(*) AS c FROM akkaunt_ilova')[0].c, 2, 'qat\'iy rejim (zaxira_id NULL) UNIQUE ni buzmaydi');
 });
 
 await T('B: server kalitini almashtirish — yangi kalit joriy, eski faqat ochish uchun; tiklash sust qayta o\'raydi; /qayta-ora (admin) qolganini o\'raydi; eski kalit olib tashlansa ham ishlaydi; kalit yo\'qolsa — aniq xato, kod oshkor bo\'lmaydi', async () => {
@@ -306,16 +306,16 @@ await T('B: server kalitini almashtirish — yangi kalit joriy, eski faqat ochis
 await T('eksport/import (VPS\'ga ko\'chirish): akkaunt JSON → yangi SQLite bir xil; qayta yurgizish ikkilantirmaydi; kodlar/limitlar ko\'chmaydi; Postgres SQL; buzuq fayl rad etiladi; kalit vositasi lib bilan mos', async () => {
   const { execFileSync } = await import('node:child_process'); const os = await import('node:os'); const { createRequire } = await import('node:module'); const require = createRequire(import.meta.url);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'akk-')); try {
-    const env = mkEnv(); const A = await kirish(env, 'ko\'chish@x.uz'); await call(env, 'marketing', { cookie: A.cookie, body: { rozi: true } }); await ulash(env, A.cookie, { ilova: 'kalkifit', rejim: 'konvert', kod: KOD }); await ulash(env, A.cookie, { ilova: 'rozgor', rejim: 'qatiy' }); await kirish(env, 'ikkinchi@x.uz'); await call(env, 'kod', { body: { email: 'kutayotgan@x.uz' } });
+    const env = mkEnv(); const A = await kirish(env, 'ko\'chish@x.uz'); await call(env, 'marketing', { cookie: A.cookie, body: { rozi: true } }); await ulash(env, A.cookie, { ilova: 'kalkifit', rejim: 'konvert', kod: KOD }); await kirish(env, 'ikkinchi@x.uz'); await call(env, 'kod', { body: { email: 'kutayotgan@x.uz' } });
     const src = path.join(tmp, 'src.sqlite'); env.KALKIFIT_DB._raw.exec("VACUUM INTO '" + src + "'");
     const ex = path.join(ROOT, 'tools/akkaunt-export.js'), im = path.join(ROOT, 'tools/akkaunt-import.js'), out = path.join(tmp, 'ex');
     execFileSync('node', [ex, '--sqlite', src, '--out', out], { encoding: 'utf8' }); const j = JSON.parse(fs.readFileSync(out + '.json', 'utf8'));
     assert.equal(j.v, 1); assert.equal(j.jadvallar.akkaunt.length, 2); assert.deepEqual(Object.keys(j.jadvallar), ['akkaunt']); assert.equal(j.jadvallar.akkaunt.find((a) => a.email === 'ko\'chish@x.uz').marketing, 1);
     assert.equal(fs.statSync(out + '.json').mode & 0o077, 0, 'fayl faqat egasiga ochiq (0600)'); assert.doesNotMatch(fs.readFileSync(out + '.json', 'utf8'), /kod_hash|limit_hisob|kalki_s/);
-    execFileSync('node', [ex, '--sqlite', src, '--out', out + '2', '--sessions', '--audit', '--ilovalar', '--format', 'json']); const j2 = JSON.parse(fs.readFileSync(out + '2.json', 'utf8')); assert.equal(j2.jadvallar.sessiya.length, 2); assert.deepEqual(j2.jadvallar.akkaunt_ilova.map((x) => [x.ilova, x.rejim]), [['kalkifit', 'konvert'], ['rozgor', 'qatiy']]); assert.ok(j2.jadvallar.akkaunt_ilova[0].kod_konvert && !JSON.stringify(j2).includes(BK.parseCode('kalkifit', KOD).body), 'eksportda ham ochiq kod yo\'q'); assert.ok(j2.jadvallar.audit.length >= 2);
+    execFileSync('node', [ex, '--sqlite', src, '--out', out + '2', '--sessions', '--audit', '--ilovalar', '--format', 'json']); const j2 = JSON.parse(fs.readFileSync(out + '2.json', 'utf8')); assert.equal(j2.jadvallar.sessiya.length, 2); assert.deepEqual(j2.jadvallar.akkaunt_ilova.map((x) => [x.ilova, x.rejim]), [['kalkifit', 'konvert']]); assert.ok(j2.jadvallar.akkaunt_ilova[0].kod_konvert && !JSON.stringify(j2).includes(BK.parseCode('kalkifit', KOD).body), 'eksportda ham ochiq kod yo\'q'); assert.ok(j2.jadvallar.audit.length >= 2);
     const dst = path.join(tmp, 'dst.sqlite'); const o1 = execFileSync('node', [im, out + '2.json', '--to', 'sqlite', '--db', dst, '--tekshir'], { encoding: 'utf8' }); assert.match(o1, /tekshiruv: mos/);
     execFileSync('node', [im, out + '2.json', '--to', 'sqlite', '--db', dst, '--tekshir']);                                             // qayta yurgizish
-    const { DatabaseSync } = require('node:sqlite'); const d = new DatabaseSync(dst, { readOnly: true }); assert.equal(d.prepare('SELECT COUNT(*) AS c FROM akkaunt').get().c, 2); assert.equal(d.prepare('SELECT COUNT(*) AS c FROM sessiya').get().c, 2); assert.equal(d.prepare('SELECT COUNT(*) AS c FROM kirish_kodi').get().c, 0, 'kodlar ko\'chmaydi'); assert.equal(d.prepare('SELECT COUNT(*) AS c FROM akkaunt_ilova').get().c, 2); assert.equal(d.prepare('SELECT marketing_matn_v AS v FROM akkaunt WHERE email = ?').get('ko\'chish@x.uz').v, 'm1'); d.close();
+    const { DatabaseSync } = require('node:sqlite'); const d = new DatabaseSync(dst, { readOnly: true }); assert.equal(d.prepare('SELECT COUNT(*) AS c FROM akkaunt').get().c, 2); assert.equal(d.prepare('SELECT COUNT(*) AS c FROM sessiya').get().c, 2); assert.equal(d.prepare('SELECT COUNT(*) AS c FROM kirish_kodi').get().c, 0, 'kodlar ko\'chmaydi'); assert.equal(d.prepare('SELECT COUNT(*) AS c FROM akkaunt_ilova').get().c, 1); assert.equal(d.prepare('SELECT marketing_matn_v AS v FROM akkaunt WHERE email = ?').get('ko\'chish@x.uz').v, 'm1'); d.close();
     execFileSync('node', [im, out + '2.json', '--to', 'sql', '--dialect', 'postgres', '--out', path.join(tmp, 'pg.sql')]); const pg = fs.readFileSync(path.join(tmp, 'pg.sql'), 'utf8');
     assert.match(pg, /BIGINT/); assert.match(pg, /ON CONFLICT \(id\) DO UPDATE/); assert.match(pg, /'ko''chish@x\.uz'/); assert.match(pg, /setval/); assert.doesNotMatch(pg, /AUTOINCREMENT/);
     fs.writeFileSync(path.join(tmp, 'bad.json'), '{"v":2}'); assert.throws(() => execFileSync('node', [im, path.join(tmp, 'bad.json'), '--to', 'sqlite', '--db', path.join(tmp, 'x.sqlite')], { stdio: 'pipe' }));

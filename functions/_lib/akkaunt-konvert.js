@@ -4,7 +4,7 @@
  * Konvert faqat o'sha akkaunt+ilova uchun ochiladi (boshqa akkauntga ko'chirib qo'yilsa ochilmaydi). Zaxira blob formati va kodning kriptografiyasi (assets/app-backup.js) O'ZGARMAYDI. */
 import { kalitlar } from './akkaunt-kalit.js';
 
-export const PREFIX = { kalkifit: 'KF', rozgor: 'RZ' }, ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', CODE_LEN = 28, ILOVALAR = ['kalkifit', 'rozgor'];
+export const PREFIX = { kalkifit: 'KF', rozgor: 'RZ' }, ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', CODE_LEN = 28, ILOVALAR = ['kalkifit'];          // Ro'zg'or 2026-12-11 da olib tashlandi (RZ prefiksi faqat eski kod tahlili uchun)
 const enc = (s) => new TextEncoder().encode(s);
 const hex = (u8) => Array.from(u8).map((b) => b.toString(16).padStart(2, '0')).join('');
 const b64u = (u8) => btoa(String.fromCharCode.apply(null, u8)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');

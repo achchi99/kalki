@@ -7,7 +7,7 @@
  *   · node (S.dates.today(), new Date(), Date.now()) VA har bir Playwright konteksti (sahifadagi Date) — BIR XIL siljish bilan: test urug'i va ilova bir xil «bugun»ni ko'radi;
  *   · kunga bog'liq kartalar faqat ular uchun yozilgan testlarda yoqiladi (ular `page.clock.setFixedTime(...)` yoki o'z sanasini o'zi beradi — bu yordamchining ustidan ishlaydi).
  *
- * Yoqish:   · tools/testlar.js KalkiFit/Ro'zg'or testlariga `node --require tools/test-vaqt.cjs <test>` beradi (kod ichida kalkifit/rozgor ko'rinsa);
+ * Yoqish:   · tools/testlar.js KalkiFit testlariga `node --require tools/test-vaqt.cjs <test>` beradi (kod ichida kalkifit/rozgor ko'rinsa);
  *           · qo'lda: `node --require ./tools/test-vaqt.cjs tools/dizayn/test-x.mjs` yoki test boshida `require('../test-vaqt.cjs')` (ESM: createRequire).
  * Boshqarish (env):  KF_VAQT=haqiqiy — o'chirish (haqiqiy soat) · KF_VAQT=2026-11-17T11:00:00 — o'z sanangiz (mahalliy vaqt).
  * API:      require('./test-vaqt.cjs') → { nishon(now?), faol, siljish, ISH_SOAT } ;  global.__KF_SILJISH — millisekund siljish (haqiqiy soat bilan farq).
