@@ -9,7 +9,9 @@
  *   count()                                  → yozuvlar soni (monitoring uchun)
  *   holat(id, now)                           → { ogoh, yangilangan } | null — blobsiz, oxirgi sinxronni yangilaydi va muddat ogohlantirishini bekor qiladi (ogoh — avvalgi qiymat: ilova bir martalik xabar ko'rsatadi)
  *   muddat(now)                              → { ogoh, ochirildi } — 12 oy sinxronsiz → ogoh; ogohdan 30 kun keyin ham sinxronsiz → o'chadi (zaxira-muddat.js; kunlik cron)
- *   delAkkaunt(akkauntId)                    → o'chirilgan zaxira soni — akkaunt o'chirilganda unga bog'langan (konvert rejimi) zaxira darhol o'chadi */
+ *   delAkkaunt(akkauntId)                    → o'chirilgan zaxira soni — akkaunt o'chirilganda unga bog'langan (konvert rejimi) zaxira darhol o'chadi
+ *   hisob(kun, kalit, lim, step)             → true (sanoq oshdi) | false (limit to'lgan) | null (zaxira_hisob jadvali yo'q — migrations/zaxira-hisob.sql qo'llanmagan)
+ *   hisobTozala(kun)                         → kundan 3 kun oldingidan eski hisoblagich qatorlarini o'chiradi (jadval yo'q bo'lsa — jim) */
 import { muddat as muddatQoida } from './zaxira-muddat.js';
 export function makeStore(env) {
   const db = env && env.KALKIFIT_DB;
@@ -40,6 +42,14 @@ export function makeStore(env) {
     const cur = await get(id); return { ok: false, versiya: cur ? cur.versiya : 0 };
   }
   async function del(id) { try { await db.prepare('DELETE FROM zaxira_tarix WHERE id = ?').bind(id).run(); } catch (e) { /* tarix jadvali yo'q */ } return changes(await db.prepare('DELETE FROM zaxira WHERE id = ?').bind(id).run()) > 0; }
+  /* Limit hisoblagichi: BITTA atomik so'rov — qator qaytmasa limit to'lgan (WHERE son < lim UPDATE'ni o'tkazib yuboradi). Avval KV'da edi (kunlik yozish limitini yeyardi). */
+  const jadvalYoq = (e) => /no such table/i.test(String((e && e.message) || e));
+  async function hisob(kun, kalit, lim, step) {
+    if (!(lim > 0)) return false;
+    try { return !!(await db.prepare('INSERT INTO zaxira_hisob (kun, kalit, son) VALUES (?, ?, ?) ON CONFLICT(kun, kalit) DO UPDATE SET son = son + excluded.son WHERE son < ? RETURNING son').bind(kun, kalit, step || 1, lim).first()); }
+    catch (e) { if (jadvalYoq(e)) return null; throw e; }
+  }
+  async function hisobTozala(kun) { const eski = new Date(Date.parse(kun + 'T00:00:00Z') - 3 * 864e5).toISOString().slice(0, 10); try { await db.prepare('DELETE FROM zaxira_hisob WHERE kun < ?').bind(eski).run(); } catch (e) { /* jadval yo'q */ } }
   async function count() { const r = await db.prepare('SELECT COUNT(*) AS c FROM zaxira').first(); return r ? r.c : 0; }
   async function holat(id, now) {
     let r; try { r = await db.prepare('SELECT yangilangan, ogoh, versiya FROM zaxira WHERE id = ?').bind(id).first(); } catch (e) { r = await db.prepare('SELECT yangilangan, versiya FROM zaxira WHERE id = ?').bind(id).first(); }
@@ -75,5 +85,5 @@ export function makeStore(env) {
     let n = 0; const rows = (await db.prepare('SELECT zaxira_id FROM akkaunt_ilova WHERE akkaunt_id = ? AND zaxira_id IS NOT NULL').bind(akkauntId).all()).results || [];
     for (const x of rows) { try { await db.prepare('DELETE FROM zaxira_tarix WHERE id = ?').bind(x.zaxira_id).run(); } catch (e) { /* tarix jadvali yo'q */ } n += changes(await db.prepare('DELETE FROM zaxira WHERE id = ?').bind(x.zaxira_id).run()); } return n;
   }
-  return { get, put, del, count, holat, muddat, delAkkaunt, tarix, tiklash };
+  return { get, put, del, count, holat, muddat, delAkkaunt, tarix, tiklash, hisob, hisobTozala };
 }

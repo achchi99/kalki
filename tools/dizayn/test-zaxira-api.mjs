@@ -4,9 +4,9 @@ import assert from 'node:assert/strict'; import path from 'node:path'; import fs
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'); const require = createRequire(import.meta.url);
 const KFR = require('../kalkifit-repo.cjs'); const BK = require(KFR.kf('kalkifit/assets/app-backup.js'));          /* ilova kodi — KalkiFit repo'sida */
 const API = await import(pathToFileURL(path.join(ROOT, 'functions/api/zaxira.js')).href); const STORE = await import(pathToFileURL(path.join(ROOT, 'functions/_lib/zaxira-store.js')).href);
-const { makeD1 } = await import('./d1-shim.mjs'); const SCHEMA = fs.readFileSync(path.join(ROOT, 'migrations/zaxira.sql'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'migrations/zaxira-tarix.sql'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'migrations/zaxira-yozuv.sql'), 'utf8');
+const { makeD1 } = await import('./d1-shim.mjs'); const SCHEMA = fs.readFileSync(path.join(ROOT, 'migrations/zaxira.sql'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'migrations/zaxira-tarix.sql'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'migrations/zaxira-yozuv.sql'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'migrations/zaxira-hisob.sql'), 'utf8');
 let n = 0; const T = async (name, fn) => { try { await fn(); n++; } catch (e) { console.log('XATO ' + name + ': ' + (e && e.stack || e)); process.exit(1); } };
-const kv = () => { const m = new Map(); return { get: async (k) => m.get(k), put: async (k, v) => { m.set(k, v); }, m }; };
+const kv = () => { const m = new Map(); const o = { yozildi: 0, get: async (k) => m.get(k), put: async (k, v) => { o.yozildi++; m.set(k, v); }, m }; return o; };          // yozildi — KV yozishlar soni
 const mkEnv = (x = {}) => Object.assign({ KALKI_AI_KV: kv(), KALKIFIT_DB: makeD1(SCHEMA) }, x);
 const MARK = 'MAXFIY-BELGI-Ўзбек-64.5-kg-Madina';
 const STATE = JSON.stringify({ app: 'kalki-kalkifit', v: 3, state: { profile: { sex: 'f', age: 31, height: 166, weight: 64.5, name: MARK }, days: { '2026-10-16': { food: [{ n: 'Osh (palov) ' + MARK, kcal: 700 }], steps: 6543 } } } });
@@ -55,7 +55,7 @@ await T('8 tekshiruvlar: id/ilova/kutilgan/blob formati; 1 MB chegarasi; JSON tu
   assert.equal((await API.onRequest({ request: new Request('https://kalki.uz/api/zaxira', { method: 'PUT', headers: { 'Content-Type': 'text/plain', Origin: 'https://kalki.uz' }, body: '{}' }), env })).status, 415);
   assert.equal((await call('PUT', '', { ...ok, id: 'f'.repeat(64) }, env, { origin: 'https://evil.example' })).status, 403); assert.equal((await call('PUT', '', { ...ok, id: 'f'.repeat(64) }, env, { origin: null })).status, 403); assert.equal((await call('DELETE', '?id=' + id, undefined, env, { origin: null })).status, 403); assert.equal((await call('GET', '?id=' + id, undefined, env, { origin: 'https://evil.example' })).status, 403);
   assert.equal((await call('PUT', '', { ...ok, id: 'f'.repeat(64) }, env, { origin: 'https://kalki-10y.pages.dev' })).status, 200, 'preview ruxsat'); assert.equal((await call('GET', '?id=bad', undefined, env, { origin: null })).status, 400); assert.equal((await call('POST', '', {}, env)).status, 405);
-  assert.equal((await API.onRequest({ request: req('PUT', '', ok), env: { KALKI_AI_KV: kv() } })).status, 503, 'D1 yo\'q'); assert.equal((await API.onRequest({ request: req('PUT', '', ok), env: { KALKIFIT_DB: makeD1(SCHEMA) } })).status, 503, 'KV yo\'q'); });
+  assert.equal((await API.onRequest({ request: req('PUT', '', ok), env: { KALKI_AI_KV: kv() } })).status, 503, 'D1 yo\'q'); assert.equal((await API.onRequest({ request: req('PUT', '', { ...ok, id: 'e'.repeat(64) }), env: { KALKIFIT_DB: makeD1(SCHEMA) } })).status, 200, 'KV shart emas (hisoblagich D1\'da)'); });
 await T('9 limitlar: kuniga ≤50 yozish/id (51-chi 429, boshqa id ta\'sirlanmaydi); IP kunlik; yangi yozuvlar sayt chegarasi (env bilan sozlanadi)', async () => {
   const env = mkEnv(), id = '1'.repeat(64); let r = await call('PUT', '', { id, ilova: 'kalkifit', kutilgan: 0, blob: BLOB }, env); assert.equal(r.status, 200); let ver = 1;
   for (let i = 1; i < 50; i++) { r = await call('PUT', '', { id, ilova: 'kalkifit', kutilgan: ver, blob: BLOB + i }, env, { ip: '9.9.' + i + '.1' }); assert.equal(r.status, 200, 'yozish ' + (i + 1)); ver = (await r.json()).versiya; }
@@ -112,4 +112,27 @@ await T('17 YOZUV SONI INVARIANTI (server): mijoz da\'vosi n+d saqlangan sondan 
   r = await call('PUT', '', { id, ilova: 'kalkifit', kutilgan: 1, blob: B('B', 2000), n: 48, d: 2 }, env, { ip: '7.7.7.2' }); assert.equal(r.status, 200, 'n+d = 50: 2 ta aniq o\'chirilgan — ruxsat');
   r = await call('PUT', '', { id, ilova: 'kalkifit', kutilgan: 2, blob: B('C', 2000), n: 10, d: 0 }, env, { ip: '7.7.7.3' }); assert.equal(r.status, 422); r = await call('PUT', '', { id, ilova: 'kalkifit', kutilgan: 2, blob: B('C', 2000), n: 10, d: 0, majbur: true }, env, { ip: '7.7.7.4' }); assert.equal(r.status, 200, 'majbur');
   r = await call('PUT', '', { id, ilova: 'kalkifit', kutilgan: 3, blob: B('D', 2000), n: 11, d: 0 }, env, { ip: '7.7.7.5' }); assert.equal(r.status, 200, 'majburdan keyin yangi taglik n=10 — 11 ko\'proq'); r = await call('PUT', '', { id, ilova: 'kalkifit', kutilgan: 4, blob: B('E', 2000) }, env, { ip: '7.7.7.6' }); assert.equal(r.status, 200, 'da\'vosiz — faqat hajm qoidasi'); });
+await T('18 HISOBLAGICH D1\'da: GET/PUT/DELETE — KV\'ga 0 yozish; zaxira_hisob qatorlari (ip/w/new); limit atomik (parallel 20 so\'rov, limit 5 → aniq 5 ta o\'tadi)', async () => {
+  const env = mkEnv(), id = '8'.repeat(64); let r = await call('PUT', '', { id, ilova: 'kalkifit', kutilgan: 0, blob: BLOB }, env); assert.equal(r.status, 200);
+  r = await call('PUT', '', { id, ilova: 'kalkifit', kutilgan: 1, blob: BLOB + 'x' }, env); assert.equal(r.status, 200); assert.equal((await call('GET', '?id=' + id, undefined, env)).status, 200); assert.equal((await call('GET', '?id=' + id + '&holat=1', undefined, env)).status, 200);
+  assert.equal(env.KALKI_AI_KV.yozildi, 0, 'KV yozish 0'); assert.equal(env.KALKI_AI_KV.m.size, 0);
+  const rows = env.KALKIFIT_DB._raw.prepare('SELECT kalit, son FROM zaxira_hisob ORDER BY kalit').all(); const by = Object.fromEntries(rows.map((x) => [x.kalit.replace(/:.*/, ''), x.son]));
+  assert.deepEqual(by, { ip: 4, new: 1, w: 2 }, JSON.stringify(rows));
+  const e2 = mkEnv({ ZAXIRA_IP_LIMIT: '5' }); const st = await Promise.all(Array.from({ length: 20 }, () => call('GET', '?id=' + 'a'.repeat(64), undefined, e2).then((x) => x.status)));
+  assert.equal(st.filter((x) => x === 404).length, 5, 'limit 5 dan oshmaydi: ' + st.join(',')); assert.equal(st.filter((x) => x === 429).length, 15);
+  assert.equal(e2.KALKIFIT_DB._raw.prepare('SELECT son FROM zaxira_hisob').get().son, 5, 'to\'lgandan keyin sanoq oshmaydi'); });
+await T('19 MIGRATSIYA QO\'LLANMAGAN (zaxira_hisob yo\'q): eski KV yo\'li — limitlar va 429 o\'sha; KV ham yo\'q bo\'lsa xizmat to\'xtamaydi', async () => {
+  const OLD = SCHEMA.replace(/CREATE TABLE IF NOT EXISTS zaxira_hisob[^;]*;/, ''); assert.ok(!/zaxira_hisob \(/.test(OLD));
+  const env = mkEnv({ KALKIFIT_DB: makeD1(OLD), ZAXIRA_IP_LIMIT: '3', ZAXIRA_WRITE_LIMIT: '2' }), id = '9'.repeat(64);
+  assert.equal((await call('PUT', '', { id, ilova: 'kalkifit', kutilgan: 0, blob: BLOB }, env)).status, 200); assert.equal((await call('PUT', '', { id, ilova: 'kalkifit', kutilgan: 1, blob: BLOB + 'a' }, env)).status, 200);
+  assert.equal((await call('PUT', '', { id, ilova: 'kalkifit', kutilgan: 2, blob: BLOB + 'b' }, env)).status, 429, 'id limiti (KV)');
+  assert.equal((await call('GET', '?id=' + id, undefined, env)).status, 429, 'IP limiti (KV, 3)'); assert.ok([...env.KALKI_AI_KV.m.keys()].some((k) => /^zx:ip:\d{4}-\d\d-\d\d:[0-9a-f]{24}$/.test(k)) && [...env.KALKI_AI_KV.m.keys()].some((k) => /^zx:w:\d{4}-\d\d-\d\d:9{24}$/.test(k)) && env.KALKI_AI_KV.m.has('zx:new:' + [...env.KALKI_AI_KV.m.keys()].find((k) => k.startsWith('zx:new:')).slice(7)), 'eski kalit shakli: ' + [...env.KALKI_AI_KV.m.keys()].join(' '));
+  const e2 = { KALKIFIT_DB: makeD1(OLD) }; assert.equal((await call('PUT', '', { id: 'b'.repeat(64), ilova: 'kalkifit', kutilgan: 0, blob: BLOB }, e2)).status, 200, 'KV ham yo\'q — limitsiz, lekin ishlaydi'); });
+await T('20 TOZALASH: ~1% so\'rovda 3 kundan eski hisoblagichlar o\'chadi (bugun, 1–3 kun oldingisi qoladi); waitUntil bo\'lsa unga beriladi', async () => {
+  const env = mkEnv(), raw = env.KALKIFIT_DB._raw; const day = new Date(Date.now() + 5 * 3600 * 1000).toISOString().slice(0, 10); const d = (n) => new Date(Date.parse(day) - n * 864e5).toISOString().slice(0, 10);
+  for (const n of [1, 2, 3, 4, 10]) raw.prepare('INSERT INTO zaxira_hisob (kun, kalit, son) VALUES (?, ?, 1)').run(d(n), 'ip:x');
+  const R = Math.random; Math.random = () => 0.001; const kut = []; try { const r = await API.onRequest({ request: req('GET', '?id=' + 'c'.repeat(64)), env, waitUntil: (p) => kut.push(p) }); assert.equal(r.status, 404); } finally { Math.random = R; }
+  assert.equal(kut.length, 1, 'waitUntil chaqirildi'); await Promise.all(kut);
+  assert.deepEqual(raw.prepare('SELECT kun FROM zaxira_hisob ORDER BY kun').all().map((x) => x.kun), [d(3), d(2), d(1), day]);
+  Math.random = () => 0.5; try { raw.prepare('INSERT INTO zaxira_hisob (kun, kalit, son) VALUES (?, ?, 1)').run(d(9), 'ip:y'); await call('GET', '?id=' + 'c'.repeat(64), undefined, env); } finally { Math.random = R; } assert.equal(raw.prepare('SELECT COUNT(*) AS c FROM zaxira_hisob WHERE kun = ?').get(d(9)).c, 1, '99% so\'rovda tozalash yo\'q'); });
 console.log(n + ' ta holat o\'tdi');
