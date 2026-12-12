@@ -191,6 +191,8 @@ const RU_PAGES = [
   'shablonlar.html',
   'shartlar.html',
   'hisob-siyosati-generatori.html',
+  // 2026-12: NSFO 2027 maqolasi — UZ+RU to'liq tarjima (DATA.uz/ru), generatorga havola.
+  'hisob-siyosati-2027-nsfo.html',
   // FAZA 4.3: ariza klasteri pilot bosqichi — 3 sahifa.
   'tatil-arizasi-namunasi.html',
   'moddiy-yordam-arizasi-namunasi.html',

@@ -1,6 +1,6 @@
 {
-  "versiya": "0.1-skeleton",
-  "sana": "2026-08-28",
+  "versiya": "0.2-nsfo",
+  "sana": "2026-12-12",
   "bandlar": [
     {
       "id": "bup_buxgalteriya_shakli",
@@ -81,6 +81,430 @@
       ],
       "asos_url": "",
       "asos_nomi": "\"Buxgalteriya hisobi to'g'risida\"gi Qonun",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_asos",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "I. Umumiy qoidalar",
+      "bolim_ru": "I. Общие положения",
+      "sarlavha_uz": "Moliyaviy hisobotni tayyorlash asosi",
+      "sarlavha_ru": "Основа подготовки финансовой отчётности",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "mhms",
+          "nom_uz": "Moliyaviy hisobotning milliy standartlari (MHMS) asosida",
+          "nom_ru": "На основе национальных стандартов финансовой отчётности (НСФО)",
+          "matn_uz": "Tashkilot buxgalteriya hisobini yuritadi va moliyaviy hisobotni «Buxgalteriya hisobi to'g'risida»gi Qonun, Moliyaviy hisobotni tuzish va taqdim etishning konseptual asoslari (keyingi o'rinlarda — Konseptual asos) va moliyaviy hisobotning milliy standartlari (MHMS), shu jumladan 2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» asosida tayyorlaydi. Moliyaviy hisobotda operatsiyalarning oqibatlari Konseptual asosdagi aktivlar, majburiyatlar, daromadlar va xarajatlar ta'riflari hamda tan olish mezonlariga muvofiq haqqoniy aks ettiriladi. Moliyaviy hisobotning MHMSga muvofiqligi izohlarda ochiq va shartsiz bayon etiladi. Noto'g'ri qo'llangan hisob siyosati uni izohlarda ochib berish yoki tushuntirish orqali tuzatilmaydi.",
+          "matn_ru": "Организация ведёт бухгалтерский учёт и готовит финансовую отчётность на основе Закона «О бухгалтерском учёте», Концептуальных основ составления и представления финансовой отчётности (далее — Концептуальные основы) и национальных стандартов финансовой отчётности (НСФО), в том числе НСФО №2 «Основы подготовки финансовой отчётности: учётная политика и учётные оценки». Последствия операций достоверно отражаются в отчётности в соответствии с определениями и критериями признания активов, обязательств, доходов и расходов, приведёнными в Концептуальных основах. Соответствие финансовой отчётности НСФО прямо и без оговорок заявляется в примечаниях. Ненадлежащая учётная политика не исправляется её раскрытием или пояснениями в примечаниях.",
+          "tushuntirish_uz": "2-sonli MHMS 3–6-bandlari: haqqoniy taqdim etish, muvofiqlik bayonoti, noto'g'ri siyosatni izoh bilan «yopib» bo'lmasligi.",
+          "tushuntirish_ru": "НСФО №2, пп. 3–6: достоверное представление, заявление о соответствии, ненадлежащую политику нельзя «исправить» примечанием.",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_uzluksizlik",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "I. Umumiy qoidalar",
+      "bolim_ru": "I. Общие положения",
+      "sarlavha_uz": "Faoliyatning uzluksizligi",
+      "sarlavha_ru": "Непрерывность деятельности",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "standart",
+          "nom_uz": "Uzluksizlik farazi",
+          "nom_ru": "Допущение о непрерывности деятельности",
+          "matn_uz": "Moliyaviy hisobot tashkilot faoliyati uzluksiz davom etadi degan faraz asosida tayyorlanadi. Moliyaviy hisobotni tayyorlashda tashkilot rahbariyati faoliyatning uzluksiz davom etish imkoniyatini baholaydi; baholashda hisobot davri oxiridan keyingi kamida o'n ikki oyni qamrab olgan ma'lumotlar inobatga olinadi. Uzluksizlikka jiddiy shubha tug'diradigan muhim noaniqliklar izohlarda ochib beriladi.",
+          "matn_ru": "Финансовая отчётность готовится исходя из допущения о непрерывности деятельности организации. При подготовке отчётности руководство оценивает способность организации продолжать деятельность; при оценке учитывается информация как минимум за двенадцать месяцев после окончания отчётного периода. Существенные неопределённости, вызывающие значительные сомнения в непрерывности деятельности, раскрываются в примечаниях.",
+          "tushuntirish_uz": "",
+          "tushuntirish_ru": "",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_hisoblash",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "I. Umumiy qoidalar",
+      "bolim_ru": "I. Общие положения",
+      "sarlavha_uz": "Hisoblash usuli",
+      "sarlavha_ru": "Метод начисления",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "standart",
+          "nom_uz": "Hisoblash usuli",
+          "nom_ru": "Метод начисления",
+          "matn_uz": "Moliyaviy hisobot (pul oqimlari to'g'risidagi ma'lumotlardan tashqari) hisoblash usuli asosida tayyorlanadi: aktivlar, majburiyatlar, xususiy kapital, daromadlar va xarajatlar Konseptual asosdagi ta'riflar va tan olish mezonlariga javob berganda, pul mablag'lari olingan yoki to'langan vaqtdan qat'i nazar, tegishli davrda tan olinadi.",
+          "matn_ru": "Финансовая отчётность (за исключением информации о денежных потоках) готовится по методу начисления: активы, обязательства, собственный капитал, доходы и расходы признаются в том периоде, когда они отвечают определениям и критериям признания Концептуальных основ, независимо от момента получения или уплаты денежных средств.",
+          "tushuntirish_uz": "",
+          "tushuntirish_ru": "",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_muhimlik",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "I. Umumiy qoidalar",
+      "bolim_ru": "I. Общие положения",
+      "sarlavha_uz": "Muhimlik va hisob siyosatini ochib berish",
+      "sarlavha_ru": "Существенность и раскрытие учётной политики",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "standart",
+          "nom_uz": "Faqat muhim ma'lumot ochib beriladi",
+          "nom_ru": "Раскрывается только существенная информация",
+          "matn_uz": "Ma'lumot, agar uni tushirib qoldirish, noto'g'ri ko'rsatish yoki xiralashtirish moliyaviy hisobotdan foydalanuvchilarning shu hisobot asosida qabul qiladigan qarorlariga ta'sir qilishi asosli ravishda kutilsa, muhim hisoblanadi. Tashkilot hisob siyosatiga doir muhim ma'lumotlarni moliyaviy hisobotga izohlarda ochib beradi; muhim bo'lmagan ma'lumot muhim ma'lumotni xiralashtirmasligi kerak. Hisob siyosatini qo'llashda rahbariyat qabul qilgan va hisobotdagi summalarga eng katta ta'sir ko'rsatgan mulohazalar ham izohlarda ochib beriladi.",
+          "matn_ru": "Информация считается существенной, если обоснованно ожидается, что её пропуск, искажение или затруднение её понимания повлияет на решения, принимаемые пользователями на основе этой отчётности. Организация раскрывает существенную информацию об учётной политике в примечаниях к финансовой отчётности; несущественная информация не должна затруднять понимание существенной. В примечаниях также раскрываются суждения руководства, сделанные при применении учётной политики и оказавшие наиболее значительное влияние на суммы в отчётности.",
+          "tushuntirish_uz": "2-sonli MHMS 1-band (muhim ma'lumot ta'rifi), 24–30-bandlar.",
+          "tushuntirish_ru": "НСФО №2, п. 1 (определение существенной информации), пп. 24–30.",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_tanlash",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "I. Umumiy qoidalar",
+      "bolim_ru": "I. Общие положения",
+      "sarlavha_uz": "Hisob siyosatini tanlash va izchil qo'llash",
+      "sarlavha_ru": "Выбор и последовательное применение учётной политики",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "standart",
+          "nom_uz": "MHMS, bo'lmasa — rahbariyat mulohazasi",
+          "nom_ru": "НСФО, при их отсутствии — суждение руководства",
+          "matn_uz": "Muayyan operatsiyaga maxsus MHMS qo'llansa, hisob siyosati shu MHMS asosida belgilanadi. Maxsus MHMS bo'lmasa, tashkilot rahbariyati foydalanuvchilar uchun o'rinli va ishonchli (haqqoniy, operatsiyaning iqtisodiy mohiyatini aks ettiruvchi, xolis, ehtiyotkor va barcha muhim jihatlari bo'yicha to'liq) ma'lumot beradigan hisob siyosatini o'z mulohazasi asosida ishlab chiqadi. Bunda o'xshash va aloqador masalalarni qamrab oluvchi MHMS yoki amaldagi buxgalteriya hisobining milliy standartlari talablari hamda Konseptual asosdagi ta'riflar, tan olish va baholash mezonlari inobatga olinadi. Tanlangan hisob siyosati o'xshash operatsiyalarga izchil, har bir hisobot davri davomida va davrlar orasida bir xilda qo'llanadi.",
+          "matn_ru": "Если к операции специально применяется определённый НСФО, учётная политика устанавливается на основе этого НСФО. При отсутствии такого НСФО руководство на основе собственного суждения разрабатывает учётную политику, дающую уместную и надёжную информацию (достоверную, отражающую экономическое содержание операций, нейтральную, осмотрительную и полную во всех существенных аспектах). При этом учитываются требования НСФО или действующих национальных стандартов бухгалтерского учёта по аналогичным и связанным вопросам, а также определения, критерии признания и оценки из Концептуальных основ. Выбранная учётная политика применяется последовательно к аналогичным операциям, одинаково в течение каждого отчётного периода и между периодами.",
+          "tushuntirish_uz": "2-sonli MHMS 11–14, 16-bandlar. Boshqa MHMS hali chiqmagan masalalarda (TMZ, asosiy vositalar va h.k.) amaldagi milliy standartlar talablari manba bo'lib qoladi (13-band).",
+          "tushuntirish_ru": "НСФО №2, пп. 11–14, 16. По вопросам, для которых НСФО ещё не приняты (запасы, основные средства и т.д.), источником остаются требования действующих национальных стандартов (п. 13).",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_moliyaviy_natija_shakli",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "II. Moliyaviy hisobotni taqdim etish",
+      "bolim_ru": "II. Представление финансовой отчётности",
+      "sarlavha_uz": "Moliyaviy natijalar to'g'risidagi hisobot shakli",
+      "sarlavha_ru": "Форма отчёта о финансовых результатах",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "yagona",
+          "nom_uz": "Yagona hisobot",
+          "nom_ru": "Единый отчёт",
+          "matn_uz": "Moliyaviy natijalar to'g'risidagi hisobot yagona hisobot shaklida taqdim etiladi: unda davr uchun foyda yoki zarar va boshqa umumlashgan daromad bitta hisobotda ko'rsatiladi.",
+          "matn_ru": "Отчёт о финансовых результатах представляется в форме единого отчёта: прибыль или убыток за период и прочий совокупный доход показываются в одном отчёте.",
+          "tushuntirish_uz": "1-sonli MHMS 7-band. Kichik korxonalar uchun odatda soddaroq.",
+          "tushuntirish_ru": "НСФО №1, п. 7. Для небольших организаций обычно проще.",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        },
+        {
+          "kod": "ikki_hisobot",
+          "nom_uz": "Ikki alohida hisobot",
+          "nom_ru": "Два отдельных отчёта",
+          "matn_uz": "Moliyaviy natijalar to'g'risidagi hisobot ikki alohida hisobot shaklida taqdim etiladi: foyda yoki zarar to'g'risidagi hisobot va undan keyin keladigan boshqa umumlashgan daromad to'g'risidagi hisobot.",
+          "matn_ru": "Отчёт о финансовых результатах представляется в виде двух отдельных отчётов: отчёта о прибыли или убытке и следующего за ним отчёта о прочем совокупном доходе.",
+          "tushuntirish_uz": "1-sonli MHMS 7–8-bandlar.",
+          "tushuntirish_ru": "НСФО №1, пп. 7–8.",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8405084",
+      "asos_nomi": "1-sonli MHMS «Moliyaviy hisobotlarda axborotlarni taqdim etish va yoritib berish» (IMV buyrug'i №392, 23.07.2026, AV №3923, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_xarajat_tasnifi",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "II. Moliyaviy hisobotni taqdim etish",
+      "bolim_ru": "II. Представление финансовой отчётности",
+      "sarlavha_uz": "Operatsion xarajatlarni tasniflash",
+      "sarlavha_ru": "Классификация операционных расходов",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "turlari",
+          "nom_uz": "Turlari bo'yicha",
+          "nom_ru": "По характеру (видам)",
+          "matn_uz": "Foyda yoki zarar to'g'risidagi hisobotning operatsion faoliyat toifasida xarajatlar turlari bo'yicha tasniflanadi (xomashyo va materiallar, xodimlar bilan bog'liq xarajatlar, amortizatsiya va boshqalar).",
+          "matn_ru": "В операционной категории отчёта о прибыли или убытке расходы классифицируются по характеру (сырьё и материалы, расходы на персонал, амортизация и другие).",
+          "tushuntirish_uz": "1-sonli MHMS 77–79-bandlar.",
+          "tushuntirish_ru": "НСФО №1, пп. 77–79.",
+          "qachon_mos_uz": "Savdo va xizmat ko'rsatishda — oddiy va tushunarli.",
+          "qachon_mos_ru": "Для торговли и услуг — просто и наглядно.",
+          "tavsiya_profillar": [
+            "P1",
+            "P2",
+            "P5",
+            "P6"
+          ],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        },
+        {
+          "kod": "vazifasi",
+          "nom_uz": "Vazifasi bo'yicha",
+          "nom_ru": "По функциям",
+          "matn_uz": "Foyda yoki zarar to'g'risidagi hisobotning operatsion faoliyat toifasida xarajatlar tashkilotdagi vazifasi bo'yicha tasniflanadi (sotish tannarxi, sotish xarajatlari, ma'muriy xarajatlar va boshqalar). Har bir vazifa bo'yicha modda tarkibiga kiritilgan xarajatlar turlari izohlarda ochib beriladi.",
+          "matn_ru": "В операционной категории отчёта о прибыли или убытке расходы классифицируются по функциям (себестоимость продаж, коммерческие, административные расходы и другие). Виды расходов, включённых в статью по каждой функции, раскрываются в примечаниях.",
+          "tushuntirish_uz": "1-sonli MHMS 77–78, 80, 83-bandlar.",
+          "tushuntirish_ru": "НСФО №1, пп. 77–78, 80, 83.",
+          "qachon_mos_uz": "Ishlab chiqarishda — sotish tannarxi alohida ko'rinadi.",
+          "qachon_mos_ru": "Для производства — себестоимость продаж видна отдельно.",
+          "tavsiya_profillar": [
+            "P3",
+            "P4"
+          ],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8405084",
+      "asos_nomi": "1-sonli MHMS «Moliyaviy hisobotlarda axborotlarni taqdim etish va yoritib berish» (IMV buyrug'i №392, 23.07.2026, AV №3923, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_balans_tasnifi",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "II. Moliyaviy hisobotni taqdim etish",
+      "bolim_ru": "II. Представление финансовой отчётности",
+      "sarlavha_uz": "Moliyaviy holat to'g'risidagi hisobotda (balansda) tasniflash",
+      "sarlavha_ru": "Классификация в отчёте о финансовом положении (балансе)",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "joriy_uzoq",
+          "nom_uz": "Joriy va uzoq muddatli",
+          "nom_ru": "Краткосрочные и долгосрочные",
+          "matn_uz": "Moliyaviy holat to'g'risidagi hisobotda aktivlar va majburiyatlar joriy va uzoq muddatli tasniflarga ajratib taqdim etiladi. Hisobot davridan keyin o'n ikki oydan so'ng qoplanishi yoki so'ndirilishi kutilayotgan summalar izohlarda ochib beriladi.",
+          "matn_ru": "В отчёте о финансовом положении активы и обязательства представляются с разделением на краткосрочные и долгосрочные. Суммы, возмещение или погашение которых ожидается более чем через двенадцать месяцев после отчётного периода, раскрываются в примечаниях.",
+          "tushuntirish_uz": "1-sonli MHMS 37–38-bandlar. Odatdagi tanlov.",
+          "tushuntirish_ru": "НСФО №1, пп. 37–38. Обычный выбор.",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        },
+        {
+          "kod": "likvidlilik",
+          "nom_uz": "Likvidlilik darajasi bo'yicha",
+          "nom_ru": "По степени ликвидности",
+          "matn_uz": "Moliyaviy holat to'g'risidagi hisobotda aktivlar va majburiyatlar likvidlilik darajasi bo'yicha taqdim etiladi, chunki bu foydalanuvchilar uchun ishonchliroq va o'rinliroq ma'lumot beradi. Hisobot davridan keyin o'n ikki oydan so'ng qoplanishi yoki so'ndirilishi kutilayotgan summalar izohlarda ochib beriladi.",
+          "matn_ru": "В отчёте о финансовом положении активы и обязательства представляются по степени ликвидности, поскольку это даёт пользователям более надёжную и уместную информацию. Суммы, возмещение или погашение которых ожидается более чем через двенадцать месяцев после отчётного периода, раскрываются в примечаниях.",
+          "tushuntirish_uz": "1-sonli MHMS 37-band: faqat bu usul foydalanuvchilar uchun foydaliroq bo'lsa.",
+          "tushuntirish_ru": "НСФО №1, п. 37: только если такой способ полезнее для пользователей.",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8405084",
+      "asos_nomi": "1-sonli MHMS «Moliyaviy hisobotlarda axborotlarni taqdim etish va yoritib berish» (IMV buyrug'i №392, 23.07.2026, AV №3923, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_daromad_toifalari",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "II. Moliyaviy hisobotni taqdim etish",
+      "bolim_ru": "II. Представление финансовой отчётности",
+      "sarlavha_uz": "Daromad va xarajatlar toifalari",
+      "sarlavha_ru": "Категории доходов и расходов",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "standart",
+          "nom_uz": "1-sonli MHMS toifalari",
+          "nom_ru": "Категории НСФО №1",
+          "matn_uz": "Foyda yoki zarar to'g'risidagi hisobotga kiritilgan daromad va xarajatlar operatsion, investitsiya, moliyalashtirish, foyda solig'i va tugatilgan faoliyat toifalaridan biriga tasniflanadi. Tasniflashda tashkilotning asosiy tadbirkorlik faoliyati 1-sonli MHMS talablariga muvofiq aniqlanadi.",
+          "matn_ru": "Доходы и расходы, включённые в отчёт о прибыли или убытке, классифицируются в одну из категорий: операционная, инвестиционная, финансовая, налог на прибыль и прекращённая деятельность. При классификации основная предпринимательская деятельность организации определяется в соответствии с требованиями НСФО №1.",
+          "tushuntirish_uz": "1-sonli MHMS 49–50-bandlar.",
+          "tushuntirish_ru": "НСФО №1, пп. 49–50.",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8405084",
+      "asos_nomi": "1-sonli MHMS «Moliyaviy hisobotlarda axborotlarni taqdim etish va yoritib berish» (IMV buyrug'i №392, 23.07.2026, AV №3923, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
       "izoh_ru": ""
     },
@@ -179,7 +603,131 @@
       "izoh_uz": "",
       "izoh_ru": "",
       "qoidalar_uz": "Turli asosiy vosita guruhlari uchun turli amortizatsiya usuli qo'llanilishi mumkin, lekin bir xil turdagi obyektlar guruhi ichida faqat bitta usul qo'llanadi (NSBU №5, 44-band). Tanlangan usul kalendar yil davomida o'zgartirilmaydi. Amortizatsiya oyiga yillik summaning 1/12 qismida hisoblanadi, bundan ishlab chiqarish hajmiga proporsional usul mustasno.",
-      "qoidalar_ru": "Для разных групп основных средств может применяться разный метод амортизации, но внутри одной группы однотипных объектов применяется только один метод (НСБУ №5, п. 44). Выбранный метод не изменяется в течение календарного года. Амортизация начисляется ежемесячно в размере 1/12 годовой суммы, за исключением метода, пропорционального объёму продукции."
+      "qoidalar_ru": "Для разных групп основных средств может применяться разный метод амортизации, но внутри одной группы однотипных объектов применяется только один метод (НСБУ №5, п. 44). Выбранный метод не изменяется в течение календарного года. Амортизация начисляется ежемесячно в размере 1/12 годовой суммы, за исключением метода, пропорционального объёму продукции.",
+      "qoidalar_nsfo_uz": "Turli asosiy vosita guruhlari uchun turli amortizatsiya usuli qo'llanilishi mumkin, lekin bir xil turdagi obyektlar guruhi ichida faqat bitta usul izchil qo'llanadi (2-sonli MHMS 14-band). Tanlangan usul kalendar yil davomida o'zgartirilmaydi. Foydali xizmat muddati, qoldiq qiymat va amortizatsiya usuli hisob bahosi hisoblanadi (2-sonli MHMS 37-band) va ular o'zgarganda perspektiv tarzda qayta ko'rib chiqiladi. Amortizatsiya oyiga yillik summaning 1/12 qismida hisoblanadi, bundan ishlab chiqarish hajmiga proporsional usul mustasno.",
+      "qoidalar_nsfo_ru": "Для разных групп основных средств могут применяться разные методы амортизации, но внутри группы однотипных объектов последовательно применяется только один метод (НСФО №2, п. 14). Выбранный метод не изменяется в течение календарного года. Срок полезного использования, ликвидационная стоимость и метод амортизации являются учётными оценками (НСФО №2, п. 37) и при их изменении пересматриваются перспективно. Амортизация начисляется ежемесячно в размере 1/12 годовой суммы, кроме метода пропорционально объёму производства."
+    },
+    {
+      "id": "nsfo_av_chegara",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "II. Usuliy qism",
+      "bolim_ru": "II. Методологическая часть",
+      "sarlavha_uz": "Asosiy vosita sifatida tan olish uchun qiymat chegarasi",
+      "sarlavha_ru": "Стоимостной лимит признания основным средством",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "zaxira",
+          "nom_uz": "Chegaradan pastlari — zaxiralar tarkibida",
+          "nom_ru": "Ниже лимита — в составе запасов",
+          "matn_uz": "Bir yildan ortiq foydalaniladigan moddiy aktivni asosiy vosita sifatida tan olish uchun qiymat chegarasi tashkilot rahbarining buyrug'i bilan belgilanadi. Qiymati shu chegaradan past bo'lgan bunday aktivlar tovar-moddiy zaxiralar tarkibida hisobga olinadi va foydalanishga berilganda xarajatga o'tkaziladi; ular ustidan miqdoriy nazorat yuritiladi.",
+          "matn_ru": "Стоимостной лимит для признания материального актива, используемого более одного года, основным средством устанавливается приказом руководителя. Такие активы стоимостью ниже лимита учитываются в составе товарно-материальных запасов и списываются на расходы при передаче в эксплуатацию; по ним ведётся количественный контроль.",
+          "tushuntirish_uz": "2-sonli MHMSda summa belgilanmagan — chegara muhimlik asosida tashkilotning o'zi tanlaydi (1, 14-bandlar).",
+          "tushuntirish_ru": "В НСФО №2 сумма не установлена — лимит выбирается самой организацией исходя из существенности (пп. 1, 14).",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        },
+        {
+          "kod": "chegarasiz",
+          "nom_uz": "Chegara qo'llanmaydi",
+          "nom_ru": "Лимит не применяется",
+          "matn_uz": "Bir yildan ortiq foydalaniladigan va asosiy vosita ta'rifiga javob beradigan barcha moddiy aktivlar, qiymatidan qat'i nazar, asosiy vosita sifatida tan olinadi.",
+          "matn_ru": "Все материальные активы, используемые более одного года и отвечающие определению основного средства, признаются основными средствами независимо от стоимости.",
+          "tushuntirish_uz": "",
+          "tushuntirish_ru": "",
+          "qachon_mos_uz": "Aktivlar soni kam bo'lsa.",
+          "qachon_mos_ru": "Если активов немного.",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_av_qayta_baholash",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "II. Usuliy qism",
+      "bolim_ru": "II. Методологическая часть",
+      "sarlavha_uz": "Asosiy vositalar va nomoddiy aktivlarni keyingi baholash",
+      "sarlavha_ru": "Последующая оценка основных средств и нематериальных активов",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "tannarx",
+          "nom_uz": "Boshlang'ich qiymat bo'yicha (qayta baholanmaydi)",
+          "nom_ru": "По первоначальной стоимости (без переоценки)",
+          "matn_uz": "Asosiy vositalar va nomoddiy aktivlar tan olingandan keyin boshlang'ich qiymatidan jamg'arilgan amortizatsiya va qadrsizlanishdan ko'rgan zararlar chegirilgan holda hisobga olinadi; qayta baholash o'tkazilmaydi.",
+          "matn_ru": "После признания основные средства и нематериальные активы учитываются по первоначальной стоимости за вычетом накопленной амортизации и убытков от обесценения; переоценка не проводится.",
+          "tushuntirish_uz": "Eng sodda va ko'p tarqalgan usul.",
+          "tushuntirish_ru": "Самый простой и распространённый способ.",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        },
+        {
+          "kod": "qayta_baholash",
+          "nom_uz": "Qayta baholangan qiymat bo'yicha",
+          "nom_ru": "По переоценённой стоимости",
+          "matn_uz": "Asosiy vositalarning ayrim guruhlari qayta baholangan qiymat bo'yicha hisobga olinadi; qayta baholanadigan guruhlar ro'yxati va qayta baholash davriyligi rahbar buyrug'i bilan belgilanadi. Qayta baholash siyosatini dastlabki qo'llash hisob siyosatidagi o'zgarish hisoblanadi va tegishli standartga muvofiq qayta baholash sifatida qo'llanadi (2-sonli MHMS 18-band).",
+          "matn_ru": "Отдельные группы основных средств учитываются по переоценённой стоимости; перечень переоцениваемых групп и периодичность переоценки устанавливаются приказом руководителя. Первоначальное применение политики переоценки является изменением учётной политики и применяется как переоценка в соответствии с соответствующим стандартом (НСФО №2, п. 18).",
+          "tushuntirish_uz": "2-sonli MHMS 18-band: bu o'zgarishga 19–36-bandlar (retrospektiv qayta hisoblash) qo'llanmaydi.",
+          "tushuntirish_ru": "НСФО №2, п. 18: к такому изменению пп. 19–36 (ретроспективный пересчёт) не применяются.",
+          "qachon_mos_uz": "Ko'chmas mulk bozor qiymati balans qiymatidan ancha farq qilsa.",
+          "qachon_mos_ru": "Если рыночная стоимость недвижимости сильно отличается от балансовой.",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
     },
     {
       "id": "bup_av_qiymat_chegarasi",
@@ -211,7 +759,10 @@
       "asos_url": "",
       "asos_nomi": "NSBU №5 \"Asosiy vositalar\" — MYU 3546 (09.08.2024), 2025-yil 1-yanvardan amal qiladi",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "rejim": [
+        "NSBU"
+      ]
     },
     {
       "id": "bup_av_qayta_baholash",
@@ -252,7 +803,10 @@
       "asos_url": "",
       "asos_nomi": "NSBU №5 \"Asosiy vositalar\" — MYU 3546 (09.08.2024), 2025-yil 1-yanvardan amal qiladi",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "rejim": [
+        "NSBU"
+      ]
     },
     {
       "id": "bup_nma_amortizatsiya",
@@ -472,7 +1026,9 @@
       "qoidalar_profillar": [
         "P3",
         "P4"
-      ]
+      ],
+      "qoidalar_nsfo_uz": "Kapital qurilish shartnomalari bo'yicha daromad va xarajatlar amaldagi tegishli milliy standart talablari asosida hisobga olinadi (2-sonli MHMS 13-band). Agar korxona shunday shartnomalar bo'yicha ishlasa, hisob siyosatiga tegishli bo'lim qo'shilishi kerak.",
+      "qoidalar_nsfo_ru": "Доходы и расходы по договорам на капитальное строительство учитываются на основе требований действующего соответствующего национального стандарта (НСФО №2, п. 13). Если организация работает по таким договорам, в учётную политику следует добавить соответствующий раздел."
     },
     {
       "id": "bup_zaxiralar",
@@ -513,7 +1069,10 @@
       "asos_url": "",
       "asos_nomi": "Tegishli NSBU (majburiyatlar/zaxiralar bo'yicha) — FAZA 3'da aniq raqami tasdiqlanishi shart",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "rejim": [
+        "NSBU"
+      ]
     },
     {
       "id": "bup_valyuta_kurs_farqlari",
@@ -552,7 +1111,330 @@
       "izoh_uz": "",
       "izoh_ru": "",
       "qoidalar_uz": "Pul (monetar) moddalar — kassadagi/hisobdagi valyuta, debitor/kreditor qarzlar — har oy oxirida qayta baholanadi. Nomonetar moddalar — asosiy vositalar, zaxiralar kabi — qayta baholanmaydi. Kurs farqlarini kelajakka o'tkazib, to'plab hisobga olish taqiqlangan (NSBU №22, 14-modda) — har oyning farqi o'sha oyda tan olinadi.",
-      "qoidalar_ru": "Денежные статьи — валюта в кассе/на счетах, дебиторская/кредиторская задолженность — переоцениваются на конец каждого месяца. Неденежные статьи — основные средства, запасы — переоценке не подлежат. Перенос и накопление курсовых разниц на будущие периоды запрещён (НСБУ №22, ст. 14) — разница каждого месяца признаётся в том же месяце."
+      "qoidalar_ru": "Денежные статьи — валюта в кассе/на счетах, дебиторская/кредиторская задолженность — переоцениваются на конец каждого месяца. Неденежные статьи — основные средства, запасы — переоценке не подлежат. Перенос и накопление курсовых разниц на будущие периоды запрещён (НСБУ №22, ст. 14) — разница каждого месяца признаётся в том же месяце.",
+      "rejim": [
+        "NSBU"
+      ]
+    },
+    {
+      "id": "nsfo_valyuta",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "II. Usuliy qism",
+      "bolim_ru": "II. Методологическая часть",
+      "sarlavha_uz": "Chet el valyutasidagi operatsiyalar",
+      "sarlavha_ru": "Операции в иностранной валюте",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "standart",
+          "nom_uz": "Markaziy bank kursi, kurs farqi foyda yoki zararda",
+          "nom_ru": "Курс Центрального банка, курсовые разницы в прибыли или убытке",
+          "matn_uz": "Chet el valyutasidagi operatsiyalar amalga oshirilgan kundagi O'zbekiston Respublikasi Markaziy banki kursi bo'yicha hisobga olinadi. Pul (monetar) moddalar har oy oxirida va hisobot sanasida Markaziy bank kursi bo'yicha qayta hisoblanadi; nomonetar moddalar qayta hisoblanmaydi. Kurs farqlari yuzaga kelgan davrning foyda yoki zararida tan olinadi va 1-sonli MHMS talablariga muvofiq tegishli toifaga kiritiladi.",
+          "matn_ru": "Операции в иностранной валюте учитываются по курсу Центрального банка Республики Узбекистан на дату операции. Денежные (монетарные) статьи пересчитываются по курсу Центрального банка на конец каждого месяца и на отчётную дату; неденежные статьи не пересчитываются. Курсовые разницы признаются в прибыли или убытке того периода, в котором они возникли, и относятся к соответствующей категории в соответствии с требованиями НСФО №1.",
+          "tushuntirish_uz": "Valyuta bo'yicha alohida MHMS hali yo'q — amaldagi milliy standart talablari qo'llanadi (2-sonli MHMS 13-band).",
+          "tushuntirish_ru": "Отдельного НСФО по валюте пока нет — применяются требования действующего национального стандарта (НСФО №2, п. 13).",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_kredit_yoqotish",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "II. Usuliy qism",
+      "bolim_ru": "II. Методологическая часть",
+      "sarlavha_uz": "Debitorlik qarzlari: kutilayotgan kredit yo'qotishlari",
+      "sarlavha_ru": "Дебиторская задолженность: ожидаемые кредитные убытки",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "standart",
+          "nom_uz": "Kutilayotgan kredit yo'qotishlari bo'yicha zaxira",
+          "nom_ru": "Резерв под ожидаемые кредитные убытки",
+          "matn_uz": "Debitorlik qarzlari bo'yicha kutilayotgan kredit yo'qotishlari zaxirasi hisob bahosi sifatida har hisobot sanasida aniqlanadi. Baho xaridorlar to'lov intizomi, qarzning muddati o'tganlik muddati va mavjud boshqa ishonchli ma'lumotlar asosida, rahbar tasdiqlagan uslub bo'yicha hisoblanadi; zaxira o'zgarishi joriy davr foyda yoki zararida tan olinadi.",
+          "matn_ru": "Резерв под ожидаемые кредитные убытки по дебиторской задолженности определяется как учётная оценка на каждую отчётную дату. Оценка рассчитывается по утверждённой руководителем методике на основе платёжной дисциплины покупателей, сроков просрочки задолженности и другой доступной надёжной информации; изменение резерва признаётся в прибыли или убытке текущего периода.",
+          "tushuntirish_uz": "2-sonli MHMS 37-band: kutilayotgan kredit yo'qotishlari zaxirasi — hisob bahosi namunasi.",
+          "tushuntirish_ru": "НСФО №2, п. 37: резерв под ожидаемые кредитные убытки — пример учётной оценки.",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_baholangan_majburiyat",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "II. Usuliy qism",
+      "bolim_ru": "II. Методологическая часть",
+      "sarlavha_uz": "Baholangan majburiyatlar",
+      "sarlavha_ru": "Оценочные обязательства",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "standart",
+          "nom_uz": "Ta'rif va mezonlarga javob berganda tan olinadi",
+          "nom_ru": "Признаются при соответствии определению и критериям",
+          "matn_uz": "Kafolat majburiyatlari va boshqa baholangan majburiyatlar Konseptual asosdagi majburiyat ta'rifi va tan olish mezonlariga javob berganda tan olinadi. Ularning summasi hisob bahosi bo'lib, hisobot sanasidagi eng ishonchli ma'lumotlar asosida aniqlanadi va har hisobot sanasida qayta ko'rib chiqiladi.",
+          "matn_ru": "Гарантийные и другие оценочные обязательства признаются, когда они отвечают определению обязательства и критериям признания Концептуальных основ. Их сумма является учётной оценкой, определяется на основе наиболее надёжной информации на отчётную дату и пересматривается на каждую отчётную дату.",
+          "tushuntirish_uz": "2-sonli MHMS 37-band (kafolat bo'yicha baholangan majburiyat — hisob bahosi), Konseptual asos.",
+          "tushuntirish_ru": "НСФО №2, п. 37 (оценочное обязательство по гарантии — учётная оценка), Концептуальные основы.",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_hisob_baholari",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "III. Hisob baholari",
+      "bolim_ru": "III. Учётные оценки",
+      "sarlavha_uz": "Hisob baholari va ularning o'zgarishi",
+      "sarlavha_ru": "Учётные оценки и их изменение",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "standart",
+          "nom_uz": "2-sonli MHMS 4-bobi bo'yicha",
+          "nom_ru": "По главе 4 НСФО №2",
+          "matn_uz": "Bevosita kuzatib bo'lmaydigan moddalar hisob baholari orqali aniqlanadi: kutilayotgan kredit yo'qotishlari zaxirasi, tovar-moddiy zaxiralarning sof sotish qiymati, aktiv yoki majburiyatning haqqoniy qiymati, asosiy vositalar amortizatsiyasi (foydali xizmat muddati va qoldiq qiymati), kafolat bo'yicha baholangan majburiyatlar va boshqalar. Hisob baholari eng so'nggi va ishonchli ma'lumotlarga asoslangan mulohaza va farazlar yordamida, rahbar tasdiqlagan baholash usullari va ma'lumotlar (inputlar) asosida ishlab chiqiladi. Holatlar o'zgarganda, yangi ma'lumot olinganda yoki tajriba to'planganda hisob bahosi o'zgartiriladi; bu xatoni tuzatish hisoblanmaydi va perspektiv tarzda — o'zgarish yuz bergan davrda va zarur bo'lsa keyingi davrlarda — foyda yoki zararda tan olinadi. Qo'llanilayotgan baholash asosining o'zgarishi hisob siyosatidagi o'zgarish hisoblanadi; ularni farqlab bo'lmasa, hisob bahosidagi o'zgarish deb topiladi.",
+          "matn_ru": "Статьи, которые невозможно наблюдать непосредственно, определяются с помощью учётных оценок: резерв под ожидаемые кредитные убытки, чистая стоимость продажи запасов, справедливая стоимость актива или обязательства, амортизация основных средств (срок полезного использования и ликвидационная стоимость), оценочные обязательства по гарантиям и другие. Учётные оценки разрабатываются с использованием суждений и допущений, основанных на последней надёжной информации, по утверждённым руководителем методам оценки и исходным данным. При изменении обстоятельств, получении новой информации или накоплении опыта учётная оценка изменяется; это не является исправлением ошибки и признаётся перспективно — в прибыли или убытке периода изменения и, при необходимости, будущих периодов. Изменение применяемой базы оценки является изменением учётной политики; если их невозможно разграничить, изменение считается изменением учётной оценки.",
+          "tushuntirish_uz": "2-sonli MHMS 37–45-bandlar.",
+          "tushuntirish_ru": "НСФО №2, пп. 37–45.",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_noaniqlik",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "III. Hisob baholari",
+      "bolim_ru": "III. Учётные оценки",
+      "sarlavha_uz": "Baho noaniqligi manbalarini ochib berish",
+      "sarlavha_ru": "Раскрытие источников неопределённости оценок",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "standart",
+          "nom_uz": "Izohlarda ochib beriladi",
+          "nom_ru": "Раскрывается в примечаниях",
+          "matn_uz": "Keyingi hisobot yilida aktivlar va majburiyatlarning balans qiymatiga muhim tuzatish kiritilishiga olib kelishi mumkin bo'lgan kelajakka oid asosiy farazlar va hisob baholari noaniqligining boshqa manbalari izohlarda ochib beriladi. Joriy yoki keyingi davrlarga ta'sir qilishi kutilayotgan hisob baholari o'zgarishining xususiyati va summasi ham izohlarda ko'rsatiladi (kelajakka ta'sirini baholash amalda imkonsiz bo'lgan hollar bundan mustasno).",
+          "matn_ru": "В примечаниях раскрываются основные допущения о будущем и другие источники неопределённости учётных оценок, которые могут привести к существенной корректировке балансовой стоимости активов и обязательств в следующем отчётном году. Также раскрываются характер и сумма изменений учётных оценок, влияющих на текущий или будущие периоды (кроме случаев, когда оценить влияние на будущие периоды практически невозможно).",
+          "tushuntirish_uz": "2-sonli MHMS 33–36, 46-bandlar.",
+          "tushuntirish_ru": "НСФО №2, пп. 33–36, 46.",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_ozgartirish",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "III. Hisob siyosatidagi o'zgarishlar va xatolar",
+      "bolim_ru": "III. Изменения учётной политики и ошибки",
+      "sarlavha_uz": "Hisob siyosatini o'zgartirish",
+      "sarlavha_ru": "Изменение учётной политики",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "standart",
+          "nom_uz": "2-sonli MHMS 15–23-bandlari bo'yicha",
+          "nom_ru": "По пп. 15–23 НСФО №2",
+          "matn_uz": "Hisob siyosati faqat MHMS talab qilganda yoki o'zgarish moliyaviy hisobotda yanada o'rinli va ishonchli ma'lumot berishiga olib kelganda o'zgartiriladi; o'zgartirish rahbar buyrug'i bilan rasmiylashtiriladi. Avvalgilaridan mazmunan farq qiladigan, ilgari bo'lmagan yoki muhim bo'lmagan operatsiyalarga hisob siyosatini qo'llash o'zgarish hisoblanmaydi. Maxsus o'tish qoidalari bo'lgan MHMSni dastlabki qo'llashda o'zgarish shu qoidalarga muvofiq, boshqa hollarda (shu jumladan ixtiyoriy o'zgarishda) retrospektiv tarzda hisobga olinadi: taqdim etilgan eng oldingi davr uchun xususiy kapital tarkibiy qismlarining boshlang'ich qoldiqlari va qiyosiy ma'lumotlar yangi siyosat doim qo'llangandek tuzatiladi. Retrospektiv qo'llash amalda imkonsiz bo'lsa, yangi siyosat amalda imkoni bo'lgan eng oldingi davrdan qo'llanadi. O'zgarishning xususiyati, sababi va tuzatish summalari izohlarda ochib beriladi.",
+          "matn_ru": "Учётная политика изменяется только если это требуется НСФО либо изменение приводит к более уместной и надёжной информации в финансовой отчётности; изменение оформляется приказом руководителя. Применение учётной политики к операциям, отличающимся по содержанию от ранее происходивших, ранее не происходившим или несущественным, изменением не является. При первоначальном применении НСФО со специальными переходными положениями изменение учитывается в соответствии с этими положениями, в остальных случаях (включая добровольное изменение) — ретроспективно: начальные остатки компонентов собственного капитала за самый ранний представленный период и сравнительная информация корректируются так, как если бы новая политика применялась всегда. Если ретроспективное применение практически невозможно, новая политика применяется с самого раннего периода, для которого это практически возможно. Характер, причина изменения и суммы корректировок раскрываются в примечаниях.",
+          "tushuntirish_uz": "2-sonli MHMS 15–23, 31–32-bandlar.",
+          "tushuntirish_ru": "НСФО №2, пп. 15–23, 31–32.",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_xatolar",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "III. Hisob siyosatidagi o'zgarishlar va xatolar",
+      "bolim_ru": "III. Изменения учётной политики и ошибки",
+      "sarlavha_uz": "Xatolarni tuzatish",
+      "sarlavha_ru": "Исправление ошибок",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "standart",
+          "nom_uz": "Retrospektiv qayta hisoblash",
+          "nom_ru": "Ретроспективный пересчёт",
+          "matn_uz": "Joriy davrda aniqlangan xatolar moliyaviy hisobot tasdiqlanishidan oldin tuzatiladi. Oldingi davrlarning muhim xatolari (matematik xatolar, hisob siyosatini qo'llashdagi xatolar, faktlarni e'tibordan chetda qoldirish yoki noto'g'ri talqin qilish, firibgarlik) aniqlangandan keyin tasdiqlangan birinchi moliyaviy hisobotda retrospektiv tarzda tuzatiladi: oldingi davr(lar) qiyosiy ma'lumotlari, zarur bo'lsa eng oldingi taqdim etilgan davr boshidagi aktivlar, majburiyatlar va xususiy kapital qoldiqlari qayta hisoblanadi. Tuzatish summasi xato aniqlangan davrning foyda yoki zararida aks ettirilmaydi. Retrospektiv qayta hisoblash amalda imkonsiz bo'lsa, amalda imkoni bo'lgan eng oldingi davrdan qayta hisoblanadi. Xatoning tavsifi va har bir modda bo'yicha tuzatish summalari izohlarda ochib beriladi.",
+          "matn_ru": "Ошибки, выявленные в текущем периоде, исправляются до утверждения финансовой отчётности. Существенные ошибки прошлых периодов (математические ошибки, ошибки применения учётной политики, упущение или неверная интерпретация фактов, мошенничество) исправляются ретроспективно в первой утверждённой после их выявления финансовой отчётности: пересчитывается сравнительная информация за прошлый(-ые) период(ы), а при необходимости — остатки активов, обязательств и собственного капитала на начало самого раннего представленного периода. Сумма исправления не отражается в прибыли или убытке периода выявления ошибки. Если ретроспективный пересчёт практически невозможен, пересчёт производится с самого раннего периода, для которого это практически возможно. Описание ошибки и суммы исправлений по каждой статье раскрываются в примечаниях.",
+          "tushuntirish_uz": "2-sonli MHMS 47–56-bandlar.",
+          "tushuntirish_ru": "НСФО №2, пп. 47–56.",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
+    },
+    {
+      "id": "nsfo_otish",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "III. Hisob siyosatidagi o'zgarishlar va xatolar",
+      "bolim_ru": "III. Изменения учётной политики и ошибки",
+      "sarlavha_uz": "MHMSni dastlabki qo'llash (2027-yilga o'tish)",
+      "sarlavha_ru": "Первоначальное применение НСФО (переход в 2027 году)",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "standart",
+          "nom_uz": "O'tish tartibi",
+          "nom_ru": "Порядок перехода",
+          "matn_uz": "Tashkilot MHMSni 2027-yil 1-yanvardan qo'llaydi. MHMSni dastlabki qo'llash natijasida hisob siyosatida yuzaga kelgan o'zgarishlar, agar tegishli MHMSda maxsus o'tish qoidalari bo'lsa, shu qoidalarga muvofiq, bo'lmasa — 2-sonli MHMSning 19–23-bandlariga muvofiq retrospektiv tarzda (amalda imkonsiz bo'lsa — imkoni bo'lgan eng oldingi davrdan) hisobga olinadi. 2027-yil moliyaviy hisobotida oldingi davr uchun qiyosiy ma'lumotlar taqdim etiladi; o'tish natijasidagi o'zgarishlarning xususiyati va tuzatish summalari izohlarda ochib beriladi.",
+          "matn_ru": "Организация применяет НСФО с 1 января 2027 года. Изменения учётной политики, возникшие в результате первоначального применения НСФО, учитываются в соответствии со специальными переходными положениями соответствующего НСФО, а при их отсутствии — ретроспективно в соответствии с пп. 19–23 НСФО №2 (если это практически невозможно — с самого раннего возможного периода). В финансовой отчётности за 2027 год представляется сравнительная информация за предыдущий период; характер изменений в результате перехода и суммы корректировок раскрываются в примечаниях.",
+          "tushuntirish_uz": "2-sonli MHMS 19–23, 31-bandlar; 1-sonli MHMS 24-band (qiyosiy ma'lumot). Alohida «birinchi qo'llash» standarti topilmadi.",
+          "tushuntirish_ru": "НСФО №2, пп. 19–23, 31; НСФО №1, п. 24 (сравнительная информация). Отдельного стандарта о первом применении не найдено.",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
+      "izoh_ru": ""
     },
     {
       "id": "bup_hujjat_aylanishi",
@@ -689,6 +1571,49 @@
       "asos_url": "",
       "asos_nomi": "NSBU №21 \"Xo'jalik yurituvchi subyektlarning moliya-xo'jalik faoliyatini hisobga olish uchun schyotlar rejasi\"",
       "izoh_uz": "",
+      "izoh_ru": "",
+      "rejim": [
+        "NSBU"
+      ]
+    },
+    {
+      "id": "nsfo_schyotlar_rejasi",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "IV. Ish schyotlari rejasi",
+      "bolim_ru": "IV. Рабочий план счетов",
+      "sarlavha_uz": "Ishchi schyotlar rejasi",
+      "sarlavha_ru": "Рабочий план счетов",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "amaldagi",
+          "nom_uz": "Amaldagi schyotlar rejasi asosida",
+          "nom_ru": "На основе действующего плана счетов",
+          "matn_uz": "Tashkilot buxgalteriya hisobini amaldagi buxgalteriya hisobi schyotlari rejasi asosida ishlab chiqilgan ishchi schyotlar rejasi bo'yicha yuritadi. Ishchi schyotlar rejasi (zarur subschyotlar bilan) ushbu hisob siyosatiga ilova qilinadi va MHMS talablariga moslashtiriladi; o'zgartirishlar bosh buxgalter taklifi bilan rahbar buyrug'i orqali kiritiladi.",
+          "matn_ru": "Организация ведёт бухгалтерский учёт по рабочему плану счетов, разработанному на основе действующего плана счетов бухгалтерского учёта. Рабочий план счетов (с необходимыми субсчетами) прилагается к настоящей учётной политике и адаптируется к требованиям НСФО; изменения вносятся приказом руководителя по представлению главного бухгалтера.",
+          "tushuntirish_uz": "",
+          "tushuntirish_ru": "",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "izoh_uz": "",
       "izoh_ru": ""
     },
     {
@@ -721,7 +1646,10 @@
       "asos_url": "",
       "asos_nomi": "\"Buxgalteriya hisobi to'g'risida\"gi Qonun",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "rejim": [
+        "NSBU"
+      ]
     },
     {
       "id": "bup_ozgartirish_tartibi",
@@ -752,6 +1680,49 @@
       ],
       "asos_url": "",
       "asos_nomi": "NSBU №1 \"Moliyaviy hisobotni taqdim etish va hisob siyosati\" — buyruq №130, 14.06.2024, MYU 3544 (06.08.2024)",
+      "izoh_uz": "",
+      "izoh_ru": "",
+      "rejim": [
+        "NSBU"
+      ]
+    },
+    {
+      "id": "nsfo_kuchga_kirish",
+      "hujjat": "BUP",
+      "rejim": [
+        "NSFO"
+      ],
+      "bolim_uz": "V. Yakuniy qoidalar",
+      "bolim_ru": "V. Заключительные положения",
+      "sarlavha_uz": "Kuchga kirish",
+      "sarlavha_ru": "Вступление в силу",
+      "tanlov_erkinligi": "erkin",
+      "profillar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "variantlar": [
+        {
+          "kod": "standart",
+          "nom_uz": "2027-yil 1-yanvardan",
+          "nom_ru": "С 1 января 2027 года",
+          "matn_uz": "Ushbu hisob siyosati rahbar buyrug'i bilan tasdiqlanadi, 2027-yil 1-yanvardan e'tiboran qo'llanadi va unga o'zgartirish kiritilguncha yoki yangi hisob siyosati tasdiqlanguncha amal qiladi. Hisob siyosati o'zgartirilmagan bo'lsa, keyingi yillarda ham qo'llanadi.",
+          "matn_ru": "Настоящая учётная политика утверждается приказом руководителя, применяется с 1 января 2027 года и действует до внесения в неё изменений или утверждения новой учётной политики. Если учётная политика не изменялась, она применяется и в последующие годы.",
+          "tushuntirish_uz": "",
+          "tushuntirish_ru": "",
+          "qachon_mos_uz": "",
+          "qachon_mos_ru": "",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN"
+        }
+      ],
+      "asos_url": "https://lex.uz/docs/-8130039",
+      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
       "izoh_ru": ""
     },

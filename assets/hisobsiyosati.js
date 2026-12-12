@@ -27,9 +27,15 @@
   };
 
   /* ---------- bandlarni hujjat + profil bo'yicha filtrlash ---------- */
-  HS.bandsFor = function (data, hujjat, profil) {
+  // rejim: 'NSFO' (2027-yildan, MHMS) yoki 'NSBU' (2026-yil). Bandning `rejim`
+  // maydoni bo'lmasa — ikkala rejimda ham chiqadi. Rejim berilmasa — 'NSBU'
+  // (eski chaqiruvlar o'zgarmasin).
+  HS.REJIMLAR = ['NSFO', 'NSBU'];
+  HS.bandsFor = function (data, hujjat, profil, rejim) {
+    var r = rejim || 'NSBU';
     return (data.bandlar || []).filter(function (b) {
-      return b.hujjat === hujjat && b.profillar.indexOf(profil) > -1;
+      return b.hujjat === hujjat && b.profillar.indexOf(profil) > -1 &&
+        (!b.rejim || b.rejim.indexOf(r) > -1);
     });
   };
 
@@ -44,8 +50,13 @@
       if (!map[b.bolim_uz]) { map[b.bolim_uz] = []; order.push(b.bolim_uz); label[b.bolim_uz] = L(b.bolim_uz, b.bolim_ru, lang); }
       map[b.bolim_uz].push(b);
     });
-    return order.map(function (bo) { return { bolim: label[bo], items: map[bo] }; });
+    // Bo'lim raqamlari chiqishda qayta qo'yiladi (rejimga qarab bo'limlar soni
+    // farq qiladi): "II. Usuliy qism" -> "III. Usuliy qism".
+    return order.map(function (bo, i) {
+      return { bolim: (ROMAN[i] || String(i + 1)) + '. ' + label[bo].replace(/^[IVXLC]+\.\s*/, ''), items: map[bo] };
+    });
   };
+  var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
   function L(uz, ru, lang) { return lang === 'ru' ? (ru || uz) : uz; }
 
@@ -77,7 +88,7 @@
 
   // Bitta bandni preview blocklariga aylantiradi. `chosenKod` — foydalanuvchi
   // shu band uchun tanlagan variant kodi (agar bo'lsa), state.variants dan.
-  HS.bandToBlocks = function (band, lang, profil, chosenKod) {
+  HS.bandToBlocks = function (band, lang, profil, chosenKod, rejim) {
     var out = [];
     out.push({ k: 'h', text: L(band.sarlavha_uz, band.sarlavha_ru, lang) });
 
@@ -107,8 +118,12 @@
     // NSBU №17 qurilish shartnomasi eslatmasi faqat ishlab chiqarish
     // profillariga tegishli, savdo/xizmatga aloqasi yo'q).
     var qoidalarOk = !band.qoidalar_profillar || band.qoidalar_profillar.indexOf(profil) > -1;
-    if ((band.qoidalar_uz || band.qoidalar_ru) && qoidalarOk) {
-      out.push({ k: 'p', text: L(band.qoidalar_uz, band.qoidalar_ru, lang) });
+    // NSFO rejimida bandning NSFO'ga moslangan qoidalari bo'lsa — o'shalar
+    // (eski standart raqamlari NSFO hujjatiga tushmasin).
+    var nsfoQ = rejim === 'NSFO' && (band.qoidalar_nsfo_uz || band.qoidalar_nsfo_ru);
+    var qUz = nsfoQ ? band.qoidalar_nsfo_uz : band.qoidalar_uz, qRu = nsfoQ ? band.qoidalar_nsfo_ru : band.qoidalar_ru;
+    if ((qUz || qRu) && qoidalarOk) {
+      out.push({ k: 'p', text: L(qUz, qRu, lang) });
     }
     return out;
   };
@@ -116,8 +131,9 @@
   /* ---------- rahbar buyrug'i namunasi (0.F: javobgarlik mijozda) ----------
      Har ikkala hujjat oxiriga qo'shiladi — direktor imzosi bilan
      javobgarlik rasman o'tishining hujjatli shakli. */
-  HS.buildOrderBlocks = function (hujjat, lang) {
+  HS.buildOrderBlocks = function (hujjat, lang, rejim) {
     var isBup = hujjat === 'BUP';
+    if (isBup && rejim === 'NSFO') return HS.buildOrderBlocksNsfo(lang);
     if (lang === 'ru') {
       var docRuAcc = isBup ? 'бухгалтерскую учётную политику' : 'налоговую учётную политику';
       var docRuGen = isBup ? 'бухгалтерской учётной политики' : 'налоговой учётной политики';
@@ -159,6 +175,41 @@
     ];
   };
 
+  /* NSFO (MHMS) bo'yicha buxgalteriya hisob siyosatini tasdiqlash buyrug'i namunasi.
+     Asos: "Buxgalteriya hisobi to'g'risida"gi Qonun 11-moddasi (hisob siyosatini
+     ishlab chiqish — rahbar majburiyati) va 2-sonli MHMS (docs/nsfo-tasdiqlash.md, T11). */
+  HS.buildOrderBlocksNsfo = function (lang) {
+    var ru = lang === 'ru';
+    var pts = ru ? [
+      'В соответствии со статьёй 11 Закона «О бухгалтерском учёте» и НСФО №2 «Основы подготовки финансовой отчётности: учётная политика и учётные оценки»,',
+      'ПРИКАЗЫВАЮ:',
+      '1. Утвердить бухгалтерскую учётную политику, составленную в соответствии с национальными стандартами финансовой отчётности (НСФО), и применять её с 1 января 2027 года.',
+      '2. Изменения учётной политики, возникающие при первоначальном применении НСФО, учитывать в соответствии с пп. 19–23 НСФО №2 и раскрывать в примечаниях к финансовой отчётности за 2027 год согласно п. 31 НСФО №2.',
+      '3. Главному бухгалтеру ' + KD.blank(20) + ' до «' + KD.blank(2) + '» ' + KD.blank(12) + ' 2027 г. привести рабочий план счетов, формы первичных документов и внутренние положения в соответствие с настоящей учётной политикой.',
+      '4. Контроль за исполнением настоящего приказа оставляю за собой.'
+    ] : [
+      '"Buxgalteriya hisobi to\'g\'risida"gi Qonunning 11-moddasi va 2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari»ga muvofiq,',
+      'BUYURAMAN:',
+      '1. Moliyaviy hisobotning milliy standartlari (MHMS) asosida tuzilgan buxgalteriya hisob siyosati tasdiqlansin va 2027-yil 1-yanvardan qo\'llanilsin.',
+      '2. MHMSni dastlabki qo\'llash natijasida hisob siyosatida yuzaga keladigan o\'zgarishlar 2-sonli MHMSning 19–23-bandlariga muvofiq hisobga olinsin va 2027-yil moliyaviy hisobotiga izohlarda 31-bandga muvofiq ochib berilsin.',
+      '3. Bosh buxgalter ' + KD.blank(20) + ' 2027-yil «' + KD.blank(2) + '» ' + KD.blank(12) + 'gacha ishchi schyotlar rejasi, birlamchi hujjatlar shakllari va ichki nizomlarni ushbu hisob siyosatiga moslashtirsin.',
+      '4. Ushbu buyruqning bajarilishini nazorat qilishni o\'z zimmamda qoldiraman.'
+    ];
+    var out = [
+      { k: 'gap' },
+      { k: 'h', text: ru ? 'ОБРАЗЕЦ ПРИКАЗА' : 'BUYRUQ NAMUNASI' },
+      { k: 'p', text: '«' + KD.blank(2) + '» ' + KD.blank(15) + ' 20' + KD.blank(2) + (ru ? ' г.    № ' : '-yil    № ') + KD.blank(6) },
+      { k: 'p', text: ru ? 'Об утверждении учётной политики в соответствии с НСФО' : 'Hisob siyosatini MHMSga muvofiq tasdiqlash to\'g\'risida' },
+      { k: 'gap' }
+    ];
+    pts.forEach(function (t) { out.push({ k: 'p', text: t }); });
+    out.push({ k: 'gap' });
+    out.push(ru
+      ? { k: 'sig', left: ['Руководитель:'], right: ['_______________ (подпись)', 'Ф.И.О.: ' + KD.blank(25)] }
+      : { k: 'sig', left: ['Rahbar:'], right: ['_______________ (imzo)', 'F.I.Sh.: ' + KD.blank(25)] });
+    return out;
+  };
+
   // Butun hujjat (BUP yoki NUP) uchun to'liq blok ro'yxati.
   // reqLines — rekvizit qatorlari (forma maydonlaridan tayyorlangan matn massivi).
   HS.buildDocBlocks = function (opts) {
@@ -174,15 +225,16 @@
       blocks.push({ k: 'gap' });
     }
 
-    HS.byBolim(HS.bandsFor(data, hujjat, profil), lang).forEach(function (g) {
+    var rejim = opts.rejim || 'NSBU';
+    HS.byBolim(HS.bandsFor(data, hujjat, profil, rejim), lang).forEach(function (g) {
       blocks.push({ k: 'h', text: g.bolim });
       g.items.forEach(function (b) {
-        blocks = blocks.concat(HS.bandToBlocks(b, lang, profil, variants[b.id]));
+        blocks = blocks.concat(HS.bandToBlocks(b, lang, profil, variants[b.id], rejim));
       });
     });
 
     // Rahbar buyrug'i namunasi
-    blocks = blocks.concat(HS.buildOrderBlocks(hujjat, lang));
+    blocks = blocks.concat(HS.buildOrderBlocks(hujjat, lang, rejim));
     return blocks;
   };
 

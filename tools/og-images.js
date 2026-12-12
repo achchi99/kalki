@@ -85,6 +85,7 @@ const CAT_BY_FILE = {
   'shartlar.html': 'umumiy',
   'ipoteka-2026.html': 'moliya',
   'qqs-2026.html': 'moliya',
+  'hisob-siyosati-2027-nsfo.html': 'moliya',
   'avto-bojxona-2026.html': 'moliya',
   'dtm-2026.html': 'hayot',
   'bolalar-nafaqasi-2026.html': 'hayot',

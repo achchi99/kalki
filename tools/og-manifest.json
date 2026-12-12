@@ -483,11 +483,11 @@
     "v": 2
   },
   "hisob-siyosati-generatori": {
-    "title": "Hisob siyosati generatori",
+    "title": "Hisob siyosati generatori 2027 (NSFO)",
     "cat": "hujjat",
-    "hash": "3f229a613243",
+    "hash": "e926e1867239",
     "tpl": 1,
-    "v": 2
+    "v": 3
   },
   "moddiy-yordam-arizasi-namunasi": {
     "title": "Moddiy yordam arizasi namunasi",
@@ -586,5 +586,12 @@
     "hash": "b409cda6a7bb",
     "tpl": 1,
     "v": 2
+  },
+  "hisob-siyosati-2027-nsfo": {
+    "title": "Hisob siyosati 2027: NSFO №2 bo'yicha nima o'zgaradi",
+    "cat": "moliya",
+    "hash": "81523d08b37c",
+    "tpl": 1,
+    "v": 1
   }
 }
