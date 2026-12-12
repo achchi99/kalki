@@ -21,6 +21,7 @@ Konseptual asoslar, 1-, 2-, 70-, 77-sonli MHMS. Boshqa MHMS (TMZ, asosiy vosital
 | M6 | 77-sonli MHMS «Nodavlat notijorat tashkilotlari uchun soddalashtirilgan buxgalteriya hisobi va moliyaviy hisobot» | IMV buyrug'i 386, 07.07.2026, AV 3917 (04.08.2026) | **01.01.2028** | docs/-8379837 |
 | M7 | Jamoat ahamiyatiga ega tashkilotlar (JAET / PIE) mezonlari va reestri to'g'risidagi nizom | IMV 311 va MB 34/7, 16.12.2025, AV 3736 (27.12.2025) | 01.01.2026 | docs/-7959764 (ru: ru/docs/7961833) |
 | M8 | «Buxgalteriya hisobi to'g'risida»gi Qonun (O'RQ-404) | 13.04.2016 | | ru/docs/2931251 |
+| M2-eski | Konseptual asos («Moliyaviy hisobotni tayyorlash va taqdim etish uchun konseptual asos») — **foydalanuvchi yuborgan havola** | IMV buyrug'i 131, 14.06.2024, AV 3530 (12.07.2024) | **2027-yil 1-yanvardan kuchini yo'qotadi** (M2 buyrug'ining 2-bandi; lex.uz matnidagi izoh ham shuni aytadi) | ru/docs/7015916 |
 | M9 | Soliq kodeksi 77-modda (soliq hisob siyosati) — generatorda avvalgidek | | | |
 
 ### Asosiy faktlar (manba bilan)
@@ -75,6 +76,41 @@ Umumiy bandlar (hisob shakli, mas'ul shaxslar, amortizatsiya usullari, NMA, TMZ 
 inventarizatsiya, ichki nazorat) ikkala rejimda bir xil matn; NSFO rejimida NSBU raqamli havolalar o'rniga 2-sonli MHMS 14-band
 (izchillik) yoki «amaldagi milliy standart» deb yozilgan (`qoidalar_nsfo_*` maydonlari).
 
+## 2a. Har band yonidagi huquqiy asos (generator hujjatida «Asos: …» qatori)
+
+Foydalanuvchi (buxgalter) Konseptual asos havolasini yubordi: lex.uz/ru/docs/7015916 — bu **IMV 131-son buyrug'i (AV 3530)**,
+u 2027-yil 1-yanvardan **kuchini yo'qotadi**. Uning o'rnini 362-son buyruq (AV 3854, docs/-8261487) bilan tasdiqlangan
+«Moliyaviy hisobotni tuzish va taqdim etishning konseptual asoslari» egallaydi. Shuning uchun NSFO (2027) hujjatidagi band raqamlari
+**362-son buyruq bilan tasdiqlangan Konseptual asos** bo'yicha (bob tuzilishi ikkalasida o'xshash, lekin raqamlar uchun 362-son matni olindi).
+Manzil: `data/hisob-siyosati.json` → `nsfo_ref_uz` / `nsfo_ref_ru`; faqat NSFO rejimida chiqadi (NSBU hujjatiga tushmaydi — test).
+
+| Band (generator) | Asos (UZ) | Nima uchun shu band |
+|---|---|---|
+| Moliyaviy hisobotni tayyorlash asosi | Konseptual asos 1–3; 2-sonli MHMS 3–4 | KA maqomi, MHMS bilan ziddiyatda MHMS ustun (KA 3); haqqoniy taqdim etish, muvofiqlik bayonoti (MHMS2 3–4) |
+| Faoliyatning uzluksizligi | KA 33; MHMS2 7–8 | uzluksizlik farazi; 12 oylik baholash |
+| Hisoblash usuli | KA 72; MHMS2 9–10; Qonun 18-modda | tan olish; hisoblash usuli; daromad/xarajat davriga tegishliligi |
+| Muhimlik va siyosatni ochib berish | KA 16; MHMS2 24–29 | muhimlik ta'rifi; muhim siyosat ma'lumotini ochib berish |
+| Siyosatni tanlash va izchil qo'llash | KA 22–23; MHMS2 11–14 | qiyoslanuvchanlik/izchillik; tanlash ierarxiyasi, turkum ichida bitta siyosat |
+| Moliyaviy natijalar hisoboti shakli | KA 129–130; 1-sonli MHMS 7, 47 | daromad/xarajat taqdimoti; yagona yoki ikki hisobot |
+| Operatsion xarajatlar tasnifi | MHMS1 77–83 | turi yoki vazifasi bo'yicha |
+| Balansda tasniflash | MHMS1 37–43 | joriy / uzoq muddatli |
+| Daromad va xarajat toifalari | KA 129; MHMS1 49–67 | operatsion, investitsiya, moliyalashtirish, foyda solig'i, tugatilgan faoliyat |
+| AV amortizatsiyasi usuli | KA 92; MHMS2 14, 37; Qonun 17-modda | boshlang'ich qiymat iste'mol bilan kamayadi; turkum ichida bitta usul; muddat/usul — hisob bahosi; amortizatsiya keyingi oydan |
+| AV qiymat chegarasi | KA 16 | muhimlik (summa hujjatlarda yo'q — T12) |
+| AV va NMA keyingi baholash | KA 90–92, 95–96; MHMS2 18 | boshlang'ich va joriy (haqqoniy) qiymat; qayta baholashni dastlab qo'llash — siyosat o'zgarishi |
+| NMA amortizatsiyasi | KA 92; MHMS2 37; Qonun 17-modda | yuqoridagidek |
+| TMZ baholash | KA 90–91; MHMS2 14; Qonun 17-modda | tannarx; izchil usul; tannarx va sof sotish qiymatining kichigi |
+| Daromadni tan olish | KA 67, 72; MHMS2 13; Qonun 18-modda | daromad ta'rifi, tan olish; maxsus MHMS bo'lmaganda manbalar |
+| Chet el valyutasi | Qonun 17-modda | hisob so'mda yuritiladi. **KA/MHMSda valyuta bo'yicha alohida band topilmadi** — T8, T15 |
+| Kutilayotgan kredit yo'qotishlari | KA 81, 100; MHMS2 37–38 | baholash noaniqligi; qadrsizlanish; hisob bahosi |
+| Baholangan majburiyatlar | KA 51–52, 79, 103; MHMS2 37 | majburiyat ta'rifi va 3 mezon; mavjudlik noaniqligi; bajarish qiymati |
+| Hisob baholari | KA 81; MHMS2 37–46 | — |
+| Baho noaniqligi | KA 114–115; MHMS2 33–36 | — |
+| Siyosatni o'zgartirish | KA 117–118; MHMS2 15–23, 32 | — |
+| Xatolarni tuzatish | KA 21; MHMS2 47–56 | — |
+| MHMSni dastlabki qo'llash | MHMS2 19–23, 31 | (alohida o'tish standarti yo'q — T2) |
+| Hisob shakli · Mas'ul shaxslar · Hujjat aylanishi · Inventarizatsiya · Ichki nazorat · Schyotlar rejasi · Kuchga kirish | Qonun 11, 15 · 11–13 · 14–15 · 16 · 21 · 8 · 11-moddalar | tashkiliy bandlar — Qonun |
+
 ## 3. TASDIQLASH KERAK (siz tekshirasiz)
 
 - **T1. 2026-yil yillik hisoboti qaysi qoidalar bo'yicha tuziladi.** MHMS buyruqlari va NSBU №1 ning bekor qilinishi 01.01.2027 dan
@@ -105,3 +141,12 @@ inventarizatsiya, ichki nazorat) ikkala rejimda bir xil matn; NSFO rejimida NSBU
 - **T13. Muvofiqlik bayonoti** (2-sonli MHMS 4-band) va «noto'g'ri siyosat izoh bilan tuzatilmaydi» (6-band) — hisob siyosatiga kiritish shakli.
 - **T14. Balans tasnifi va moliyaviy natijalar hisobot shakli** — 2027-yil uchun IMV tasdiqlagan yangi hisobot **shakllari** (blankalar) bormi;
   topilmadi. Generator tanlovni 1-sonli MHMS 7- va 37-bandlari bo'yicha beradi.
+- **T15. Konseptual asos tahriri.** Siz yuborgan hujjat (131-son, AV 3530, lex.uz/ru/docs/7015916) 2027-yil 1-yanvardan kuchini yo'qotadi;
+  generator 362-son buyruq (AV 3854) bilan tasdiqlangan Konseptual asosga tayanadi (band raqamlari shu matndan). Shu yondashuv to'g'rimi?
+- **T16. Band raqamlari moslashuvi** (2a-jadval) — har band uchun tanlangan Konseptual asos / MHMS bandlari mening talqinim: ayniqsa
+  amortizatsiya (KA 92), TMZ (KA 90–91), daromad (KA 67, 72), AV chegarasi (KA 16), hisoblash usuli (KA 72), daromad toifalari (KA 129).
+- **T17. Chet el valyutasi** — KA va 1/2-sonli MHMSda valyuta operatsiyalari bo'yicha band topilmadi; hujjatda faqat Qonun 17-modda
+  («hisob so'mda yuritiladi»). Bandning qolgan matni (MB kursi, monetar moddalarni qayta hisoblash) qaysi hujjatga tayanishini tasdiqlang (T3, T8).
+- **T18. Inventarizatsiya** — Qonun 16-moddasi inventarizatsiya standartiga (19-sonli BHMS, IMV 141-son buyrug'i) havola qiladi;
+  bu standart 2027-yilda amal qilishini tasdiqlang (T3 bilan bir xil savol). Hujjatda faqat Qonun 16-modda ko'rsatilgan.
+- **T19. Ruscha nom** — «Концептуальные основы» va «НСФО №1/№2» (rasmiy ruscha nomlar lex.uz'da shu shaklda ekanini tasdiqlang; 362-son matni lex.uz'da faqat o'zbekcha ochildi).

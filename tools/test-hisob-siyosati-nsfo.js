@@ -55,6 +55,15 @@ for (const [fa, ps] of Object.entries(PROFILES)) {
             ? ['2-sonli MHMS', 'Hisob baholari', 'Xatolarni tuzatish', "Hisob siyosatini o'zgartirish", "MHMSni dastlabki qo'llash", 'Faoliyatning uzluksizligi', '2027-yil 1-yanvardan', 'BUYRUQ NAMUNASI', '11-moddasi']
             : ['НСФО №2', 'Учётные оценки', 'Исправление ошибок', 'Изменение учётной политики', 'Первоначальное применение НСФО', 'Непрерывность деятельности', '1 января 2027 года', 'ОБРАЗЕЦ ПРИКАЗА', 'статьёй 11'];
           need.forEach((w) => T(txt.includes(w), tag + ': «' + w + '» bor'));
+          // har band oxirida huquqiy asos qatori (Konseptual asos / MHMS / Qonun band raqami bilan)
+          const pre = lang === 'uz' ? 'Asos: ' : 'Основание: ';
+          const refs = bl.filter((b) => b.k === 'p' && b.text.startsWith(pre)).map((b) => b.text);
+          T(refs.length === bands.length, tag + ': har bandda asos qatori (' + refs.length + '/' + bands.length + ')');
+          const okRef = lang === 'uz'
+            ? /^Asos: ((Konseptual asos|[12]-sonli MHMS|«Buxgalteriya hisobi to'g'risida»gi Qonun), [\d–, ]+-(band|bandlar|modda|moddalar)(; |\.$))+$/
+            : /^Основание: ((Концептуальные основы|НСФО №[12]|Закон «О бухгалтерском учёте»), (п\.|пп\.|ст\.) [\d–, ]+(; |\.$))+$/;
+          const bad = refs.filter((r) => !okRef.test(r));
+          T(!bad.length, tag + ': asos qatorlari faqat Konseptual asos / MHMS / Qonun, raqam bilan', bad[0]);
         }
       }
       // NSBU rejimi o'zgarmagan: eski bandlar, NSFO bandlari yo'q
@@ -62,6 +71,7 @@ for (const [fa, ps] of Object.entries(PROFILES)) {
       T(nb.every((b) => !/^nsfo_/.test(b.id)) && nb.some((b) => b.id === 'bup_ozgartirish_tartibi'), profil + ' ' + lang + ': NSBU rejimi eski bandlar bilan');
       const nbt = docText(HS.buildDocBlocks({ data: DATA, hujjat: 'BUP', profil, lang, rejim: 'NSBU', title: 'X' }));
       T(/NSBU №1|НСБУ №1/.test(nbt), profil + ' ' + lang + ': NSBU buyrug\'i NSBU №1 ga tayanadi');
+      T(!/^(Asos|Основание): /m.test(nbt), profil + ' ' + lang + ': NSBU hujjatiga NSFO asos qatorlari tushmagan');
       // Soliq hisob siyosati rejimga bog'liq emas
       const n1 = docText(HS.buildDocBlocks({ data: DATA, hujjat: 'NUP', profil, lang, rejim: 'NSFO', title: 'X' }));
       const n2 = docText(HS.buildDocBlocks({ data: DATA, hujjat: 'NUP', profil, lang, rejim: 'NSBU', title: 'X' }));

@@ -67,6 +67,7 @@
       ru: 'Выбор не предоставляется — по закону применяется только этот метод.'
     },
     tanlangan: { uz: 'Tanlangan variant: ', ru: 'Выбранный вариант: ' },
+    asos: { uz: 'Asos: ', ru: 'Основание: ' },
     rekvizitlar: { uz: 'Rekvizitlar', ru: 'Реквизиты' }
   };
 
@@ -124,6 +125,11 @@
     var qUz = nsfoQ ? band.qoidalar_nsfo_uz : band.qoidalar_uz, qRu = nsfoQ ? band.qoidalar_nsfo_ru : band.qoidalar_ru;
     if ((qUz || qRu) && qoidalarOk) {
       out.push({ k: 'p', text: L(qUz, qRu, lang) });
+    }
+    // NSFO rejimida har band oxirida huquqiy asos: Konseptual asos (362-son
+    // buyruq, AV №3854), 1/2-sonli MHMS va Qonun bandlari (data: nsfo_ref_*).
+    if (rejim === 'NSFO' && (band.nsfo_ref_uz || band.nsfo_ref_ru)) {
+      out.push({ k: 'p', text: L(TXT.asos.uz, TXT.asos.ru, lang) + L(band.nsfo_ref_uz, band.nsfo_ref_ru, lang) + '.' });
     }
     return out;
   };

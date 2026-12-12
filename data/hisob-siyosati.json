@@ -1,5 +1,5 @@
 {
-  "versiya": "0.2-nsfo",
+  "versiya": "0.3-nsfo",
   "sana": "2026-12-12",
   "bandlar": [
     {
@@ -50,7 +50,9 @@
       "asos_url": "",
       "asos_nomi": "\"Buxgalteriya hisobi to'g'risida\"gi Qonun, NSBU №1 \"Moliyaviy hisobotni taqdim etish va hisob siyosati\" — buyruq №130, 14.06.2024, MYU 3544 (06.08.2024)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "«Buxgalteriya hisobi to'g'risida»gi Qonun, 11, 15-moddalar",
+      "nsfo_ref_ru": "Закон «О бухгалтерском учёте», ст. 11, 15"
     },
     {
       "id": "bup_masul_shaxslar",
@@ -82,7 +84,9 @@
       "asos_url": "",
       "asos_nomi": "\"Buxgalteriya hisobi to'g'risida\"gi Qonun",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "«Buxgalteriya hisobi to'g'risida»gi Qonun, 11–13-moddalar",
+      "nsfo_ref_ru": "Закон «О бухгалтерском учёте», ст. 11–13"
     },
     {
       "id": "nsfo_asos",
@@ -122,7 +126,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "Konseptual asos, 1–3-bandlar; 2-sonli MHMS, 3–4-bandlar",
+      "nsfo_ref_ru": "Концептуальные основы, пп. 1–3; НСФО №2, пп. 3–4"
     },
     {
       "id": "nsfo_uzluksizlik",
@@ -162,7 +168,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "Konseptual asos, 33-band; 2-sonli MHMS, 7–8-bandlar",
+      "nsfo_ref_ru": "Концептуальные основы, п. 33; НСФО №2, пп. 7–8"
     },
     {
       "id": "nsfo_hisoblash",
@@ -202,7 +210,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "Konseptual asos, 72-band; 2-sonli MHMS, 9–10-bandlar; «Buxgalteriya hisobi to'g'risida»gi Qonun, 18-modda",
+      "nsfo_ref_ru": "Концептуальные основы, п. 72; НСФО №2, пп. 9–10; Закон «О бухгалтерском учёте», ст. 18"
     },
     {
       "id": "nsfo_muhimlik",
@@ -242,7 +252,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "Konseptual asos, 16-band; 2-sonli MHMS, 24–29-bandlar",
+      "nsfo_ref_ru": "Концептуальные основы, п. 16; НСФО №2, пп. 24–29"
     },
     {
       "id": "nsfo_tanlash",
@@ -282,7 +294,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "Konseptual asos, 22–23-bandlar; 2-sonli MHMS, 11–14-bandlar",
+      "nsfo_ref_ru": "Концептуальные основы, пп. 22–23; НСФО №2, пп. 11–14"
     },
     {
       "id": "nsfo_moliyaviy_natija_shakli",
@@ -343,7 +357,9 @@
       "asos_url": "https://lex.uz/docs/-8405084",
       "asos_nomi": "1-sonli MHMS «Moliyaviy hisobotlarda axborotlarni taqdim etish va yoritib berish» (IMV buyrug'i №392, 23.07.2026, AV №3923, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "Konseptual asos, 129–130-bandlar; 1-sonli MHMS, 7, 47-bandlar",
+      "nsfo_ref_ru": "Концептуальные основы, пп. 129–130; НСФО №1, пп. 7, 47"
     },
     {
       "id": "nsfo_xarajat_tasnifi",
@@ -405,7 +421,9 @@
       "asos_url": "https://lex.uz/docs/-8405084",
       "asos_nomi": "1-sonli MHMS «Moliyaviy hisobotlarda axborotlarni taqdim etish va yoritib berish» (IMV buyrug'i №392, 23.07.2026, AV №3923, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "1-sonli MHMS, 77–83-bandlar",
+      "nsfo_ref_ru": "НСФО №1, пп. 77–83"
     },
     {
       "id": "nsfo_balans_tasnifi",
@@ -466,7 +484,9 @@
       "asos_url": "https://lex.uz/docs/-8405084",
       "asos_nomi": "1-sonli MHMS «Moliyaviy hisobotlarda axborotlarni taqdim etish va yoritib berish» (IMV buyrug'i №392, 23.07.2026, AV №3923, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "1-sonli MHMS, 37–43-bandlar",
+      "nsfo_ref_ru": "НСФО №1, пп. 37–43"
     },
     {
       "id": "nsfo_daromad_toifalari",
@@ -506,7 +526,9 @@
       "asos_url": "https://lex.uz/docs/-8405084",
       "asos_nomi": "1-sonli MHMS «Moliyaviy hisobotlarda axborotlarni taqdim etish va yoritib berish» (IMV buyrug'i №392, 23.07.2026, AV №3923, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "Konseptual asos, 129-band; 1-sonli MHMS, 49–67-bandlar",
+      "nsfo_ref_ru": "Концептуальные основы, п. 129; НСФО №1, пп. 49–67"
     },
     {
       "id": "bup_amortizatsiya_usuli",
@@ -605,7 +627,9 @@
       "qoidalar_uz": "Turli asosiy vosita guruhlari uchun turli amortizatsiya usuli qo'llanilishi mumkin, lekin bir xil turdagi obyektlar guruhi ichida faqat bitta usul qo'llanadi (NSBU №5, 44-band). Tanlangan usul kalendar yil davomida o'zgartirilmaydi. Amortizatsiya oyiga yillik summaning 1/12 qismida hisoblanadi, bundan ishlab chiqarish hajmiga proporsional usul mustasno.",
       "qoidalar_ru": "Для разных групп основных средств может применяться разный метод амортизации, но внутри одной группы однотипных объектов применяется только один метод (НСБУ №5, п. 44). Выбранный метод не изменяется в течение календарного года. Амортизация начисляется ежемесячно в размере 1/12 годовой суммы, за исключением метода, пропорционального объёму продукции.",
       "qoidalar_nsfo_uz": "Turli asosiy vosita guruhlari uchun turli amortizatsiya usuli qo'llanilishi mumkin, lekin bir xil turdagi obyektlar guruhi ichida faqat bitta usul izchil qo'llanadi (2-sonli MHMS 14-band). Tanlangan usul kalendar yil davomida o'zgartirilmaydi. Foydali xizmat muddati, qoldiq qiymat va amortizatsiya usuli hisob bahosi hisoblanadi (2-sonli MHMS 37-band) va ular o'zgarganda perspektiv tarzda qayta ko'rib chiqiladi. Amortizatsiya oyiga yillik summaning 1/12 qismida hisoblanadi, bundan ishlab chiqarish hajmiga proporsional usul mustasno.",
-      "qoidalar_nsfo_ru": "Для разных групп основных средств могут применяться разные методы амортизации, но внутри группы однотипных объектов последовательно применяется только один метод (НСФО №2, п. 14). Выбранный метод не изменяется в течение календарного года. Срок полезного использования, ликвидационная стоимость и метод амортизации являются учётными оценками (НСФО №2, п. 37) и при их изменении пересматриваются перспективно. Амортизация начисляется ежемесячно в размере 1/12 годовой суммы, кроме метода пропорционально объёму производства."
+      "qoidalar_nsfo_ru": "Для разных групп основных средств могут применяться разные методы амортизации, но внутри группы однотипных объектов последовательно применяется только один метод (НСФО №2, п. 14). Выбранный метод не изменяется в течение календарного года. Срок полезного использования, ликвидационная стоимость и метод амортизации являются учётными оценками (НСФО №2, п. 37) и при их изменении пересматриваются перспективно. Амортизация начисляется ежемесячно в размере 1/12 годовой суммы, кроме метода пропорционально объёму производства.",
+      "nsfo_ref_uz": "Konseptual asos, 92-band; 2-sonli MHMS, 14, 37-bandlar; «Buxgalteriya hisobi to'g'risida»gi Qonun, 17-modda",
+      "nsfo_ref_ru": "Концептуальные основы, п. 92; НСФО №2, пп. 14, 37; Закон «О бухгалтерском учёте», ст. 17"
     },
     {
       "id": "nsfo_av_chegara",
@@ -666,7 +690,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "Konseptual asos, 16-band",
+      "nsfo_ref_ru": "Концептуальные основы, п. 16"
     },
     {
       "id": "nsfo_av_qayta_baholash",
@@ -727,7 +753,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "Konseptual asos, 90–92, 95–96-bandlar; 2-sonli MHMS, 18-band",
+      "nsfo_ref_ru": "Концептуальные основы, пп. 90–92, 95–96; НСФО №2, п. 18"
     },
     {
       "id": "bup_av_qiymat_chegarasi",
@@ -903,7 +931,9 @@
       "izoh_uz": "",
       "izoh_ru": "",
       "qoidalar_uz": "Foydali xizmat muddati aniqlanmagan (cheksiz) nomoddiy aktivlar amortizatsiya qilinmaydi. Ular har hisobot davri oxirida qiymatsizlanishga tekshiriladi. Kelajakdagi iqtisodiy foydaning iste'mol qilinish tartibini ishonchli aniqlab bo'lmasa, teng me'yorli (chiziqli) usul qo'llaniladi.",
-      "qoidalar_ru": "Нематериальные активы с неопределённым сроком полезной службы не амортизируются. Они проверяются на обесценение на конец каждого отчётного периода. Если порядок потребления будущих экономических выгод достоверно определить невозможно, применяется равномерный (прямолинейный) метод."
+      "qoidalar_ru": "Нематериальные активы с неопределённым сроком полезной службы не амортизируются. Они проверяются на обесценение на конец каждого отчётного периода. Если порядок потребления будущих экономических выгод достоверно определить невозможно, применяется равномерный (прямолинейный) метод.",
+      "nsfo_ref_uz": "Konseptual asos, 92-band; 2-sonli MHMS, 37-band; «Buxgalteriya hisobi to'g'risida»gi Qonun, 17-modda",
+      "nsfo_ref_ru": "Концептуальные основы, п. 92; НСФО №2, п. 37; Закон «О бухгалтерском учёте», ст. 17"
     },
     {
       "id": "bup_tmz_baholash_usuli",
@@ -983,7 +1013,9 @@
       "izoh_uz": "",
       "izoh_ru": "",
       "qoidalar_uz": "Xomashyo va tayyor mahsulot uchun turli baholash usullari qo'llanilishi mumkin — bu holat hisob siyosatida alohida ko'rsatiladi.",
-      "qoidalar_ru": "Для сырья и готовой продукции могут применяться разные методы оценки — это отдельно указывается в учётной политике."
+      "qoidalar_ru": "Для сырья и готовой продукции могут применяться разные методы оценки — это отдельно указывается в учётной политике.",
+      "nsfo_ref_uz": "Konseptual asos, 90–91-bandlar; 2-sonli MHMS, 14-band; «Buxgalteriya hisobi to'g'risida»gi Qonun, 17-modda",
+      "nsfo_ref_ru": "Концептуальные основы, пп. 90–91; НСФО №2, п. 14; Закон «О бухгалтерском учёте», ст. 17"
     },
     {
       "id": "bup_daromad_tan_olish",
@@ -1028,7 +1060,9 @@
         "P4"
       ],
       "qoidalar_nsfo_uz": "Kapital qurilish shartnomalari bo'yicha daromad va xarajatlar amaldagi tegishli milliy standart talablari asosida hisobga olinadi (2-sonli MHMS 13-band). Agar korxona shunday shartnomalar bo'yicha ishlasa, hisob siyosatiga tegishli bo'lim qo'shilishi kerak.",
-      "qoidalar_nsfo_ru": "Доходы и расходы по договорам на капитальное строительство учитываются на основе требований действующего соответствующего национального стандарта (НСФО №2, п. 13). Если организация работает по таким договорам, в учётную политику следует добавить соответствующий раздел."
+      "qoidalar_nsfo_ru": "Доходы и расходы по договорам на капитальное строительство учитываются на основе требований действующего соответствующего национального стандарта (НСФО №2, п. 13). Если организация работает по таким договорам, в учётную политику следует добавить соответствующий раздел.",
+      "nsfo_ref_uz": "Konseptual asos, 67, 72-bandlar; 2-sonli MHMS, 13-band; «Buxgalteriya hisobi to'g'risida»gi Qonun, 18-modda",
+      "nsfo_ref_ru": "Концептуальные основы, пп. 67, 72; НСФО №2, п. 13; Закон «О бухгалтерском учёте», ст. 18"
     },
     {
       "id": "bup_zaxiralar",
@@ -1154,7 +1188,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "«Buxgalteriya hisobi to'g'risida»gi Qonun, 17-modda",
+      "nsfo_ref_ru": "Закон «О бухгалтерском учёте», ст. 17"
     },
     {
       "id": "nsfo_kredit_yoqotish",
@@ -1194,7 +1230,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "Konseptual asos, 81, 100-bandlar; 2-sonli MHMS, 37–38-bandlar",
+      "nsfo_ref_ru": "Концептуальные основы, пп. 81, 100; НСФО №2, пп. 37–38"
     },
     {
       "id": "nsfo_baholangan_majburiyat",
@@ -1234,7 +1272,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "Konseptual asos, 51–52, 79, 103-bandlar; 2-sonli MHMS, 37-band",
+      "nsfo_ref_ru": "Концептуальные основы, пп. 51–52, 79, 103; НСФО №2, п. 37"
     },
     {
       "id": "nsfo_hisob_baholari",
@@ -1274,7 +1314,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "Konseptual asos, 81-band; 2-sonli MHMS, 37–46-bandlar",
+      "nsfo_ref_ru": "Концептуальные основы, п. 81; НСФО №2, пп. 37–46"
     },
     {
       "id": "nsfo_noaniqlik",
@@ -1314,7 +1356,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "Konseptual asos, 114–115-bandlar; 2-sonli MHMS, 33–36-bandlar",
+      "nsfo_ref_ru": "Концептуальные основы, пп. 114–115; НСФО №2, пп. 33–36"
     },
     {
       "id": "nsfo_ozgartirish",
@@ -1354,7 +1398,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "Konseptual asos, 117–118-bandlar; 2-sonli MHMS, 15–23, 32-bandlar",
+      "nsfo_ref_ru": "Концептуальные основы, пп. 117–118; НСФО №2, пп. 15–23, 32"
     },
     {
       "id": "nsfo_xatolar",
@@ -1394,7 +1440,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "Konseptual asos, 21-band; 2-sonli MHMS, 47–56-bandlar",
+      "nsfo_ref_ru": "Концептуальные основы, п. 21; НСФО №2, пп. 47–56"
     },
     {
       "id": "nsfo_otish",
@@ -1434,7 +1482,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "2-sonli MHMS, 19–23, 31-bandlar",
+      "nsfo_ref_ru": "НСФО №2, пп. 19–23, 31"
     },
     {
       "id": "bup_hujjat_aylanishi",
@@ -1466,7 +1516,9 @@
       "asos_url": "",
       "asos_nomi": "\"Buxgalteriya hisobi to'g'risida\"gi Qonun",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "«Buxgalteriya hisobi to'g'risida»gi Qonun, 14–15-moddalar",
+      "nsfo_ref_ru": "Закон «О бухгалтерском учёте», ст. 14–15"
     },
     {
       "id": "bup_inventarizatsiya",
@@ -1498,7 +1550,9 @@
       "asos_url": "",
       "asos_nomi": "\"Buxgalteriya hisobi to'g'risida\"gi Qonun",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "«Buxgalteriya hisobi to'g'risida»gi Qonun, 16-modda",
+      "nsfo_ref_ru": "Закон «О бухгалтерском учёте», ст. 16"
     },
     {
       "id": "bup_ichki_nazorat",
@@ -1530,7 +1584,9 @@
       "asos_url": "",
       "asos_nomi": "\"Buxgalteriya hisobi to'g'risida\"gi Qonun",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "«Buxgalteriya hisobi to'g'risida»gi Qonun, 21-modda",
+      "nsfo_ref_ru": "Закон «О бухгалтерском учёте», ст. 21"
     },
     {
       "id": "bup_schyotlar_rejasi",
@@ -1614,7 +1670,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "«Buxgalteriya hisobi to'g'risida»gi Qonun, 8-modda",
+      "nsfo_ref_ru": "Закон «О бухгалтерском учёте», ст. 8"
     },
     {
       "id": "bup_kuchga_kirish_sanasi",
@@ -1724,7 +1782,9 @@
       "asos_url": "https://lex.uz/docs/-8130039",
       "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": ""
+      "izoh_ru": "",
+      "nsfo_ref_uz": "«Buxgalteriya hisobi to'g'risida»gi Qonun, 11-modda",
+      "nsfo_ref_ru": "Закон «О бухгалтерском учёте», ст. 11"
     },
     {
       "id": "nup_soliq_rejimi",
