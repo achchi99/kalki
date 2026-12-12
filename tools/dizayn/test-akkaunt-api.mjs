@@ -208,14 +208,14 @@ await T('server kaliti (AKKAUNT_MASTER_KEYS): format, birinchisi joriy, almashti
 });
 
 await T('dev kod ishonchliligi (preview xatosi): ketma-ket ikki so\'rovda OXIRGI kod; "000042" kabi 0 bilan boshlanadigan kod; katta harfli email/bo\'shliqli kod; eski kod bekor; kirish aynan dev-kod qaytargan qiymat bilan o\'tadi', async () => {
-  const env = mkEnv(); const E1 = 'Achchii99@Gmail.COM '; const norm = 'achchii99@gmail.com';
+  const env = mkEnv(); const E1 = 'Sinov.Kod@Example.COM '; const norm = 'sinov.kod@example.com';
   const WC = globalThis.crypto; const gv = WC.getRandomValues.bind(WC); const set = (n) => Object.defineProperty(WC, 'getRandomValues', { configurable: true, writable: true, value: (a) => { if (a instanceof Uint32Array) { a[0] = n; return a; } return gv(a); } });
   try {
     set(11); assert.equal((await call(env, 'kod', { body: { email: E1 } })).s, 200); const k1 = await devKod(env, norm); assert.equal(k1, '000011', '0 bilan boshlanadigan kod satr sifatida qaytadi');
     adv(61000); set(222222); assert.equal((await call(env, 'kod', { body: { email: norm } })).s, 200);
-    for (let i = 0; i < 5; i++) assert.equal(await devKod(env, 'ACHCHII99@gmail.com'), '222222', 'har o\'qishda OXIRGI kod (' + i + ')');
+    for (let i = 0; i < 5; i++) assert.equal(await devKod(env, 'SINOV.KOD@example.com'), '222222', 'har o\'qishda OXIRGI kod (' + i + ')');
     assert.equal((await call(env, 'kirish', { body: { email: norm, kod: k1 } })).j.e, 'kod_xato', 'eski kod bekor');
-    const r = await call(env, 'kirish', { body: { email: 'ACHCHII99@GMAIL.com', kod: ' 222 222 ' } }); assert.equal(r.s, 200, r.txt); assert.equal(r.j.email, norm);
+    const r = await call(env, 'kirish', { body: { email: 'SINOV.KOD@EXAMPLE.com', kod: ' 222 222 ' } }); assert.equal(r.s, 200, r.txt); assert.equal(r.j.email, norm);
     adv(61000); set(7); await call(env, 'kod', { body: { email: norm } }); const z = await devKod(env, norm); assert.equal(z, '000007');
     const rz = await call(env, 'kirish', { body: { email: norm, kod: z } }); assert.equal(rz.s, 200, '0 bilan boshlanadigan kod o\'tadi'); assert.equal(rz.j.yangi, false);
     assert.equal(raw(env, 'SELECT COUNT(*) AS c FROM dev_kod')[0].c, 1, 'har email uchun bitta (oxirgi) dev yozuvi');
