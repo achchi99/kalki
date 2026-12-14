@@ -10,6 +10,11 @@
 const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
+const os = require('os');
+const { execFileSync } = require('child_process');
+const DOCX = require(path.join(__dirname, '..', 'assets/docx.umd.min.js'));
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'hs-nsfo-'));
+process.on('exit', () => { try { fs.rmSync(TMP, { recursive: true, force: true }); } catch (e) {} });
 
 const ROOT = path.join(__dirname, '..');
 let fail = 0, ok = 0;
@@ -52,16 +57,16 @@ for (const [fa, ps] of Object.entries(PROFILES)) {
           const R = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
           T(hs.length >= 7 && hs.every((r, j) => r === R[j]), tag + ': bo\'limlar ketma-ket raqamlangan', hs.join(','));
           const need = lang === 'uz'
-            ? ['2-sonli MHMS', 'Hisob baholari', 'Xatolarni tuzatish', "Hisob siyosatini o'zgartirish", "MHMSni dastlabki qo'llash", 'Faoliyatning uzluksizligi', '2027-yil 1-yanvardan', 'BUYRUQ NAMUNASI', '11-moddasi']
-            : ['НСФО №2', 'Учётные оценки', 'Исправление ошибок', 'Изменение учётной политики', 'Первоначальное применение НСФО', 'Непрерывность деятельности', '1 января 2027 года', 'ОБРАЗЕЦ ПРИКАЗА', 'статьёй 11'];
+            ? ['2-sonli MHMS', 'Hisob baholari', 'Xatolarni tuzatish', "Hisob siyosatini o'zgartirish", "MHMSni birinchi marta qo'llash", 'Faoliyatning uzluksizligi', '2027-yil 1-yanvardan', 'BUYRUQ NAMUNASI', '11-moddasi']
+            : ['НСФО №2', 'Учётные оценки', 'Исправление ошибок', 'Изменение учётной политики', 'Первое применение НСФО', 'Непрерывность деятельности', '1 января 2027 года', 'ОБРАЗЕЦ ПРИКАЗА', 'статьёй 11'];
           need.forEach((w) => T(txt.includes(w), tag + ': «' + w + '» bor'));
           // har band oxirida huquqiy asos qatori (Konseptual asos / MHMS / Qonun band raqami bilan)
           const pre = lang === 'uz' ? 'Asos: ' : 'Основание: ';
           const refs = bl.filter((b) => b.k === 'p' && b.text.startsWith(pre)).map((b) => b.text);
           T(refs.length === bands.length, tag + ': har bandda asos qatori (' + refs.length + '/' + bands.length + ')');
           const okRef = lang === 'uz'
-            ? /^Asos: ((Konseptual asos|[12]-sonli MHMS|«Buxgalteriya hisobi to'g'risida»gi Qonun), [\d–, ]+-(band|bandlar|modda|moddalar)(; |\.$))+$/
-            : /^Основание: ((Концептуальные основы|НСФО №[12]|Закон «О бухгалтерском учёте»), (п\.|пп\.|ст\.) [\d–, ]+(; |\.$))+$/;
+            ? /^Asos: ((Konseptual asos|[125]-sonli MHMS|«Buxgalteriya hisobi to'g'risida»gi Qonun), [\d–, ]+-(band|bandlar|modda|moddalar)(; |\.$))+$/
+            : /^Основание: ((Концептуальные основы|НСФО №[125]|Закон «О бухгалтерском учёте»), (п\.|пп\.|ст\.) [\d–, ]+(; |\.$))+$/;
           const bad = refs.filter((r) => !okRef.test(r));
           T(!bad.length, tag + ': asos qatorlari faqat Konseptual asos / MHMS / Qonun, raqam bilan', bad[0]);
         }
@@ -81,9 +86,46 @@ for (const [fa, ps] of Object.entries(PROFILES)) {
 }
 // har NSFO bandida manba bor
 DATA.bandlar.filter((b) => /^nsfo_/.test(b.id)).forEach((b) => {
-  T(/lex\.uz/.test(b.asos_url || '') && /MHMS/.test(b.asos_nomi || ''), b.id + ': manba (lex.uz + MHMS) ko\'rsatilgan');
+  T(/lex\.uz|nrm\.uz/.test(b.asos_url || '') && /MHMS/.test(b.asos_nomi || ''), b.id + ': manba (lex.uz/nrm.uz + MHMS) ko\'rsatilgan');
   T((b.variantlar || []).every((v) => v.matn_uz && v.matn_ru && v.holat === 'TASDIQLANGAN'), b.id + ': har variantda UZ+RU matn');
 });
+
+// MHMSga o'tish bandi — 5-sonli MHMS, ikki yo'l (oddiy / 8-band yengilligi) × UZ/RU
+console.log('1b) O\'tish bandi: 5-sonli MHMS, ikki variant');
+const OT = DATA.bandlar.find((b) => b.id === 'nsfo_otish');
+T(OT && (OT.variantlar || []).map((v) => v.kod).join(',') === 'oddiy,yengillik8', 'nsfo_otish: ikki variant (oddiy, yengillik8)');
+T(/nrm\.uz/.test(OT.asos_url) && /410/.test(OT.asos_nomi) && /3989/.test(OT.asos_nomi), 'nsfo_otish: manba — 5-sonli MHMS rekvizitlari (№410, AV №3989)');
+const otishText = (lang, kod, profil) => {
+  const bl = HS.buildDocBlocks({ data: DATA, hujjat: 'BUP', profil: profil || 'P1', lang, variants: { nsfo_otish: kod }, rejim: 'NSFO', title: 'X', subtitle: 'Y' });
+  const i = bl.findIndex((b) => b.k === 'h' && /MHMSni birinchi marta qo'llash|Первое применение НСФО/.test(b.text));
+  let j = i + 1; while (j < bl.length && bl[j].k !== 'h') j++;
+  return { band: docText(bl.slice(i, j)), all: docText(bl), i };
+};
+for (const lang of ['uz', 'ru']) for (const kod of ['oddiy', 'yengillik8']) {
+  const { band, all, i } = otishText(lang, kod);
+  const tag = 'o\'tish ' + lang + ' ' + kod;
+  T(i >= 0, tag + ': band hujjatda bor');
+  T(lang === 'uz' ? /5-sonli MHMS/.test(band) : /НСФО №5/.test(band), tag + ': 5-sonli MHMS ga tayanadi');
+  T(!/[12]-sonli MHMS|НСФО №[12]\b/.test(band), tag + ': o\'tish qismi 1/2-sonli MHMS ga tayanmaydi', (band.match(/[12]-sonli MHMS|НСФО №[12]\b/) || [''])[0]);
+  T(/46/.test(band) && /9/.test(band), tag + ': kirish balansi (9-band) va solishtirma (46-band)');
+  const ref = band.split('\n').find((x) => /^(Asos|Основание): /.test(x)) || '';
+  T(kod === 'oddiy' ? / 1, 7, 9–13, 44, 46/.test(ref) : / 8, 9, 12, 44, 46/.test(ref), tag + ': variantga mos asos qatori', ref);
+  if (kod === 'yengillik8') {
+    T(lang === 'uz' ? /2027-yil 1-yanvar/.test(band) && /8-band/.test(band) && /bir butun/.test(band) && /2026-yil 31-dekabr/.test(band)
+      : /1 января 2027/.test(band) && /п\. 8|пункт 8|пункта 8/.test(band) && /целиком|в целом|единое целое|в полном объёме/.test(band) && /31 декабря 2026/.test(band), tag + ': 8-band shartlari, bir butun, 31.12.2026 ↔ 01.01.2027 kapital solishtirmasi');
+  } else {
+    T(lang === 'uz' ? /2026-yil 1-yanvar/.test(band) : /1 января 2026/.test(band), tag + ': o\'tish sanasi 2026-yil 1-yanvar (qiyosiy davr boshi)');
+  }
+  T(lang === 'uz' ? /5-sonli MHMS/.test(all.slice(all.indexOf('BUYRUQ NAMUNASI'))) && /3989/.test(all) : /НСФО №5/.test(all.slice(all.indexOf('ОБРАЗЕЦ ПРИКАЗА'))) && /3989/.test(all), tag + ': buyruq namunasi 5-sonli MHMS (AV №3989) ga havola');
+  const v = OT.variantlar.find((x) => x.kod === kod);
+  T(lang === 'uz' ? /buxgalteringiz tasdiqlasin/.test(v.tushuntirish_uz) : /бухгалтер/.test(v.tushuntirish_ru), tag + ': «buxgalteringiz tasdiqlasin» ogohlantirishi');
+}
+// maqola: «standart yo'q» gapi olib tashlangan, rekvizitlar bor
+for (const f of ['hisob-siyosati-2027-nsfo.html', 'ru/hisob-siyosati-2027-nsfo.html']) {
+  const a = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  T(!/birinchi qo'llash[^<]{0,40}standarti? (hali )?yo'q|alohida standart(i)? yo'q|Отдельного стандарта[^<]{0,80}нет|стандарта первого применения[^<]{0,20}нет/i.test(a), f + ': «birinchi qo\'llash standarti yo\'q» gapi yo\'q');
+  T(/3989/.test(a) && /410/.test(a) && /nrm\.uz/.test(a), f + ': 5-sonli MHMS rekvizitlari (№410, AV №3989) va manba');
+}
 
 /* ---------- 2) sahifa (jsdom) ---------- */
 console.log('2) Sahifa (jsdom)');
@@ -145,6 +187,26 @@ function page(lang, saved) {
     // saqlash
     const st = JSON.parse(w.localStorage.getItem('kalki_hisobsiyosati_v1')).state;
     T(st.rejim === 'NSBU', L + ': tanlov saqlanadi');
+    // o'tish bandi: ikkala variant ko'rinishda va Word faylida
+    click('#segRejim [data-val="NSFO"]');
+    const sel = d.querySelector('select[data-band="nsfo_otish"]');
+    T(!!sel && sel.options.length === 2, L + ': o\'tish bandida 2 variant tanlovi');
+    for (const kod of ['oddiy', 'yengillik8']) {
+      const s2 = d.querySelector('select[data-band="nsfo_otish"]'); s2.value = kod; s2.dispatchEvent(new w.Event('change', { bubbles: true }));
+      T(kod === 'yengillik8' ? /46/.test(tx()) && /(8-band|п\. 8|пункт 8|пункта 8)/.test(tx()) : /2026/.test(tx()), L + ' ' + kod + ': ko\'rinishda variant matni');
+      T(/buxgalteringiz tasdiqlasin|бухгалтер/.test(tx()), L + ' ' + kod + ': ko\'rinishda buxgalter ogohlantirishi');
+      const blocks = w.KalkiHS.buildDocBlocks({ data: inl, hujjat: 'BUP', profil: 'P1', lang, variants: { nsfo_otish: kod }, rejim: 'NSFO', title: 'X', subtitle: 'Y', reqLines: ['A'] });
+      const buf = await DOCX.Packer.toBuffer(w.KalkiDoc.buildDocx(DOCX, blocks));
+      const fp = path.join(TMP, 'hs-' + lang + '-' + kod + '.docx');
+      fs.writeFileSync(fp, buf);
+      let xml = '';
+      try { xml = execFileSync('unzip', ['-p', fp, 'word/document.xml'], { encoding: 'utf8', maxBuffer: 64 << 20 }); } catch (e) { xml = ''; }
+      const xd = new w.DOMParser().parseFromString(xml, 'application/xml');
+      const wt = Array.from(xd.getElementsByTagName('w:t')).map((n) => n.textContent).join('');
+      T(buf.length > 5000 && xml.length > 0 && !xd.getElementsByTagName('parsererror').length, L + ' ' + kod + ': Word fayli ochiladi (zip + document.xml)', buf.length + ' bayt');
+      T((lang === 'uz' ? /MHMSni birinchi marta qo'llash/.test(wt) && /5-sonli MHMS/.test(wt) : /Первое применение НСФО/.test(wt) && /НСФО №5/.test(wt)) && (kod === 'yengillik8' ? /46/.test(wt) : true), L + ' ' + kod + ': Word ichida o\'tish bandi');
+      T(lang === 'uz' ? !/[А-Яа-яЁё]/.test(wt.replace(/«[^»]*»/g, '')) : !/\b(va|uchun|bo'yicha)\b/.test(wt), L + ' ' + kod + ': Word matni til aralashmagan');
+    }
     // o'tish bloki va SEO
     const ot = $('otishBlock').textContent;
     T(lang === 'uz' ? /NSBU'dan NSFO'ga o'tish/.test(ot) && /2026-yil hisoboti/.test(ot) : /Переход с НСБУ на НСФО/.test(ot) && /за 2026 год/.test(ot), L + ': o\'tish bloki');

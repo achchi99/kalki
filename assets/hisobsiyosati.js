@@ -128,8 +128,10 @@
     }
     // NSFO rejimida har band oxirida huquqiy asos: Konseptual asos (362-son
     // buyruq, AV №3854), 1/2-sonli MHMS va Qonun bandlari (data: nsfo_ref_*).
-    if (rejim === 'NSFO' && (band.nsfo_ref_uz || band.nsfo_ref_ru)) {
-      out.push({ k: 'p', text: L(TXT.asos.uz, TXT.asos.ru, lang) + L(band.nsfo_ref_uz, band.nsfo_ref_ru, lang) + '.' });
+    // Variantning o'z asosi bo'lsa (masalan o'tish: oddiy / 5-sonli MHMS 8-band) — o'sha.
+    var refSrc = chosen && (chosen.nsfo_ref_uz || chosen.nsfo_ref_ru) ? chosen : band;
+    if (rejim === 'NSFO' && (refSrc.nsfo_ref_uz || refSrc.nsfo_ref_ru)) {
+      out.push({ k: 'p', text: L(TXT.asos.uz, TXT.asos.ru, lang) + L(refSrc.nsfo_ref_uz, refSrc.nsfo_ref_ru, lang) + '.' });
     }
     return out;
   };
@@ -187,17 +189,17 @@
   HS.buildOrderBlocksNsfo = function (lang) {
     var ru = lang === 'ru';
     var pts = ru ? [
-      'В соответствии со статьёй 11 Закона «О бухгалтерском учёте» и НСФО №2 «Основы подготовки финансовой отчётности: учётная политика и учётные оценки»,',
+      'В соответствии со статьёй 11 Закона «О бухгалтерском учёте», НСФО №2 «Основы подготовки финансовой отчётности: учётная политика и учётные оценки» и НСФО №5 «Первое применение национальных стандартов финансовой отчётности»,',
       'ПРИКАЗЫВАЮ:',
       '1. Утвердить бухгалтерскую учётную политику, составленную в соответствии с национальными стандартами финансовой отчётности (НСФО), и применять её с 1 января 2027 года.',
-      '2. Изменения учётной политики, возникающие при первоначальном применении НСФО, учитывать в соответствии с пп. 19–23 НСФО №2 и раскрывать в примечаниях к финансовой отчётности за 2027 год согласно п. 31 НСФО №2.',
+      '2. Переход на НСФО осуществить в соответствии с НСФО №5 (приказ МЭФ №410 от 19.11.2026, рег. №3989 от 10.12.2026) в порядке, выбранном в пункте «Первое применение НСФО» учётной политики; составить вступительный баланс на дату перехода (п. 9 НСФО №5) и раскрыть сверки в примечаниях к финансовой отчётности за 2027 год (п. 46 НСФО №5).',
       '3. Главному бухгалтеру ' + KD.blank(20) + ' до «' + KD.blank(2) + '» ' + KD.blank(12) + ' 2027 г. привести рабочий план счетов, формы первичных документов и внутренние положения в соответствие с настоящей учётной политикой.',
       '4. Контроль за исполнением настоящего приказа оставляю за собой.'
     ] : [
-      '"Buxgalteriya hisobi to\'g\'risida"gi Qonunning 11-moddasi va 2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari»ga muvofiq,',
+      '"Buxgalteriya hisobi to\'g\'risida"gi Qonunning 11-moddasi, 2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» va 5-sonli MHMS «Moliyaviy hisobotning milliy standartlarini birinchi marta qo\'llash»ga muvofiq,',
       'BUYURAMAN:',
       '1. Moliyaviy hisobotning milliy standartlari (MHMS) asosida tuzilgan buxgalteriya hisob siyosati tasdiqlansin va 2027-yil 1-yanvardan qo\'llanilsin.',
-      '2. MHMSni dastlabki qo\'llash natijasida hisob siyosatida yuzaga keladigan o\'zgarishlar 2-sonli MHMSning 19–23-bandlariga muvofiq hisobga olinsin va 2027-yil moliyaviy hisobotiga izohlarda 31-bandga muvofiq ochib berilsin.',
+      '2. MHMSga o\'tish 5-sonli MHMS (IMV buyrug\'i №410, 19.11.2026, AV №3989, 10.12.2026) bo\'yicha hisob siyosatining «MHMSni birinchi marta qo\'llash» bandida tanlangan tartibda amalga oshirilsin; o\'tish sanasi holatiga kirish hisoboti (balans) tuzilsin (5-sonli MHMS 9-band) va solishtirmalar 2027-yil moliyaviy hisobotiga izohlarda ochib berilsin (5-sonli MHMS 46-band).',
       '3. Bosh buxgalter ' + KD.blank(20) + ' 2027-yil «' + KD.blank(2) + '» ' + KD.blank(12) + 'gacha ishchi schyotlar rejasi, birlamchi hujjatlar shakllari va ichki nizomlarni ushbu hisob siyosatiga moslashtirsin.',
       '4. Ushbu buyruqning bajarilishini nazorat qilishni o\'z zimmamda qoldiraman.'
     ];

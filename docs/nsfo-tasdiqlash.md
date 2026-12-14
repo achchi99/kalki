@@ -1,6 +1,6 @@
 # Hisob siyosati 2027 — NSFO (MHMS): manbalar va tasdiqlash ro'yxati
 
-Sana: 2026-12-12. Barcha matnlar **lex.uz** dan to'g'ridan-to'g'ri o'qildi (rasmiy o'zbekcha asl matn).
+Sana: 2026-12-12 (5-sonli MHMS qo'shildi: 2026-12-14). Barcha matnlar **lex.uz** dan to'g'ridan-to'g'ri o'qildi (rasmiy o'zbekcha asl matn).
 mf.uz bu muhitdan ochilmadi (ulanish yo'q), imv.gov.uz 403 qaytardi — shuning uchun faqat lex.uz.
 O'zbekcha rasmiy nomi: **MHMS** (Moliyaviy hisobotning milliy standarti, kirill: МҲМС); ruscha: **НСФО**.
 Saytda "NSFO" so'rov so'zi sifatida ham ishlatiladi ("NSFO (MHMS)").
@@ -22,6 +22,7 @@ Konseptual asoslar, 1-, 2-, 70-, 77-sonli MHMS. Boshqa MHMS (TMZ, asosiy vosital
 | M7 | Jamoat ahamiyatiga ega tashkilotlar (JAET / PIE) mezonlari va reestri to'g'risidagi nizom | IMV 311 va MB 34/7, 16.12.2025, AV 3736 (27.12.2025) | 01.01.2026 | docs/-7959764 (ru: ru/docs/7961833) |
 | M8 | «Buxgalteriya hisobi to'g'risida»gi Qonun (O'RQ-404) | 13.04.2016 | | ru/docs/2931251 |
 | M2-eski | Konseptual asos («Moliyaviy hisobotni tayyorlash va taqdim etish uchun konseptual asos») — **foydalanuvchi yuborgan havola** | IMV buyrug'i 131, 14.06.2024, AV 3530 (12.07.2024) | **2027-yil 1-yanvardan kuchini yo'qotadi** (M2 buyrug'ining 2-bandi; lex.uz matnidagi izoh ham shuni aytadi) | ru/docs/7015916 |
+| M10 | **5-sonli MHMS** «Moliyaviy hisobotning milliy standartlarini birinchi marta qo'llash» (loyihada — №7, UzDaily 28.10.2026) | IMV buyrug'i 410, 19.11.2026, **AV 3989 (10.12.2026)** | 01.01.2027 | lex.uz sahifasi 2026-12-14 da topilmadi; to'liq matn: nrm.uz (contentf?doc=821186_), xabar: gov.uz/oz/imv/news/view/259367 |
 | M9 | Soliq kodeksi 77-modda (soliq hisob siyosati) — generatorda avvalgidek | | | |
 
 ### Asosiy faktlar (manba bilan)
@@ -66,7 +67,7 @@ Konseptual asoslar, 1-, 2-, 70-, 77-sonli MHMS. Boshqa MHMS (TMZ, asosiy vosital
 | nsfo_noaniqlik | Baho noaniqligi manbalari va keyingi yilga muhim tuzatish xavfi izohda; mulohazalar alohida | M4 30, 33–36, 46-band |
 | nsfo_ozgartirish | Faqat MHMS talab qilsa yoki o'rinliroq/ishonchliroq bo'lsa; o'zgarish hisoblanmaydigan hollar; retrospektiv; amalda imkonsiz bo'lsa — eng erta davrdan; izohlar | M4 15–23, 31–32-band |
 | nsfo_xatolar | Muhim xatolar; joriy xato tasdiqlashdan oldin tuzatiladi; oldingi davr xatosi — qiyosiy ma'lumotni qayta hisoblash, aniqlangan davr foyda/zararida emas; izohlar | M4 47–56-band |
-| nsfo_otish | MHMSni dastlabki qo'llash: maxsus o'tish qoidasi bo'lsa — o'sha; bo'lmasa — retrospektiv (19-band), imkonsiz bo'lsa — 21–23-band; izohda 31-band; qiyosiy ma'lumot | M4 19–23, 31-band; M3 24–25, 28-band — **T2** |
+| nsfo_otish | MHMSni birinchi marta qo'llash — ikki variant: (a) oddiy o'tish (o'tish sanasi 2026-01-01, qiyosiy ma'lumot MHMS bo'yicha, 46-band 1–3-kichik bandlar); (b) 8-band yengilligi (o'tish sanasi 2027-01-01, 2026 qiyosiy ma'lumoti eski asosda alohida, 31.12.2026 ↔ 01.01.2027 kapital solishtirmasi — 46-band 4-kichik band; yengilliklar bir butun) | M10 1, 7–13, 44, 46-band (variant asos qatori) |
 | nsfo_kuchga_kirish | 2027-yil 1-yanvardan qo'llanadi | M3, M4 buyruqlari (kuchga kirish) |
 | Buyruq namunasi (NSFO) | Qonun 11-modda va 2-sonli MHMS asosida tasdiqlash; o'zgarishlar 19–23-band va 31-band bo'yicha; ichki hujjatlarni moslashtirish | M8 11-modda; M4 |
 | Profil savollari | JAET → MSFO; ixtiyoriy MSFO; budjet tashkiloti → generator mos emas | M4 kirish qismi; M7; M1 6(a) |
@@ -108,7 +109,7 @@ Manzil: `data/hisob-siyosati.json` → `nsfo_ref_uz` / `nsfo_ref_ru`; faqat NSFO
 | Baho noaniqligi | KA 114–115; MHMS2 33–36 | — |
 | Siyosatni o'zgartirish | KA 117–118; MHMS2 15–23, 32 | — |
 | Xatolarni tuzatish | KA 21; MHMS2 47–56 | — |
-| MHMSni dastlabki qo'llash | MHMS2 19–23, 31 | (alohida o'tish standarti yo'q — T2) |
+| MHMSni birinchi marta qo'llash | MHMS5 1, 7–13, 44, 46 (oddiy); 8, 9, 12, 44, 46 (8-band) | 5-sonli MHMS (M10) |
 | Hisob shakli · Mas'ul shaxslar · Hujjat aylanishi · Inventarizatsiya · Ichki nazorat · Schyotlar rejasi · Kuchga kirish | Qonun 11, 15 · 11–13 · 14–15 · 16 · 21 · 8 · 11-moddalar | tashkiliy bandlar — Qonun |
 
 ## 3. TASDIQLASH KERAK (siz tekshirasiz)
@@ -118,9 +119,27 @@ Manzil: `data/hisob-siyosati.json` → `nsfo_ref_uz` / `nsfo_ref_ru`; faqat NSFO
   (1- va 2-sonli MHMS buyruqlarida ham, PQ-282 da ham yo'q). Shuning uchun saytda «2026 hisoboti eski qoidalar bo'yicha» deb
   **yozilmadi**; o'rniga: «MHMS 2027-yil 1-yanvardan kuchga kiradi; 2026-yil hisoboti bo'yicha Iqtisodiyot va moliya vazirligining
   tushuntirishiga qarang / buxgalteringiz bilan aniqlang». Rasmiy tushuntirish topilsa — matnni almashtiramiz.
-- **T2. MHMSga birinchi o'tish tartibi.** Alohida «birinchi qo'llash» standarti (IFRS 1 / IFRS for SMEs 35-bo'lim kabi) topilmadi.
-  Generatorda 2-sonli MHMS 19–23-bandlari (retrospektiv, amalda imkonsiz bo'lsa — eng erta mumkin davrdan) asos qilindi.
-  Yo'l xaritasi 9.3-bandidagi IMV qo'llanmasi (2026-yil noyabr) chiqqanmi — tekshiring.
+- **T2. MHMSga birinchi o'tish tartibi — HAL QILINDI (2026-12-14).** 5-sonli MHMS (M10) tasdiqlangan: IMV 410-son buyrug'i
+  (19.11.2026), AV 3989 (10.12.2026), 01.01.2027 dan. Loyihada (26–28.10.2026 muhokama) u №7 edi, №5 esa «Haqqoniy qiymatni
+  baholash» edi — tasdiqlangan buyruqda raqam 5. Generatorda o'tish bandi 2-sonli MHMS 19–23-bandlaridan 5-sonli MHMSga ko'chirildi,
+  ikki variant bilan. Rasmiy ruscha matn yo'q — RU matnlar bizning tarjimamiz (sahifada belgilangan). lex.uz havolasi topilsa — nrm.uz o'rniga qo'yiladi.
+  Asl matndan (nrm.uz, o'zbekcha kirill):
+  - 8-band: «2026 йилнинг ҳисобот даврида МҲМСдан бошқа ҳисоб юритиш асосини қўллаган ҳамда 2027 йил 1 январдан бошланадиган ҳисобот
+    даври учун биринчи марта МҲМСга мувофиқ молиявий ҳисобот тайёрлаётган ташкилот қуйидаги бир марталик енгилликлардан фойдаланиши мумкин:
+    1) МҲМСга ўтиш санаси 2027 йил 1 январь деб ҳисобланади; 2) … 2026 йил учун аввалги ҳисоб юритиш асосида тайёрланган қиёсий
+    маълумотларни алоҳида жадвалда ёки молиявий ҳисоботга изоҳларда тақдим этади …; 3) … қайта баҳолаш, қайта таснифлаш ёки бошқача
+    тарзда қайта ҳисоблаш талаб этилмайди …; 4) … башарти 2027 йил учун молиявий ҳисобот ҳамда кириш ҳисоботи МҲМСнинг барча
+    қўлланиладиган талабларига жавоб берса; 5) … хусусий капитал суммасини 2027 йил 1 январь ҳолатига МҲМС бўйича тузилган кириш
+    ҳисоботида акс эттирилган хусусий капитал суммаси билан солиштиради ҳамда солиштирмаларни мазкур Стандартнинг 46-банди 4-кичик
+    бандига мувофиқ тақдим этади. Ушбу бандда назарда тутилган енгилликлар бир бутун сифатида қўлланилади … фақат 2026 йил учун қиёсий
+    маълумотларни тақдим этишда қўлланилади ҳамда ташкилотни 2027 йил 1 январь ҳолатига кириш ҳисоботини ва 2027 йил учун молиявий
+    ҳисоботни МҲМСнинг барча қўлланиладиган талабларига мувофиқ тайёрлаш мажбуриятидан озод этмайди.»
+  - 46-band 4-kichik band: «мазкур Стандартнинг 8-банди қўлланилганда, 2026 йил 31 декабрь ҳолатига кўра аввалги ҳисоб юритиш асоси
+    бўйича молиявий ҳолат тўғрисидаги ҳисоботдаги (балансдаги) хусусий капитални 2027 йил 1 январдаги МҲМС бўйича кириш ҳисоботида
+    аниқланган хусусий капитал билан солиштиради. … 2026 йил учун молиявий натижалар ва пул оқимларини МҲМСга мувофиқ қайта ҳисоблаш
+    ёки улар бўйича солиштирмаларни тақдим этиш талаб этилмайди.»
+  - Doirasi (muqaddima): JAET va budjet tashkilotlaridan tashqari yuridik shaxslar; 6-band: MHMSni allaqachon qo'llayotganlarga 2-sonli MHMS.
+  - 2026-yilning alohida yillik hisoboti — 46-band 4-kichik band unga oid emas (u 2027 hisobotidagi solishtirma); T1 ochiq qoladi.
 - **T3. 2027-yilda boshqa BHMS amal qiladimi.** TMZ (4-son), asosiy vositalar (5-son), NMA (7-son), daromad (2-son), valyuta (22-son),
   qurilish shartnomalari (17-son), schyotlar rejasi (21-son) bekor qilinmagan; 2-sonli MHMS 13-bandi «amalda bo'lgan BHMS» ni
   manba sifatida ko'rsatadi. Generatordagi amortizatsiya, TMZ, kurs farqi usullari shu asosda qoldirildi — to'g'riligini tasdiqlang.
@@ -149,4 +168,4 @@ Manzil: `data/hisob-siyosati.json` → `nsfo_ref_uz` / `nsfo_ref_ru`; faqat NSFO
   («hisob so'mda yuritiladi»). Bandning qolgan matni (MB kursi, monetar moddalarni qayta hisoblash) qaysi hujjatga tayanishini tasdiqlang (T3, T8).
 - **T18. Inventarizatsiya** — Qonun 16-moddasi inventarizatsiya standartiga (19-sonli BHMS, IMV 141-son buyrug'i) havola qiladi;
   bu standart 2027-yilda amal qilishini tasdiqlang (T3 bilan bir xil savol). Hujjatda faqat Qonun 16-modda ko'rsatilgan.
-- **T19. Ruscha nom** — «Концептуальные основы» va «НСФО №1/№2» (rasmiy ruscha nomlar lex.uz'da shu shaklda ekanini tasdiqlang; 362-son matni lex.uz'da faqat o'zbekcha ochildi).
+- **T19. Ruscha nom — hal qilindi (UzDaily 28.10.2026: «Концептуальные основы…» рег. №3854, «НСФО №1/№2»).** Avvalgi savol: «Концептуальные основы» va «НСФО №1/№2» (rasmiy ruscha nomlar lex.uz'da shu shaklda ekanini tasdiqlang; 362-son matni lex.uz'da faqat o'zbekcha ochildi).

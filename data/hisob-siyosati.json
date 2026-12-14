@@ -1,6 +1,6 @@
 {
-  "versiya": "0.3-nsfo",
-  "sana": "2026-12-12",
+  "versiya": "0.4-nsfo",
+  "sana": "2026-12-14",
   "bandlar": [
     {
       "id": "bup_buxgalteriya_shakli",
@@ -1452,8 +1452,8 @@
       ],
       "bolim_uz": "III. Hisob siyosatidagi o'zgarishlar va xatolar",
       "bolim_ru": "III. Изменения учётной политики и ошибки",
-      "sarlavha_uz": "MHMSni dastlabki qo'llash (2027-yilga o'tish)",
-      "sarlavha_ru": "Первоначальное применение НСФО (переход в 2027 году)",
+      "sarlavha_uz": "MHMSni birinchi marta qo'llash (2027-yilga o'tish)",
+      "sarlavha_ru": "Первое применение НСФО (переход в 2027 году)",
       "tanlov_erkinligi": "erkin",
       "profillar": [
         "P1",
@@ -1465,26 +1465,42 @@
       ],
       "variantlar": [
         {
-          "kod": "standart",
-          "nom_uz": "O'tish tartibi",
-          "nom_ru": "Порядок перехода",
-          "matn_uz": "Tashkilot MHMSni 2027-yil 1-yanvardan qo'llaydi. MHMSni dastlabki qo'llash natijasida hisob siyosatida yuzaga kelgan o'zgarishlar, agar tegishli MHMSda maxsus o'tish qoidalari bo'lsa, shu qoidalarga muvofiq, bo'lmasa — 2-sonli MHMSning 19–23-bandlariga muvofiq retrospektiv tarzda (amalda imkonsiz bo'lsa — imkoni bo'lgan eng oldingi davrdan) hisobga olinadi. 2027-yil moliyaviy hisobotida oldingi davr uchun qiyosiy ma'lumotlar taqdim etiladi; o'tish natijasidagi o'zgarishlarning xususiyati va tuzatish summalari izohlarda ochib beriladi.",
-          "matn_ru": "Организация применяет НСФО с 1 января 2027 года. Изменения учётной политики, возникшие в результате первоначального применения НСФО, учитываются в соответствии со специальными переходными положениями соответствующего НСФО, а при их отсутствии — ретроспективно в соответствии с пп. 19–23 НСФО №2 (если это практически невозможно — с самого раннего возможного периода). В финансовой отчётности за 2027 год представляется сравнительная информация за предыдущий период; характер изменений в результате перехода и суммы корректировок раскрываются в примечаниях.",
-          "tushuntirish_uz": "2-sonli MHMS 19–23, 31-bandlar; 1-sonli MHMS 24-band (qiyosiy ma'lumot). Alohida «birinchi qo'llash» standarti topilmadi.",
-          "tushuntirish_ru": "НСФО №2, пп. 19–23, 31; НСФО №1, п. 24 (сравнительная информация). Отдельного стандарта о первом применении не найдено.",
-          "qachon_mos_uz": "",
-          "qachon_mos_ru": "",
+          "kod": "oddiy",
+          "nom_uz": "Oddiy o'tish (2026-yil qiyosiy ma'lumotlari ham MHMS bo'yicha)",
+          "nom_ru": "Обычный переход (сравнительные данные за 2026 год тоже по НСФО)",
+          "matn_uz": "Tashkilot MHMSni 5-sonli MHMS «Moliyaviy hisobotning milliy standartlarini birinchi marta qo'llash» talablariga muvofiq birinchi marta qo'llaydi: o'tish sanasini belgilaydi, shu sana holatiga kirish hisobotini (balansni) tuzadi va hisob siyosatini MHMS talablariga muvofiqlashtiradi. Kirish hisobotida MHMS bo'yicha tan olinishi lozim bo'lgan barcha aktiv va majburiyatlar tan olinadi va baholanadi, tan olinishi mumkin bo'lmagan moddalar hisobdan chiqariladi, moddalar qayta tasniflanadi; o'tish natijasidagi tuzatishlar o'tish sanasida taqsimlanmagan foydada, zarur bo'lganda xususiy kapitalning boshqa tarkibiy qismida tan olinadi. MHMSga o'tish sanasi — MHMS bo'yicha birinchi moliyaviy hisobotda MHMSga muvofiq qiyosiy ma'lumotlar taqdim etiladigan eng erta hisobot davrining boshlanish sanasi (2027-yil hisobotida bir yillik qiyosiy ma'lumot bilan — 2026-yil 1-yanvar). Kirish hisoboti va barcha taqdim etiladigan davrlar uchun 2027-yil oxirida amal qiladigan MHMS talablariga muvofiq bir xil hisob siyosati qo'llanadi; 2026-yil qiyosiy ma'lumotlari MHMS bo'yicha tayyorlanadi. Moliyaviy holat to'g'risidagi hisobot 2027-yil oxiri, 2026-yil oxiri va o'tish sanasi holatiga taqdim etiladi. Izohlarda o'tish sanasidagi va qiyosiy davr oxiridagi xususiy kapital, shuningdek qiyosiy davr foydasi yoki zarari bo'yicha avvalgi hisob asosi va MHMS o'rtasidagi solishtirmalar ochib beriladi.",
+          "matn_ru": "Организация впервые применяет НСФО в соответствии с НСФО №5 «Первое применение национальных стандартов финансовой отчётности»: определяет дату перехода, составляет на эту дату вступительный отчёт о финансовом положении (баланс) и приводит учётную политику в соответствие с требованиями НСФО. Во вступительном балансе признаются и оцениваются все активы и обязательства, подлежащие признанию по НСФО, списываются статьи, которые не могут быть признаны, статьи переклассифицируются; корректировки в результате перехода признаются на дату перехода в нераспределённой прибыли, а при необходимости — в другом компоненте собственного капитала. Дата перехода на НСФО — дата начала самого раннего отчётного периода, за который в первой финансовой отчётности по НСФО представляется сравнительная информация в соответствии с НСФО (в отчётности за 2027 год со сравнительными данными за один год — 1 января 2026 года). Для вступительного баланса и всех представляемых периодов применяется единая учётная политика по требованиям НСФО, действующим на конец 2027 года; сравнительные данные за 2026 год готовятся по НСФО. Отчёт о финансовом положении представляется на конец 2027 года, на конец 2026 года и на дату перехода. В примечаниях раскрываются сверки между прежней основой учёта и НСФО по собственному капиталу на дату перехода и на конец сравнительного периода, а также по прибыли или убытку сравнительного периода.",
+          "tushuntirish_uz": "5-sonli MHMS 1-band (o'tish sanasi), 7, 9–13, 44-bandlar, 46-band 1–3-kichik bandlari. Korxonangizga qaysi yo'l mosligini buxgalteringiz tasdiqlasin.",
+          "tushuntirish_ru": "НСФО №5, п. 1 (дата перехода), пп. 7, 9–13, 44, п. 46 подпункты 1–3 (перевод наш: официального русского текста нет). Какой путь подходит вашей организации — пусть подтвердит бухгалтер.",
+          "qachon_mos_uz": "Umumiy tartib: 8-band yengilligi tanlanmaganda yoki uning shartlari bajarilmaganda.",
+          "qachon_mos_ru": "Общий порядок: когда освобождение по п. 8 не выбрано или его условия не выполняются.",
           "tavsiya_profillar": [],
           "qonuniy_holat": "ruxsat",
-          "holat": "TASDIQLANGAN"
+          "holat": "TASDIQLANGAN",
+          "nsfo_ref_uz": "5-sonli MHMS, 1, 7, 9–13, 44, 46-bandlar",
+          "nsfo_ref_ru": "НСФО №5, пп. 1, 7, 9–13, 44, 46"
+        },
+        {
+          "kod": "yengillik8",
+          "nom_uz": "8-band yengilligi (2026-yil qiyosiy ma'lumotlari — avvalgi hisob asosida)",
+          "nom_ru": "Освобождение по п. 8 (сравнительные данные за 2026 год — по прежней основе)",
+          "matn_uz": "Tashkilot MHMSni 5-sonli MHMS «Moliyaviy hisobotning milliy standartlarini birinchi marta qo'llash» talablariga muvofiq birinchi marta qo'llaydi: o'tish sanasini belgilaydi, shu sana holatiga kirish hisobotini (balansni) tuzadi va hisob siyosatini MHMS talablariga muvofiqlashtiradi. Kirish hisobotida MHMS bo'yicha tan olinishi lozim bo'lgan barcha aktiv va majburiyatlar tan olinadi va baholanadi, tan olinishi mumkin bo'lmagan moddalar hisobdan chiqariladi, moddalar qayta tasniflanadi; o'tish natijasidagi tuzatishlar o'tish sanasida taqsimlanmagan foydada, zarur bo'lganda xususiy kapitalning boshqa tarkibiy qismida tan olinadi. Tashkilot 2026-yilda MHMSdan boshqa hisob yuritish asosini qo'llagan va 2027-yil 1-yanvardan boshlanadigan davr uchun birinchi marta MHMSga muvofiq moliyaviy hisobot tayyorlaydi hamda 5-sonli MHMS 8-bandidagi bir martalik yengilliklarni bir butun sifatida qo'llaydi: MHMSga o'tish sanasi — 2027-yil 1-yanvar; 2026-yil uchun avvalgi hisob yuritish asosida tayyorlangan qiyosiy ma'lumotlar alohida jadvalda yoki izohlarda, qaysi hisob asosida tayyorlangani aniq ko'rsatilgan holda taqdim etiladi va MHMS talablariga muvofiqlashtirish uchun qayta hisoblanmaydi; 2026-yil moliyaviy hisobotidagi xatolar avvalgi hisob yuritish asosidagi talablarga muvofiq tuzatiladi. 2027-yil 1-yanvar holatiga kirish hisoboti va 2027-yil uchun moliyaviy hisobot MHMSning barcha qo'llaniladigan talablariga muvofiq tuziladi. Izohlarda 2026-yil 31-dekabr holatiga avvalgi hisob yuritish asosi bo'yicha balansdagi xususiy kapital 2027-yil 1-yanvardagi MHMS bo'yicha kirish hisobotidagi xususiy kapital bilan solishtiriladi, aktiv, majburiyat va xususiy kapital moddalari bo'yicha muhim tuzatishlar alohida ko'rsatiladi; 2026-yil moliyaviy natijalari va pul oqimlari MHMS bo'yicha qayta hisoblanmaydi.",
+          "matn_ru": "Организация впервые применяет НСФО в соответствии с НСФО №5 «Первое применение национальных стандартов финансовой отчётности»: определяет дату перехода, составляет на эту дату вступительный отчёт о финансовом положении (баланс) и приводит учётную политику в соответствие с требованиями НСФО. Во вступительном балансе признаются и оцениваются все активы и обязательства, подлежащие признанию по НСФО, списываются статьи, которые не могут быть признаны, статьи переклассифицируются; корректировки в результате перехода признаются на дату перехода в нераспределённой прибыли, а при необходимости — в другом компоненте собственного капитала. Организация в 2026 году применяла иную, чем НСФО, основу учёта и впервые составляет финансовую отчётность по НСФО за период, начинающийся 1 января 2027 года, и применяет единовременные освобождения п. 8 НСФО №5 в полном объёме: дата перехода на НСФО — 1 января 2027 года; сравнительная информация за 2026 год, подготовленная по прежней основе учёта, представляется в отдельной таблице или в примечаниях с чётким указанием, по какой основе она подготовлена, и не пересчитывается для приведения в соответствие с НСФО; ошибки в отчётности за 2026 год исправляются по требованиям прежней основы учёта. Вступительный баланс на 1 января 2027 года и финансовая отчётность за 2027 год составляются в соответствии со всеми применимыми требованиями НСФО. В примечаниях собственный капитал по балансу на 31 декабря 2026 года по прежней основе учёта сверяется с собственным капиталом во вступительном балансе по НСФО на 1 января 2027 года, существенные корректировки показываются отдельно по статьям активов, обязательств и капитала; финансовые результаты и денежные потоки за 2026 год по НСФО не пересчитываются.",
+          "tushuntirish_uz": "5-sonli MHMS 8-band (1–5-kichik bandlar; yengilliklar faqat bir butun holda), 9, 12, 44-bandlar, 46-band 4-kichik bandi. 2026-yilning alohida yillik hisobotiga oid emas. Korxonangizga qaysi yo'l mosligini buxgalteringiz tasdiqlasin.",
+          "tushuntirish_ru": "НСФО №5, п. 8 (подпункты 1–5; освобождения только целиком), пп. 9, 12, 44, п. 46 подпункт 4 (перевод наш). К самостоятельной годовой отчётности за 2026 год не относится. Какой путь подходит вашей организации — пусть подтвердит бухгалтер.",
+          "qachon_mos_uz": "2026-yilda NSBU (MHMSdan boshqa hisob asosi) qo'llangan va birinchi MHMS hisoboti 2027-yil uchun tuzilayotgan bo'lsa.",
+          "qachon_mos_ru": "Если в 2026 году применялись НСБУ (иная, чем НСФО, основа учёта) и первая отчётность по НСФО составляется за 2027 год.",
+          "tavsiya_profillar": [],
+          "qonuniy_holat": "ruxsat",
+          "holat": "TASDIQLANGAN",
+          "nsfo_ref_uz": "5-sonli MHMS, 8, 9, 12, 44, 46-bandlar",
+          "nsfo_ref_ru": "НСФО №5, пп. 8, 9, 12, 44, 46"
         }
       ],
-      "asos_url": "https://lex.uz/docs/-8130039",
-      "asos_nomi": "2-sonli MHMS «Moliyaviy hisobotlarni tayyorlash asoslari: hisob siyosati va hisob baholari» (IMV buyrug'i №345, 12.03.2026, AV №3810, 2027-yil 1-yanvardan)",
+      "asos_url": "https://nrm.uz/contentf?doc=821186_&products=1_vse_zakonodatelstvo_uzbekistana",
+      "asos_nomi": "5-sonli MHMS «Moliyaviy hisobotning milliy standartlarini birinchi marta qo'llash» (IMV buyrug'i №410, 19.11.2026, AV №3989, 10.12.2026, 2027-yil 1-yanvardan)",
       "izoh_uz": "",
-      "izoh_ru": "",
-      "nsfo_ref_uz": "2-sonli MHMS, 19–23, 31-bandlar",
-      "nsfo_ref_ru": "НСФО №2, пп. 19–23, 31"
+      "izoh_ru": ""
     },
     {
       "id": "bup_hujjat_aylanishi",
