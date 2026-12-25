@@ -262,6 +262,19 @@ async function jahonOl(kv, diag) {
   return c;
 }
 
+async function kursOl(kv) {
+  try { const c = JSON.parse((await kv.get('kabel:v1:kurs')) || 'null'); if (c && c.kurs > 0) return c; } catch (e) { /* qayta olamiz */ }
+  try {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
+    const r = await fetch('https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/', { signal: ctl.signal });
+    clearTimeout(t);
+    const j = await r.json();
+    const k = parseFloat(j && j[0] && j[0].Rate);
+    if (k > 0) { const c = { kurs: k, sana: String(j[0].Date || '') }; await kv.put('kabel:v1:kurs', JSON.stringify(c), { expirationTtl: 21600 }); return c; }
+  } catch (e) { /* kurssiz davom etamiz */ }
+  return null;
+}
+
 /* ---------- avtomatik narx ---------- */
 const yax500 = (n) => Math.round(n / 500) * 500;
 const jahonSom = (jahon, kurs, mt) => (jahon && kurs && jahon[mt + '_usd_kg'] > 0 ? jahon[mt + '_usd_kg'] * kurs.kurs : 0);
