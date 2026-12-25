@@ -257,9 +257,12 @@ function asbobBajar(nom, inp, h, kurs, bugun, kartalar, matnRoyxat) {
     const som = Math.round(p.mis_kg * mn + p.alyumin_kg * an);
     const narxYoq = (p.mis_kg > 0 && !mn) || (p.alyumin_kg > 0 && !an);
     const k = { tur: 'partiya', id: p.id, nom: p.nom, mis_kg: p.mis_kg, alyumin_kg: p.alyumin_kg, mis_narxi: mn, alyumin_narxi: an, som: narxYoq ? null : som, usd: !narxYoq && kurs ? Math.round(som / kurs.kurs) : null, kurs: kurs ? kurs.kurs : null, oqilmagan: p.oqilmagan || [] };
-    if (!narxYoq && kurs && inp.xarid_narxi_usd > 0) {
-      k.xarid_usd = Math.round(inp.xarid_narxi_usd);
-      k.xarajat_usd = inp.xarajat_som > 0 ? Math.round(inp.xarajat_som / kurs.kurs) : 0;
+    /* xarid narxi va xarajat partiya bilan saqlanadi — qayta hisobda foyda ham chiqadi */
+    if (inp.xarid_narxi_usd > 0) p.xarid_usd = Math.round(inp.xarid_narxi_usd);
+    if (inp.xarajat_som > 0) p.xarajat_som = Math.round(inp.xarajat_som);
+    if (!narxYoq && kurs && p.xarid_usd > 0) {
+      k.xarid_usd = p.xarid_usd;
+      k.xarajat_usd = p.xarajat_som > 0 ? Math.round(p.xarajat_som / kurs.kurs) : 0;
       k.foyda_usd = k.usd - k.xarid_usd - k.xarajat_usd;
     }
     const top = p.rows.slice().sort((a, b) => b.kg - a.kg);
