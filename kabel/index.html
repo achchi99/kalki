@@ -399,7 +399,7 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
     if (k.tushgan_usd) kv(c, 'Сотувдан тушган', '$' + fmt(k.tushgan_usd));
     if (k.natija_usd != null) kv(c, 'Ҳозирги натижа', (k.natija_usd >= 0 ? '+$' : '−$') + fmt(Math.abs(k.natija_usd)));
   }
-  var oAmal = 'kirim', oMetal = 'mis', oValyuta = 'usd', oData = null;
+  var oAmal = 'kirim', oMetal = 'mis', oValyuta = 'usd', oData = null, oPick = null;
   function segPick(id, attr, fn) {
     $(id).addEventListener('click', function (e) {
       var v = e.target.getAttribute(attr); if (!v) return;
@@ -408,10 +408,10 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
   }
   function oForm() {
     var lots = oAmal === 'kirim' ? ((oData && oData.partiyalar) || []).filter(function (p) { return !p.omborda; }) : [];
-    var sel = $('oLot'), cur = sel.value; sel.textContent = '';
+    var sel = $('oLot'); sel.textContent = '';
     lots.forEach(function (p) { var o = el('option', '', p.nom + ' (' + [p.mis_kg ? kg(p.mis_kg) + ' кг мис' : '', p.alyumin_kg ? kg(p.alyumin_kg) + ' кг алюмин' : ''].filter(Boolean).join(', ') + ')'); o.value = p.id; sel.appendChild(o); });
     var m = el('option', '', 'Қўлда ёзаман'); m.value = ''; sel.appendChild(m);
-    if (Array.prototype.some.call(sel.options, function (o) { return o.value === cur; })) sel.value = cur;
+    if (oPick !== null && Array.prototype.some.call(sel.options, function (o) { return o.value === oPick; })) sel.value = oPick;
     var lotMode = oAmal === 'kirim' && lots.length > 0;
     $('oLotW').classList.toggle('hide', !lotMode);
     $('oManual').classList.toggle('hide', lotMode && sel.value !== '');
@@ -430,7 +430,7 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
       if (jh.farq_foiz != null) t += ', олдинги кундан ' + (jh.farq_foiz >= 0 ? '+' : '') + String(jh.farq_foiz).replace('.', ',') + '%';
       t += '.';
       if (n.mis && j.ombor.kurs) t += ' Сизнинг нархингиз шунинг ' + Math.round(n.mis / (jh.mis_usd_kg * j.ombor.kurs) * 100) + ' фоизи.';
-    } else t = 'Жаҳон биржаси нархини ҳозир олиб бўлмади.';
+    }
     $('oJahon').textContent = t;
     var l = $('oList'); l.textContent = '';
     if (!(j.harakat || []).length) l.appendChild(el('p', 'note', 'Ҳали ёзув йўқ.'));
@@ -457,7 +457,7 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
   segPick('oSeg', 'data-a', function (v) { oAmal = v; oForm(); });
   segPick('oMet', 'data-m', function (v) { oMetal = v; });
   segPick('oVal', 'data-v', function (v) { oValyuta = v; });
-  $('oLot').addEventListener('change', oForm);
+  $('oLot').addEventListener('change', function () { oPick = this.value; oForm(); });
   $('oPrice').addEventListener('click', function () {
     var b = this; b.disabled = true;
     post({ narx: { mis: num('oCu'), alyumin: num('oAl') } }).then(function (j) { b.disabled = false; if (j.xato) $('oJahon').textContent = j.xato; else renderOmbor(j); });
@@ -470,7 +470,7 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
     post({ ombor: a }).then(function (j) {
       b.disabled = false;
       if (j.xato) { $('oMsg').textContent = j.xato; return; }
-      $('oMsg').textContent = 'Ёзилди.'; ['oKg', 'oSum', 'oNote'].forEach(function (i) { $(i).value = ''; }); renderOmbor(j);
+      $('oMsg').textContent = 'Ёзилди.'; ['oKg', 'oSum', 'oNote'].forEach(function (i) { $(i).value = ''; }); oPick = null; renderOmbor(j);
     });
   });
 
