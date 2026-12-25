@@ -71,6 +71,7 @@ header button{border:1px solid var(--line);background:none;border-radius:99px;pa
 .h small{display:block;color:var(--mute)}
 .h button,.sdel{border:0;background:none;color:var(--mute);cursor:pointer;padding:6px 8px;font-size:14px}
 .in{color:var(--ok)}.out{color:var(--cu)}
+.link{border:0;background:none;color:var(--cu);font-weight:600;cursor:pointer;padding:0;text-align:left}
 .srow{display:flex;gap:6px;align-items:stretch}
 .srow .s{flex:1;min-width:0}
 .col{display:flex;flex-direction:column;gap:12px}
@@ -117,6 +118,7 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
     </div>
     <button type="button" class="save" id="oPrice">Нархни янгилаш</button>
     <p class="note" id="oJahon"></p>
+    <button type="button" class="link" id="oAvto"></button>
   </section>
   <section class="card">
     <div class="seg" id="oSeg"><button type="button" class="on" data-a="kirim">Олдим</button><button type="button" data-a="chiqim">Сотдим</button></div>
@@ -140,13 +142,13 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
       <textarea id="cList" spellcheck="false" placeholder="ВВГ 3x2.5 400&#10;АВВГ 4x16 250"></textarea>
       <small>Битта ёки бир нечта қатор. Алюмин кабелни ўзи танийди (АВВГ, СИП).</small></label>
     <div class="two">
-      <label class="f"><span>Мис, 1 кг</span><input id="cCu" inputmode="numeric" placeholder="125 000"></label>
-      <label class="f"><span>Алюмин, 1 кг</span><input id="cAl" inputmode="numeric" placeholder="33 000"></label>
+      <label class="f"><span>Мис, 1 кг</span><input id="cCu" inputmode="numeric" placeholder="нарх"></label>
+      <label class="f"><span>Алюмин, 1 кг</span><input id="cAl" inputmode="numeric" placeholder="нарх"></label>
     </div>
   </section>
   <section class="k" id="cRes" aria-live="polite"></section>
   <section class="card">
-    <label class="f"><span>Номи (ихтиёрий)</span><input id="cName" autocomplete="off" placeholder="масалан Жиззах рўйхати"></label>
+    <label class="f"><span>Номи (ихтиёрий)</span><input id="cName" autocomplete="off" placeholder="масалан Янги рўйхат"></label>
     <button type="button" class="save" id="cSave">Сақлаш</button>
     <p class="note" id="cSaveNote">Сақланса, «Сақланганлар»да туради ва ёрдамчи ҳам уни кўради.</p>
   </section>
@@ -154,7 +156,7 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
     <h2>Тайёр металл: рулон, лом</h2>
     <div class="seg" id="mSeg"><button type="button" class="on" data-m="mis">Мис</button><button type="button" data-m="alyumin">Алюмин</button></div>
     <div class="two">
-      <label class="f"><span>Неча кг</span><input id="mKg" inputmode="decimal" placeholder="418"></label>
+      <label class="f"><span>Неча кг</span><input id="mKg" inputmode="decimal" placeholder="300"></label>
       <label class="f"><span>Нечта</span><input id="mN" inputmode="numeric" value="1"></label>
     </div>
     <div class="k" id="mRes"></div>
@@ -168,9 +170,9 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
     <h2>Нима ҳисоблаймиз?</h2>
     <p>Оддий ёзинг ёки рўйхатнинг расмини ташланг. Мис, алюмин, сўм ва долларни ўзим ҳисоблайман. Ҳисоблар сақланиб боради.</p>
     <div class="chips">
-      <button type="button" data-q="ВВГ 3х185+1х95 дан қанча мис чиқади?">ВВГ 3х185+1х95 дан қанча мис чиқади?</button>
-      <button type="button" data-q="АВВГ 4х120 кабелдан 2 000 метр бор. Алюмин 33 000 сўмдан. Неча пул бўлади?">АВВГ 4х120 дан 2 000 метр, алюмин 33 000 дан</button>
-      <button type="button" data-q="54 та алюмин рулон, ҳар бири 418 кг. 33 000 сўмдан долларда қанча бўлади?">54 та алюмин рулон, ҳар бири 418 кг</button>
+      <button type="button" data-q="ВВГ 3х2.5 кабелнинг 100 метрида қанча мис бор?">ВВГ 3х2.5 нинг 100 метрида қанча мис бор?</button>
+      <button type="button" data-q="АВВГ 4х16 кабелдан 500 метр бор. Ичида қанча алюмин бор?">АВВГ 4х16 дан 500 метр, қанча алюмин?</button>
+      <button type="button" data-q="Омборда нима бор?">Омборда нима бор?</button>
     </div>
   </div>
 </div>
@@ -388,7 +390,7 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
 
   /* ---------- омбор ---------- */
   function omborCard(c, k) {
-    if (k.bosh) { c.appendChild(el('div', 't', 'Омбор бўш. Сотиб олганингизни «Олдим» деб ёзинг ёки ёрдамчига айтинг: «Жиззах рўйхатини 600 мингга олдим».')); return; }
+    if (k.bosh) { c.appendChild(el('div', 't', 'Омбор бўш. Сотиб олганингизни «Олдим» деб ёзинг ёки ёрдамчига айтинг: «Охирги рўйхатни олдим».')); return; }
     c.appendChild(el('div', 't', 'Омборда'));
     c.appendChild(el('div', 'big', kg(k.mis_kg) + ' кг мис'));
     if (k.alyumin_kg > 0) c.appendChild(el('div', 'big', kg(k.alyumin_kg) + ' кг алюмин'));
@@ -424,13 +426,18 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
     var n = j.narx || {};
     if (document.activeElement !== $('oCu')) $('oCu').value = n.mis ? fmt(n.mis) : '';
     if (document.activeElement !== $('oAl')) $('oAl').value = n.alyumin ? fmt(n.alyumin) : '';
-    var jh = j.jahon, t = '';
+    var jh = j.jahon, av = j.avto || {}, t = '';
     if (jh && jh.mis_usd_kg) {
-      t = 'Жаҳон биржасида мис: 1 кг $' + String(jh.mis_usd_kg).replace('.', ',') + ' (' + jh.manba + ', ' + jh.sana + ')';
+      t = 'Жаҳон биржасида (LME, ' + jh.sana + ') мис 1 кг $' + String(jh.mis_usd_kg).replace('.', ',');
       if (jh.farq_foiz != null) t += ', олдинги кундан ' + (jh.farq_foiz >= 0 ? '+' : '') + String(jh.farq_foiz).replace('.', ',') + '%';
-      t += '.';
-      if (n.mis && j.ombor.kurs) t += ' Сизнинг нархингиз шунинг ' + Math.round(n.mis / (jh.mis_usd_kg * j.ombor.kurs) * 100) + ' фоизи.';
-    }
+      if (jh.alyumin_usd_kg) t += '; алюмин $' + String(jh.alyumin_usd_kg).replace('.', ',');
+      t += '. ';
+      if (av.yoq && (av.mis_foiz || av.alyumin_foiz)) t += 'Нархингиз шу биржа нархи ва доллар курсига қараб ҳар куни ўзи янгиланади' + (av.mis_foiz ? ' (мис: биржа нархининг ' + av.mis_foiz + ' фоизи)' : '') + '. Ўзингиз янги нарх ёзсангиз, шу олинади.';
+      else if (av.yoq) t += 'Нархни бир марта ёзинг. Кейин у биржа ва доллар курсига қараб ўзи янгиланиб боради.';
+      else t += 'Автоматик янгилаш ўчирилган. Нарх фақат сиз ёзганда ўзгаради.';
+    } else t = 'Жаҳон биржаси нархини ҳозир олиб бўлмади. Нарх сиз ёзганича туради.';
+    $('oAvto').textContent = av.yoq ? 'Автоматик нархни ўчириш' : 'Автоматик нархни ёқиш';
+    $('oAvto').setAttribute('data-next', av.yoq ? '0' : '1');
     $('oJahon').textContent = t;
     var l = $('oList'); l.textContent = '';
     if (!(j.harakat || []).length) l.appendChild(el('p', 'note', 'Ҳали ёзув йўқ.'));
@@ -454,6 +461,7 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
       .then(function (j) { if (j.ombor) renderOmbor(j); else oFail(j.xato || 'Юклаб бўлмади.'); })
       .catch(function () { oFail('Юклаб бўлмади. Қайта уриниб кўринг.'); });
   }
+  $('oAvto').addEventListener('click', function () { post({ avto: this.getAttribute('data-next') === '1' }).then(function (j) { if (!j.xato) renderOmbor(j); }); });
   segPick('oSeg', 'data-a', function (v) { oAmal = v; oForm(); });
   segPick('oMet', 'data-m', function (v) { oMetal = v; });
   segPick('oVal', 'data-v', function (v) { oValyuta = v; });
@@ -553,8 +561,8 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
   /* нархлар бўш бўлса, базадаги охирги нархлар қўйилади */
   if (key) fetch('/api/kabel', { headers: { 'x-kabel-kalit': key } }).then(function (r) { return r.json(); }).then(function (j) {
     var n = (j && j.narx) || {};
-    if (!$('cCu').value && n.mis) $('cCu').value = fmt(n.mis);
-    if (!$('cAl').value && n.alyumin) $('cAl').value = fmt(n.alyumin);
+    if (n.mis) $('cCu').value = fmt(n.mis);
+    if (n.alyumin) $('cAl').value = fmt(n.alyumin);
     calc(); metal();
   }).catch(function () {});
   tab(LS.get('kabel_tab') || 'chat');
