@@ -45,11 +45,11 @@ header button{border:1px solid var(--line);background:none;border-radius:99px;pa
 .r b{white-space:nowrap}
 .quick{display:flex;gap:6px;flex-wrap:wrap}
 .quick button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 11px;font-size:14px;cursor:pointer}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
 .tabs button{border:0;background:none;border-radius:10px;padding:10px;font-weight:700;color:var(--mute);cursor:pointer}
 .tabs button.on{background:var(--cu-soft);color:var(--cu)}
 #chatView{flex:1;min-height:0;display:flex;flex-direction:column}
-#calcView{flex:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+#calcView,#omborView{flex:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px}
 .card h2{font-size:17px;margin:0}
 .f{display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -64,6 +64,16 @@ header button{border:1px solid var(--line);background:none;border-radius:99px;pa
 .save{border:0;border-radius:12px;padding:13px;font-weight:700;background:var(--cu);color:#fff;cursor:pointer}
 .save:disabled{opacity:.5}
 .note{font-size:13px;color:var(--mute);margin:0}
+.f select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit;font-weight:600}
+.h{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;align-items:center}
+.h:first-child{border-top:0}
+.h div{min-width:0;overflow-wrap:anywhere}
+.h small{display:block;color:var(--mute)}
+.h button,.sdel{border:0;background:none;color:var(--mute);cursor:pointer;padding:6px 8px;font-size:14px}
+.in{color:var(--ok)}.out{color:var(--cu)}
+.srow{display:flex;gap:6px;align-items:stretch}
+.srow .s{flex:1;min-width:0}
+.col{display:flex;flex-direction:column;gap:12px}
 form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
 #txt{flex:1;min-height:44px;max-height:160px;resize:none;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px}
 .ib{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer}
@@ -94,7 +104,35 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
 <nav class="tabs" aria-label="Бўлимлар">
   <button type="button" id="tChat" class="on">Ёрдамчи</button>
   <button type="button" id="tCalc">Калькулятор</button>
+  <button type="button" id="tOmbor">Омбор</button>
 </nav>
+
+<div id="omborView" class="hide">
+  <section class="k" id="oMain" aria-live="polite"><div class="t">Юкланяпти…</div></section>
+  <section class="card">
+    <h2>Бугунги нарх</h2>
+    <div class="two">
+      <label class="f"><span>Мис, 1 кг</span><input id="oCu" inputmode="numeric"></label>
+      <label class="f"><span>Алюмин, 1 кг</span><input id="oAl" inputmode="numeric"></label>
+    </div>
+    <button type="button" class="save" id="oPrice">Нархни янгилаш</button>
+    <p class="note" id="oJahon"></p>
+  </section>
+  <section class="card">
+    <div class="seg" id="oSeg"><button type="button" class="on" data-a="kirim">Олдим</button><button type="button" data-a="chiqim">Сотдим</button></div>
+    <label class="f" id="oLotW"><span>Нимани</span><select id="oLot"></select></label>
+    <div id="oManual" class="col hide">
+      <div class="seg" id="oMet"><button type="button" class="on" data-m="mis">Мис</button><button type="button" data-m="alyumin">Алюмин</button></div>
+      <label class="f"><span>Неча кг</span><input id="oKg" inputmode="decimal"></label>
+    </div>
+    <label class="f"><span id="oSumL">Қанчага олдим (жами)</span><input id="oSum" inputmode="numeric" placeholder="бўш қолдирса ҳам бўлади"></label>
+    <div class="seg" id="oVal"><button type="button" class="on" data-v="usd">Долларда</button><button type="button" data-v="som">Сўмда</button></div>
+    <label class="f"><span>Изоҳ</span><input id="oNote" autocomplete="off" placeholder="кимдан ёки кимга"></label>
+    <button type="button" class="save" id="oAdd">Ёзиб қўйиш</button>
+    <p class="note" id="oMsg"></p>
+  </section>
+  <section class="card"><h2>Ёзувлар</h2><div id="oList"></div></section>
+</div>
 
 <div id="calcView" class="hide">
   <section class="card">
@@ -212,6 +250,7 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
       kv(c, 'Жами қайтарилади', fmt(k.jami_tolov) + ' сўм');
       if (k.foiz_usd != null) kv(c, 'Фоиз долларда', '$' + fmt(k.foiz_usd));
     }
+    else if (k.tur === 'ombor') omborCard(c, k);
     if (k.kurs) c.appendChild(el('div', 't', 'Курс: 1 доллар ' + String(k.kurs).replace('.', ',') + ' сўм'));
     return c;
   }
@@ -306,8 +345,14 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
       (j.partiyalar || []).forEach(function (p) {
         var s = el('button', 's', p.nom); s.type = 'button';
         s.appendChild(el('small', '', p.sana + ' · ' + [p.mis_kg ? kg(p.mis_kg) + ' кг мис' : '', p.alyumin_kg ? kg(p.alyumin_kg) + ' кг алюмин' : ''].filter(Boolean).join(', ')));
-        s.addEventListener('click', function () { $('saved').classList.remove('on'); send('«' + p.nom + '» рўйхатини (' + p.sana + ') қайта кўрсат'); });
-        b.appendChild(s);
+        if (p.omborda) s.lastChild.textContent += ' · омборда';
+        s.addEventListener('click', function () { $('saved').classList.remove('on'); tab('chat'); send('«' + p.nom + '» рўйхатини (' + p.sana + ') қайта кўрсат'); });
+        var row = el('div', 'srow'), x = el('button', 'sdel', 'ўчириш'); x.type = 'button';
+        x.addEventListener('click', function () {
+          if (x.getAttribute('data-sure') !== '1') { x.setAttribute('data-sure', '1'); x.textContent = 'аниқми?'; return; }
+          post({ partiya_ochir: p.id }).then(function (j) { if (j.xato) { x.textContent = 'бўлмади'; b.insertBefore(el('p', 'note', j.xato), row.nextSibling); } else row.remove(); });
+        });
+        row.appendChild(s); row.appendChild(x); b.appendChild(row);
       });
       if ((j.eslatmalar || []).length) {
         b.appendChild(el('p', 'sh', 'Эслаб қолганларим'));
@@ -327,12 +372,108 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
 
   /* ---------- бўлимлар ---------- */
   function tab(t) {
-    var c = t === 'calc';
-    $('calcView').classList.toggle('hide', !c); $('chatView').classList.toggle('hide', c);
-    $('tCalc').classList.toggle('on', c); $('tChat').classList.toggle('on', !c);
-    LS.set('kabel_tab', c ? 'calc' : 'chat');
-    if (!c) log.scrollTop = log.scrollHeight;
+    if (t !== 'calc' && t !== 'ombor') t = 'chat';
+    [['chat', 'chatView', 'tChat'], ['calc', 'calcView', 'tCalc'], ['ombor', 'omborView', 'tOmbor']].forEach(function (x) {
+      $(x[1]).classList.toggle('hide', x[0] !== t); $(x[2]).classList.toggle('on', x[0] === t);
+    });
+    LS.set('kabel_tab', t);
+    if (t === 'chat') log.scrollTop = log.scrollHeight;
+    if (t === 'ombor') loadOmbor();
   }
+  $('tOmbor').addEventListener('click', function () { tab('ombor'); });
+  function post(body) {
+    return fetch('/api/kabel', { method: 'POST', headers: { 'content-type': 'application/json', 'x-kabel-kalit': key }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); }).catch(function () { return { xato: 'Интернет билан муаммо. Қайта уриниб кўринг.' }; });
+  }
+
+  /* ---------- омбор ---------- */
+  function omborCard(c, k) {
+    if (k.bosh) { c.appendChild(el('div', 't', 'Омбор бўш. Сотиб олганингизни «Олдим» деб ёзинг ёки ёрдамчига айтинг: «Жиззах рўйхатини 600 мингга олдим».')); return; }
+    c.appendChild(el('div', 't', 'Омборда'));
+    c.appendChild(el('div', 'big', kg(k.mis_kg) + ' кг мис'));
+    if (k.alyumin_kg > 0) c.appendChild(el('div', 'big', kg(k.alyumin_kg) + ' кг алюмин'));
+    kv(c, 'Бугун туради', k.som != null ? fmt(k.som) + ' сўм' : 'нархни ёзинг');
+    if (k.usd != null) kv(c, 'Долларда', '$' + fmt(k.usd));
+    if (k.farq_usd != null && k.farq_usd !== 0) c.appendChild(el('div', 'v ' + (k.farq_usd > 0 ? 'ok' : 'bad'), (k.farq_usd > 0 ? '+$' : '−$') + fmt(Math.abs(k.farq_usd)) + ' (' + k.oldingi.sana + ' дан бери)'));
+    if (k.ketgan_usd) kv(c, 'Харидга кетган', '$' + fmt(k.ketgan_usd));
+    if (k.tushgan_usd) kv(c, 'Сотувдан тушган', '$' + fmt(k.tushgan_usd));
+    if (k.natija_usd != null) kv(c, 'Ҳозирги натижа', (k.natija_usd >= 0 ? '+$' : '−$') + fmt(Math.abs(k.natija_usd)));
+  }
+  var oAmal = 'kirim', oMetal = 'mis', oValyuta = 'usd', oData = null;
+  function segPick(id, attr, fn) {
+    $(id).addEventListener('click', function (e) {
+      var v = e.target.getAttribute(attr); if (!v) return;
+      Array.prototype.forEach.call(this.children, function (b) { b.classList.toggle('on', b.getAttribute(attr) === v); }); fn(v);
+    });
+  }
+  function oForm() {
+    var lots = oAmal === 'kirim' ? ((oData && oData.partiyalar) || []).filter(function (p) { return !p.omborda; }) : [];
+    var sel = $('oLot'), cur = sel.value; sel.textContent = '';
+    lots.forEach(function (p) { var o = el('option', '', p.nom + ' (' + [p.mis_kg ? kg(p.mis_kg) + ' кг мис' : '', p.alyumin_kg ? kg(p.alyumin_kg) + ' кг алюмин' : ''].filter(Boolean).join(', ') + ')'); o.value = p.id; sel.appendChild(o); });
+    var m = el('option', '', 'Қўлда ёзаман'); m.value = ''; sel.appendChild(m);
+    if (Array.prototype.some.call(sel.options, function (o) { return o.value === cur; })) sel.value = cur;
+    var lotMode = oAmal === 'kirim' && lots.length > 0;
+    $('oLotW').classList.toggle('hide', !lotMode);
+    $('oManual').classList.toggle('hide', lotMode && sel.value !== '');
+    $('oSumL').textContent = oAmal === 'kirim' ? 'Қанчага олдим (жами)' : 'Қанча пул тушди (жами)';
+  }
+  function renderOmbor(j) {
+    oData = j;
+    var box = $('oMain'); box.textContent = ''; omborCard(box, j.ombor);
+    if (j.ombor.kurs) box.appendChild(el('div', 't', 'Курс: 1 доллар ' + String(j.ombor.kurs).replace('.', ',') + ' сўм'));
+    var n = j.narx || {};
+    if (document.activeElement !== $('oCu')) $('oCu').value = n.mis ? fmt(n.mis) : '';
+    if (document.activeElement !== $('oAl')) $('oAl').value = n.alyumin ? fmt(n.alyumin) : '';
+    var jh = j.jahon, t = '';
+    if (jh && jh.mis_usd_kg) {
+      t = 'Жаҳон биржасида мис: 1 кг $' + String(jh.mis_usd_kg).replace('.', ',') + ' (' + jh.manba + ', ' + jh.sana + ')';
+      if (jh.farq_foiz != null) t += ', олдинги кундан ' + (jh.farq_foiz >= 0 ? '+' : '') + String(jh.farq_foiz).replace('.', ',') + '%';
+      t += '.';
+      if (n.mis && j.ombor.kurs) t += ' Сизнинг нархингиз шунинг ' + Math.round(n.mis / (jh.mis_usd_kg * j.ombor.kurs) * 100) + ' фоизи.';
+    } else t = 'Жаҳон биржаси нархини ҳозир олиб бўлмади.';
+    $('oJahon').textContent = t;
+    var l = $('oList'); l.textContent = '';
+    if (!(j.harakat || []).length) l.appendChild(el('p', 'note', 'Ҳали ёзув йўқ.'));
+    (j.harakat || []).forEach(function (x) {
+      var r = el('div', 'h'), d = el('div');
+      d.appendChild(el('b', x.tur === 'kirim' ? 'in' : 'out', (x.tur === 'kirim' ? 'Олдим: ' : 'Сотдим: ') + kg(x.kg) + ' кг ' + (x.metall === 'alyumin' ? 'алюмин' : 'мис')));
+      d.appendChild(el('small', '', x.sana + (x.som ? ' · ' + fmt(x.som) + ' сўм' : x.usd ? ' · $' + fmt(x.usd) : '') + (x.izoh ? ' · ' + x.izoh : '')));
+      var del = el('button', '', 'ўчириш'); del.type = 'button';
+      del.addEventListener('click', function () {
+        if (del.getAttribute('data-sure') !== '1') { del.setAttribute('data-sure', '1'); del.textContent = 'аниқми?'; return; }
+        post({ ombor: { amal: 'ochir', id: x.id } }).then(function (q) { if (q.xato) $('oMsg').textContent = q.xato; else renderOmbor(q); });
+      });
+      r.appendChild(d); r.appendChild(del); l.appendChild(r);
+    });
+    oForm();
+  }
+  function oFail(m) { var b = $('oMain'); b.textContent = ''; b.appendChild(el('div', 't', m)); }
+  function loadOmbor() {
+    if (!key) { oFail('Кириш ҳаволаси керак.'); return; }
+    fetch('/api/kabel', { headers: { 'x-kabel-kalit': key } }).then(function (r) { return r.json(); })
+      .then(function (j) { if (j.ombor) renderOmbor(j); else oFail(j.xato || 'Юклаб бўлмади.'); })
+      .catch(function () { oFail('Юклаб бўлмади. Қайта уриниб кўринг.'); });
+  }
+  segPick('oSeg', 'data-a', function (v) { oAmal = v; oForm(); });
+  segPick('oMet', 'data-m', function (v) { oMetal = v; });
+  segPick('oVal', 'data-v', function (v) { oValyuta = v; });
+  $('oLot').addEventListener('change', oForm);
+  $('oPrice').addEventListener('click', function () {
+    var b = this; b.disabled = true;
+    post({ narx: { mis: num('oCu'), alyumin: num('oAl') } }).then(function (j) { b.disabled = false; if (j.xato) $('oJahon').textContent = j.xato; else renderOmbor(j); });
+  });
+  $('oAdd').addEventListener('click', function () {
+    var b = this, a = { amal: oAmal, summa: num('oSum'), valyuta: oValyuta, izoh: $('oNote').value };
+    if (oAmal === 'kirim' && !$('oLotW').classList.contains('hide') && $('oLot').value) a.partiya_id = $('oLot').value;
+    else { a.metall = oMetal; a.kg = num('oKg'); }
+    b.disabled = true; $('oMsg').textContent = 'Ёзиляпти…';
+    post({ ombor: a }).then(function (j) {
+      b.disabled = false;
+      if (j.xato) { $('oMsg').textContent = j.xato; return; }
+      $('oMsg').textContent = 'Ёзилди.'; ['oKg', 'oSum', 'oNote'].forEach(function (i) { $(i).value = ''; }); renderOmbor(j);
+    });
+  });
+
   $('tChat').addEventListener('click', function () { tab('chat'); });
   $('tCalc').addEventListener('click', function () { tab('calc'); });
 
@@ -416,7 +557,7 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
     if (!$('cAl').value && n.alyumin) $('cAl').value = fmt(n.alyumin);
     calc(); metal();
   }).catch(function () {});
-  if (LS.get('kabel_tab') === 'calc') tab('calc');
+  tab(LS.get('kabel_tab') || 'chat');
 })();
 </script>
 </body>
