@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Кабель ёрдамчи</title>
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#17202a;--mute:#5d6b78;--line:#d5dce3;--cu:#b3591f;--cu-soft:#f6e6da;--ok:#1d7a4c;--ok-soft:#dff3e8;--bad:#b3261e;--bad-soft:#fde8e6;--me:#1f2a35;--me-ink:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12171c;--card:#1b232b;--ink:#eef2f5;--mute:#9aa8b5;--line:#2e3943;--cu:#e08a4f;--cu-soft:#3a2a20;--ok:#58c98d;--ok-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1c1a;--me:#e08a4f;--me-ink:#12171c}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+header h1{font-size:18px;margin:0}
+header button{border:1px solid var(--line);background:none;border-radius:99px;padding:7px 12px;font-size:14px;font-weight:600;cursor:pointer}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:var(--me);color:var(--me-ink);border-bottom-right-radius:4px}
+.m.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.m.err{align-self:flex-start;background:var(--bad-soft);color:var(--bad)}
+.m img{display:block;max-width:160px;max-height:160px;border-radius:8px;margin-bottom:6px}
+.wait{align-self:flex-start;color:var(--mute);font-size:14px;padding:4px 6px}
+.hello{margin:auto 0;display:flex;flex-direction:column;gap:12px}
+.hello h2{font-size:22px;margin:0}
+.hello p{margin:0;color:var(--mute)}
+.chips{display:flex;flex-direction:column;gap:8px}
+.chips button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer}
+.k{align-self:stretch;background:var(--card);border:1px solid var(--cu);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.k .t{font-size:13px;color:var(--mute)}
+.k .big{font:800 30px/1.1 system-ui,sans-serif;color:var(--cu)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid var(--line)}
+.kv span{color:var(--mute)}
+.kv b{text-align:right}
+.v{border-radius:12px;padding:10px 12px;font-weight:700}
+.v.ok{background:var(--ok-soft);color:var(--ok)}
+.v.bad{background:var(--bad-soft);color:var(--bad)}
+.k details summary{cursor:pointer;color:var(--cu);font-weight:600;font-size:14px}
+.rows{max-height:260px;overflow-y:auto;margin-top:6px}
+.r{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.r span{min-width:0;overflow-wrap:anywhere}
+.r small{color:var(--mute)}
+.r b{white-space:nowrap}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 11px;font-size:14px;cursor:pointer}
+form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+#txt{flex:1;min-height:44px;max-height:160px;resize:none;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px}
+.ib{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.ib.send{background:var(--cu);border-color:var(--cu);color:#fff}
+.ib:disabled{opacity:.5;cursor:default}
+.ib svg{width:22px;height:22px}
+#thumbs{display:flex;gap:6px;padding:0 12px;background:var(--card)}
+#thumbs:not(:empty){padding-top:8px}
+#thumbs div{position:relative}
+#thumbs img{width:56px;height:56px;object-fit:cover;border-radius:8px;display:block}
+#thumbs button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:14px;line-height:1;cursor:pointer}
+#saved{position:fixed;inset:0;background:var(--bg);z-index:5;display:none;flex-direction:column;max-width:560px;margin:0 auto}
+#saved.on{display:flex}
+#savedBody{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;width:100%}
+.s small{display:block;color:var(--mute)}
+.sh{font-weight:700;margin:8px 0 0}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Кабель ёрдамчи</h1>
+  <button type="button" id="openSaved">Сақланганлар</button>
+</header>
+
+<div id="log" aria-live="polite">
+  <div class="hello" id="hello">
+    <h2>Нима ҳисоблаймиз?</h2>
+    <p>Оддий ёзинг ёки рўйхатнинг расмини ташланг. Мис, алюмин, сўм ва долларни ўзим ҳисоблайман. Ҳисоблар сақланиб боради.</p>
+    <div class="chips">
+      <button type="button" data-q="ВВГ 3х185+1х95 дан қанча мис чиқади?">ВВГ 3х185+1х95 дан қанча мис чиқади?</button>
+      <button type="button" data-q="АВВГ 4х120 кабелдан 2 000 метр бор. Алюмин 33 000 сўмдан. Неча пул бўлади?">АВВГ 4х120 дан 2 000 метр, алюмин 33 000 дан</button>
+      <button type="button" data-q="54 та алюмин рулон, ҳар бири 418 кг. 33 000 сўмдан долларда қанча бўлади?">54 та алюмин рулон, ҳар бири 418 кг</button>
+    </div>
+  </div>
+</div>
+
+<div id="thumbs"></div>
+<form id="f">
+  <input type="file" id="file" accept="image/*" multiple class="hide">
+  <button type="button" class="ib" id="attach" aria-label="Расм қўшиш"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></button>
+  <textarea id="txt" rows="1" placeholder="Ёзинг ёки рўйхатни ташланг" aria-label="Хабар"></textarea>
+  <button type="submit" class="ib send" id="send" aria-label="Юбориш"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+</form>
+
+<section id="saved" aria-label="Сақланганлар">
+  <header><h1>Сақланганлар</h1><button type="button" id="closeSaved">Ёпиш</button></header>
+  <div id="savedBody"></div>
+</section>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var fmt = function (n) { var s = String(Math.round(n)), o = ''; for (var i = 0; i < s.length; i++) { if (i && (s.length - i) % 3 === 0 && s[i - 1] !== '-') o += ' '; o += s[i]; } return o; };
+  var kg = function (n) { return n >= 100 ? fmt(n) : String(+Number(n).toFixed(2)).replace('.', ','); };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  /* кириш калити: ҳаволадаги # дан олинади ва телефонда сақланади */
+  var key = (location.hash || '').replace(/^#/, '');
+  if (/^[0-9a-f]{16,64}$/.test(key)) { LS.set('kabel_kalit', key); history.replaceState(null, '', location.pathname); } else key = LS.get('kabel_kalit') || '';
+
+  var log = $('log'), txt = $('txt'), busy = false, imgs = [], hist = [];
+  try { hist = JSON.parse(LS.get('kabel_tarix') || '[]') || []; } catch (e) { hist = []; }
+
+  function kv(parent, a, b) { var d = el('div', 'kv'); d.appendChild(el('span', '', a)); d.appendChild(el('b', '', b)); parent.appendChild(d); }
+  function card(k) {
+    var c = el('div', 'k');
+    if (k.tur === 'partiya') {
+      c.appendChild(el('div', 't', k.nom + (k.qator > 1 ? ' · ' + k.qator + ' та кабель' : '')));
+      if (k.mis_kg > 0) c.appendChild(el('div', 'big', kg(k.mis_kg) + ' кг мис'));
+      if (k.alyumin_kg > 0) c.appendChild(el('div', 'big', kg(k.alyumin_kg) + ' кг алюмин'));
+      if (k.mis_kg > 0 && k.mis_narxi) kv(c, 'Мис нархи', fmt(k.mis_narxi) + ' сўм/кг');
+      if (k.alyumin_kg > 0 && k.alyumin_narxi) kv(c, 'Алюмин нархи', fmt(k.alyumin_narxi) + ' сўм/кг');
+      if (k.som != null) kv(c, 'Сўмда', fmt(k.som) + ' сўм'); else kv(c, 'Пули', 'нархни айтинг');
+      if (k.usd != null) kv(c, 'Долларда', '$' + fmt(k.usd));
+      if (k.foyda_usd != null) {
+        kv(c, 'Харид нархи', '$' + fmt(k.xarid_usd));
+        if (k.xarajat_usd) kv(c, 'Харажатлар', '$' + fmt(k.xarajat_usd));
+        c.appendChild(el('div', 'v ' + (k.foyda_usd >= 0 ? 'ok' : 'bad'), (k.foyda_usd >= 0 ? 'Фойда $' : 'Зарар $') + fmt(Math.abs(k.foyda_usd))));
+      }
+      if (k.oqilmagan && k.oqilmagan.length) c.appendChild(el('div', 'v bad', k.oqilmagan.length + ' та қаторни тушунмадим: ' + k.oqilmagan.slice(0, 3).join('; ')));
+      if (k.rows && k.rows.length > 1) {
+        var d = el('details'); d.appendChild(el('summary', '', 'Қайси кабелда қанча'));
+        var rs = el('div', 'rows');
+        k.rows.forEach(function (r) {
+          var row = el('div', 'r'), s = el('span', '', r.kabel + ' ');
+          s.appendChild(el('small', '', fmt(r.metr) + ' м' + (r.metall === 'alyumin' ? ' · алюмин' : '')));
+          row.appendChild(s); row.appendChild(el('b', '', kg(r.kg) + ' кг')); rs.appendChild(row);
+        });
+        d.appendChild(rs); c.appendChild(d);
+      } else if (k.rows && k.rows.length === 1) kv(c, '1 метрида', kg(k.rows[0].kg1) + ' кг');
+      if (k.qator > 1) {
+        var q = el('div', 'quick');
+        [['Бошқа нархда', 'Шу рўйхатни мис ... сўмдан қайта ҳисобла'], ['Фойдани ҳисобла', 'Шу рўйхатни ... долларга оляпман. Фойда қанча?']].forEach(function (x) {
+          var b = el('button', '', x[0]); b.type = 'button'; b.addEventListener('click', function () { txt.value = x[1]; txt.focus(); grow(); }); q.appendChild(b);
+        });
+        c.appendChild(q);
+      }
+    } else if (k.tur === 'hisob') {
+      c.appendChild(el('div', 't', k.izoh));
+      c.appendChild(el('div', 'big', fmt(k.natija) === String(k.natija) || Math.abs(k.natija) >= 100 ? fmt(k.natija) + (k.birlik ? ' ' + k.birlik : '') : String(k.natija).replace('.', ',') + (k.birlik ? ' ' + k.birlik : '')));
+      if (k.usd != null) kv(c, 'Долларда', '$' + fmt(k.usd));
+    } else if (k.tur === 'kredit') {
+      c.appendChild(el('div', 't', 'Кредит: ' + fmt(k.summa) + ' сўм, ' + k.yillik_foiz + '%, ' + k.oy + ' ой'));
+      c.appendChild(el('div', 'big', fmt(k.foiz_jami) + ' сўм фоиз'));
+      if (k.oylik_tolov) kv(c, 'Ойлик тўлов', fmt(k.oylik_tolov) + ' сўм');
+      if (k.birinchi_oy) { kv(c, 'Биринчи ой', fmt(k.birinchi_oy) + ' сўм'); kv(c, 'Охирги ой', fmt(k.oxirgi_oy) + ' сўм'); }
+      kv(c, 'Жами қайтарилади', fmt(k.jami_tolov) + ' сўм');
+      if (k.foiz_usd != null) kv(c, 'Фоиз долларда', '$' + fmt(k.foiz_usd));
+    }
+    if (k.kurs) c.appendChild(el('div', 't', 'Курс: 1 доллар ' + String(k.kurs).replace('.', ',') + ' сўм'));
+    return c;
+  }
+  function show(m) {
+    var h = $('hello'); if (h) h.remove();
+    if (m.rol === 'men') {
+      var d = el('div', 'm me');
+      (m.rasm || []).forEach(function (src) { var i = new Image(); i.src = src; i.alt = 'Юборилган расм'; d.appendChild(i); });
+      if (m.rasmSoni && !m.rasm) d.appendChild(el('div', '', '[' + m.rasmSoni + ' та расм]'));
+      d.appendChild(document.createTextNode(m.matn || ''));
+      log.appendChild(d);
+    } else if (m.rol === 'xato') log.appendChild(el('div', 'm err', m.matn));
+    else {
+      (m.kartalar || []).forEach(function (k) { log.appendChild(card(k)); });
+      if (m.matn) log.appendChild(el('div', 'm ai', m.matn));
+    }
+    log.scrollTop = log.scrollHeight;
+  }
+  function keep() { LS.set('kabel_tarix', JSON.stringify(hist.slice(-30))); }
+  hist.forEach(show);
+
+  function grow() { txt.style.height = 'auto'; txt.style.height = Math.min(txt.scrollHeight, 160) + 'px'; }
+  txt.addEventListener('input', grow);
+  txt.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !('ontouchstart' in window)) { e.preventDefault(); send(); } });
+
+  /* расмни кичрайтириб JPEG қилиш */
+  function shrink(file) {
+    return new Promise(function (res) {
+      var u = URL.createObjectURL(file), i = new Image();
+      i.onload = function () {
+        var s = Math.min(1, 1568 / Math.max(i.width, i.height)), c = document.createElement('canvas');
+        c.width = Math.round(i.width * s); c.height = Math.round(i.height * s);
+        c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', 0.85));
+      };
+      i.onerror = function () { URL.revokeObjectURL(u); res(null); };
+      i.src = u;
+    });
+  }
+  function thumbs() {
+    var t = $('thumbs'); t.textContent = '';
+    imgs.forEach(function (src, n) {
+      var d = el('div'), i = new Image(), b = el('button', '', '×');
+      i.src = src; i.alt = 'Танланган расм'; b.type = 'button'; b.setAttribute('aria-label', 'Расмни олиб ташлаш');
+      b.addEventListener('click', function () { imgs.splice(n, 1); thumbs(); });
+      d.appendChild(i); d.appendChild(b); t.appendChild(d);
+    });
+  }
+  $('attach').addEventListener('click', function () { $('file').click(); });
+  $('file').addEventListener('change', function () {
+    var fs = Array.prototype.slice.call(this.files, 0, 3 - imgs.length); this.value = '';
+    Promise.all(fs.map(shrink)).then(function (a) { a.forEach(function (x) { if (x && imgs.length < 3) imgs.push(x); }); thumbs(); });
+  });
+
+  function send(text) {
+    if (busy) return;
+    var matn = (text != null ? text : txt.value).trim(), rasm = imgs.slice();
+    if (!matn && !rasm.length) return;
+    if (!key) { show({ rol: 'xato', matn: 'Кириш ҳаволаси керак. Сизга юборилган ҳаволани очинг.' }); return; }
+    var tarix = hist.filter(function (m) { return m.rol !== 'xato'; }).slice(-10).map(function (m) {
+      return { rol: m.rol === 'men' ? 'men' : 'yordamchi', matn: m.rol === 'men' ? (m.matn || '[расм]') : (m.matn || 'Ҳисоб тайёр.') };
+    });
+    var mine = { rol: 'men', matn: matn, rasm: rasm.length ? rasm : undefined };
+    show(mine); hist.push({ rol: 'men', matn: matn, rasmSoni: rasm.length || undefined }); keep();
+    txt.value = ''; imgs = []; thumbs(); grow();
+    busy = true; $('send').disabled = true;
+    var w = el('div', 'wait', 'Ҳисоблаяпман…'); log.appendChild(w); log.scrollTop = log.scrollHeight;
+    fetch('/api/kabel', { method: 'POST', headers: { 'content-type': 'application/json', 'x-kabel-kalit': key }, body: JSON.stringify({ xabar: matn, tarix: tarix, rasmlar: rasm }) })
+      .then(function (r) { return r.json().catch(function () { return { xato: 'Жавобни ўқиб бўлмади. Қайта уриниб кўринг.' }; }); })
+      .catch(function () { return { xato: 'Интернет билан муаммо. Қайта уриниб кўринг.' }; })
+      .then(function (j) {
+        w.remove(); busy = false; $('send').disabled = false;
+        var m = j.xato ? { rol: 'xato', matn: j.xato } : { rol: 'yordamchi', matn: j.matn, kartalar: j.kartalar || [] };
+        show(m); if (!j.xato) { hist.push(m); keep(); }
+      });
+  }
+  $('f').addEventListener('submit', function (e) { e.preventDefault(); send(); });
+  log.addEventListener('click', function (e) { var q = e.target.getAttribute && e.target.getAttribute('data-q'); if (q) send(q); });
+
+  /* сақланганлар */
+  $('openSaved').addEventListener('click', function () {
+    var b = $('savedBody'); b.textContent = ''; $('saved').classList.add('on');
+    if (!key) { b.appendChild(el('p', '', 'Кириш ҳаволаси керак.')); return; }
+    b.appendChild(el('p', '', 'Юкланяпти…'));
+    fetch('/api/kabel', { headers: { 'x-kabel-kalit': key } }).then(function (r) { return r.json(); }).then(function (j) {
+      b.textContent = '';
+      if (j.xato) { b.appendChild(el('p', '', j.xato)); return; }
+      var n = j.narx || {};
+      if (n.mis || n.alyumin) b.appendChild(el('p', '', 'Охирги нархлар: ' + [n.mis ? 'мис ' + fmt(n.mis) : '', n.alyumin ? 'алюмин ' + fmt(n.alyumin) : ''].filter(Boolean).join(', ') + ' сўм/кг'));
+      b.appendChild(el('p', 'sh', 'Рўйхатлар'));
+      if (!(j.partiyalar || []).length) b.appendChild(el('p', '', 'Ҳали йўқ. Рўйхат ҳисобланса, шу ерда сақланади.'));
+      (j.partiyalar || []).forEach(function (p) {
+        var s = el('button', 's', p.nom); s.type = 'button';
+        s.appendChild(el('small', '', p.sana + ' · ' + [p.mis_kg ? kg(p.mis_kg) + ' кг мис' : '', p.alyumin_kg ? kg(p.alyumin_kg) + ' кг алюмин' : ''].filter(Boolean).join(', ')));
+        s.addEventListener('click', function () { $('saved').classList.remove('on'); send('«' + p.nom + '» рўйхатини (' + p.sana + ') қайта кўрсат'); });
+        b.appendChild(s);
+      });
+      if ((j.eslatmalar || []).length) {
+        b.appendChild(el('p', 'sh', 'Эслаб қолганларим'));
+        j.eslatmalar.forEach(function (e) { var d = el('div', 's', e.matn); d.style.cursor = 'default'; d.appendChild(el('small', '', e.sana)); b.appendChild(d); });
+      }
+    }).catch(function () { b.textContent = ''; b.appendChild(el('p', '', 'Юклаб бўлмади. Қайта уриниб кўринг.')); });
+  });
+  $('closeSaved').addEventListener('click', function () { $('saved').classList.remove('on'); });
+})();
+</script>
+</body>
+</html>
