@@ -45,6 +45,25 @@ header button{border:1px solid var(--line);background:none;border-radius:99px;pa
 .r b{white-space:nowrap}
 .quick{display:flex;gap:6px;flex-wrap:wrap}
 .quick button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 11px;font-size:14px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;border-radius:10px;padding:10px;font-weight:700;color:var(--mute);cursor:pointer}
+.tabs button.on{background:var(--cu-soft);color:var(--cu)}
+#chatView{flex:1;min-height:0;display:flex;flex-direction:column}
+#calcView{flex:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.card h2{font-size:17px;margin:0}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f>span{font-size:14px;color:var(--mute)}
+.f input,.f textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;font-size:17px;font-weight:600}
+.f textarea{min-height:120px;resize:vertical;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.f small{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:9px;padding:9px;font-weight:600;color:var(--mute);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.save{border:0;border-radius:12px;padding:13px;font-weight:700;background:var(--cu);color:#fff;cursor:pointer}
+.save:disabled{opacity:.5}
+.note{font-size:13px;color:var(--mute);margin:0}
 form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
 #txt{flex:1;min-height:44px;max-height:160px;resize:none;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px}
 .ib{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer}
@@ -72,6 +91,40 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
   <button type="button" id="openSaved">Сақланганлар</button>
 </header>
 
+<nav class="tabs" aria-label="Бўлимлар">
+  <button type="button" id="tChat" class="on">Ёрдамчи</button>
+  <button type="button" id="tCalc">Калькулятор</button>
+</nav>
+
+<div id="calcView" class="hide">
+  <section class="card">
+    <label class="f"><span>Кабель ва метри</span>
+      <textarea id="cList" spellcheck="false" placeholder="ВВГ 3x2.5 400&#10;АВВГ 4x16 250"></textarea>
+      <small>Битта ёки бир нечта қатор. Алюмин кабелни ўзи танийди (АВВГ, СИП).</small></label>
+    <div class="two">
+      <label class="f"><span>Мис, 1 кг</span><input id="cCu" inputmode="numeric" placeholder="125 000"></label>
+      <label class="f"><span>Алюмин, 1 кг</span><input id="cAl" inputmode="numeric" placeholder="33 000"></label>
+    </div>
+  </section>
+  <section class="k" id="cRes" aria-live="polite"></section>
+  <section class="card">
+    <label class="f"><span>Номи (ихтиёрий)</span><input id="cName" autocomplete="off" placeholder="масалан Жиззах рўйхати"></label>
+    <button type="button" class="save" id="cSave">Сақлаш</button>
+    <p class="note" id="cSaveNote">Сақланса, «Сақланганлар»да туради ва ёрдамчи ҳам уни кўради.</p>
+  </section>
+  <section class="card">
+    <h2>Тайёр металл: рулон, лом</h2>
+    <div class="seg" id="mSeg"><button type="button" class="on" data-m="mis">Мис</button><button type="button" data-m="alyumin">Алюмин</button></div>
+    <div class="two">
+      <label class="f"><span>Неча кг</span><input id="mKg" inputmode="decimal" placeholder="418"></label>
+      <label class="f"><span>Нечта</span><input id="mN" inputmode="numeric" value="1"></label>
+    </div>
+    <div class="k" id="mRes"></div>
+  </section>
+  <p class="note" id="cKurs"></p>
+</div>
+
+<div id="chatView">
 <div id="log" aria-live="polite">
   <div class="hello" id="hello">
     <h2>Нима ҳисоблаймиз?</h2>
@@ -91,6 +144,7 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
   <textarea id="txt" rows="1" placeholder="Ёзинг ёки рўйхатни ташланг" aria-label="Хабар"></textarea>
   <button type="submit" class="ib send" id="send" aria-label="Юбориш"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </form>
+</div>
 
 <section id="saved" aria-label="Сақланганлар">
   <header><h1>Сақланганлар</h1><button type="button" id="closeSaved">Ёпиш</button></header>
@@ -270,6 +324,99 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
     }).catch(function () { b.textContent = ''; b.appendChild(el('p', '', 'Юклаб бўлмади. Қайта уриниб кўринг.')); });
   });
   $('closeSaved').addEventListener('click', function () { $('saved').classList.remove('on'); });
+
+  /* ---------- бўлимлар ---------- */
+  function tab(t) {
+    var c = t === 'calc';
+    $('calcView').classList.toggle('hide', !c); $('chatView').classList.toggle('hide', c);
+    $('tCalc').classList.toggle('on', c); $('tChat').classList.toggle('on', !c);
+    LS.set('kabel_tab', c ? 'calc' : 'chat');
+    if (!c) log.scrollTop = log.scrollHeight;
+  }
+  $('tChat').addEventListener('click', function () { tab('chat'); });
+  $('tCalc').addEventListener('click', function () { tab('calc'); });
+
+  /* ---------- калькулятор (серверсиз, шу заҳоти) ---------- */
+  var kurs = null, mMetal = 'mis';
+  var num = function (id) { var v = parseFloat(String($(id).value || '').replace(/\s/g, '').replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
+  function parseList(text) {
+    var rows = [], bad = [];
+    String(text || '').split(/\r?\n/).forEach(function (raw) {
+      var line = raw.replace(/\t+/g, ' ; ').trim(); if (!line) return;
+      var re = /(\d+)\s*[xх×*]\s*(\d+(?:[.,]\d+)?)/gi, m, a = 0, first = -1, end = -1;
+      while ((m = re.exec(line))) { if (first < 0) first = m.index; a += +m[1] * parseFloat(m[2].replace(',', '.')); end = re.lastIndex; }
+      if (first < 0) { bad.push(line); return; }
+      var e = line.slice(end).match(/^\s*\/\s*(\d+(?:[.,]\d+)?)/);
+      if (e) { a += parseFloat(e[1].replace(',', '.')); end += e[0].length; }
+      var l = line.slice(end).match(/\d{1,3}(?: \d{3})+(?![\d.,])|\d+(?:[.,]\d+)?/);
+      var metr = l ? parseFloat(l[0].replace(/ /g, '').replace(',', '.')) : 0;
+      if (!(metr > 0)) { bad.push(line); return; }
+      var kabel = line.slice(0, end).replace(/^\d+[\s.);]+(?=\D)/, '').trim(), al = /^\s*(а|a|сип|sip)/i.test(kabel);
+      rows.push({ kabel: kabel, metr: metr, metall: al ? 'alyumin' : 'mis', kg: a * (al ? 2.7 : 8.9) / 1000 * metr });
+    });
+    return { rows: rows, bad: bad };
+  }
+  function sum(rows, mt) { return rows.filter(function (r) { return r.metall === mt; }).reduce(function (a, r) { return a + r.kg; }, 0); }
+  var calcRows = [];
+  function calc() {
+    var p = parseList($('cList').value), cu = sum(p.rows, 'mis'), al = sum(p.rows, 'alyumin'), pc = num('cCu'), pa = num('cAl'), box = $('cRes');
+    calcRows = p.rows; box.textContent = '';
+    LS.set('kabel_calc', JSON.stringify({ l: $('cList').value, cu: $('cCu').value, al: $('cAl').value }));
+    if (!p.rows.length) { box.appendChild(el('div', 't', p.bad.length ? 'Қаторни тушунмадим. Масалан: ВВГ 3x2.5 400' : 'Кабель ва метрини ёзинг. Жавоб шу ерда чиқади.')); $('cSave').disabled = true; return; }
+    $('cSave').disabled = false;
+    if (cu > 0) box.appendChild(el('div', 'big', kg(cu) + ' кг мис'));
+    if (al > 0) box.appendChild(el('div', 'big', kg(al) + ' кг алюмин'));
+    var need = (cu > 0 && !pc) || (al > 0 && !pa), som = cu * pc + al * pa;
+    kv(box, 'Сўмда', need ? 'нархни ёзинг' : fmt(som) + ' сўм');
+    if (!need && kurs) kv(box, 'Долларда', '$' + fmt(som / kurs.kurs));
+    if (p.bad.length) box.appendChild(el('div', 'v bad', p.bad.length + ' та қаторни тушунмадим: ' + p.bad.slice(0, 3).join('; ')));
+    if (p.rows.length > 1) {
+      var d = el('details'); d.appendChild(el('summary', '', 'Қайси кабелда қанча')); var rs = el('div', 'rows');
+      p.rows.slice().sort(function (x, y) { return y.kg - x.kg; }).forEach(function (r) {
+        var row = el('div', 'r'), s = el('span', '', r.kabel + ' ');
+        s.appendChild(el('small', '', fmt(r.metr) + ' м' + (r.metall === 'alyumin' ? ' · алюмин' : ''))); row.appendChild(s); row.appendChild(el('b', '', kg(r.kg) + ' кг')); rs.appendChild(row);
+      });
+      d.appendChild(rs); box.appendChild(d);
+    } else kv(box, '1 метрида', kg(p.rows[0].kg / p.rows[0].metr) + ' кг');
+  }
+  function metal() {
+    var w = num('mKg') * (num('mN') || 1), pr = mMetal === 'mis' ? num('cCu') : num('cAl'), box = $('mRes'); box.textContent = '';
+    if (!w) { box.appendChild(el('div', 't', 'Оғирлигини ёзинг.')); return; }
+    box.appendChild(el('div', 'big', kg(w) + ' кг ' + (mMetal === 'mis' ? 'мис' : 'алюмин')));
+    kv(box, 'Сўмда', pr ? fmt(w * pr) + ' сўм' : 'юқорида нархни ёзинг');
+    if (pr && kurs) kv(box, 'Долларда', '$' + fmt(w * pr / kurs.kurs));
+  }
+  ['cList', 'cCu', 'cAl'].forEach(function (i) { $(i).addEventListener('input', function () { calc(); metal(); }); });
+  ['mKg', 'mN'].forEach(function (i) { $(i).addEventListener('input', metal); });
+  $('mSeg').addEventListener('click', function (e) {
+    var m = e.target.getAttribute('data-m'); if (!m) return; mMetal = m;
+    Array.prototype.forEach.call(this.children, function (b) { b.classList.toggle('on', b.getAttribute('data-m') === m); }); metal();
+  });
+  $('cSave').addEventListener('click', function () {
+    var note = $('cSaveNote'), btn = this;
+    if (!key) { note.textContent = 'Сақлаш учун кириш ҳаволаси керак.'; return; }
+    btn.disabled = true; note.textContent = 'Сақланяпти…';
+    fetch('/api/kabel', { method: 'POST', headers: { 'content-type': 'application/json', 'x-kabel-kalit': key },
+      body: JSON.stringify({ saqla: { nom: $('cName').value, qatorlar: calcRows.map(function (r) { return { kabel: r.kabel, metr: r.metr }; }), mis_narxi: num('cCu'), alyumin_narxi: num('cAl') } }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { note.textContent = j.saqlandi ? 'Сақланди. «Сақланганлар»да туради.' : (j.xato || 'Сақлаб бўлмади.'); })
+      .catch(function () { note.textContent = 'Сақлаб бўлмади. Қайта уриниб кўринг.'; })
+      .then(function () { btn.disabled = false; });
+  });
+  try { var cs = JSON.parse(LS.get('kabel_calc') || 'null'); if (cs) { $('cList').value = cs.l || ''; $('cCu').value = cs.cu || ''; $('cAl').value = cs.al || ''; } } catch (e) {}
+  calc(); metal();
+  fetch('/api/kabel?kurs=1').then(function (r) { return r.json(); }).then(function (j) {
+    if (j && j.kurs) { kurs = j; $('cKurs').textContent = 'Доллар курси: ' + String(j.kurs).replace('.', ',') + ' сўм (Марказий банк, ' + j.sana + '). Ҳар куни ўзи янгиланади.'; calc(); metal(); }
+    else $('cKurs').textContent = 'Доллар курсини олиб бўлмади. Долларда ҳисоб ҳозирча чиқмайди.';
+  }).catch(function () { $('cKurs').textContent = 'Доллар курсини олиб бўлмади. Долларда ҳисоб ҳозирча чиқмайди.'; });
+  /* нархлар бўш бўлса, базадаги охирги нархлар қўйилади */
+  if (key) fetch('/api/kabel', { headers: { 'x-kabel-kalit': key } }).then(function (r) { return r.json(); }).then(function (j) {
+    var n = (j && j.narx) || {};
+    if (!$('cCu').value && n.mis) $('cCu').value = fmt(n.mis);
+    if (!$('cAl').value && n.alyumin) $('cAl').value = fmt(n.alyumin);
+    calc(); metal();
+  }).catch(function () {});
+  if (LS.get('kabel_tab') === 'calc') tab('calc');
 })();
 </script>
 </body>

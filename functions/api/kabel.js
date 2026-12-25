@@ -5,6 +5,8 @@
  *   200 { "matn": "...", "kartalar": [...], "partiyalar": [...] }  |  { "xato": "..." } + 4xx/5xx
  * GET  /api/kabel            (kalit bilan) -> saqlangan partiyalar, eslatmalar, oxirgi narxlar
  * GET  /api/kabel?holat=1    -> { kalit, kv } (sozlama bor-yo'qligi; sir chiqmaydi)
+ * GET  /api/kabel?kurs=1     -> { kurs, sana } (Markaziy bank kursi, KV'da 6 soat keshlanadi; kalitsiz)
+ * POST { saqla: { nom, qatorlar, mis_narxi, alyumin_narxi } } -> kalkulyator hisobini shu bazaga yozadi (AI ishlatilmaydi)
  *
  * Qoida: SONLARNI MODEL HISOBLAMAYDI. Model faqat matn/rasmdan kabel ro'yxatini ajratadi va
  * asbob chaqiradi; og'irlik, pul, kredit — shu fayldagi oddiy formulalar bilan (bir xil kirishga
@@ -321,6 +323,11 @@ export async function onRequest({ request, env }) {
   if (request.method === 'GET' && url.searchParams.get('holat') === '1') {
     return json(200, { kalit: !!env.ANTHROPIC_API_KEY, kv: !!env.KALKI_AI_KV });
   }
+  if (request.method === 'GET' && url.searchParams.get('kurs') === '1') {
+    if (!env.KALKI_AI_KV) return fail(503);
+    const c = await kursOl(env.KALKI_AI_KV);
+    return c ? json(200, c, { 'Cache-Control': 'public, max-age=1800' }) : fail(502);
+  }
   if (request.method !== 'GET' && request.method !== 'POST') return json(405, { xato: 'Faqat GET/POST.' }, { Allow: 'GET, POST' });
   if (!env.ANTHROPIC_API_KEY || !env.KALKI_AI_KV) return fail(503);
 
@@ -345,6 +352,20 @@ export async function onRequest({ request, env }) {
   if (body && body.tozala === true) {
     try { await kv.put('kabel:v1:holat:' + id, JSON.stringify(boshHolat())); } catch (e) { return fail(503); }
     return json(200, { tozalandi: true, partiyalar: [] });
+  }
+  if (body && body.saqla && typeof body.saqla === 'object') {
+    const q = body.saqla, r = partiyaHisob(q.qatorlar);
+    if (!r.rows.length) return fail(400);
+    const kun0 = new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10);
+    try {
+      const h0 = await holatOl(kv, id);
+      h0.partiyalar.unshift({ id: 'p' + Date.now().toString(36), nom: String(q.nom || '').trim().slice(0, 60) || r.rows.length + ' та кабель', sana: kun0, rows: r.rows, oqilmagan: r.oqilmagan, mis_kg: r.mis_kg, alyumin_kg: r.alyumin_kg });
+      h0.partiyalar = h0.partiyalar.slice(0, MAX_PARTIYA);
+      if (q.mis_narxi > 0) h0.narx.mis = Math.round(q.mis_narxi);
+      if (q.alyumin_narxi > 0) h0.narx.alyumin = Math.round(q.alyumin_narxi);
+      await holatYoz(kv, id, h0);
+      return json(200, { saqlandi: true, partiyalar: h0.partiyalar.map(qisqa) });
+    } catch (e) { return fail(503); }
   }
   const xabar = body && typeof body.xabar === 'string' ? body.xabar.trim().slice(0, 12000) : '';
   const rasmlar = (body && Array.isArray(body.rasmlar) ? body.rasmlar : []).slice(0, 3).map((r) => RASM_RE.exec(String(r))).filter(Boolean);
