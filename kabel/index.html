@@ -434,9 +434,10 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
       t += '. ';
       if (av.yoq && (av.mis_foiz || av.alyumin_foiz)) t += 'Нархингиз шу биржа нархи ва доллар курсига қараб ҳар куни ўзи янгиланади' + (av.mis_foiz ? ' (мис: биржа нархининг ' + av.mis_foiz + ' фоизи)' : '') + '. Ўзингиз янги нарх ёзсангиз, шу олинади.';
       else if (av.yoq) t += 'Нархни бир марта ёзинг. Кейин у биржа ва доллар курсига қараб ўзи янгиланиб боради.';
-      else t += 'Автоматик янгилаш ўчирилган. Нарх фақат сиз ёзганда ўзгаради.';
-    } else t = 'Жаҳон биржаси нархини ҳозир олиб бўлмади. Нарх сиз ёзганича туради.';
-    $('oAvto').textContent = av.yoq ? 'Автоматик нархни ўчириш' : 'Автоматик нархни ёқиш';
+      else t = 'Нарх фақат сиз ёзганда ўзгаради.';
+    } else t = 'Нарх фақат сиз ёзганда ўзгаради.';
+    $('oAvto').textContent = av.yoq ? 'Биржага боғлашни ўчириш' : 'Нархни биржага боғлаш (ихтиёрий)';
+    $('oAvto').classList.toggle('hide', !(jh && jh.mis_usd_kg));
     $('oAvto').setAttribute('data-next', av.yoq ? '0' : '1');
     $('oJahon').textContent = t;
     var l = $('oList'); l.textContent = '';
