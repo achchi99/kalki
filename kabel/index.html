@@ -259,6 +259,14 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
         b.appendChild(el('p', 'sh', 'Эслаб қолганларим'));
         j.eslatmalar.forEach(function (e) { var d = el('div', 's', e.matn); d.style.cursor = 'default'; d.appendChild(el('small', '', e.sana)); b.appendChild(d); });
       }
+      var del = el('button', 's', 'Ҳаммасини ўчириш'); del.type = 'button'; del.style.color = 'var(--bad)'; del.style.marginTop = '16px';
+      del.addEventListener('click', function () {
+        if (del.getAttribute('data-sure') !== '1') { del.setAttribute('data-sure', '1'); del.textContent = 'Аниқми? Рўйхатлар, нархлар ва ёзишма ўчади. Яна бир марта босинг'; return; }
+        fetch('/api/kabel', { method: 'POST', headers: { 'content-type': 'application/json', 'x-kabel-kalit': key }, body: JSON.stringify({ tozala: true }) })
+          .then(function (r) { return r.json(); }).then(function (x) { if (x.tozalandi) { hist = []; keep(); location.reload(); } else { del.textContent = 'Ўчириб бўлмади. Қайта уриниб кўринг'; } })
+          .catch(function () { del.textContent = 'Ўчириб бўлмади. Қайта уриниб кўринг'; });
+      });
+      b.appendChild(del);
     }).catch(function () { b.textContent = ''; b.appendChild(el('p', '', 'Юклаб бўлмади. Қайта уриниб кўринг.')); });
   });
   $('closeSaved').addEventListener('click', function () { $('saved').classList.remove('on'); });

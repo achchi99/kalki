@@ -57,6 +57,27 @@ export function metallTop(kabel) {
   return /^\s*(а|a|сип|sip)/i.test(String(kabel || '')) ? 'alyumin' : 'mis';
 }
 
+/* Xabar matnidagi ro'yxatni server o'zi o'qiydi (model ko'chirganda qator tushib qolmasin):
+   har qatorda marka-kesim va undan keyingi birinchi son — metr. */
+export function matnQatorlar(matn) {
+  const out = [];
+  for (const raw of String(matn || '').split(/\r?\n/)) {
+    const line = raw.replace(/\t+/g, ' ; ').trim();
+    if (!line) continue;
+    const re = /(\d+)\s*[xх×*]\s*(\d+(?:[.,]\d+)?)/gi;
+    let m, first = -1, end = -1;
+    while ((m = re.exec(line))) { if (first < 0) first = m.index; end = re.lastIndex; }
+    if (first < 0) continue;
+    const e = line.slice(end).match(/^\s*\/\s*\d+(?:[.,]\d+)?/);
+    if (e) end += e[0].length;
+    const l = line.slice(end).match(/\d{1,3}(?: \d{3})+(?![\d.,])|\d+(?:[.,]\d+)?/);
+    const metr = l ? parseFloat(l[0].replace(/ /g, '').replace(',', '.')) : 0;
+    if (!(metr > 0)) continue;
+    out.push({ kabel: line.slice(0, end).replace(/^\d+[\s.);]+(?=\D)/, '').trim(), metr });
+  }
+  return out;
+}
+
 export function partiyaHisob(qatorlar) {
   const rows = [], oqilmagan = [];
   for (const q of (qatorlar || []).slice(0, MAX_QATOR)) {
@@ -100,7 +121,7 @@ export function kreditHisob(summa, yillik, oy, usul) {
   return { usul: 'differensial', birinchi_oy: Math.round(C / n + C * i), oxirgi_oy: Math.round(C / n + C / n * i), foiz_jami: Math.round(foiz), jami_tolov: Math.round(C + foiz) };
 }
 
-export const _test = { kesim, metallTop, partiyaHisob, ifoda, kreditHisob };
+export const _test = { kesim, metallTop, matnQatorlar, partiyaHisob, ifoda, kreditHisob };
 
 /* ---------- holat (KV) ---------- */
 
@@ -215,7 +236,7 @@ ESLATMALAR
 ${e || '(hali yo\'q)'}`;
 }
 
-function asbobBajar(nom, inp, h, kurs, bugun, kartalar) {
+function asbobBajar(nom, inp, h, kurs, bugun, kartalar, matnRoyxat) {
   inp = inp && typeof inp === 'object' ? inp : {};
   if (nom === 'hisobla') {
     let p;
@@ -223,7 +244,8 @@ function asbobBajar(nom, inp, h, kurs, bugun, kartalar) {
       p = h.partiyalar.find((x) => x.id === inp.partiya_id);
       if (!p) return { xato: 'Bunday partiya topilmadi' };
     } else {
-      const r = partiyaHisob(inp.qatorlar);
+      /* xabar matnida ro'yxat bo'lsa — model ko'chirgani emas, server o'qigani olinadi */
+      const r = partiyaHisob(matnRoyxat && matnRoyxat.length >= 2 && Array.isArray(inp.qatorlar) && inp.qatorlar.length >= 2 ? matnRoyxat : inp.qatorlar);
       if (!r.rows.length) return { xato: "Hech bir qator o'qilmadi", oqilmagan: r.oqilmagan };
       const bitta = r.rows.length === 1 && !inp.nom;
       p = { id: 'p' + Date.now().toString(36), nom: String(inp.nom || (bitta ? r.rows[0].kabel : r.rows.length + ' та кабель')).slice(0, 60), sana: bugun, rows: r.rows, oqilmagan: r.oqilmagan, mis_kg: r.mis_kg, alyumin_kg: r.alyumin_kg };
@@ -317,6 +339,10 @@ export async function onRequest({ request, env }) {
     if (raw.length > 9000000) return fail(400);
     body = JSON.parse(raw);
   } catch (e) { return fail(400); }
+  if (body && body.tozala === true) {
+    try { await kv.put('kabel:v1:holat:' + id, JSON.stringify(boshHolat())); } catch (e) { return fail(503); }
+    return json(200, { tozalandi: true, partiyalar: [] });
+  }
   const xabar = body && typeof body.xabar === 'string' ? body.xabar.trim().slice(0, 12000) : '';
   const rasmlar = (body && Array.isArray(body.rasmlar) ? body.rasmlar : []).slice(0, 3).map((r) => RASM_RE.exec(String(r))).filter(Boolean);
   if (!xabar && !rasmlar.length) return fail(400);
@@ -340,9 +366,10 @@ export async function onRequest({ request, env }) {
   while (messages.length && messages[0].role !== 'user') messages.shift();
   if (messages.length && messages[messages.length - 1].role === 'user') messages.pop();
   const content = rasmlar.map((m) => ({ type: 'image', source: { type: 'base64', media_type: 'image/' + m[1], data: m[2] } }));
-  content.push({ type: 'text', text: xabar || 'Шу расмдаги рўйхатни ҳисобла.' });
+  content.push({ type: 'text', text: (xabar || 'Шу расмдаги рўйхатни ҳисобла.') + (matnQatorlar(xabar).length >= 2 ? '\n\n[Server: xabar matnida ' + matnQatorlar(xabar).length + " ta kabel qatori bor. Ularni hisobla ga ber; server ro'yxatni matndan o'zi aniq o'qiydi.]" : '') });
   messages.push({ role: 'user', content });
 
+  const matnRoyxat = matnQatorlar(xabar);
   const system = tizimMatni(h, kurs, kun), kartalar = [];
   let matn = '';
   for (let q = 0; q < MAX_QADAM; q++) {
@@ -352,7 +379,7 @@ export async function onRequest({ request, env }) {
     const chaq = j.content.filter((c) => c.type === 'tool_use');
     if (j.stop_reason !== 'tool_use' || !chaq.length) break;
     messages.push({ role: 'assistant', content: j.content });
-    messages.push({ role: 'user', content: chaq.map((c) => ({ type: 'tool_result', tool_use_id: c.id, content: JSON.stringify(asbobBajar(c.name, c.input, h, kurs, kun, kartalar)) })) });
+    messages.push({ role: 'user', content: chaq.map((c) => ({ type: 'tool_result', tool_use_id: c.id, content: JSON.stringify(asbobBajar(c.name, c.input, h, kurs, kun, kartalar, matnRoyxat)) })) });
     if (q === MAX_QADAM - 1) matn = '';
   }
   try { await holatYoz(kv, id, h); } catch (e) { console.error('kabel: holat yozilmadi'); }
