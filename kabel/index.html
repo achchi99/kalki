@@ -25,7 +25,7 @@ button{cursor:pointer}
 .hide{display:none!important}
 .top{background:var(--ink);color:#fff;padding:0 20px}
 .top .in1{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:16px;height:56px}
-.top h1{font:600 19px/1 var(--fd);margin:0;letter-spacing:-.01em}
+.top h1{white-space:nowrap;font:600 19px/1 var(--fd);margin:0;letter-spacing:-.01em}
 .top h1 span{color:#F0C878;font-weight:400}
 .rate{margin-left:auto;font-size:14px;color:#C9D9D0;white-space:nowrap}
 .rate b{color:#fff;font-weight:600}
@@ -143,7 +143,8 @@ div.s{border-top:1px solid var(--line);font-weight:500}
  .rr{position:sticky;top:32px}
 }
 @media (max-width:899px){#oPriceSec{order:2}#oFormSec{order:3}#oListSec{order:4}}
-@media (max-width:420px){.rate{font-size:13px}.tabs>div{gap:22px}.pr{grid-template-columns:minmax(0,1fr) 92px 96px;gap:8px}}
+@media (max-width:420px){.top .in1{gap:12px}.rate{font-size:13px}.rate .su{display:none}.tabs>div{gap:22px}.pr{grid-template-columns:minmax(0,1fr) 92px 96px;gap:8px}}
+@media (max-width:359px){.rate{display:none}.top button{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -684,7 +685,7 @@ div.s{border-top:1px solid var(--line);font-weight:500}
   try { var cs = JSON.parse(LS.get('kabel_calc') || 'null'); if (cs) { $('cList').value = cs.l || ''; $('cCu').value = cs.cu || ''; $('cAl').value = cs.al || ''; kNarx = cs.kn || {}; setMode(cs.m); } } catch (e) {}
   calc(); metal();
   fetch('/api/kabel?kurs=1').then(function (r) { return r.json(); }).then(function (j) {
-    if (j && j.kurs) { kurs = j; var rt = $('rate'); rt.appendChild(el('span', 'lb', '$1 = ')); rt.appendChild(el('b', '', fmt(j.kurs))); rt.appendChild(document.createTextNode(' сўм')); $('cKurs').textContent = 'Доллар курси: ' + String(j.kurs).replace('.', ',') + ' сўм (Марказий банк, ' + j.sana + '). Ҳар куни ўзи янгиланади.'; calc(); metal(); }
+    if (j && j.kurs) { kurs = j; var rt = $('rate'); rt.appendChild(el('span', 'lb', '$1 = ')); rt.appendChild(el('b', '', fmt(j.kurs))); rt.appendChild(el('span', 'su', ' сўм')); $('cKurs').textContent = 'Доллар курси: ' + String(j.kurs).replace('.', ',') + ' сўм (Марказий банк, ' + j.sana + '). Ҳар куни ўзи янгиланади.'; calc(); metal(); }
     else $('cKurs').textContent = 'Доллар курсини олиб бўлмади. Долларда ҳисоб ҳозирча чиқмайди.';
   }).catch(function () { $('cKurs').textContent = 'Доллар курсини олиб бўлмади. Долларда ҳисоб ҳозирча чиқмайди.'; });
   /* нархлар бўш бўлса, базадаги охирги нархлар қўйилади */
