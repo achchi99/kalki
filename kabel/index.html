@@ -4,211 +4,289 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Кабель ёрдамчи</title>
+<title>Kalki кабель</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0E3B2E">
 <style>
-:root{--bg:#eef1f4;--card:#fff;--ink:#17202a;--mute:#5d6b78;--line:#d5dce3;--cu:#b3591f;--cu-soft:#f6e6da;--ok:#1d7a4c;--ok-soft:#dff3e8;--bad:#b3261e;--bad-soft:#fde8e6;--me:#1f2a35;--me-ink:#fff}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12171c;--card:#1b232b;--ink:#eef2f5;--mute:#9aa8b5;--line:#2e3943;--cu:#e08a4f;--cu-soft:#3a2a20;--ok:#58c98d;--ok-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1c1a;--me:#e08a4f;--me-ink:#12171c}}
+@font-face{font-family:'Manrope';src:url(/assets/fonts/manrope-latin.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Manrope';src:url(/assets/fonts/manrope-cyrillic.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';src:url(/assets/fonts/manrope-cyrillic-ext.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Geologica';src:url(/assets/fonts/geologica-latin.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Geologica';src:url(/assets/fonts/geologica-cyrillic.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Geologica';src:url(/assets/fonts/geologica-cyrillic-ext.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+/* Kalki кабель: савдо варағи. Карточка ва пуфакчасиз; чизиқли жадвал, ўнгга текисланган рақамлар. Ранг ва шрифт — kalki.uz тизимидан. */
+:root{color-scheme:light;--ink:#0E3B2E;--text:#1A2822;--mute:#526459;--line:#DDE5E0;--line2:#B9C7BF;--bg:#fff;--fill:#F4F6F4;--brand:#1E6B45;--gold:#D99A2B;--ok:#17583A;--bad:#A3281C;--bad-bg:#FBEFED;--fd:'Geologica','Manrope',system-ui,sans-serif;--fb:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
-button,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card)}
-header h1{font-size:18px;margin:0}
-header button{border:1px solid var(--line);background:none;border-radius:99px;padding:7px 12px;font-size:14px;font-weight:600;cursor:pointer}
-#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.m{max-width:88%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
-.m.me{align-self:flex-end;background:var(--me);color:var(--me-ink);border-bottom-right-radius:4px}
-.m.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
-.m.err{align-self:flex-start;background:var(--bad-soft);color:var(--bad)}
-.m img{display:block;max-width:160px;max-height:160px;border-radius:8px;margin-bottom:6px}
-.wait{align-self:flex-start;color:var(--mute);font-size:14px;padding:4px 6px}
-.hello{margin:auto 0;display:flex;flex-direction:column;gap:12px}
-.hello h2{font-size:22px;margin:0}
-.hello p{margin:0;color:var(--mute)}
-.chips{display:flex;flex-direction:column;gap:8px}
-.chips button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer}
-.k{align-self:stretch;background:var(--card);border:1px solid var(--cu);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.k .t{font-size:13px;color:var(--mute)}
-.k .big{font:800 30px/1.1 system-ui,sans-serif;color:var(--cu)}
-.kv{display:flex;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid var(--line)}
-.kv span{color:var(--mute)}
-.kv b{text-align:right}
-.v{border-radius:12px;padding:10px 12px;font-weight:700}
-.v.ok{background:var(--ok-soft);color:var(--ok)}
-.v.bad{background:var(--bad-soft);color:var(--bad)}
-.k details summary{cursor:pointer;color:var(--cu);font-weight:600;font-size:14px}
-.rows{max-height:260px;overflow-y:auto;margin-top:6px}
-.r{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
-.r span{min-width:0;overflow-wrap:anywhere}
-.r small{color:var(--mute)}
-.r b{white-space:nowrap}
-.quick{display:flex;gap:6px;flex-wrap:wrap}
-.quick button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 11px;font-size:14px;cursor:pointer}
-.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
-.tabs button{border:0;background:none;border-radius:10px;padding:10px;font-weight:700;color:var(--mute);cursor:pointer}
-.tabs button.on{background:var(--cu-soft);color:var(--cu)}
-#chatView{flex:1;min-height:0;display:flex;flex-direction:column}
-#calcView,#omborView{flex:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px}
-.card h2{font-size:17px;margin:0}
-.f{display:flex;flex-direction:column;gap:5px;min-width:0}
-.f>span{font-size:14px;color:var(--mute)}
-.f input,.f textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;font-size:17px;font-weight:600}
-.f textarea{min-height:120px;resize:vertical;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
-.f small{font-size:13px;color:var(--mute)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px;gap:4px}
-.seg button{border:0;background:none;border-radius:9px;padding:9px;font-weight:600;color:var(--mute);cursor:pointer}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.save{border:0;border-radius:12px;padding:13px;font-weight:700;background:var(--cu);color:#fff;cursor:pointer}
-.save:disabled{opacity:.5}
-.note{font-size:13px;color:var(--mute);margin:0}
-.f select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit;font-weight:600}
-.h{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;align-items:center}
-.h:first-child{border-top:0}
-.h div{min-width:0;overflow-wrap:anywhere}
-.h small{display:block;color:var(--mute)}
-.h button,.sdel{border:0;background:none;color:var(--mute);cursor:pointer;padding:6px 8px;font-size:14px}
-.in{color:var(--ok)}.out{color:var(--cu)}
-.link{border:0;background:none;color:var(--cu);font-weight:600;cursor:pointer;padding:0;text-align:left}
-.pr{display:grid;grid-template-columns:1fr 130px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
-.pr:first-child{border-top:0}
-.pr span{min-width:0;overflow-wrap:anywhere;font-size:15px}
-.pr input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 10px;font-size:16px;font-weight:600}
-#cPriceRows{max-height:360px;overflow-y:auto}
-.srow{display:flex;gap:6px;align-items:stretch}
-.srow .s{flex:1;min-width:0}
-.col{display:flex;flex-direction:column;gap:12px}
-form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
-#txt{flex:1;min-height:44px;max-height:160px;resize:none;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px}
-.ib{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer}
-.ib.send{background:var(--cu);border-color:var(--cu);color:#fff}
-.ib:disabled{opacity:.5;cursor:default}
-.ib svg{width:22px;height:22px}
-#thumbs{display:flex;gap:6px;padding:0 12px;background:var(--card)}
-#thumbs:not(:empty){padding-top:8px}
-#thumbs div{position:relative}
-#thumbs img{width:56px;height:56px;object-fit:cover;border-radius:8px;display:block}
-#thumbs button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:14px;line-height:1;cursor:pointer}
-#saved{position:fixed;inset:0;background:var(--bg);z-index:5;display:none;flex-direction:column;max-width:560px;margin:0 auto}
-#saved.on{display:flex}
-#savedBody{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.s{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;width:100%}
-.s small{display:block;color:var(--mute)}
-.sh{font-weight:700;margin:8px 0 0}
+body{background:var(--bg);color:var(--text);font:500 16px/1.45 var(--fb);font-variant-numeric:tabular-nums;display:flex;flex-direction:column;height:100dvh;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .hide{display:none!important}
+.top{background:var(--ink);color:#fff;padding:0 20px}
+.top .in1{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:16px;height:56px}
+.top h1{font:600 19px/1 var(--fd);margin:0;letter-spacing:-.01em}
+.top h1 span{color:#F0C878;font-weight:400}
+.rate{margin-left:auto;font-size:14px;color:#C9D9D0;white-space:nowrap}
+.rate b{color:#fff;font-weight:600}
+.top button{border:0;background:none;color:#fff;font-weight:600;font-size:15px;padding:10px 0;text-decoration:underline;text-decoration-color:#6F9384;text-underline-offset:4px}
+.top :focus-visible{outline-color:#F0C878}
+.tabs{border-bottom:1px solid var(--line2);padding:0 20px}
+.tabs>div{max-width:1080px;margin:0 auto;display:flex;gap:26px}
+.tabs button{border:0;background:none;padding:14px 0 12px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--gold)}
+#chatView{flex:1;min-height:0;display:flex;flex-direction:column}
+#calcView,#omborView{flex:1;min-height:0;overflow-y:auto}
+.sheet{max-width:1120px;margin:0 auto;padding:22px 20px 48px;display:flex;flex-direction:column;gap:30px}
+.l,.rr{display:contents}
+.sec{display:flex;flex-direction:column;gap:14px;min-width:0}
+.sec h2{font:600 17px/1.3 var(--fd);color:var(--ink);margin:0}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f>span{font-size:14px;color:var(--mute)}
+.f input,.f textarea,.f select,.pr input{width:100%;border:1px solid var(--line2);background:#fff;border-radius:4px;padding:11px 12px;font-size:16px;font-weight:600}
+.f input:focus,.f textarea:focus,.f select:focus,.pr input:focus{outline:2px solid var(--brand);outline-offset:-1px;border-color:var(--brand)}
+::placeholder{color:#8A9991;font-weight:500;opacity:1}
+.f textarea{min-height:128px;resize:vertical;line-height:1.6}
+.f small,.note{font-size:14px;color:var(--mute);margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.col{display:flex;flex-direction:column;gap:14px}
+.seg{display:flex;gap:0;border:1px solid var(--line2);border-radius:4px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:11px 8px;font-weight:600;font-size:15px;color:var(--mute)}
+.seg button+button{border-left:1px solid var(--line2)}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline-offset:-4px;outline-color:var(--gold)}
+.save{border:0;border-radius:4px;padding:13px 20px;font-weight:700;background:var(--brand);color:#fff}
+.save:hover{background:#17583A}
+.save.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.save.alt:hover{background:var(--fill)}
+.save:disabled{background:#C6D2CB;color:#fff;cursor:default}
+.link{border:0;background:none;color:var(--brand);font-weight:600;padding:6px 0;text-align:left;text-decoration:underline;text-underline-offset:4px;align-self:flex-start}
+/* ҳисоб варағи */
+.k{border-top:3px solid var(--ink);border-bottom:1px solid var(--line2);padding:12px 0 10px;display:flex;flex-direction:column;align-self:stretch;min-width:0}
+.k .t{font-size:14px;color:var(--mute);padding:2px 0}
+.k .big{font:600 clamp(25px,7.4vw,32px)/1.2 var(--fd);color:var(--ink);letter-spacing:-.015em;padding:3px 0 8px;overflow-wrap:anywhere}
+.k .big+.big{padding-top:0}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line)}
+.kv span{color:var(--mute)}
+.kv b{text-align:right;font-weight:700}
+.v{padding:10px 12px;margin:6px 0;font-weight:600;font-size:15px;border-left:3px solid}
+.v.ok{background:#EEF5F0;color:var(--ok)}
+.v.bad{background:var(--bad-bg);color:var(--bad)}
+.k details summary{cursor:pointer;color:var(--brand);font-weight:600;font-size:15px;padding:10px 0;border-top:1px solid var(--line)}
+.rows{max-height:320px;overflow-y:auto}
+.r{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.r span{min-width:0;overflow-wrap:anywhere}
+.r small{color:var(--mute);font-size:14px}
+.r b{white-space:nowrap}
+.quick{display:flex;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:4px}
+.quick button{border:0;background:none;padding:8px 0;font-size:15px;font-weight:600;color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+/* нарх жадвали */
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 104px 112px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.pr.hd{border-top:0;border-bottom:1px solid var(--line2);padding:0 0 6px;font-size:14px;color:var(--mute)}
+.pr>span{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.pr.hd>span{font-weight:500}
+.pr small{display:block;color:var(--mute);font-weight:500;font-size:14px}
+.pr input{padding:9px 10px;text-align:right}
+.pr b,.pr.hd>span:last-child{text-align:right;font-weight:700}
+.pr.hd>span:last-child{font-weight:500}
+.pr.hd>span:nth-child(2){text-align:right}
+/* ёрдамчи */
+#log{flex:1;overflow-y:auto;min-height:0}
+#log{padding:22px 20px;display:flex;flex-direction:column;gap:14px}
+#log>*{width:100%;max-width:720px;margin-left:auto;margin-right:auto;flex:none}
+.m{white-space:pre-wrap;overflow-wrap:anywhere}
+.m.me{background:var(--fill);border-left:3px solid var(--line2);padding:10px 14px;font-weight:600}
+.m.ai{padding-bottom:10px}
+.m.err{background:var(--bad-bg);color:var(--bad);border-left:3px solid;padding:10px 14px}
+.m img{display:block;max-width:180px;max-height:180px;border-radius:2px;margin-bottom:6px}
+.wait{color:var(--mute)}
+.hello h2{font:600 24px/1.25 var(--fd);color:var(--ink);margin:0 0 6px}
+.hello p{margin:0 0 18px;color:var(--mute);max-width:52ch}
+.chips{border-top:1px solid var(--line2)}
+.chips button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:14px 0;font-weight:600;color:var(--brand)}
+.chips button:hover{background:var(--fill)}
+#thumbs{display:flex;gap:10px;max-width:760px;width:100%;margin:0 auto;padding:0 20px}
+#thumbs:not(:empty){padding-top:12px}
+#thumbs div{position:relative}
+#thumbs img{width:56px;height:56px;object-fit:cover;border-radius:3px;display:block}
+#thumbs button{position:absolute;top:-9px;right:-9px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:var(--ink);color:#fff;font-size:14px;line-height:1;padding:0}
+.bar{border-top:1px solid var(--line2);background:#fff}
+#f{display:flex;align-items:flex-end;gap:8px;max-width:760px;margin:0 auto;padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+#txt{flex:1;min-width:0;min-height:46px;max-height:160px;resize:none;border:1px solid var(--line2);border-radius:4px;padding:10px 12px;font-size:16px}
+#txt:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.ib{flex:none;height:46px;border-radius:4px;border:1px solid var(--line2);background:#fff;padding:0 14px;font-weight:600;font-size:15px}
+.ib.send{background:var(--brand);border-color:var(--brand);color:#fff}
+.ib:disabled{opacity:.5;cursor:default}
+/* омбор ёзувлари, сақланганлар */
+.h{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:center}
+.h div{min-width:0;overflow-wrap:anywhere}
+.h small{display:block;color:var(--mute);font-size:14px}
+.h button,.sdel{border:0;background:none;color:var(--mute);padding:8px 0 8px 8px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.in{color:var(--ok)}.out{color:var(--text)}
+#saved{position:fixed;inset:0 0 0 auto;width:min(100%,500px);background:#fff;z-index:5;display:none;flex-direction:column;border-left:1px solid var(--line2);box-shadow:-12px 0 40px rgba(14,59,46,.14)}
+#saved.on{display:flex}
+#saved .top .in1{justify-content:space-between}
+#savedBody{flex:1;overflow-y:auto;padding:12px 20px 40px}
+.s{display:block;background:none;border:0;padding:12px 0;text-align:left;width:100%;font-weight:600}
+.s small{display:block;color:var(--mute);font-weight:500;font-size:14px}
+div.s{border-top:1px solid var(--line);font-weight:500}
+.srow{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line)}
+.srow .s{flex:1;min-width:0}
+.sh{font:600 17px/1.3 var(--fd);color:var(--ink);margin:22px 0 10px}
+/* кириш */
+#gate{position:fixed;inset:0;background:#fff;z-index:9;display:flex;flex-direction:column}
+#gate form{width:100%;max-width:420px;margin:12vh auto 0;padding:0 20px;display:flex;flex-direction:column;gap:14px}
+#gate h2{font:600 24px/1.25 var(--fd);color:var(--ink);margin:0}
+@media (min-width:900px){
+ .sheet{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:start;padding-top:32px}
+ .l,.rr{display:flex;flex-direction:column;gap:34px;min-width:0}
+ .rr{position:sticky;top:32px}
+}
+@media (max-width:899px){#oPriceSec{order:2}#oFormSec{order:3}#oListSec{order:4}}
+@media (max-width:420px){.rate{font-size:13px}.tabs>div{gap:22px}.pr{grid-template-columns:minmax(0,1fr) 92px 96px;gap:8px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Кабель ёрдамчи</h1>
+<header class="top"><div class="in1">
+  <h1>Kalki <span>кабель</span></h1>
+  <div class="rate" id="rate"></div>
   <button type="button" id="openSaved">Сақланганлар</button>
-</header>
+</div></header>
 
-<nav class="tabs" aria-label="Бўлимлар">
+<nav class="tabs" aria-label="Бўлимлар"><div>
   <button type="button" id="tChat" class="on">Ёрдамчи</button>
   <button type="button" id="tCalc">Калькулятор</button>
   <button type="button" id="tOmbor">Омбор</button>
-</nav>
+</div></nav>
 
-<div id="omborView" class="hide">
-  <section class="k" id="oMain" aria-live="polite"><div class="t">Юкланяпти…</div></section>
-  <section class="card">
-    <h2>Бугунги нарх</h2>
-    <div class="two">
-      <label class="f"><span>Мис, 1 кг</span><input id="oCu" inputmode="numeric"></label>
-      <label class="f"><span>Алюмин, 1 кг</span><input id="oAl" inputmode="numeric"></label>
-    </div>
-    <button type="button" class="save" id="oPrice">Нархни янгилаш</button>
-    <p class="note" id="oJahon"></p>
-    <button type="button" class="link" id="oAvto"></button>
-  </section>
-  <section class="card">
-    <div class="seg" id="oSeg"><button type="button" class="on" data-a="kirim">Олдим</button><button type="button" data-a="chiqim">Сотдим</button></div>
-    <label class="f" id="oLotW"><span>Нимани</span><select id="oLot"></select></label>
-    <div id="oManual" class="col hide">
-      <div class="seg" id="oMet"><button type="button" class="on" data-m="mis">Мис</button><button type="button" data-m="alyumin">Алюмин</button></div>
-      <label class="f"><span>Неча кг</span><input id="oKg" inputmode="decimal"></label>
-    </div>
-    <label class="f"><span id="oSumL">Қанчага олдим (жами)</span><input id="oSum" inputmode="numeric" placeholder="бўш қолдирса ҳам бўлади"></label>
-    <div class="seg" id="oVal"><button type="button" class="on" data-v="usd">Долларда</button><button type="button" data-v="som">Сўмда</button></div>
-    <label class="f"><span>Изоҳ</span><input id="oNote" autocomplete="off" placeholder="кимдан ёки кимга"></label>
-    <button type="button" class="save" id="oAdd">Ёзиб қўйиш</button>
-    <p class="note" id="oMsg"></p>
-  </section>
-  <section class="card"><h2>Ёзувлар</h2><div id="oList"></div></section>
-</div>
+<div id="omborView" class="hide"><div class="sheet">
+  <div class="l">
+    <section class="k" id="oMain" aria-live="polite"><div class="t">Юкланяпти…</div></section>
+    <section class="sec" id="oFormSec">
+      <h2>Янги ёзув</h2>
+      <div class="seg" id="oSeg"><button type="button" class="on" data-a="kirim">Олдим</button><button type="button" data-a="chiqim">Сотдим</button></div>
+      <label class="f" id="oLotW"><span>Нимани</span><select id="oLot"></select></label>
+      <div id="oManual" class="col hide">
+        <div class="seg" id="oMet"><button type="button" class="on" data-m="mis">Мис</button><button type="button" data-m="alyumin">Алюмин</button></div>
+        <label class="f"><span>Неча кг</span><input id="oKg" inputmode="decimal"></label>
+      </div>
+      <label class="f"><span id="oSumL">Қанчага олдим (жами)</span><input id="oSum" inputmode="numeric" placeholder="бўш қолдирса ҳам бўлади"></label>
+      <div class="seg" id="oVal"><button type="button" class="on" data-v="usd">Долларда</button><button type="button" data-v="som">Сўмда</button></div>
+      <label class="f"><span>Изоҳ</span><input id="oNote" autocomplete="off" placeholder="кимдан ёки кимга"></label>
+      <button type="button" class="save" id="oAdd">Ёзиб қўйиш</button>
+      <p class="note" id="oMsg"></p>
+    </section>
+    <section class="sec" id="oListSec"><h2>Ёзувлар</h2><div id="oList"></div></section>
+  </div>
+  <div class="rr">
+    <section class="sec" id="oPriceSec">
+      <h2>Бугунги нарх, сўм</h2>
+      <div class="two">
+        <label class="f"><span>Мис, 1 кг</span><input id="oCu" inputmode="numeric"></label>
+        <label class="f"><span>Алюмин, 1 кг</span><input id="oAl" inputmode="numeric"></label>
+      </div>
+      <button type="button" class="save alt" id="oPrice">Нархни янгилаш</button>
+      <p class="note" id="oJahon"></p>
+      <button type="button" class="link" id="oAvto"></button>
+    </section>
+  </div>
+</div></div>
 
-<div id="calcView" class="hide">
-  <section class="card">
-    <div class="seg" id="cMode"><button type="button" class="on" data-c="kabel">Кабель нархида</button><button type="button" data-c="metall">Мисга ҳисоблаш</button></div>
-    <label class="f"><span>Кабель ва метри</span>
-      <textarea id="cList" spellcheck="false" placeholder="ВВГ 3x2.5 400&#10;АВВГ 4x16 250"></textarea>
-      <small>Битта ёки бир нечта қатор.</small></label>
-    <div class="two hide" id="cMetNarx">
-      <label class="f"><span>Мис, 1 кг</span><input id="cCu" inputmode="numeric" placeholder="нарх"></label>
-      <label class="f"><span>Алюмин, 1 кг</span><input id="cAl" inputmode="numeric" placeholder="нарх"></label>
-    </div>
-  </section>
-  <section class="card hide" id="cPrices"><h2>1 метр нархи, сўм</h2><div id="cPriceRows"></div><p class="note">Бир марта ёзасиз. Сақласангиз, кейинги сафар ўзи қўйилади.</p></section>
-  <section class="k" id="cRes" aria-live="polite"></section>
-  <section class="card">
-    <label class="f"><span>Номи (ихтиёрий)</span><input id="cName" autocomplete="off" placeholder="масалан Янги рўйхат"></label>
-    <button type="button" class="save" id="cSave">Сақлаш</button>
-    <p class="note" id="cSaveNote">Сақланса, «Сақланганлар»да туради ва ёрдамчи ҳам уни кўради.</p>
-  </section>
-  <section class="card hide" id="cLom">
-    <h2>Тайёр металл: рулон, лом</h2>
-    <div class="seg" id="mSeg"><button type="button" class="on" data-m="mis">Мис</button><button type="button" data-m="alyumin">Алюмин</button></div>
-    <div class="two">
-      <label class="f"><span>Неча кг</span><input id="mKg" inputmode="decimal" placeholder="300"></label>
-      <label class="f"><span>Нечта</span><input id="mN" inputmode="numeric" value="1"></label>
-    </div>
-    <div class="k" id="mRes"></div>
-  </section>
-  <p class="note" id="cKurs"></p>
-</div>
+<div id="calcView" class="hide"><div class="sheet">
+  <div class="l">
+    <section class="sec">
+      <div class="seg" id="cMode"><button type="button" class="on" data-c="kabel">Кабель нархида</button><button type="button" data-c="metall">Мисга ҳисоблаш</button></div>
+      <label class="f"><span>Кабель ва метри, ҳар бири янги қаторда</span>
+        <textarea id="cList" spellcheck="false" placeholder="ВВГ 3x2.5 400&#10;АВВГ 4x16 250"></textarea></label>
+      <div class="two hide" id="cMetNarx">
+        <label class="f"><span>Мис, 1 кг</span><input id="cCu" inputmode="numeric" placeholder="нарх"></label>
+        <label class="f"><span>Алюмин, 1 кг</span><input id="cAl" inputmode="numeric" placeholder="нарх"></label>
+      </div>
+    </section>
+    <section class="sec hide" id="cPrices"><div><div class="pr hd"><span>Кабель</span><span>1 м, сўм</span><span>Жами</span></div><div id="cPriceRows"></div></div></section>
+  </div>
+  <div class="rr">
+    <section class="k" id="cRes" aria-live="polite"></section>
+    <section class="sec">
+      <label class="f"><span>Рўйхат номи (ихтиёрий)</span><input id="cName" autocomplete="off"></label>
+      <button type="button" class="save" id="cSave">Сақлаш</button>
+      <p class="note" id="cSaveNote">Рўйхат ва нархлар эсда қолади.</p>
+    </section>
+    <section class="sec hide" id="cLom">
+      <h2>Рулон ва лом</h2>
+      <div class="seg" id="mSeg"><button type="button" class="on" data-m="mis">Мис</button><button type="button" data-m="alyumin">Алюмин</button></div>
+      <div class="two">
+        <label class="f"><span>Неча кг</span><input id="mKg" inputmode="decimal"></label>
+        <label class="f"><span>Нечта</span><input id="mN" inputmode="numeric" value="1"></label>
+      </div>
+      <div class="k" id="mRes"></div>
+    </section>
+    <p class="note" id="cKurs"></p>
+  </div>
+</div></div>
 
 <div id="chatView">
 <div id="log" aria-live="polite">
   <div class="hello" id="hello">
     <h2>Нима ҳисоблаймиз?</h2>
-    <p>Оддий ёзинг ёки рўйхатнинг расмини ташланг. Мис, алюмин, сўм ва долларни ўзим ҳисоблайман. Ҳисоблар сақланиб боради.</p>
+    <p>Оддий ёзинг ёки рўйхат расмини юборинг. Ҳисоблаб, сақлаб қўяман.</p>
     <div class="chips">
+      <button type="button" data-q="ВВГ 3х2.5 дан 100 метр, метри 9 000 сўмдан. Қанча бўлади?">ВВГ 3х2.5 дан 100 метр, метри 9 000 сўмдан</button>
       <button type="button" data-q="ВВГ 3х2.5 кабелнинг 100 метрида қанча мис бор?">ВВГ 3х2.5 нинг 100 метрида қанча мис бор?</button>
-      <button type="button" data-q="ВВГ 3х2.5 дан 100 метр, метри 9 000 сўмдан. Қанча бўлади?">ВВГ 3х2.5 дан 100 метр, метри 9 000 дан</button>
       <button type="button" data-q="Омборда нима бор?">Омборда нима бор?</button>
     </div>
   </div>
 </div>
-
+<div class="bar">
 <div id="thumbs"></div>
 <form id="f">
   <input type="file" id="file" accept="image/*" multiple class="hide">
-  <button type="button" class="ib" id="attach" aria-label="Расм қўшиш"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></button>
-  <textarea id="txt" rows="1" placeholder="Ёзинг ёки рўйхатни ташланг" aria-label="Хабар"></textarea>
-  <button type="submit" class="ib send" id="send" aria-label="Юбориш"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <button type="button" class="ib" id="attach">Расм</button>
+  <textarea id="txt" rows="1" placeholder="Ёзинг…" aria-label="Хабар"></textarea>
+  <button type="submit" class="ib send" id="send">Юбориш</button>
 </form>
+</div>
 </div>
 
 <section id="saved" aria-label="Сақланганлар">
-  <header><h1>Сақланганлар</h1><button type="button" id="closeSaved">Ёпиш</button></header>
+  <header class="top"><div class="in1"><h1>Сақланганлар</h1><button type="button" id="closeSaved">Ёпиш</button></div></header>
   <div id="savedBody"></div>
 </section>
+
+<div id="gate" class="hide">
+  <div class="top"><div class="in1"><h1>Kalki <span>кабель</span></h1></div></div>
+  <form id="gf">
+    <h2>Кириш</h2>
+    <label class="f"><span>Кириш коди ёки сизга юборилган ҳавола</span><input id="gk" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <button type="submit" class="save" id="gb">Кириш</button>
+    <p class="note" id="gm">Бир марта киритасиз, телефон эслаб қолади.</p>
+  </form>
+</div>
 
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-  var fmt = function (n) { var s = String(Math.round(n)), o = ''; for (var i = 0; i < s.length; i++) { if (i && (s.length - i) % 3 === 0 && s[i - 1] !== '-') o += ' '; o += s[i]; } return o; };
+  var fmt = function (n) { var s = String(Math.round(n)), o = ''; for (var i = 0; i < s.length; i++) { if (i && (s.length - i) % 3 === 0 && s[i - 1] !== '-') o += '\u00a0'; o += s[i]; } return o; };
   var kg = function (n) { return n >= 100 ? fmt(n) : String(+Number(n).toFixed(2)).replace('.', ','); };
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
   /* кириш калити: ҳаволадаги # дан олинади ва телефонда сақланади */
   var key = (location.hash || '').replace(/^#/, '');
   if (/^[0-9a-f]{16,64}$/.test(key)) { LS.set('kabel_kalit', key); history.replaceState(null, '', location.pathname); } else key = LS.get('kabel_kalit') || '';
+  /* калитсиз кирилса — бир марта код сўралади */
+  if (!key) $('gate').classList.remove('hide');
+  $('gf').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = $('gk').value.toLowerCase().match(/[0-9a-f]{16,64}/), msg = $('gm');
+    if (!m) { msg.textContent = 'Код нотўғри. Ҳаволани тўлиқ кўчириб ташланг.'; return; }
+    $('gb').disabled = true; msg.textContent = 'Текширяпман…';
+    fetch('/api/kabel', { headers: { 'x-kabel-kalit': m[0] } }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.xato) { msg.textContent = j.xato; $('gb').disabled = false; return; }
+      LS.set('kabel_kalit', m[0]); location.reload();
+    }).catch(function () { msg.textContent = 'Интернет билан муаммо. Қайта уриниб кўринг.'; $('gb').disabled = false; });
+  });
 
   var log = $('log'), txt = $('txt'), busy = false, imgs = [], hist = [];
   try { hist = JSON.parse(LS.get('kabel_tarix') || '[]') || []; } catch (e) { hist = []; }
@@ -217,7 +295,7 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
   function card(k) {
     var c = el('div', 'k');
     if (k.tur === 'partiya') {
-      c.appendChild(el('div', 't', k.nom + (k.qator > 1 ? ' · ' + k.qator + ' та кабель' : '')));
+      c.appendChild(el('div', 't', k.nom + (k.qator > 1 && k.nom !== k.qator + ' та кабель' ? ' · ' + k.qator + ' та кабель' : '')));
       if (k.usul === 'kabel') {
         c.appendChild(el('div', 'big', k.som != null ? fmt(k.som) + ' сўм' : fmt(k.metr) + ' метр'));
         if (k.usd != null) kv(c, 'Долларда', '$' + fmt(k.usd));
@@ -525,22 +603,27 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
   var LAT = { A: 'А', B: 'В', C: 'С', E: 'Е', H: 'Н', K: 'К', M: 'М', O: 'О', P: 'Р', T: 'Т', X: 'Х' };
   function nk(k) { return String(k || '').toUpperCase().replace(/[×*]/g, 'Х').replace(/[ABCEHKMOPTX]/g, function (c) { return LAT[c]; }).replace(/,/g, '.').replace(/[^0-9A-ZА-ЯЁ.+/]/g, ''); }
   function calcSave() { LS.set('kabel_calc', JSON.stringify({ l: $('cList').value, cu: $('cCu').value, al: $('cAl').value, m: cMode, kn: kNarx })); }
+  var prCell = {};
   function priceRows(rows) {
-    var seen = {}, u = rows.filter(function (r) { var k = nk(r.kabel); if (seen[k]) return false; return (seen[k] = true); });
+    var mt = {}, u = [];
+    rows.forEach(function (r) { var k = nk(r.kabel); if (!mt[k]) { mt[k] = 0; u.push(r); } mt[k] += r.metr; });
     var sig = u.map(function (r) { return nk(r.kabel); }).join('|');
-    if (sig === prSig) return;
-    prSig = sig; var b = $('cPriceRows'); b.textContent = '';
-    u.forEach(function (r) {
-      var k = nk(r.kabel), l = el('label', 'pr'), i = document.createElement('input');
-      l.appendChild(el('span', '', r.kabel)); i.setAttribute('inputmode', 'numeric'); i.placeholder = 'нархи'; i.value = kNarx[k] ? fmt(kNarx[k]) : '';
-      i.addEventListener('input', function () { var v = parseFloat(i.value.replace(/\s/g, '').replace(',', '.')); if (v > 0) kNarx[k] = v; else delete kNarx[k]; calc(); });
-      l.appendChild(i); b.appendChild(l);
-    });
+    if (sig !== prSig) {
+      prSig = sig; prCell = {}; var b = $('cPriceRows'); b.textContent = '';
+      u.forEach(function (r) {
+        var k = nk(r.kabel), l = el('label', 'pr'), i = document.createElement('input'), n = el('span', '', r.kabel), m = el('small'), t = el('b');
+        n.appendChild(m); l.appendChild(n); i.setAttribute('inputmode', 'numeric'); i.placeholder = 'нархи'; i.value = kNarx[k] ? fmt(kNarx[k]) : '';
+        i.addEventListener('input', function () { var v = parseFloat(i.value.replace(/\s/g, '').replace(',', '.')); if (v > 0) kNarx[k] = v; else delete kNarx[k]; calc(); });
+        l.appendChild(i); l.appendChild(t); b.appendChild(l); prCell[k] = { m: m, t: t };
+      });
+    }
+    Object.keys(prCell).forEach(function (k) { prCell[k].m.textContent = fmt(mt[k]) + ' м'; prCell[k].t.textContent = kNarx[k] ? fmt(kNarx[k] * mt[k]) : '—'; });
   }
   function calcKabel(p, box) {
     var som = 0, metr = 0, yoq = [];
     p.rows.forEach(function (r) { var n = kNarx[nk(r.kabel)]; metr += r.metr; if (n) som += n * r.metr; else yoq.push(r.kabel); });
-    box.appendChild(el('div', 'big', som ? fmt(som) + ' сўм' : 'Нархини ёзинг'));
+    box.appendChild(el('div', 't', 'Жами')); box.appendChild(el('div', 'big', som ? fmt(som) + ' сўм' : '—'));
+    if (!som) box.appendChild(el('div', 't', '1 метр нархини ёзинг.'));
     if (som && kurs) kv(box, 'Долларда', '$' + fmt(som / kurs.kurs));
     kv(box, 'Жами метр', fmt(metr) + ' м');
     if (som && yoq.length) box.appendChild(el('div', 'v bad', yoq.length + ' та кабелнинг нархи йўқ, ҳисобга қўшилмади: ' + yoq.slice(0, 3).join('; ') + (yoq.length > 3 ? ' …' : '')));
@@ -601,7 +684,7 @@ form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env
   try { var cs = JSON.parse(LS.get('kabel_calc') || 'null'); if (cs) { $('cList').value = cs.l || ''; $('cCu').value = cs.cu || ''; $('cAl').value = cs.al || ''; kNarx = cs.kn || {}; setMode(cs.m); } } catch (e) {}
   calc(); metal();
   fetch('/api/kabel?kurs=1').then(function (r) { return r.json(); }).then(function (j) {
-    if (j && j.kurs) { kurs = j; $('cKurs').textContent = 'Доллар курси: ' + String(j.kurs).replace('.', ',') + ' сўм (Марказий банк, ' + j.sana + '). Ҳар куни ўзи янгиланади.'; calc(); metal(); }
+    if (j && j.kurs) { kurs = j; var rt = $('rate'); rt.appendChild(el('span', 'lb', '$1 = ')); rt.appendChild(el('b', '', fmt(j.kurs))); rt.appendChild(document.createTextNode(' сўм')); $('cKurs').textContent = 'Доллар курси: ' + String(j.kurs).replace('.', ',') + ' сўм (Марказий банк, ' + j.sana + '). Ҳар куни ўзи янгиланади.'; calc(); metal(); }
     else $('cKurs').textContent = 'Доллар курсини олиб бўлмади. Долларда ҳисоб ҳозирча чиқмайди.';
   }).catch(function () { $('cKurs').textContent = 'Доллар курсини олиб бўлмади. Долларда ҳисоб ҳозирча чиқмайди.'; });
   /* нархлар бўш бўлса, базадаги охирги нархлар қўйилади */
