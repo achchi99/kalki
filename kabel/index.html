@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kalki кабель</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0E3B2E">
+<style>
+@font-face{font-family:'Manrope';src:url(/assets/fonts/manrope-latin.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Manrope';src:url(/assets/fonts/manrope-cyrillic.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';src:url(/assets/fonts/manrope-cyrillic-ext.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Geologica';src:url(/assets/fonts/geologica-latin.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Geologica';src:url(/assets/fonts/geologica-cyrillic.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Geologica';src:url(/assets/fonts/geologica-cyrillic-ext.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+/* Kalki кабель: савдо варағи. Карточка ва пуфакчасиз; чизиқли жадвал, ўнгга текисланган рақамлар. Ранг ва шрифт — kalki.uz тизимидан. */
+:root{color-scheme:light;--ink:#0E3B2E;--text:#1A2822;--mute:#526459;--line:#DDE5E0;--line2:#B9C7BF;--bg:#fff;--fill:#F4F6F4;--brand:#1E6B45;--gold:#D99A2B;--ok:#17583A;--bad:#A3281C;--bad-bg:#FBEFED;--fd:'Geologica','Manrope',system-ui,sans-serif;--fb:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:500 16px/1.45 var(--fb);font-variant-numeric:tabular-nums;display:flex;flex-direction:column;height:100dvh;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.hide{display:none!important}
+.top{background:var(--ink);color:#fff;padding:0 20px}
+.top .in1{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:16px;height:56px}
+.top h1{white-space:nowrap;font:600 19px/1 var(--fd);margin:0;letter-spacing:-.01em}
+.top h1 span{color:#F0C878;font-weight:400}
+.rate{margin-left:auto;font-size:14px;color:#C9D9D0;white-space:nowrap}
+.rate b{color:#fff;font-weight:600}
+.top button{border:0;background:none;color:#fff;font-weight:600;font-size:15px;padding:10px 0;text-decoration:underline;text-decoration-color:#6F9384;text-underline-offset:4px}
+.top :focus-visible{outline-color:#F0C878}
+.tabs{border-bottom:1px solid var(--line2);padding:0 20px}
+.tabs>div{max-width:1080px;margin:0 auto;display:flex;gap:26px}
+.tabs button{border:0;background:none;padding:14px 0 12px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--gold)}
+#chatView{flex:1;min-height:0;display:flex;flex-direction:column}
+#calcView,#omborView{flex:1;min-height:0;overflow-y:auto}
+.sheet{max-width:1120px;margin:0 auto;padding:22px 20px 48px;display:flex;flex-direction:column;gap:30px}
+.l,.rr{display:contents}
+.sec{display:flex;flex-direction:column;gap:14px;min-width:0}
+.sec h2{font:600 17px/1.3 var(--fd);color:var(--ink);margin:0}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f>span{font-size:14px;color:var(--mute)}
+.f input,.f textarea,.f select,.pr input{width:100%;border:1px solid var(--line2);background:#fff;border-radius:4px;padding:11px 12px;font-size:16px;font-weight:600}
+.f input:focus,.f textarea:focus,.f select:focus,.pr input:focus{outline:2px solid var(--brand);outline-offset:-1px;border-color:var(--brand)}
+::placeholder{color:#8A9991;font-weight:500;opacity:1}
+.f textarea{min-height:128px;resize:vertical;line-height:1.6}
+.f small,.note{font-size:14px;color:var(--mute);margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.col{display:flex;flex-direction:column;gap:14px}
+.seg{display:flex;gap:0;border:1px solid var(--line2);border-radius:4px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:11px 8px;font-weight:600;font-size:15px;color:var(--mute)}
+.seg button+button{border-left:1px solid var(--line2)}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline-offset:-4px;outline-color:var(--gold)}
+.save{border:0;border-radius:4px;padding:13px 20px;font-weight:700;background:var(--brand);color:#fff}
+.save:hover{background:#17583A}
+.save.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.save.alt:hover{background:var(--fill)}
+.save:disabled{background:#C6D2CB;color:#fff;cursor:default}
+.link{border:0;background:none;color:var(--brand);font-weight:600;padding:6px 0;text-align:left;text-decoration:underline;text-underline-offset:4px;align-self:flex-start}
+/* ҳисоб варағи */
+.k{border-top:3px solid var(--ink);border-bottom:1px solid var(--line2);padding:12px 0 10px;display:flex;flex-direction:column;align-self:stretch;min-width:0}
+.k .t{font-size:14px;color:var(--mute);padding:2px 0}
+.k .big{font:600 clamp(25px,7.4vw,32px)/1.2 var(--fd);color:var(--ink);letter-spacing:-.015em;padding:3px 0 8px;overflow-wrap:anywhere}
+.k .big+.big{padding-top:0}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line)}
+.kv span{color:var(--mute)}
+.kv b{text-align:right;font-weight:700}
+.v{padding:10px 12px;margin:6px 0;font-weight:600;font-size:15px;border-left:3px solid}
+.v.ok{background:#EEF5F0;color:var(--ok)}
+.v.bad{background:var(--bad-bg);color:var(--bad)}
+.k details summary{cursor:pointer;color:var(--brand);font-weight:600;font-size:15px;padding:10px 0;border-top:1px solid var(--line)}
+.rows{max-height:320px;overflow-y:auto}
+.r{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.r span{min-width:0;overflow-wrap:anywhere}
+.r small{color:var(--mute);font-size:14px}
+.r b{white-space:nowrap}
+.quick{display:flex;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:4px}
+.quick button{border:0;background:none;padding:8px 0;font-size:15px;font-weight:600;color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+/* нарх жадвали */
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 104px 112px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.pr.hd{border-top:0;border-bottom:1px solid var(--line2);padding:0 0 6px;font-size:14px;color:var(--mute)}
+.pr>span{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.pr.hd>span{font-weight:500}
+.pr small{display:block;color:var(--mute);font-weight:500;font-size:14px}
+.pr input{padding:9px 10px;text-align:right}
+.pr b,.pr.hd>span:last-child{text-align:right;font-weight:700}
+.pr.hd>span:last-child{font-weight:500}
+.pr.hd>span:nth-child(2){text-align:right}
+/* ёрдамчи */
+#log{flex:1;overflow-y:auto;min-height:0}
+#log{padding:22px 20px;display:flex;flex-direction:column;gap:14px}
+#log>*{width:100%;max-width:720px;margin-left:auto;margin-right:auto;flex:none}
+.m{white-space:pre-wrap;overflow-wrap:anywhere}
+.m.me{background:var(--fill);border-left:3px solid var(--line2);padding:10px 14px;font-weight:600}
+.m.ai{padding-bottom:10px}
+.m.err{background:var(--bad-bg);color:var(--bad);border-left:3px solid;padding:10px 14px}
+.m img{display:block;max-width:180px;max-height:180px;border-radius:2px;margin-bottom:6px}
+.wait{color:var(--mute)}
+.hello h2{font:600 24px/1.25 var(--fd);color:var(--ink);margin:0 0 6px}
+.hello p{margin:0 0 18px;color:var(--mute);max-width:52ch}
+.chips{border-top:1px solid var(--line2)}
+.chips button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:14px 0;font-weight:600;color:var(--brand)}
+.chips button:hover{background:var(--fill)}
+#thumbs{display:flex;gap:10px;max-width:760px;width:100%;margin:0 auto;padding:0 20px}
+#thumbs:not(:empty){padding-top:12px}
+#thumbs div{position:relative}
+#thumbs img{width:56px;height:56px;object-fit:cover;border-radius:3px;display:block}
+#thumbs button{position:absolute;top:-9px;right:-9px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:var(--ink);color:#fff;font-size:14px;line-height:1;padding:0}
+.bar{border-top:1px solid var(--line2);background:#fff}
+#f{display:flex;align-items:flex-end;gap:8px;max-width:760px;margin:0 auto;padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+#txt{flex:1;min-width:0;min-height:46px;max-height:160px;resize:none;border:1px solid var(--line2);border-radius:4px;padding:10px 12px;font-size:16px}
+#txt:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.ib{flex:none;height:46px;border-radius:4px;border:1px solid var(--line2);background:#fff;padding:0 14px;font-weight:600;font-size:15px}
+.ib.send{background:var(--brand);border-color:var(--brand);color:#fff}
+.ib:disabled{opacity:.5;cursor:default}
+/* омбор ёзувлари, сақланганлар */
+.h{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:center}
+.h div{min-width:0;overflow-wrap:anywhere}
+.h small{display:block;color:var(--mute);font-size:14px}
+.h button,.sdel{border:0;background:none;color:var(--mute);padding:8px 0 8px 8px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.in{color:var(--ok)}.out{color:var(--text)}
+#saved{position:fixed;inset:0 0 0 auto;width:min(100%,500px);background:#fff;z-index:5;display:none;flex-direction:column;border-left:1px solid var(--line2);box-shadow:-12px 0 40px rgba(14,59,46,.14)}
+#saved.on{display:flex}
+#saved .top .in1{justify-content:space-between}
+#savedBody{flex:1;overflow-y:auto;padding:12px 20px 40px}
+.s{display:block;background:none;border:0;padding:12px 0;text-align:left;width:100%;font-weight:600}
+.s small{display:block;color:var(--mute);font-weight:500;font-size:14px}
+div.s{border-top:1px solid var(--line);font-weight:500}
+.srow{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line)}
+.srow .s{flex:1;min-width:0}
+.sh{font:600 17px/1.3 var(--fd);color:var(--ink);margin:22px 0 10px}
+/* кириш */
+#gate{position:fixed;inset:0;background:#fff;z-index:9;display:flex;flex-direction:column}
+#gate form{width:100%;max-width:420px;margin:12vh auto 0;padding:0 20px;display:flex;flex-direction:column;gap:14px}
+#gate h2{font:600 24px/1.25 var(--fd);color:var(--ink);margin:0}
+@media (min-width:900px){
+ .sheet{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:start;padding-top:32px}
+ .l,.rr{display:flex;flex-direction:column;gap:34px;min-width:0}
+ .rr{position:sticky;top:32px}
+}
+@media (max-width:899px){#oPriceSec{order:2}#oFormSec{order:3}#oListSec{order:4}}
+@media (max-width:420px){.top .in1{gap:12px}.rate{font-size:13px}.rate .su{display:none}.tabs>div{gap:22px}.pr{grid-template-columns:minmax(0,1fr) 92px 96px;gap:8px}}
+@media (max-width:359px){.rate{display:none}.top button{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in1">
+  <h1>Kalki <span>кабель</span></h1>
+  <div class="rate" id="rate"></div>
+  <button type="button" id="openSaved">Сақланганлар</button>
+</div></header>
+
+<nav class="tabs" aria-label="Бўлимлар"><div>
+  <button type="button" id="tChat" class="on">Ёрдамчи</button>
+  <button type="button" id="tCalc">Калькулятор</button>
+  <button type="button" id="tOmbor">Омбор</button>
+</div></nav>
+
+<div id="omborView" class="hide"><div class="sheet">
+  <div class="l">
+    <section class="k" id="oMain" aria-live="polite"><div class="t">Юкланяпти…</div></section>
+    <section class="sec" id="oFormSec">
+      <h2>Янги ёзув</h2>
+      <div class="seg" id="oSeg"><button type="button" class="on" data-a="kirim">Олдим</button><button type="button" data-a="chiqim">Сотдим</button></div>
+      <label class="f" id="oLotW"><span>Нимани</span><select id="oLot"></select></label>
+      <div id="oManual" class="col hide">
+        <div class="seg" id="oMet"><button type="button" class="on" data-m="mis">Мис</button><button type="button" data-m="alyumin">Алюмин</button></div>
+        <label class="f"><span>Неча кг</span><input id="oKg" inputmode="decimal"></label>
+      </div>
+      <label class="f"><span id="oSumL">Қанчага олдим (жами)</span><input id="oSum" inputmode="numeric" placeholder="бўш қолдирса ҳам бўлади"></label>
+      <div class="seg" id="oVal"><button type="button" class="on" data-v="usd">Долларда</button><button type="button" data-v="som">Сўмда</button></div>
+      <label class="f"><span>Изоҳ</span><input id="oNote" autocomplete="off" placeholder="кимдан ёки кимга"></label>
+      <button type="button" class="save" id="oAdd">Ёзиб қўйиш</button>
+      <p class="note" id="oMsg"></p>
+    </section>
+    <section class="sec" id="oListSec"><h2>Ёзувлар</h2><div id="oList"></div></section>
+  </div>
+  <div class="rr">
+    <section class="sec" id="oPriceSec">
+      <h2>Бугунги нарх, сўм</h2>
+      <div class="two">
+        <label class="f"><span>Мис, 1 кг</span><input id="oCu" inputmode="numeric"></label>
+        <label class="f"><span>Алюмин, 1 кг</span><input id="oAl" inputmode="numeric"></label>
+      </div>
+      <button type="button" class="save alt" id="oPrice">Нархни янгилаш</button>
+      <p class="note" id="oJahon"></p>
+      <button type="button" class="link" id="oAvto"></button>
+    </section>
+  </div>
+</div></div>
+
+<div id="calcView" class="hide"><div class="sheet">
+  <div class="l">
+    <section class="sec">
+      <div class="seg" id="cMode"><button type="button" class="on" data-c="kabel">Кабель нархида</button><button type="button" data-c="metall">Мисга ҳисоблаш</button></div>
+      <label class="f"><span>Кабель ва метри, ҳар бири янги қаторда</span>
+        <textarea id="cList" spellcheck="false" placeholder="ВВГ 3x2.5 400&#10;АВВГ 4x16 250"></textarea></label>
+      <div class="two hide" id="cMetNarx">
+        <label class="f"><span>Мис, 1 кг</span><input id="cCu" inputmode="numeric" placeholder="нарх"></label>
+        <label class="f"><span>Алюмин, 1 кг</span><input id="cAl" inputmode="numeric" placeholder="нарх"></label>
+      </div>
+    </section>
+    <section class="sec hide" id="cPrices"><div><div class="pr hd"><span>Кабель</span><span>1 м, сўм</span><span>Жами</span></div><div id="cPriceRows"></div></div></section>
+  </div>
+  <div class="rr">
+    <section class="k" id="cRes" aria-live="polite"></section>
+    <section class="sec">
+      <label class="f"><span>Рўйхат номи (ихтиёрий)</span><input id="cName" autocomplete="off"></label>
+      <button type="button" class="save" id="cSave">Сақлаш</button>
+      <p class="note" id="cSaveNote">Рўйхат ва нархлар эсда қолади.</p>
+    </section>
+    <section class="sec hide" id="cLom">
+      <h2>Рулон ва лом</h2>
+      <div class="seg" id="mSeg"><button type="button" class="on" data-m="mis">Мис</button><button type="button" data-m="alyumin">Алюмин</button></div>
+      <div class="two">
+        <label class="f"><span>Неча кг</span><input id="mKg" inputmode="decimal"></label>
+        <label class="f"><span>Нечта</span><input id="mN" inputmode="numeric" value="1"></label>
+      </div>
+      <div class="k" id="mRes"></div>
+    </section>
+    <p class="note" id="cKurs"></p>
+  </div>
+</div></div>
+
+<div id="chatView">
+<div id="log" aria-live="polite">
+  <div class="hello" id="hello">
+    <h2>Нима ҳисоблаймиз?</h2>
+    <p>Оддий ёзинг ёки рўйхат расмини юборинг. Ҳисоблаб, сақлаб қўяман.</p>
+    <div class="chips">
+      <button type="button" data-q="ВВГ 3х2.5 дан 100 метр, метри 9 000 сўмдан. Қанча бўлади?">ВВГ 3х2.5 дан 100 метр, метри 9 000 сўмдан</button>
+      <button type="button" data-q="ВВГ 3х2.5 кабелнинг 100 метрида қанча мис бор?">ВВГ 3х2.5 нинг 100 метрида қанча мис бор?</button>
+      <button type="button" data-q="Омборда нима бор?">Омборда нима бор?</button>
+    </div>
+  </div>
+</div>
+<div class="bar">
+<div id="thumbs"></div>
+<form id="f">
+  <input type="file" id="file" accept="image/*" multiple class="hide">
+  <button type="button" class="ib" id="attach">Расм</button>
+  <textarea id="txt" rows="1" placeholder="Ёзинг…" aria-label="Хабар"></textarea>
+  <button type="submit" class="ib send" id="send">Юбориш</button>
+</form>
+</div>
+</div>
+
+<section id="saved" aria-label="Сақланганлар">
+  <header class="top"><div class="in1"><h1>Сақланганлар</h1><button type="button" id="closeSaved">Ёпиш</button></div></header>
+  <div id="savedBody"></div>
+</section>
+
+<div id="gate" class="hide">
+  <div class="top"><div class="in1"><h1>Kalki <span>кабель</span></h1></div></div>
+  <form id="gf">
+    <h2>Кириш</h2>
+    <label class="f"><span>Кириш коди ёки сизга юборилган ҳавола</span><input id="gk" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <button type="submit" class="save" id="gb">Кириш</button>
+    <p class="note" id="gm">Бир марта киритасиз, телефон эслаб қолади.</p>
+  </form>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var fmt = function (n) { var s = String(Math.round(n)), o = ''; for (var i = 0; i < s.length; i++) { if (i && (s.length - i) % 3 === 0 && s[i - 1] !== '-') o += '\u00a0'; o += s[i]; } return o; };
+  var kg = function (n) { return n >= 100 ? fmt(n) : String(+Number(n).toFixed(2)).replace('.', ','); };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  /* кириш калити: ҳаволадаги # дан олинади ва телефонда сақланади */
+  var key = (location.hash || '').replace(/^#/, '');
+  if (/^[0-9a-f]{16,64}$/.test(key)) { LS.set('kabel_kalit', key); history.replaceState(null, '', location.pathname); } else key = LS.get('kabel_kalit') || '';
+  /* калитсиз кирилса — бир марта код сўралади */
+  if (!key) $('gate').classList.remove('hide');
+  $('gf').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = $('gk').value.toLowerCase().match(/[0-9a-f]{16,64}/), msg = $('gm');
+    if (!m) { msg.textContent = 'Код нотўғри. Ҳаволани тўлиқ кўчириб ташланг.'; return; }
+    $('gb').disabled = true; msg.textContent = 'Текширяпман…';
+    fetch('/api/kabel', { headers: { 'x-kabel-kalit': m[0] } }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.xato) { msg.textContent = j.xato; $('gb').disabled = false; return; }
+      LS.set('kabel_kalit', m[0]); location.reload();
+    }).catch(function () { msg.textContent = 'Интернет билан муаммо. Қайта уриниб кўринг.'; $('gb').disabled = false; });
+  });
+
+  var log = $('log'), txt = $('txt'), busy = false, imgs = [], hist = [];
+  try { hist = JSON.parse(LS.get('kabel_tarix') || '[]') || []; } catch (e) { hist = []; }
+
+  function kv(parent, a, b) { var d = el('div', 'kv'); d.appendChild(el('span', '', a)); d.appendChild(el('b', '', b)); parent.appendChild(d); }
+  function card(k) {
+    var c = el('div', 'k');
+    if (k.tur === 'partiya') {
+      c.appendChild(el('div', 't', k.nom + (k.qator > 1 && k.nom !== k.qator + ' та кабель' ? ' · ' + k.qator + ' та кабель' : '')));
+      if (k.usul === 'kabel') {
+        c.appendChild(el('div', 'big', k.som != null ? fmt(k.som) + ' сўм' : fmt(k.metr) + ' метр'));
+        if (k.usd != null) kv(c, 'Долларда', '$' + fmt(k.usd));
+        if (k.som != null) kv(c, 'Жами метр', fmt(k.metr) + ' м');
+        if (k.narxsiz && k.narxsiz.length) c.appendChild(el('div', 'v bad', k.narxsiz.length + ' та кабелнинг нархи йўқ, ҳисобга қўшилмади: ' + k.narxsiz.slice(0, 3).join('; ') + (k.narxsiz.length > 3 ? ' …' : '')));
+      }
+      if (k.mis_kg > 0) c.appendChild(el('div', 'big', kg(k.mis_kg) + ' кг мис'));
+      if (k.alyumin_kg > 0) c.appendChild(el('div', 'big', kg(k.alyumin_kg) + ' кг алюмин'));
+      if (k.mis_kg > 0 && k.mis_narxi) kv(c, 'Мис нархи', fmt(k.mis_narxi) + ' сўм/кг');
+      if (k.alyumin_kg > 0 && k.alyumin_narxi) kv(c, 'Алюмин нархи', fmt(k.alyumin_narxi) + ' сўм/кг');
+      if (k.usul !== 'kabel') {
+        if (k.som != null) kv(c, 'Сўмда', fmt(k.som) + ' сўм'); else kv(c, 'Пули', 'нархни айтинг');
+        if (k.usd != null) kv(c, 'Долларда', '$' + fmt(k.usd));
+      }
+      if (k.foyda_usd != null) {
+        kv(c, 'Харид нархи', '$' + fmt(k.xarid_usd));
+        if (k.xarajat_usd) kv(c, 'Харажатлар', '$' + fmt(k.xarajat_usd));
+        c.appendChild(el('div', 'v ' + (k.foyda_usd >= 0 ? 'ok' : 'bad'), (k.foyda_usd >= 0 ? 'Фойда $' : 'Зарар $') + fmt(Math.abs(k.foyda_usd))));
+      }
+      if (k.oqilmagan && k.oqilmagan.length) c.appendChild(el('div', 'v bad', k.oqilmagan.length + ' та қаторни тушунмадим: ' + k.oqilmagan.slice(0, 3).join('; ')));
+      if (k.rows && k.rows.length > 1) {
+        var d = el('details'); d.appendChild(el('summary', '', 'Қайси кабелда қанча'));
+        var rs = el('div', 'rows');
+        k.rows.forEach(function (r) {
+          var row = el('div', 'r'), s = el('span', '', r.kabel + ' ');
+          s.appendChild(el('small', '', fmt(r.metr) + ' м' + (k.usul === 'kabel' ? (r.narx ? ' × ' + fmt(r.narx) : '') : r.metall === 'alyumin' ? ' · алюмин' : '')));
+          row.appendChild(s); row.appendChild(el('b', '', k.usul === 'kabel' ? (r.som ? fmt(r.som) : 'нархи йўқ') : kg(r.kg) + ' кг')); rs.appendChild(row);
+        });
+        d.appendChild(rs); c.appendChild(d);
+      } else if (k.rows && k.rows.length === 1) { if (k.usul !== 'kabel') kv(c, '1 метрида', kg(k.rows[0].kg1) + ' кг'); else if (k.rows[0].narx) kv(c, '1 метри', fmt(k.rows[0].narx) + ' сўм'); }
+      if (k.qator > 1) {
+        var q = el('div', 'quick');
+        [k.usul === 'kabel' ? ['Мисга ҳисобла', 'Шу рўйхатни мисга ҳисобла'] : ['Бошқа нархда', 'Шу рўйхатни мис ... сўмдан қайта ҳисобла'], ['Фойдани ҳисобла', 'Шу рўйхатни ... долларга оляпман. Фойда қанча?']].forEach(function (x) {
+          var b = el('button', '', x[0]); b.type = 'button'; b.addEventListener('click', function () { txt.value = x[1]; txt.focus(); grow(); }); q.appendChild(b);
+        });
+        c.appendChild(q);
+      }
+    } else if (k.tur === 'hisob') {
+      c.appendChild(el('div', 't', k.izoh));
+      c.appendChild(el('div', 'big', fmt(k.natija) === String(k.natija) || Math.abs(k.natija) >= 100 ? fmt(k.natija) + (k.birlik ? ' ' + k.birlik : '') : String(k.natija).replace('.', ',') + (k.birlik ? ' ' + k.birlik : '')));
+      if (k.usd != null) kv(c, 'Долларда', '$' + fmt(k.usd));
+    } else if (k.tur === 'kredit') {
+      c.appendChild(el('div', 't', 'Кредит: ' + fmt(k.summa) + ' сўм, ' + k.yillik_foiz + '%, ' + k.oy + ' ой'));
+      c.appendChild(el('div', 'big', fmt(k.foiz_jami) + ' сўм фоиз'));
+      if (k.oylik_tolov) kv(c, 'Ойлик тўлов', fmt(k.oylik_tolov) + ' сўм');
+      if (k.birinchi_oy) { kv(c, 'Биринчи ой', fmt(k.birinchi_oy) + ' сўм'); kv(c, 'Охирги ой', fmt(k.oxirgi_oy) + ' сўм'); }
+      kv(c, 'Жами қайтарилади', fmt(k.jami_tolov) + ' сўм');
+      if (k.foiz_usd != null) kv(c, 'Фоиз долларда', '$' + fmt(k.foiz_usd));
+    }
+    else if (k.tur === 'ombor') omborCard(c, k);
+    if (k.kurs) c.appendChild(el('div', 't', 'Курс: 1 доллар ' + String(k.kurs).replace('.', ',') + ' сўм'));
+    return c;
+  }
+  function show(m) {
+    var h = $('hello'); if (h) h.remove();
+    if (m.rol === 'men') {
+      var d = el('div', 'm me');
+      (m.rasm || []).forEach(function (src) { var i = new Image(); i.src = src; i.alt = 'Юборилган расм'; d.appendChild(i); });
+      if (m.rasmSoni && !m.rasm) d.appendChild(el('div', '', '[' + m.rasmSoni + ' та расм]'));
+      d.appendChild(document.createTextNode(m.matn || ''));
+      log.appendChild(d);
+    } else if (m.rol === 'xato') log.appendChild(el('div', 'm err', m.matn));
+    else {
+      (m.kartalar || []).forEach(function (k) { log.appendChild(card(k)); });
+      if (m.matn) log.appendChild(el('div', 'm ai', m.matn));
+    }
+    log.scrollTop = log.scrollHeight;
+  }
+  function keep() { LS.set('kabel_tarix', JSON.stringify(hist.slice(-30))); }
+  hist.forEach(show);
+
+  function grow() { txt.style.height = 'auto'; txt.style.height = Math.min(txt.scrollHeight, 160) + 'px'; }
+  txt.addEventListener('input', grow);
+  txt.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !('ontouchstart' in window)) { e.preventDefault(); send(); } });
+
+  /* расмни кичрайтириб JPEG қилиш */
+  function shrink(file) {
+    return new Promise(function (res) {
+      var u = URL.createObjectURL(file), i = new Image();
+      i.onload = function () {
+        var s = Math.min(1, 1568 / Math.max(i.width, i.height)), c = document.createElement('canvas');
+        c.width = Math.round(i.width * s); c.height = Math.round(i.height * s);
+        c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', 0.85));
+      };
+      i.onerror = function () { URL.revokeObjectURL(u); res(null); };
+      i.src = u;
+    });
+  }
+  function thumbs() {
+    var t = $('thumbs'); t.textContent = '';
+    imgs.forEach(function (src, n) {
+      var d = el('div'), i = new Image(), b = el('button', '', '×');
+      i.src = src; i.alt = 'Танланган расм'; b.type = 'button'; b.setAttribute('aria-label', 'Расмни олиб ташлаш');
+      b.addEventListener('click', function () { imgs.splice(n, 1); thumbs(); });
+      d.appendChild(i); d.appendChild(b); t.appendChild(d);
+    });
+  }
+  $('attach').addEventListener('click', function () { $('file').click(); });
+  $('file').addEventListener('change', function () {
+    var fs = Array.prototype.slice.call(this.files, 0, 3 - imgs.length); this.value = '';
+    Promise.all(fs.map(shrink)).then(function (a) { a.forEach(function (x) { if (x && imgs.length < 3) imgs.push(x); }); thumbs(); });
+  });
+
+  function send(text) {
+    if (busy) return;
+    var matn = (text != null ? text : txt.value).trim(), rasm = imgs.slice();
+    if (!matn && !rasm.length) return;
+    if (!key) { show({ rol: 'xato', matn: 'Кириш ҳаволаси керак. Сизга юборилган ҳаволани очинг.' }); return; }
+    var tarix = hist.filter(function (m) { return m.rol !== 'xato'; }).slice(-10).map(function (m) {
+      return { rol: m.rol === 'men' ? 'men' : 'yordamchi', matn: m.rol === 'men' ? (m.matn || '[расм]') : (m.matn || 'Ҳисоб тайёр.') };
+    });
+    var mine = { rol: 'men', matn: matn, rasm: rasm.length ? rasm : undefined };
+    show(mine); hist.push({ rol: 'men', matn: matn, rasmSoni: rasm.length || undefined }); keep();
+    txt.value = ''; imgs = []; thumbs(); grow();
+    busy = true; $('send').disabled = true;
+    var w = el('div', 'wait', 'Ҳисоблаяпман…'); log.appendChild(w); log.scrollTop = log.scrollHeight;
+    fetch('/api/kabel', { method: 'POST', headers: { 'content-type': 'application/json', 'x-kabel-kalit': key }, body: JSON.stringify({ xabar: matn, tarix: tarix, rasmlar: rasm }) })
+      .then(function (r) { return r.json().catch(function () { return { xato: 'Жавобни ўқиб бўлмади. Қайта уриниб кўринг.' }; }); })
+      .catch(function () { return { xato: 'Интернет билан муаммо. Қайта уриниб кўринг.' }; })
+      .then(function (j) {
+        w.remove(); busy = false; $('send').disabled = false;
+        var m = j.xato ? { rol: 'xato', matn: j.xato } : { rol: 'yordamchi', matn: j.matn, kartalar: j.kartalar || [] };
+        show(m); if (!j.xato) { hist.push(m); keep(); }
+      });
+  }
+  $('f').addEventListener('submit', function (e) { e.preventDefault(); send(); });
+  log.addEventListener('click', function (e) { var q = e.target.getAttribute && e.target.getAttribute('data-q'); if (q) send(q); });
+
+  /* сақланганлар */
+  $('openSaved').addEventListener('click', function () {
+    var b = $('savedBody'); b.textContent = ''; $('saved').classList.add('on');
+    if (!key) { b.appendChild(el('p', '', 'Кириш ҳаволаси керак.')); return; }
+    b.appendChild(el('p', '', 'Юкланяпти…'));
+    fetch('/api/kabel', { headers: { 'x-kabel-kalit': key } }).then(function (r) { return r.json(); }).then(function (j) {
+      b.textContent = '';
+      if (j.xato) { b.appendChild(el('p', '', j.xato)); return; }
+      var n = j.narx || {};
+      if (n.mis || n.alyumin) b.appendChild(el('p', '', 'Охирги нархлар: ' + [n.mis ? 'мис ' + fmt(n.mis) : '', n.alyumin ? 'алюмин ' + fmt(n.alyumin) : ''].filter(Boolean).join(', ') + ' сўм/кг'));
+      b.appendChild(el('p', 'sh', 'Рўйхатлар'));
+      if (!(j.partiyalar || []).length) b.appendChild(el('p', '', 'Ҳали йўқ. Рўйхат ҳисобланса, шу ерда сақланади.'));
+      (j.partiyalar || []).forEach(function (p) {
+        var s = el('button', 's', p.nom); s.type = 'button';
+        s.appendChild(el('small', '', p.sana + ' · ' + [p.mis_kg ? kg(p.mis_kg) + ' кг мис' : '', p.alyumin_kg ? kg(p.alyumin_kg) + ' кг алюмин' : ''].filter(Boolean).join(', ')));
+        if (p.omborda) s.lastChild.textContent += ' · омборда';
+        s.addEventListener('click', function () { $('saved').classList.remove('on'); tab('chat'); send('«' + p.nom + '» рўйхатини (' + p.sana + ') қайта кўрсат'); });
+        var row = el('div', 'srow'), x = el('button', 'sdel', 'ўчириш'); x.type = 'button';
+        x.addEventListener('click', function () {
+          if (x.getAttribute('data-sure') !== '1') { x.setAttribute('data-sure', '1'); x.textContent = 'аниқми?'; return; }
+          post({ partiya_ochir: p.id }).then(function (j) { if (j.xato) { x.textContent = 'бўлмади'; b.insertBefore(el('p', 'note', j.xato), row.nextSibling); } else row.remove(); });
+        });
+        row.appendChild(s); row.appendChild(x); b.appendChild(row);
+      });
+      if ((j.eslatmalar || []).length) {
+        b.appendChild(el('p', 'sh', 'Эслаб қолганларим'));
+        j.eslatmalar.forEach(function (e) { var d = el('div', 's', e.matn); d.style.cursor = 'default'; d.appendChild(el('small', '', e.sana)); b.appendChild(d); });
+      }
+      var del = el('button', 's', 'Ҳаммасини ўчириш'); del.type = 'button'; del.style.color = 'var(--bad)'; del.style.marginTop = '16px';
+      del.addEventListener('click', function () {
+        if (del.getAttribute('data-sure') !== '1') { del.setAttribute('data-sure', '1'); del.textContent = 'Аниқми? Рўйхатлар, нархлар ва ёзишма ўчади. Яна бир марта босинг'; return; }
+        fetch('/api/kabel', { method: 'POST', headers: { 'content-type': 'application/json', 'x-kabel-kalit': key }, body: JSON.stringify({ tozala: true }) })
+          .then(function (r) { return r.json(); }).then(function (x) { if (x.tozalandi) { hist = []; keep(); LS.set('kabel_calc', ''); location.reload(); } else { del.textContent = 'Ўчириб бўлмади. Қайта уриниб кўринг'; } })
+          .catch(function () { del.textContent = 'Ўчириб бўлмади. Қайта уриниб кўринг'; });
+      });
+      b.appendChild(del);
+    }).catch(function () { b.textContent = ''; b.appendChild(el('p', '', 'Юклаб бўлмади. Қайта уриниб кўринг.')); });
+  });
+  $('closeSaved').addEventListener('click', function () { $('saved').classList.remove('on'); });
+
+  /* ---------- бўлимлар ---------- */
+  function tab(t) {
+    if (t !== 'calc' && t !== 'ombor') t = 'chat';
+    [['chat', 'chatView', 'tChat'], ['calc', 'calcView', 'tCalc'], ['ombor', 'omborView', 'tOmbor']].forEach(function (x) {
+      $(x[1]).classList.toggle('hide', x[0] !== t); $(x[2]).classList.toggle('on', x[0] === t);
+    });
+    LS.set('kabel_tab', t);
+    if (t === 'chat') log.scrollTop = log.scrollHeight;
+    if (t === 'ombor') loadOmbor();
+  }
+  $('tOmbor').addEventListener('click', function () { tab('ombor'); });
+  function post(body) {
+    return fetch('/api/kabel', { method: 'POST', headers: { 'content-type': 'application/json', 'x-kabel-kalit': key }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); }).catch(function () { return { xato: 'Интернет билан муаммо. Қайта уриниб кўринг.' }; });
+  }
+
+  /* ---------- омбор ---------- */
+  function omborCard(c, k) {
+    if (k.bosh) { c.appendChild(el('div', 't', 'Омбор бўш. Сотиб олганингизни «Олдим» деб ёзинг ёки ёрдамчига айтинг: «Охирги рўйхатни олдим».')); return; }
+    c.appendChild(el('div', 't', 'Омборда'));
+    c.appendChild(el('div', 'big', kg(k.mis_kg) + ' кг мис'));
+    if (k.alyumin_kg > 0) c.appendChild(el('div', 'big', kg(k.alyumin_kg) + ' кг алюмин'));
+    kv(c, 'Бугун туради', k.som != null ? fmt(k.som) + ' сўм' : 'нархни ёзинг');
+    if (k.usd != null) kv(c, 'Долларда', '$' + fmt(k.usd));
+    if (k.farq_usd != null && k.farq_usd !== 0) c.appendChild(el('div', 'v ' + (k.farq_usd > 0 ? 'ok' : 'bad'), (k.farq_usd > 0 ? '+$' : '−$') + fmt(Math.abs(k.farq_usd)) + ' (' + k.oldingi.sana + ' дан бери)'));
+    if (k.ketgan_usd) kv(c, 'Харидга кетган', '$' + fmt(k.ketgan_usd));
+    if (k.tushgan_usd) kv(c, 'Сотувдан тушган', '$' + fmt(k.tushgan_usd));
+    if (k.natija_usd != null) kv(c, 'Ҳозирги натижа', (k.natija_usd >= 0 ? '+$' : '−$') + fmt(Math.abs(k.natija_usd)));
+  }
+  var oAmal = 'kirim', oMetal = 'mis', oValyuta = 'usd', oData = null, oPick = null;
+  function segPick(id, attr, fn) {
+    $(id).addEventListener('click', function (e) {
+      var v = e.target.getAttribute(attr); if (!v) return;
+      Array.prototype.forEach.call(this.children, function (b) { b.classList.toggle('on', b.getAttribute(attr) === v); }); fn(v);
+    });
+  }
+  function oForm() {
+    var lots = oAmal === 'kirim' ? ((oData && oData.partiyalar) || []).filter(function (p) { return !p.omborda; }) : [];
+    var sel = $('oLot'); sel.textContent = '';
+    lots.forEach(function (p) { var o = el('option', '', p.nom + ' (' + [p.mis_kg ? kg(p.mis_kg) + ' кг мис' : '', p.alyumin_kg ? kg(p.alyumin_kg) + ' кг алюмин' : ''].filter(Boolean).join(', ') + ')'); o.value = p.id; sel.appendChild(o); });
+    var m = el('option', '', 'Қўлда ёзаман'); m.value = ''; sel.appendChild(m);
+    if (oPick !== null && Array.prototype.some.call(sel.options, function (o) { return o.value === oPick; })) sel.value = oPick;
+    var lotMode = oAmal === 'kirim' && lots.length > 0;
+    $('oLotW').classList.toggle('hide', !lotMode);
+    $('oManual').classList.toggle('hide', lotMode && sel.value !== '');
+    $('oSumL').textContent = oAmal === 'kirim' ? 'Қанчага олдим (жами)' : 'Қанча пул тушди (жами)';
+  }
+  function renderOmbor(j) {
+    oData = j;
+    var box = $('oMain'); box.textContent = ''; omborCard(box, j.ombor);
+    if (j.ombor.kurs) box.appendChild(el('div', 't', 'Курс: 1 доллар ' + String(j.ombor.kurs).replace('.', ',') + ' сўм'));
+    var n = j.narx || {};
+    if (document.activeElement !== $('oCu')) $('oCu').value = n.mis ? fmt(n.mis) : '';
+    if (document.activeElement !== $('oAl')) $('oAl').value = n.alyumin ? fmt(n.alyumin) : '';
+    var jh = j.jahon, av = j.avto || {}, t = '';
+    if (jh && jh.mis_usd_kg) {
+      t = 'Жаҳон биржасида (LME, ' + jh.sana + ') мис 1 кг $' + String(jh.mis_usd_kg).replace('.', ',');
+      if (jh.farq_foiz != null) t += ', олдинги кундан ' + (jh.farq_foiz >= 0 ? '+' : '') + String(jh.farq_foiz).replace('.', ',') + '%';
+      if (jh.alyumin_usd_kg) t += '; алюмин $' + String(jh.alyumin_usd_kg).replace('.', ',');
+      t += '. ';
+      if (av.yoq && (av.mis_foiz || av.alyumin_foiz)) t += 'Нархингиз шу биржа нархи ва доллар курсига қараб ҳар куни ўзи янгиланади' + (av.mis_foiz ? ' (мис: биржа нархининг ' + av.mis_foiz + ' фоизи)' : '') + '. Ўзингиз янги нарх ёзсангиз, шу олинади.';
+      else if (av.yoq) t += 'Нархни бир марта ёзинг. Кейин у биржа ва доллар курсига қараб ўзи янгиланиб боради.';
+      else t += 'Автоматик янгилаш ўчирилган. Нарх фақат сиз ёзганда ўзгаради.';
+    } else t = 'Жаҳон биржаси нархини ҳозир олиб бўлмади. Нарх сиз ёзганича туради.';
+    $('oAvto').textContent = av.yoq ? 'Автоматик нархни ўчириш' : 'Автоматик нархни ёқиш';
+    $('oAvto').setAttribute('data-next', av.yoq ? '0' : '1');
+    $('oJahon').textContent = t;
+    var l = $('oList'); l.textContent = '';
+    if (!(j.harakat || []).length) l.appendChild(el('p', 'note', 'Ҳали ёзув йўқ.'));
+    (j.harakat || []).forEach(function (x) {
+      var r = el('div', 'h'), d = el('div');
+      d.appendChild(el('b', x.tur === 'kirim' ? 'in' : 'out', (x.tur === 'kirim' ? 'Олдим: ' : 'Сотдим: ') + kg(x.kg) + ' кг ' + (x.metall === 'alyumin' ? 'алюмин' : 'мис')));
+      d.appendChild(el('small', '', x.sana + (x.som ? ' · ' + fmt(x.som) + ' сўм' : x.usd ? ' · $' + fmt(x.usd) : '') + (x.izoh ? ' · ' + x.izoh : '')));
+      var del = el('button', '', 'ўчириш'); del.type = 'button';
+      del.addEventListener('click', function () {
+        if (del.getAttribute('data-sure') !== '1') { del.setAttribute('data-sure', '1'); del.textContent = 'аниқми?'; return; }
+        post({ ombor: { amal: 'ochir', id: x.id } }).then(function (q) { if (q.xato) $('oMsg').textContent = q.xato; else renderOmbor(q); });
+      });
+      r.appendChild(d); r.appendChild(del); l.appendChild(r);
+    });
+    oForm();
+  }
+  function oFail(m) { var b = $('oMain'); b.textContent = ''; b.appendChild(el('div', 't', m)); }
+  function loadOmbor() {
+    if (!key) { oFail('Кириш ҳаволаси керак.'); return; }
+    fetch('/api/kabel', { headers: { 'x-kabel-kalit': key } }).then(function (r) { return r.json(); })
+      .then(function (j) { if (j.ombor) renderOmbor(j); else oFail(j.xato || 'Юклаб бўлмади.'); })
+      .catch(function () { oFail('Юклаб бўлмади. Қайта уриниб кўринг.'); });
+  }
+  $('oAvto').addEventListener('click', function () { post({ avto: this.getAttribute('data-next') === '1' }).then(function (j) { if (!j.xato) renderOmbor(j); }); });
+  segPick('oSeg', 'data-a', function (v) { oAmal = v; oForm(); });
+  segPick('oMet', 'data-m', function (v) { oMetal = v; });
+  segPick('oVal', 'data-v', function (v) { oValyuta = v; });
+  $('oLot').addEventListener('change', function () { oPick = this.value; oForm(); });
+  $('oPrice').addEventListener('click', function () {
+    var b = this; b.disabled = true;
+    post({ narx: { mis: num('oCu'), alyumin: num('oAl') } }).then(function (j) { b.disabled = false; if (j.xato) $('oJahon').textContent = j.xato; else renderOmbor(j); });
+  });
+  $('oAdd').addEventListener('click', function () {
+    var b = this, a = { amal: oAmal, summa: num('oSum'), valyuta: oValyuta, izoh: $('oNote').value };
+    if (oAmal === 'kirim' && !$('oLotW').classList.contains('hide') && $('oLot').value) a.partiya_id = $('oLot').value;
+    else { a.metall = oMetal; a.kg = num('oKg'); }
+    b.disabled = true; $('oMsg').textContent = 'Ёзиляпти…';
+    post({ ombor: a }).then(function (j) {
+      b.disabled = false;
+      if (j.xato) { $('oMsg').textContent = j.xato; return; }
+      $('oMsg').textContent = 'Ёзилди.'; ['oKg', 'oSum', 'oNote'].forEach(function (i) { $(i).value = ''; }); oPick = null; renderOmbor(j);
+    });
+  });
+
+  $('tChat').addEventListener('click', function () { tab('chat'); });
+  $('tCalc').addEventListener('click', function () { tab('calc'); });
+
+  /* ---------- калькулятор (серверсиз, шу заҳоти) ---------- */
+  var kurs = null, mMetal = 'mis';
+  var num = function (id) { var v = parseFloat(String($(id).value || '').replace(/\s/g, '').replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
+  function parseList(text) {
+    var rows = [], bad = [];
+    String(text || '').split(/\r?\n/).forEach(function (raw) {
+      var line = raw.replace(/\t+/g, ' ; ').trim(); if (!line) return;
+      var re = /(\d+)\s*[xх×*]\s*(\d+(?:[.,]\d+)?)/gi, m, a = 0, first = -1, end = -1;
+      while ((m = re.exec(line))) { if (first < 0) first = m.index; a += +m[1] * parseFloat(m[2].replace(',', '.')); end = re.lastIndex; }
+      if (first < 0) { bad.push(line); return; }
+      var e = line.slice(end).match(/^\s*\/\s*(\d+(?:[.,]\d+)?)/);
+      if (e) { a += parseFloat(e[1].replace(',', '.')); end += e[0].length; }
+      var l = line.slice(end).match(/\d{1,3}(?: \d{3})+(?![\d.,])|\d+(?:[.,]\d+)?/);
+      var metr = l ? parseFloat(l[0].replace(/ /g, '').replace(',', '.')) : 0;
+      if (!(metr > 0)) { bad.push(line); return; }
+      var kabel = line.slice(0, end).replace(/^\d+[\s.);]+(?=\D)/, '').trim(), al = /^\s*(а|a|сип|sip)/i.test(kabel);
+      rows.push({ kabel: kabel, metr: metr, metall: al ? 'alyumin' : 'mis', kg: a * (al ? 2.7 : 8.9) / 1000 * metr });
+    });
+    return { rows: rows, bad: bad };
+  }
+  function sum(rows, mt) { return rows.filter(function (r) { return r.metall === mt; }).reduce(function (a, r) { return a + r.kg; }, 0); }
+  var calcRows = [], cMode = 'kabel', kNarx = {}, prSig = null;
+  var LAT = { A: 'А', B: 'В', C: 'С', E: 'Е', H: 'Н', K: 'К', M: 'М', O: 'О', P: 'Р', T: 'Т', X: 'Х' };
+  function nk(k) { return String(k || '').toUpperCase().replace(/[×*]/g, 'Х').replace(/[ABCEHKMOPTX]/g, function (c) { return LAT[c]; }).replace(/,/g, '.').replace(/[^0-9A-ZА-ЯЁ.+/]/g, ''); }
+  function calcSave() { LS.set('kabel_calc', JSON.stringify({ l: $('cList').value, cu: $('cCu').value, al: $('cAl').value, m: cMode, kn: kNarx })); }
+  var prCell = {};
+  function priceRows(rows) {
+    var mt = {}, u = [];
+    rows.forEach(function (r) { var k = nk(r.kabel); if (!mt[k]) { mt[k] = 0; u.push(r); } mt[k] += r.metr; });
+    var sig = u.map(function (r) { return nk(r.kabel); }).join('|');
+    if (sig !== prSig) {
+      prSig = sig; prCell = {}; var b = $('cPriceRows'); b.textContent = '';
+      u.forEach(function (r) {
+        var k = nk(r.kabel), l = el('label', 'pr'), i = document.createElement('input'), n = el('span', '', r.kabel), m = el('small'), t = el('b');
+        n.appendChild(m); l.appendChild(n); i.setAttribute('inputmode', 'numeric'); i.placeholder = 'нархи'; i.value = kNarx[k] ? fmt(kNarx[k]) : '';
+        i.addEventListener('input', function () { var v = parseFloat(i.value.replace(/\s/g, '').replace(',', '.')); if (v > 0) kNarx[k] = v; else delete kNarx[k]; calc(); });
+        l.appendChild(i); l.appendChild(t); b.appendChild(l); prCell[k] = { m: m, t: t };
+      });
+    }
+    Object.keys(prCell).forEach(function (k) { prCell[k].m.textContent = fmt(mt[k]) + ' м'; prCell[k].t.textContent = kNarx[k] ? fmt(kNarx[k] * mt[k]) : '—'; });
+  }
+  function calcKabel(p, box) {
+    var som = 0, metr = 0, yoq = [];
+    p.rows.forEach(function (r) { var n = kNarx[nk(r.kabel)]; metr += r.metr; if (n) som += n * r.metr; else yoq.push(r.kabel); });
+    box.appendChild(el('div', 't', 'Жами')); box.appendChild(el('div', 'big', som ? fmt(som) + ' сўм' : '—'));
+    if (!som) box.appendChild(el('div', 't', '1 метр нархини ёзинг.'));
+    if (som && kurs) kv(box, 'Долларда', '$' + fmt(som / kurs.kurs));
+    kv(box, 'Жами метр', fmt(metr) + ' м');
+    if (som && yoq.length) box.appendChild(el('div', 'v bad', yoq.length + ' та кабелнинг нархи йўқ, ҳисобга қўшилмади: ' + yoq.slice(0, 3).join('; ') + (yoq.length > 3 ? ' …' : '')));
+    if (p.bad.length) box.appendChild(el('div', 'v bad', p.bad.length + ' та қаторни тушунмадим: ' + p.bad.slice(0, 3).join('; ')));
+  }
+  function setMode(m) {
+    cMode = m === 'metall' ? 'metall' : 'kabel';
+    Array.prototype.forEach.call($('cMode').children, function (b) { b.classList.toggle('on', b.getAttribute('data-c') === cMode); });
+    $('cMetNarx').classList.toggle('hide', cMode !== 'metall'); $('cLom').classList.toggle('hide', cMode !== 'metall');
+  }
+  $('cMode').addEventListener('click', function (e) { var m = e.target.getAttribute('data-c'); if (m) { setMode(m); calc(); metal(); } });
+  function calc() {
+    var p = parseList($('cList').value), cu = sum(p.rows, 'mis'), al = sum(p.rows, 'alyumin'), pc = num('cCu'), pa = num('cAl'), box = $('cRes');
+    calcRows = p.rows; box.textContent = '';
+    calcSave(); $('cPrices').classList.toggle('hide', cMode !== 'kabel' || !p.rows.length); priceRows(p.rows);
+    if (!p.rows.length) { box.appendChild(el('div', 't', p.bad.length ? 'Қаторни тушунмадим. Масалан: ВВГ 3x2.5 400' : 'Кабель ва метрини ёзинг. Жавоб шу ерда чиқади.')); $('cSave').disabled = true; return; }
+    $('cSave').disabled = false;
+    if (cMode === 'kabel') { calcKabel(p, box); return; }
+    if (cu > 0) box.appendChild(el('div', 'big', kg(cu) + ' кг мис'));
+    if (al > 0) box.appendChild(el('div', 'big', kg(al) + ' кг алюмин'));
+    var need = (cu > 0 && !pc) || (al > 0 && !pa), som = cu * pc + al * pa;
+    kv(box, 'Сўмда', need ? 'нархни ёзинг' : fmt(som) + ' сўм');
+    if (!need && kurs) kv(box, 'Долларда', '$' + fmt(som / kurs.kurs));
+    if (p.bad.length) box.appendChild(el('div', 'v bad', p.bad.length + ' та қаторни тушунмадим: ' + p.bad.slice(0, 3).join('; ')));
+    if (p.rows.length > 1) {
+      var d = el('details'); d.appendChild(el('summary', '', 'Қайси кабелда қанча')); var rs = el('div', 'rows');
+      p.rows.slice().sort(function (x, y) { return y.kg - x.kg; }).forEach(function (r) {
+        var row = el('div', 'r'), s = el('span', '', r.kabel + ' ');
+        s.appendChild(el('small', '', fmt(r.metr) + ' м' + (r.metall === 'alyumin' ? ' · алюмин' : ''))); row.appendChild(s); row.appendChild(el('b', '', kg(r.kg) + ' кг')); rs.appendChild(row);
+      });
+      d.appendChild(rs); box.appendChild(d);
+    } else kv(box, '1 метрида', kg(p.rows[0].kg / p.rows[0].metr) + ' кг');
+  }
+  function metal() {
+    var w = num('mKg') * (num('mN') || 1), pr = mMetal === 'mis' ? num('cCu') : num('cAl'), box = $('mRes'); box.textContent = '';
+    if (!w) { box.appendChild(el('div', 't', 'Оғирлигини ёзинг.')); return; }
+    box.appendChild(el('div', 'big', kg(w) + ' кг ' + (mMetal === 'mis' ? 'мис' : 'алюмин')));
+    kv(box, 'Сўмда', pr ? fmt(w * pr) + ' сўм' : 'юқорида нархни ёзинг');
+    if (pr && kurs) kv(box, 'Долларда', '$' + fmt(w * pr / kurs.kurs));
+  }
+  ['cList', 'cCu', 'cAl'].forEach(function (i) { $(i).addEventListener('input', function () { calc(); metal(); }); });
+  ['mKg', 'mN'].forEach(function (i) { $(i).addEventListener('input', metal); });
+  $('mSeg').addEventListener('click', function (e) {
+    var m = e.target.getAttribute('data-m'); if (!m) return; mMetal = m;
+    Array.prototype.forEach.call(this.children, function (b) { b.classList.toggle('on', b.getAttribute('data-m') === m); }); metal();
+  });
+  $('cSave').addEventListener('click', function () {
+    var note = $('cSaveNote'), btn = this;
+    if (!key) { note.textContent = 'Сақлаш учун кириш ҳаволаси керак.'; return; }
+    btn.disabled = true; note.textContent = 'Сақланяпти…';
+    fetch('/api/kabel', { method: 'POST', headers: { 'content-type': 'application/json', 'x-kabel-kalit': key },
+      body: JSON.stringify({ saqla: { nom: $('cName').value, qatorlar: calcRows.map(function (r) { return { kabel: r.kabel, metr: r.metr, narx: kNarx[nk(r.kabel)] }; }), mis_narxi: cMode === 'metall' ? num('cCu') : 0, alyumin_narxi: cMode === 'metall' ? num('cAl') : 0 } }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { note.textContent = j.saqlandi ? 'Сақланди. «Сақланганлар»да туради.' : (j.xato || 'Сақлаб бўлмади.'); })
+      .catch(function () { note.textContent = 'Сақлаб бўлмади. Қайта уриниб кўринг.'; })
+      .then(function () { btn.disabled = false; });
+  });
+  try { var cs = JSON.parse(LS.get('kabel_calc') || 'null'); if (cs) { $('cList').value = cs.l || ''; $('cCu').value = cs.cu || ''; $('cAl').value = cs.al || ''; kNarx = cs.kn || {}; setMode(cs.m); } } catch (e) {}
+  calc(); metal();
+  fetch('/api/kabel?kurs=1').then(function (r) { return r.json(); }).then(function (j) {
+    if (j && j.kurs) { kurs = j; var rt = $('rate'); rt.appendChild(el('span', 'lb', '$1 = ')); rt.appendChild(el('b', '', fmt(j.kurs))); rt.appendChild(el('span', 'su', ' сўм')); $('cKurs').textContent = 'Доллар курси: ' + String(j.kurs).replace('.', ',') + ' сўм (Марказий банк, ' + j.sana + '). Ҳар куни ўзи янгиланади.'; calc(); metal(); }
+    else $('cKurs').textContent = 'Доллар курсини олиб бўлмади. Долларда ҳисоб ҳозирча чиқмайди.';
+  }).catch(function () { $('cKurs').textContent = 'Доллар курсини олиб бўлмади. Долларда ҳисоб ҳозирча чиқмайди.'; });
+  /* нархлар бўш бўлса, базадаги охирги нархлар қўйилади */
+  if (key) fetch('/api/kabel', { headers: { 'x-kabel-kalit': key } }).then(function (r) { return r.json(); }).then(function (j) {
+    var n = (j && j.narx) || {};
+    if (n.mis) $('cCu').value = fmt(n.mis);
+    if (n.alyumin) $('cAl').value = fmt(n.alyumin);
+    var bn = (j && j.kabel_narx) || {}; Object.keys(bn).forEach(function (k) { kNarx[k] = bn[k]; }); prSig = null;
+    calc(); metal();
+  }).catch(function () {});
+  tab(LS.get('kabel_tab') || 'chat');
+})();
+</script>
+</body>
+</html>
