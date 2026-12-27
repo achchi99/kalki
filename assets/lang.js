@@ -22,7 +22,7 @@
   function read() {
     return ls(function () { return localStorage.getItem(KEY); }, null);
   }
-  // KalkiFit namuna rejimlari: ?demo=1 (taqdimot) — til FAQAT URL'dan (/ru/, ?lang=cyr), saqlangan til o'qilmaydi ham, yozilmaydi ham;
+  // KalkiFood namuna rejimlari: ?demo=1 (taqdimot) — til FAQAT URL'dan (/ru/, ?lang=cyr), saqlangan til o'qilmaydi ham, yozilmaydi ham;
   // ?maktub=demo (faollik namunasi) — til foydalanuvchining saqlangan tanlovidan o'qiladi, lekin yozilmaydi.
   function demoUrl() { return /[?&]demo=1\b/.test(w.location.search || ''); }
   function write(l) {
@@ -111,7 +111,7 @@
     });
   }
 
-  // KalkiFit (<html data-lang-auto>): saqlangan tanlov YO'Q bo'lsa — telefon/brauzer tiliga qarab: ru* → RU, uz-Cyrl → ЎЗ, qolgani → UZ.
+  // KalkiFood (<html data-lang-auto>): saqlangan tanlov YO'Q bo'lsa — telefon/brauzer tiliga qarab: ru* → RU, uz-Cyrl → ЎЗ, qolgani → UZ.
   // Faqat shu ilova uchun (qolgan sahifalar pastdagi qoidada qoladi); avtomatik natija SAQLANMAYDI — foydalanuvchi o'zi tanlagach saqlanadi va o'sha qoladi.
   function autoLang() {
     if (!d.documentElement.hasAttribute('data-lang-auto')) return null;
@@ -126,7 +126,7 @@
   // foydalanuvchi buni bug sifatida xabar qilgan: yangi brauzerdan kalki.uz'ga
   // kirilganda ham, Google orqali kirilganda ham standart RU ochilib qolgan
   // edi. Standart til FAQAT foydalanuvchi o'zi til tugmasini bosgach o'zgaradi.)
-  // v105: KalkiFit bildirishnoma havolasi (?eslatma= / ?hafta=) obuna paytidagi tilda qolgan bo'lishi mumkin —
+  // v105: KalkiFood bildirishnoma havolasi (?eslatma= / ?hafta=) obuna paytidagi tilda qolgan bo'lishi mumkin —
   // foydalanuvchi keyin tilni almashtirgan bo'lsa, uning tanloviga o'tamiz (tanlov USTIGA yozilmaydi).
   function notifRedirect() {
     var path = w.location.pathname, q = w.location.search || '', want = read();

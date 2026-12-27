@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* kalki.uz — KalkiFit bazasi: ustuvor ro'yxat (data/baza-ustuvor.json) uchun AVTOMATIK tekshiruv darvozalari (v78) va «manba» qisqa yozuvi.
+/* kalki.uz — KalkiFood bazasi: ustuvor ro'yxat (data/baza-ustuvor.json) uchun AVTOMATIK tekshiruv darvozalari (v78) va «manba» qisqa yozuvi.
  * Darvozalar: (1) qiymat manbasi aniq (USDA fdc_id / retsept / yorliq / tarkib hisobi), (2) 4·O+4·U+9·Y ≈ kkal (±15 %, kichik qiymatda ±10 kkal),
  * (3) porsiya grammlari oqilona oraliqda (BIRLIK_ORALIQ), (4) bir porsiya kkal'i oqilona (≤ MAX_PORSIYA_KKAL), (5) nomda «A / B» yo'q, (6) sho'rvada faqat kosa, qahvada faqat chashka.
  *   node tools/baza-audit.js        — yiqilganlar ro'yxati */

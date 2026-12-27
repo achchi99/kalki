@@ -1,6 +1,6 @@
 /* kalki.uz — KUNLIK ME'YOR, TVI, IDEAL VAZN va SUV — BITTA umumiy modul (DOM'siz, sof funksiyalar).
- * Ishlatadi: KalkiFit (assets/kalkifit-core.js — plan() shu yerdan), sayt kalkulyatorlari (kaloriya, TVI, ideal vazn, suv me'yori).
- * Shuning uchun kalkulyatordan kelgan odam KalkiFit'da AYNAN o'sha raqamni ko'radi. Brauzerda window.KalkiMeyor, Node'da require().
+ * Ishlatadi: KalkiFood (assets/kalkifit-core.js — plan() shu yerdan), sayt kalkulyatorlari (kaloriya, TVI, ideal vazn, suv me'yori).
+ * Shuning uchun kalkulyatordan kelgan odam KalkiFood'da AYNAN o'sha raqamni ko'radi. Brauzerda window.KalkiMeyor, Node'da require().
  * Qoidalar (docs/kalkifit.md): Mifflin–St Jeor BMR × faollik; maqsad deltasi (tez ozish −550, sekin ozish −275, saqlash 0, vazn olish +275 kkal/kun);
  * pastki chegara (erkak 1 500, ayol 1 200 — faqat kamaytirishda); 18 yoshgacha, homiladorlik, TVI < 18,5 — faqat saqlash (shifokor izohi).
  * Hamma natija taxminiy — tibbiy maslahat emas. */

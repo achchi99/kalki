@@ -2,16 +2,16 @@
 /* kalki.uz — TAOM KALORIYA sahifalari (pilot, 50 ta): /kaloriya/<taom> (UZ) va /ru/kaloriya/<taom> (RU) + indeks /kaloriya/.
  *   node tools/taom-sahifa-yasa.js          — yozadi (kaloriya/, ru/kaloriya/, data/taom-sahifalar.json, sitemap.xml)
  *   node tools/taom-sahifa-yasa.js --quru   — faqat tekshiradi (qaysi taom o'tdi / o'tmadi va nega)
- * BITTA manba — data/ovqatlar.json (KalkiFit bazasi): kkal/oqsil/yog'/uglevod 100 g da, porsiyalar (u), manba (ms/m), oila variantlari (fam).
+ * BITTA manba — data/ovqatlar.json (KalkiFood bazasi): kkal/oqsil/yog'/uglevod 100 g da, porsiyalar (u), manba (ms/m), oila variantlari (fam).
  * SIFAT QOIDASI: manbasi (ms) va real porsiyasi (u, g100 dan boshqa) bo'lmagan taomga sahifa YARATILMAYDI (thin content yo'q).
  * Har sahifada majburiy bloklar: H1 «… kaloriyasi — 1 <birlik> ≈ N kkal», makrolar, porsiyalar jadvali, manba (retsept bo'yicha / manbadan), o'xshash taomlar,
- * «Qanday yengilroq», FAQ (JSON-LD), «KalkiFit'da yozish» (deep link /kalkifit?taom=<id>, joy kodi taom-<id>). Matnda tibbiy da'vo yo'q. */
+ * «Qanday yengilroq», FAQ (JSON-LD), «KalkiFood'da yozish» (deep link /kalkifit?taom=<id>, joy kodi taom-<id>). Matnda tibbiy da'vo yo'q. */
 'use strict';
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8'), wr = (f, s) => { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), s); };
 const QURU = process.argv.includes('--quru');
-const DB = JSON.parse(fs.readFileSync(require('./kalkifit-repo.cjs').kf('kalkifit/data/ovqatlar.json'), 'utf8'))          /* KalkiFit bazasi — kalkifit repo'si */, F = Object.fromEntries(DB.foods.map((f) => [f.i, f]));
-/* tanlov: milliy taomlar ustuvor, keyin non, sut mahsulotlari, shirinliklar, ko'cha taomlari, salat, meva — hammasi KalkiFit'da «top» (eng ko'p yoziladigan) ro'yxatidan */
+const DB = JSON.parse(fs.readFileSync(require('./kalkifit-repo.cjs').kf('kalkifit/data/ovqatlar.json'), 'utf8'))          /* KalkiFood bazasi — kalkifit repo'si */, F = Object.fromEntries(DB.foods.map((f) => [f.i, f]));
+/* tanlov: milliy taomlar ustuvor, keyin non, sut mahsulotlari, shirinliklar, ko'cha taomlari, salat, meva — hammasi KalkiFood'da «top» (eng ko'p yoziladigan) ro'yxatidan */
 const TOIFA = [
   ['milliy', 'Milliy taomlar', 'Национальные блюда', ['osh', 'somsa', 'manti', 'chuchvara', 'lagmon', 'shurva', 'mastava', 'moshxorda', 'moshkichiri', 'norin', 'dimlama', 'qozon-kabob', 'shashlik', 'jigar-kabob', 'lyulya', 'tandir-gosht', 'qovurdoq', 'dolma', 'qazi', 'sumalak', 'halim', 'xonim', 'beshbarmoq', 'jiz', 'jarkop', 'shovla', 'shirguruch', 'ugra-osh', 'chalop']],
   ['non', 'Non va xamir', 'Хлеб и выпечка', ['non', 'lavash-non', 'boglirsoq']],
@@ -130,20 +130,20 @@ const foot = (L) => SH[L].ft + '\n</body></html>\n';
 const T = {
   uz: { home: 'Asosiy', all: 'Taomlar kaloriyasi', h1: (n, u, k) => n + ' kaloriyasi — 1 ' + u + ' ≈ ' + k + ' kkal', per100: '100 g da', kcal: 'kkal', P: 'oqsil', Y: "yog'", C: 'uglevod', g: 'g',
     titleTail: ' | Kalki.uz', desc: (n, k, u, g, kp) => n + ' kaloriyasi: 100 g — ' + k + ' kkal, 1 ' + u + ' (' + g + ' g) ≈ ' + kp + " kkal. Oqsil, yog', uglevod, porsiyalar jadvali, manba va yengilroq variant.",
-    portions: 'Porsiyalar', unit: 'Porsiya', gr: 'gramm', var: 'Variantlar (uyda tayyorlashga qarab)', varN: '100 g da, kkal', cta: 'Har kuni nima yeganingizni KalkiFit\'da yozing — kunlik me\'yor o\'zi hisoblanadi.', go: "KalkiFit'da yozish", src: 'Manba', srcR: "Retsept bo'yicha hisoblangan, ±15 % — uy retsepti va porsiyaga qarab farq qiladi.", srcD: "Qiymat mahsulot tarkibi jadvalidan olingan; tayyorlanishiga qarab ±10–15 % farq bo'lishi mumkin.",
+    portions: 'Porsiyalar', unit: 'Porsiya', gr: 'gramm', var: 'Variantlar (uyda tayyorlashga qarab)', varN: '100 g da, kkal', cta: 'Har kuni nima yeganingizni KalkiFood\'da yozing — kunlik me\'yor o\'zi hisoblanadi.', go: "KalkiFood'da yozish", src: 'Manba', srcR: "Retsept bo'yicha hisoblangan, ±15 % — uy retsepti va porsiyaga qarab farq qiladi.", srcD: "Qiymat mahsulot tarkibi jadvalidan olingan; tayyorlanishiga qarab ±10–15 % farq bo'lishi mumkin.",
     sim: "O'xshash taomlar", light: 'Qanday yengilroq qilish mumkin', faq: 'Savollar', calc: "Kunlik me'yorni hisoblash", allL: 'Barcha taomlar', perU: (u) => '1 ' + u,
     q1: (n, u) => '1 ' + u + ' ' + n.toLowerCase() + ' necha kaloriya?', a1: (u, g, k) => '1 ' + u + ' (taxminan ' + g + ' g) — ' + k + " kkal. Aniq raqam porsiya hajmi va retseptga bog'liq.",
     q2: (n) => n + "da qancha oqsil, yog' va uglevod bor?", a2: (p, f, c) => '100 g da: oqsil ' + p + " g, yog' " + f + ' g, uglevod ' + c + ' g.',
     q3: (n) => n + ' kunlik me\'yorning qancha qismi?', a3: (k, pc) => '2 000 kkal kunlik me\'yorda 1 porsiya (' + k + ' kkal) — taxminan ' + pc + ' %. O\'z me\'yoringizni kaloriya kalkulyatorida hisoblang.',
-    ixT: 'Taomlar kaloriyasi — milliy taomlar, non, sut, shirinliklar', ixD: "50 ta taomning kaloriyasi: osh, somsa, manti, lag'mon, sho'rva va boshqalar — 100 g da va porsiyada, oqsil, yog', uglevod.", ixH: 'Taomlar kaloriyasi', ixL: "O'zbek taomlarining kaloriyasi va oqsil, yog', uglevodi — 100 g da va odatiy porsiyada. Qiymatlar KalkiFit bazasidan, manbasi bilan.", ixQ: 'Taom nomini yozing…' },
+    ixT: 'Taomlar kaloriyasi — milliy taomlar, non, sut, shirinliklar', ixD: "50 ta taomning kaloriyasi: osh, somsa, manti, lag'mon, sho'rva va boshqalar — 100 g da va porsiyada, oqsil, yog', uglevod.", ixH: 'Taomlar kaloriyasi', ixL: "O'zbek taomlarining kaloriyasi va oqsil, yog', uglevodi — 100 g da va odatiy porsiyada. Qiymatlar KalkiFood bazasidan, manbasi bilan.", ixQ: 'Taom nomini yozing…' },
   ru: { home: 'Главная', all: 'Калорийность блюд', h1: (n, u, k) => 'Калорийность: ' + n.toLowerCase() + ' — 1 ' + u + ' ≈ ' + k + ' ккал', per100: 'на 100 г', kcal: 'ккал', P: 'белки', Y: 'жиры', C: 'углеводы', g: 'г',
     titleTail: ' | Kalki.uz', desc: (n, k, u, g, kp) => n + ': калорийность 100 г — ' + k + ' ккал, 1 ' + u + ' (' + g + ' г) ≈ ' + kp + ' ккал. Белки, жиры, углеводы, таблица порций, источник и как сделать легче.',
-    portions: 'Порции', unit: 'Порция', gr: 'грамм', var: 'Варианты (зависит от приготовления)', varN: 'на 100 г, ккал', cta: 'Записывайте, что едите, в KalkiFit — дневная норма считается сама.', go: 'Записать в KalkiFit', src: 'Источник', srcR: 'Рассчитано по рецепту, ±15 % — зависит от домашнего рецепта и порции.', srcD: 'Значение из таблицы состава продуктов; в зависимости от приготовления возможна разница ±10–15 %.',
+    portions: 'Порции', unit: 'Порция', gr: 'грамм', var: 'Варианты (зависит от приготовления)', varN: 'на 100 г, ккал', cta: 'Записывайте, что едите, в KalkiFood — дневная норма считается сама.', go: 'Записать в KalkiFood', src: 'Источник', srcR: 'Рассчитано по рецепту, ±15 % — зависит от домашнего рецепта и порции.', srcD: 'Значение из таблицы состава продуктов; в зависимости от приготовления возможна разница ±10–15 %.',
     sim: 'Похожие блюда', light: 'Как сделать легче', faq: 'Вопросы', calc: 'Рассчитать дневную норму', allL: 'Все блюда', perU: (u) => '1 ' + u,
     q1: (n, u) => 'Сколько калорий в 1 ' + u + ' (' + n.toLowerCase() + ')?', a1: (u, g, k) => '1 ' + u + ' (около ' + g + ' г) — ' + k + ' ккал. Точное число зависит от размера порции и рецепта.',
     q2: (n) => 'Сколько белков, жиров и углеводов: ' + n.toLowerCase() + '?', a2: (p, f, c) => 'На 100 г: белки ' + p + ' г, жиры ' + f + ' г, углеводы ' + c + ' г.',
     q3: () => 'Какую часть дневной нормы составляет порция?', a3: (k, pc) => 'При норме 2 000 ккал 1 порция (' + k + ' ккал) — примерно ' + pc + ' %. Свою норму рассчитайте в калькуляторе калорий.',
-    ixT: 'Калорийность блюд — национальные блюда, хлеб, молочное, сладости', ixD: 'Калорийность 50 блюд: плов, самса, манты, лагман, шурпа и другие — на 100 г и в порции, белки, жиры, углеводы.', ixH: 'Калорийность блюд', ixL: 'Калорийность узбекских блюд и БЖУ — на 100 г и в обычной порции. Значения из базы KalkiFit, с источником.', ixQ: 'Введите название блюда…' },
+    ixT: 'Калорийность блюд — национальные блюда, хлеб, молочное, сладости', ixD: 'Калорийность 50 блюд: плов, самса, манты, лагман, шурпа и другие — на 100 г и в порции, белки, жиры, углеводы.', ixH: 'Калорийность блюд', ixL: 'Калорийность узбекских блюд и БЖУ — на 100 г и в обычной порции. Значения из базы KalkiFood, с источником.', ixQ: 'Введите название блюда…' },
 };
 const name = (f, L) => (L === 'ru' ? f.r : f.n);
 const pageUrl = (id) => ({ uz: BASE + '/kaloriya/' + id, ru: BASE + '/ru/kaloriya/' + id });

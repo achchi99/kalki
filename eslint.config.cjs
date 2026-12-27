@@ -1,4 +1,4 @@
-/* kalki.uz — KalkiFit JS: o'zgaruvchi yopilishi (shadowing) va qayta e'lon qilishni ushlash (v122).
+/* kalki.uz — KalkiFood JS: o'zgaruvchi yopilishi (shadowing) va qayta e'lon qilishni ushlash (v122).
  * Sabab: switch/case ichidagi `var` butun funksiyaga ko'tariladi (hoisting) va tashqi o'zgaruvchini yopadi — v121 `fkqsave` (`pe`) va v120 `exx` xatolari.
  * Yurgizish: npm run lint:kalkifit (test:tez ichida `eslint-kalkifit`). Istisnolar — joyida `eslint-disable-next-line <qoida> -- sabab` izohi bilan (docs/eslint.md). */
 'use strict';

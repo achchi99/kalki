@@ -1,4 +1,4 @@
-/* kalki.uz — KalkiFit KLETCHATKA (v102): har bir taomga fb (g/100 g) va fbs (manba) qo'yadi. tools/ovqatlar-build.js oxirida chaqiriladi.
+/* kalki.uz — KalkiFood KLETCHATKA (v102): har bir taomga fb (g/100 g) va fbs (manba) qo'yadi. tools/ovqatlar-build.js oxirida chaqiriladi.
  * Manba tartibi (birinchi topilgani):
  *   1) kengaytma qatori: u:<fdc> (USDA «Fiber, total dietary»), y:<yorliq> (Open Food Facts fiber_100g), m: aralashma / retsept-hisob (masalliqlardan, gramm bo'yicha);
  *   2) baza retsepti (rc, data/baza-retseptlar.json) — masalliqlarning USDA kletchatkasi va yield (tools/baza-hisob.js kletchatka());

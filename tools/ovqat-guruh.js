@@ -1,4 +1,4 @@
-/* kalki.uz — KalkiFit: har taomga GURUH tegi (v87, «bir xillik maslahati» uchun). ovqatlar-build.js oxirida chaqiriladi: o.gr = ['kartoshka', …] (1–2 ta, asosiysi birinchi).
+/* kalki.uz — KalkiFood: har taomga GURUH tegi (v87, «bir xillik maslahati» uchun). ovqatlar-build.js oxirida chaqiriladi: o.gr = ['kartoshka', …] (1–2 ta, asosiysi birinchi).
  * Guruhlar: kartoshka · guruch (guruch va yormalar) · xamir (xamirli/unli) · qizil_gosht · tovuq · baliq (baliq va dengiz) · tuxum · dukkakli · sabzavot · meva (meva, quruq meva, yong'oq)
  *   · sut (sut mahsuloti) · shirinlik · fastfud · ichimlik · boshqa (yog', sous, protein kukuni — maslahatda ishlatilmaydi).
  * Qoida: tur (t) + id/nom (uz, ru) bo'yicha; aralash taomda asosiy 1–2 guruh. Noto'g'ri tushganlar — QOLDA (id → guruhlar). Test: tools/dizayn/test-baza-mantiq.mjs (har ko'rinadigan taomda guruh bor). */

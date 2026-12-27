@@ -18,7 +18,7 @@ const sizeOf = (f) => { const d = fs.readFileSync(path.join(ROOT, f)); return d.
 for (const i of m.icons) { const f = i.src.replace(/^\//, ''); T(fs.existsSync(path.join(ROOT, f)) && sizeOf(f) === i.sizes, 'ikonka ' + i.src + ' (' + i.purpose + ')', sizeOf(f)); }
 T(m.icons.some((i) => i.purpose === 'maskable' && i.sizes === '512x512') && m.icons.some((i) => i.sizes === '192x192') && m.icons.some((i) => i.sizes === '512x512' && i.purpose === 'any'), 'ikonkalar: 192, 512, maskable 512');
 T(sizeOf('assets/icons/apple-touch-icon-180.png') === '180x180', 'apple-touch-icon 180x180');
-// KalkiFit manifesti — kalkifit repo'sida (alohida loyiha; uning test-pwa'si)
+// KalkiFood manifesti — kalkifit repo'sida (alohida loyiha; uning test-pwa'si)
 // 2) <head> havolalari (barcha sahifa, UZ/RU/CYR)
 let miss = [], cnt = 0;
 const dirs = ['', 'ru/', 'cyr/'].filter((d) => fs.existsSync(path.join(ROOT, d || '.')));

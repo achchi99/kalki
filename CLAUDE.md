@@ -44,6 +44,7 @@ Faqat ko'rinish/imlo o'zgartirsangiz commit nomi `design:` yoki `matn:` bilan bo
 
 ## Til tizimi
 
+- **Ilova nomi (2026-12-27 dan): KalkiFood** (oldin KalkiFit, 23–27-dekabrda VaznGo). Foydalanuvchi ko'radigan HAR QANDAY yangi matnda faqat KalkiFood. Quyida va kodda uchraydigan «KalkiFit» — ichki nom: fayl/papka nomlari, `/kalkifit` manzili, `localStorage` kalitlari, `window.KalkiFit`, D1/KV va `uz.kalki.fit` O'ZGARMAYDI (`kalkifit` repo: `docs/google-play.md`).
 - UZ (lotin) va RU: `assets/lang.js`; ЎЗ (kirill) — shu sahifaning o'zi, matn brauzerda `assets/translit.js` + `assets/cyr.js` orqali
   o'giriladi. Yangi sahifa YARATILMAYDI. **SEO (2026-12, QAT'IY):** til tugmalari (UZ · ЎЗ · RU) — `<button>`, havola EMAS; tanlov localStorage'da,
   ЎЗ ↔ UZ — o'sha toza URL'da qayta yuklash (`?lang=` YOZILMAYDI; eski `?lang=cyr` havolalari faqat o'qiladi). `/cyr/` statik nusxa yo'q —

@@ -5,7 +5,7 @@
  * Qo'lda oshiriladigan raqam ertami-kechmi unutiladi va shunda foydalanuvchi
  * brauzerida eski kod muzlab qoladi.
  */
-const SW_VERSION = 'a047534e';   /* sw-version:auto */
+const SW_VERSION = '71e4edce';   /* sw-version:auto */
 
 const STATIC = 'kalki-static-' + SW_VERSION;    // HTML qobiq + assets
 const RUNTIME = 'kalki-runtime-' + SW_VERSION;  // rasm, og, boshqa
@@ -243,14 +243,14 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((ks) => Promise.all(ks.filter((k) => KEEP.indexOf(k) === -1 && k.indexOf('kalkifit-') !== 0).map((k) => caches.delete(k))))          // kalkifit-* — KalkiFit SW'siniki (/kalkifit-sw.js), tegilmaydi
+      .then((ks) => Promise.all(ks.filter((k) => KEEP.indexOf(k) === -1 && k.indexOf('kalkifit-') !== 0).map((k) => caches.delete(k))))          // kalkifit-* — KalkiFood SW'siniki (/kalkifit-sw.js), tegilmaydi
       .then(() => self.clients.claim())
   );
 });
 
 /* Faqat 200 (ok) va yo'naltirilmagan javob keshlanadi: noma'lum manzilning 404 sahifasi (404.html)
    hech qachon keshga tushmaydi va precache ro'yxatida ham YO'Q. */
-/* KalkiFit yo'llari — functions/_middleware.js dagi KF_YOL/KF_API/KF_ESKI bilan bir xil (u yerda o'zgarsa, shu yerda ham) */
+/* KalkiFood yo'llari — functions/_middleware.js dagi KF_YOL/KF_API/KF_ESKI bilan bir xil (u yerda o'zgarsa, shu yerda ham) */
 const KF_YOL = /^\/(ru\/)?kalkifit|^\/(admin|ilova)(\/|$)|^\/ru\/ilova\/?$|^\/api\/(admin\/|hisob$|kalkifit(-[a-z]+)?$|ovoz$|push\/|qidiruv$|retsept$|shtrix$|stat$)|^\/assets\/(kalkifit-[^/]+|ovqat\/|splash\/|vendor\/|app-(kit|backup|akkaunt|install|yangilik)\.js|css\/(ilova|kalkifit|appkit)\.css)/;
 function cacheable(r) { return r && r.ok && !r.redirected; }
 
@@ -339,8 +339,8 @@ self.addEventListener('fetch', (e) => {
 
   const p = url.pathname;
 
-  // v134: KalkiFit — alohida loyiha va o'z SW'si (/kalkifit-sw.js, scope /kalkifit). Bu SW KalkiFit so'rovlarini KESHLAMAYDI va ushlab qolmaydi:
-  // to'g'ridan-to'g'ri tarmoq (kalki.uz proksisi). Faqat tarmoq yo'q bo'lsa — KalkiFit SW'si keshidan (kalkifit-*), ochilmay qolmasin.
+  // v134: KalkiFood — alohida loyiha va o'z SW'si (/kalkifit-sw.js, scope /kalkifit). Bu SW KalkiFood so'rovlarini KESHLAMAYDI va ushlab qolmaydi:
+  // to'g'ridan-to'g'ri tarmoq (kalki.uz proksisi). Faqat tarmoq yo'q bo'lsa — KalkiFood SW'si keshidan (kalkifit-*), ochilmay qolmasin.
   if (KF_YOL.test(p)) {
     e.respondWith(fetch(e.request).catch(() => caches.keys().then((ks) => ks.filter((k) => k.indexOf('kalkifit-static-') === 0)).then((ks) => ks.reduce((pr, k) => pr.then((m) => m || caches.open(k).then((c) => c.match(p))), Promise.resolve(null)))
       .then((m) => m || Response.error())));
@@ -378,7 +378,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // assets/*.js va *.css — stale-while-revalidate, lekin ILOVA fayllari (eski KalkiFit JS+CSS) avval tarmoqdan:
+  // assets/*.js va *.css — stale-while-revalidate, lekin ILOVA fayllari (eski KalkiFood JS+CSS) avval tarmoqdan:
   // aks holda yangi CSS bilan eski JS aralashib qoladi (iPhone'da: yangi dizayn + eski belgilash).
   if (isAsset(p)) {
     if (/^\/assets\/(css\/kalkifit|kalkifit-|app-)/.test(p)) { e.respondWith(freshFirst(e.request, STATIC)); return; }
@@ -400,7 +400,7 @@ self.addEventListener('fetch', (e) => {
 self.addEventListener('push', (e) => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (_) { d = {}; }
   const u = typeof d.u === 'string' && d.u.charAt(0) === '/' ? d.u : '/kalkifit';
-  e.waitUntil(self.registration.showNotification(String(d.t || 'KalkiFit').slice(0, 60), { body: String(d.b || '').slice(0, 200), icon: '/assets/icons/kalkifit-192.png', badge: '/assets/icons/kalkifit-192.png', tag: String(d.tag || 'baliq-kuni'), data: { u } }));
+  e.waitUntil(self.registration.showNotification(String(d.t || 'KalkiFood').slice(0, 60), { body: String(d.b || '').slice(0, 200), icon: '/assets/icons/kalkifit-192.png', badge: '/assets/icons/kalkifit-192.png', tag: String(d.tag || 'baliq-kuni'), data: { u } }));
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close(); const u = (e.notification.data && e.notification.data.u) || '/kalkifit';

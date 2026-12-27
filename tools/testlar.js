@@ -77,7 +77,7 @@ const ALL = [
   T('ishonch', D + 'test-ishonch.mjs'), T('nasiya', D + 'test-nasiya.mjs', { t: 45 }),
   T('menyu-hover', D + 'test-menyu-hover.mjs', { t: 60 }),
   T('sodda', D + 'test-sodda.mjs', { t: 70 }),
-   T('sayt-kalkifit', D + 'test-sayt-kalkifit.mjs', { t: 120, noRetry: true }), T('sayt-sogliq', D + 'test-sayt-sogliq.mjs', { t: 150 }),                                                                                                                                         T('zaxira-api', D + 'test-zaxira-api.mjs', { t: 20 }),                         T('akkaunt-api', D + 'test-akkaunt-api.mjs', { t: 60 }),    T('ilovalar-ui', D + 'test-ilovalar-ui.mjs', { t: 60 }),                  // KalkiFit ilovasi: hisob (5 soat mintaqasi), AI endpoint, Playwright
+   T('sayt-kalkifit', D + 'test-sayt-kalkifit.mjs', { t: 120, noRetry: true }), T('sayt-sogliq', D + 'test-sayt-sogliq.mjs', { t: 150 }),                                                                                                                                         T('zaxira-api', D + 'test-zaxira-api.mjs', { t: 20 }),                         T('akkaunt-api', D + 'test-akkaunt-api.mjs', { t: 60 }),    T('ilovalar-ui', D + 'test-ilovalar-ui.mjs', { t: 60 }),                  // KalkiFood ilovasi: hisob (5 soat mintaqasi), AI endpoint, Playwright
     // Ro'zg'or ilovasi: hisob (5 soat mintaqasi) va Playwright   // oila-byudjet: sodda oqim (390px), saqlash/ulashish moslik   // yuqori menyu dropdown: kursor sekin tushganda yopilmasligi (nav.js / site.css)
   T('links-runtime', D + 'test-links-runtime.mjs'), T('download', D + 'test-download.mjs'),
   T('verify-404', 'tools/verify-404.js', { t: 20 }),
@@ -151,7 +151,7 @@ function costOf(id, slugs) {          // taxminiy CPU-soniya (butun test); slug 
 const WALL_PER_CPU = 1 / (CORES * 0.8);
 function tezKes(pick, files) {          // tanlov bahosi > byudjet bo'lsa: eng ko'p fayl tegadigan va arzon testlar oldin; kesilganlar «kechaga» qoldiriladi
   const ui = (files || []).some((f) => /^assets\/(kalkifit-[^/]+\.js|css\/kalkifit\.css)$/.test(f)), css = (files || []).some((f) => /^assets\/css\//.test(f));
-  const MUST = new Set([...TEZ_ALWAYS, ...(ui ? ['sigmaslik', 'dizayn-tizim'] : []), ...(css ? ['tema'] : [])]);          // KalkiFit interfeysi/CSS o'zgarsa: sig'dirish darvozasi (CLAUDE.md, yengil variant), dizayn tizimi, tema — kesilmaydi
+  const MUST = new Set([...TEZ_ALWAYS, ...(ui ? ['sigmaslik', 'dizayn-tizim'] : []), ...(css ? ['tema'] : [])]);          // KalkiFood interfeysi/CSS o'zgarsa: sig'dirish darvozasi (CLAUDE.md, yengil variant), dizayn tizimi, tema — kesilmaydi
   const rows = [...pick.entries()].map(([id, v]) => ({ id, v, cost: (byId[id].tezCpu > 0 ? byId[id].tezCpu : costOf(id, [...v.slugs])), always: MUST.has(id) }));
   const wall = (L) => L.reduce((a, r) => a + r.cost, 0) * WALL_PER_CPU; const total = wall(rows);
   if (flag('hammasi') || total <= TEZ_BUDGET) return { keep: pick, dropped: [], total, kept: total };
@@ -163,7 +163,7 @@ function tezKes(pick, files) {          // tanlov bahosi > byudjet bo'lsa: eng k
 function selectTez() {
   const { files, base } = changedFiles();
   const why = [], pick = new Map(), slugs = new Set(), umumiy = []; let escalate = null;
-  const add = (id, slugList) => { if (!byId[id]) return;          /* KalkiFit testlari — kalkifit repo'sida */ const cur = pick.get(id) || { slugs: new Set(), hits: 0 }; cur.hits++; (slugList || []).forEach((s) => cur.slugs.add(s)); pick.set(id, cur); };
+  const add = (id, slugList) => { if (!byId[id]) return;          /* KalkiFood testlari — kalkifit repo'sida */ const cur = pick.get(id) || { slugs: new Set(), hits: 0 }; cur.hits++; (slugList || []).forEach((s) => cur.slugs.add(s)); pick.set(id, cur); };
   add('verify-all'); add('baza-mantiq'); add('cyr'); add('cyr-aralash'); add('merge'); add('invariant'); add('zaxira-api');          // MA'LUMOT XAVFSIZLIGI testlari har doim (CLAUDE.md)      // yangiliklar qoidasi: ilova kodi o'zgarsa yozuv shart (CLAUDE.md)
   for (const f of files) {
     if (f === 'sw.js' && swFaqatVersiya(base)) { add('sw'); add('pwa'); why.push('sw.js → sw, pwa (faqat SW_VERSION o\'zgargan — sahifalarga ta\'sir yo\'q; mos kelishini check:sw va verify-all 7-band tekshiradi)'); continue; }
@@ -194,7 +194,7 @@ function selectTez() {
 
 /* ---------- ishga tushirish ---------- */
 let jobSeq = 0, TMP_ROOT = null;
-/* Sana/vaqt yordamchisi (tools/test-vaqt.cjs): KalkiFit/Ro'zg'or testlari (kod ichida kalkifit|rozgor|kalki_fit|push-yubor|eslatma) "bugun"ga bog'liq — soat qotiriladi.
+/* Sana/vaqt yordamchisi (tools/test-vaqt.cjs): KalkiFood/Ro'zg'or testlari (kod ichida kalkifit|rozgor|kalki_fit|push-yubor|eslatma) "bugun"ga bog'liq — soat qotiriladi.
    Kalkulyator/sahifa testlari haqiqiy soatda qoladi (tarif sanalari va golden "ogohlantirish" mexanizmi). Test `haqiqiy: true` bilan chiqarib tashlanadi; KF_VAQT=haqiqiy — hammasi uchun o'chirish. */
 const VAQT_RE = /kalkifit|rozgor|kalki_fit|push-yubor|eslatma/i, VAQT_KESH = {};
 function VAQT_ON(job) {

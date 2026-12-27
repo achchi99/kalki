@@ -1,8 +1,8 @@
-// Tepadagi panel (qattiq fon, safe-area), «Zaxira nusxa» yozuvlari, bosh sahifadagi «Yangi ilovalar» bloki (UZ/ЎЗ/RU, 390 va 1280) — KalkiFit (Ro'zg'or 2026-12-11 da olib tashlandi).
+// Tepadagi panel (qattiq fon, safe-area), «Zaxira nusxa» yozuvlari, bosh sahifadagi «Yangi ilovalar» bloki (UZ/ЎЗ/RU, 390 va 1280) — KalkiFood (Ro'zg'or 2026-12-11 da olib tashlandi).
 import assert from 'node:assert/strict'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 import { chromium, devices } from 'playwright';
 import { track } from '../test-cleanup.cjs';
-const require = createRequire(import.meta.url); const KFR = require('../kalkifit-repo.cjs');          /* KalkiFit — alohida repo (proksi taqlidi) */
+const require = createRequire(import.meta.url); const KFR = require('../kalkifit-repo.cjs');          /* KalkiFood — alohida repo (proksi taqlidi) */
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const KF = require(KFR.kf('kalkifit/assets/kalkifit-core.js')); const TODAY = KF.dates.today();
 const MT = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
@@ -24,7 +24,7 @@ try {
   for (const app of ['kalkifit']) { const A = APPS[app];
     for (const scheme of ['light', 'dark']) {
       let p = await open('/' + app, { state: A.st(), key: A.key, scheme }); const top = await p.evaluate(() => { const t = document.querySelector('.rz-top'); if (!t) return null; const s = document.querySelector('.rz-stage'), cs = getComputedStyle(t), ss = getComputedStyle(s); return { bg: cs.backgroundColor, bf: cs.backdropFilter, img: cs.backgroundImage, stageImg: ss.backgroundImage, stageBg: ss.backgroundColor, h: t.getBoundingClientRect().height, htmlBg: getComputedStyle(document.documentElement).backgroundColor }; });
-      if (!top) { await p.context().close(); /* v69: KalkiFit'da .rz-top yo'q (safe-top qoplama — test-kalkifit-safe-top) */ } else {
+      if (!top) { await p.context().close(); /* v69: KalkiFood'da .rz-top yo'q (safe-top qoplama — test-kalkifit-safe-top) */ } else {
       assert.ok(opaque(top.bg), app + ' ' + scheme + ': yuqori panel fon rangi qattiq: ' + top.bg); assert.ok(/none|^$/.test(top.bf || 'none'), 'blur yo\'q'); assert.equal(top.img, 'none', 'gradient yo\'q'); assert.equal(top.stageImg, 'none', 'telefonda atrof gradienti yo\'q (qattiq fon)'); assert.ok(opaque(top.stageBg) && opaque(top.htmlBg)); assert.ok(top.h >= 56);
       const mainTop = await p.evaluate(() => document.querySelector('#rzMain').getBoundingClientRect().top - document.querySelector('.rz-top').getBoundingClientRect().bottom); assert.ok(mainTop >= 0, 'kontent panel ostiga kirmaydi'); await p.context().close(); }
       p = await open('/' + app, { scheme, ios: false }); const ob = await p.evaluate(() => { const o = document.querySelector('#rzOnb'); const q = o.querySelector('.rz-q'); const cs = getComputedStyle(o); return { bg: cs.backgroundColor, q: q ? q.getBoundingClientRect().top : -1, vis: !o.hidden }; }); assert.ok(opaque(ob.bg)); assert.ok(ob.vis);
@@ -40,15 +40,15 @@ try {
   /* bosh sahifa: Yangi ilovalar */
   for (const [url, lang] of [['/', 'uz'], ['/ru/', 'ru'], ['/?lang=cyr', 'cyr']]) for (const [w, ios] of [[390, true], [1280, false]]) {
     const p = await open(url, { ios, w }); const blk = await T(p, '#yangi-ilovalar'); assert.ok(blk, lang + ' blok bor'); assert.equal(await p.locator('#yangi-ilovalar .app-card').count(), 1);
-    const exp = { uz: [/Yangi ilovalar/, /KalkiFit/, /Ochish/], ru: [/Новые приложения/, /KalkiFit/, /Открыть/], cyr: [/Янги иловалар/, /KalkiFit/, /Очиш/] }[lang]; for (const re of exp) assert.match(blk, re, lang); assert.doesNotMatch(blk, /Ro'zg'or|Рузгор|Рўзғор/, lang + ': Ro\'zg\'or kartasi yo\'q');
-    const nb = blk.replace(/KalkiFit|Android/g, ''); if (lang === 'ru') assert.doesNotMatch(nb, /[A-Za-z]{3,}/); if (lang === 'cyr') assert.doesNotMatch(nb, /[A-Za-z]{3,}/);
+    const exp = { uz: [/Yangi ilovalar/, /KalkiFood/, /Ochish/], ru: [/Новые приложения/, /KalkiFood/, /Открыть/], cyr: [/Янги иловалар/, /KalkiFood/, /Очиш/] }[lang]; for (const re of exp) assert.match(blk, re, lang); assert.doesNotMatch(blk, /Ro'zg'or|Рузгор|Рўзғор/, lang + ': Ro\'zg\'or kartasi yo\'q');
+    const nb = blk.replace(/KalkiFood|Android/g, ''); if (lang === 'ru') assert.doesNotMatch(nb, /[A-Za-z]{3,}/); if (lang === 'cyr') assert.doesNotMatch(nb, /[A-Za-z]{3,}/);
     assert.equal(await p.locator('#appApk').isVisible(), !ios, lang + (ios ? ': iPhone\'da «Android uchun yuklash» yashirin' : ': desktopda ko\'rinadi'));
     const hrefs = await p.locator('#yangi-ilovalar .app-card').evaluateAll((a) => a.map((x) => new URL(x.href || x.querySelector('a.app-go').href).pathname)); assert.deepEqual(hrefs, lang === 'ru' ? ['/ru/kalkifit'] : ['/kalkifit'], lang + ' havolalar: ' + hrefs);
     const geo = await p.evaluate(() => { const hero = document.querySelector('.hero2').getBoundingClientRect(), s = document.querySelector('#yangi-ilovalar').getBoundingClientRect(), cats = document.querySelector('#kategoriyalar').getBoundingClientRect(), cards = [...document.querySelectorAll('.app-card')].map((c) => c.getBoundingClientRect()), imgs = [...document.querySelectorAll('.app-ic')].map((i) => i.naturalWidth); return { heroB: hero.bottom + scrollY, sTop: s.top + scrollY, catsTop: cats.top + scrollY, w: cards.map((c) => Math.round(c.width)), h: cards.map((c) => Math.round(c.height)), imgs, vw: innerWidth, sw: document.documentElement.scrollWidth }; });
     assert.ok(geo.sTop >= geo.heroB - 1 && geo.sTop < geo.catsTop, 'hero ostida, kategoriyalar tepasida'); assert.ok(geo.imgs.every((x) => x >= 64), 'ikonkalar yuklandi'); assert.ok(geo.sw <= geo.vw, 'gorizontal scroll yo\'q'); if (w === 390) assert.ok(geo.w.every((x) => x >= 340), 'katta kartalar (to\'liq kenglik)'); else assert.ok(geo.w[0] > 400);
     assert.deepEqual(p.errs, []); await p.context().close(); }
-  log('Bosh sahifa: hero ostida «Yangi ilovalar» — KalkiFit katta kartasi (ikonka, jumla, «Ochish»), UZ/ЎЗ/RU, 390 va 1280, havolalar (RU: /ru/…), gorizontal scroll yo\'q');
-  /* KalkiFit kartasi: «Android uchun yuklash» — ikkinchi darajali tugma, havola versiya.json dan; iPhone/iPad'da yashirin */
+  log('Bosh sahifa: hero ostida «Yangi ilovalar» — KalkiFood katta kartasi (ikonka, jumla, «Ochish»), UZ/ЎЗ/RU, 390 va 1280, havolalar (RU: /ru/…), gorizontal scroll yo\'q');
+  /* KalkiFood kartasi: «Android uchun yuklash» — ikkinchi darajali tugma, havola versiya.json dan; iPhone/iPad'da yashirin */
   const ver = JSON.parse(fs.readFileSync(KFR.kf('ilova/versiya.json'), 'utf8')); assert.match(ver.apk, /^\/ilova\/kalkifit-[\d.]+\.apk$/); assert.ok(fs.existsSync(KFR.kf(ver.apk.slice(1))), 'versiya.json ko\'rsatgan APK fayli bor');
   for (const [url, lang, txt] of [['/', 'uz', 'Android uchun yuklash'], ['/?lang=cyr', 'cyr', 'Android учун юклаш'], ['/ru/', 'ru', 'Скачать для Android']]) for (const dev of ['Pixel 7', 'Galaxy S9+']) {
     const c = await b.newContext({ ...devices[dev], serviceWorkers: 'block' }); const p = await c.newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e))); await p.route(/googlesyndication|googletagmanager|google-analytics|fonts\.g|ga\.js/, (r) => r.abort()); await p.goto(BASE + url, { waitUntil: 'networkidle' }); await p.waitForTimeout(900);
@@ -58,10 +58,10 @@ try {
     assert.deepEqual(p.errs, []); await c.close(); }
   for (const dev of ['iPhone 13', 'iPad (gen 7)']) { const c = await b.newContext({ ...devices[dev], serviceWorkers: 'block' }); const p = await c.newPage(); await p.route(/googlesyndication|googletagmanager|google-analytics|fonts\.g|ga\.js/, (r) => r.abort()); await p.goto(BASE + '/', { waitUntil: 'networkidle' }); await p.waitForTimeout(700); assert.equal(await p.locator('#appApk').isVisible(), false, dev + ': yashirin'); assert.equal(await p.locator('#appKalkifit .app-go').isVisible(), true); await c.close(); }
   { const c = await b.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' }); const p = await c.newPage(); await p.route(/googlesyndication|googletagmanager|google-analytics|fonts\.g|ga\.js/, (r) => r.abort()); await p.route('**/ilova/versiya.json', (r) => r.abort()); await p.goto(BASE + '/', { waitUntil: 'networkidle' }); await p.waitForTimeout(700); assert.equal(new URL(await p.locator('#appApk').evaluate((x) => x.href)).pathname, '/ilova/', 'versiya.json olinmasa — /ilova/ sahifasi'); await c.close(); }
-  log('KalkiFit kartasi: «Android uchun yuklash» (UZ/ЎЗ/RU, Pixel 7 + Galaxy S9+ 360 px) — ikkinchi darajali, karta ichida sig\'adi, havola versiya.json dan; iPhone/iPad\'da yashirin; versiya.json yo\'q bo\'lsa /ilova/');
+  log('KalkiFood kartasi: «Android uchun yuklash» (UZ/ЎЗ/RU, Pixel 7 + Galaxy S9+ 360 px) — ikkinchi darajali, karta ichida sig\'adi, havola versiya.json dan; iPhone/iPad\'da yashirin; versiya.json yo\'q bo\'lsa /ilova/');
 
   /* ---- iPhone 15: standalone va Safari — status bar hududi ilova foni, theme-color, manifest, qattiq panel, body scroll yo'q ---- */
-  const BGS = { kalkifit: { light: 'rgb(250, 248, 245)', dark: 'rgb(28, 26, 24)' } }; const HEX = { kalkifit: ['#FAF8F5', '#1C1A18'] };  /* v128: KalkiFit A «Dasturxon» foni */
+  const BGS = { kalkifit: { light: 'rgb(250, 248, 245)', dark: 'rgb(28, 26, 24)' } }; const HEX = { kalkifit: ['#FAF8F5', '#1C1A18'] };  /* v128: KalkiFood A «Dasturxon» foni */
   for (const app of ['kalkifit']) { const A = APPS[app];
     for (const standalone of [true, false]) for (const scheme of ['light', 'dark']) {
       const c = await b.newContext({ ...devices['iPhone 15'], colorScheme: scheme, serviceWorkers: 'block' });

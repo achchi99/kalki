@@ -29,7 +29,7 @@
   var userTouched = false;
   var reloaded = false;
   var holds = 0;                          // fayl yasalayotgan jarayonlar soni
-  var quiet = false;                      // ilovalar (KalkiFit, Ro'zg'or): hech qachon avtomatik qayta yuklanmaydi, chiziq ham yo'q — yangi versiya KEYINGI ochilishda
+  var quiet = false;                      // ilovalar (KalkiFood, Ro'zg'or): hech qachon avtomatik qayta yuklanmaydi, chiziq ham yo'q — yangi versiya KEYINGI ochilishda
 
   function slug() {
     try { return (w.location.pathname || '').replace(/^\//, '').replace(/\.html$/, '') || 'index'; }

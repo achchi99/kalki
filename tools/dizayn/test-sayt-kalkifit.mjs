@@ -1,4 +1,4 @@
-// kalki.uz → KalkiFit: sayt trafigini ilovaga yo'naltirish.
+// kalki.uz → KalkiFood: sayt trafigini ilovaga yo'naltirish.
 //  · kalkulyator natijasidan KEYINGI blok (natijagacha yo'q, 18 yoshgacha yo'q), har kalkulyatorga o'z matni, bosilganda qiymatlar FAQAT localStorage orqali
 //    onboardingga (URL'ga shaxsiy ma'lumot yo'q), onboarding: «kalkulyatordan olindi — tekshiring» + bitta tasdiq → Bugun + «Birinchi ovqat»; bir marta ishlatiladi;
 //    mavjud foydalanuvchida ustidan yozilmaydi;
@@ -6,7 +6,7 @@
 //  · server: /api/stat {sb,h} → stat_kun; manba sayt-<joy> → admin voronkasi; sinonimlar.   node tools/dizayn/test-sayt-kalkifit.mjs
 import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright'; import { track } from '../test-cleanup.cjs'; import { d1 } from './d1-sqlite.mjs'; import { kut } from './kut.mjs';
-const require = createRequire(import.meta.url); const KFR = require('../kalkifit-repo.cjs');          /* KalkiFit — alohida repo (proksi taqlidi) */ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
+const require = createRequire(import.meta.url); const KFR = require('../kalkifit-repo.cjs');          /* KalkiFood — alohida repo (proksi taqlidi) */ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const S = require(KFR.kf('kalkifit/assets/kalkifit-core.js')), K = require(KFR.kf('kalkifit/assets/stat-kun.js')); const D = S.dates, T0 = D.today();
 const OUT = process.env.SKRINSHOT_DIR || ''; let n = 0; const log = (m) => { n++; console.log('OK  ', n + '.', m); };
 const MT = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
@@ -27,17 +27,17 @@ const shot = async (p, nm, sel) => { if (!OUT) return; try { if (sel) await p.lo
 const imp = (p) => p.evaluate(() => localStorage.getItem('kalki_fit_import'));
 try {
   /* 0. SEO: HTML manbasida utm yo'q (ichki havolalar toza), menyu va joylar belgilangan */
-  for (const f of ['index.html', 'ru/index.html', 'kaloriya-kalkulyator.html', 'ru/kaloriya-kalkulyator.html', 'alkogol-kalkulyator.html', 'blog.html']) { const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); assert.doesNotMatch(h, /utm_source=sayt/, f + ': HTML\'da utm yo\'q'); assert.match(h, /<a href="(?:\/ru)?\/kalkifit" data-kf="menyu"[^>]*>KalkiFit<\/a>/, f + ': menyuda KalkiFit'); }
+  for (const f of ['index.html', 'ru/index.html', 'kaloriya-kalkulyator.html', 'ru/kaloriya-kalkulyator.html', 'alkogol-kalkulyator.html', 'blog.html']) { const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); assert.doesNotMatch(h, /utm_source=sayt/, f + ': HTML\'da utm yo\'q'); assert.match(h, /<a href="(?:\/ru)?\/kalkifit" data-kf="menyu"[^>]*>KalkiFood<\/a>/, f + ': menyuda KalkiFood'); }
   assert.match(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), /data-kf="bosh"/); assert.match(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), /data-kf-k="bosh"/);
   assert.equal(K.manbaOf('?utm_source=sayt-kaloriya', '', 'kalki.uz'), 'sayt-kaloriya'); assert.equal(K.manbaOf('?utm_source=sayt-menyu', '', 'kalki.uz'), 'sayt-menyu'); assert.equal(K.manbaOf('?utm_source=sayt-xyz', '', 'kalki.uz'), 'boshqa'); assert.equal(K.manbaOf('', 'https://kalki.uz/kredit', 'kalki.uz'), 'sayt');
-  log("SEO: HTML'da utm yo'q (UZ/RU), menyuda «KalkiFit», bosh sahifa kartasi belgilangan; manba kodi sayt-<joy> (noma'lum — «boshqa»)");
+  log("SEO: HTML'da utm yo'q (UZ/RU), menyuda «KalkiFood», bosh sahifa kartasi belgilangan; manba kodi sayt-<joy> (noma'lum — «boshqa»)");
 
   /* 1. kaloriya: natijagacha blok yo'q → hisob → blok (o'z matni, son), CLS yo'q (foydalanuvchi bosgandan keyin) */
   let p = await open('/kaloriya-kalkulyator');
   assert.equal(await p.locator('#kfBlok').isVisible(), false, 'natijagacha blok ko\'rinmaydi'); assert.deepEqual(p.sb, []);
   await p.fill('#weight', '75'); await p.click('#calcBtn'); await p.waitForSelector('#kfBlok:not([hidden]) #btnKalkiFit');
   const nb = (await p.locator('#nbNum').innerText()).replace(/\D/g, ''), kt = (await p.locator('#kfT').innerText()).replace(/\s+/g, ' ');
-  assert.equal(kt, "Kunlik me'yoringiz: " + Number(nb).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' kkal.', kt); assert.match(await p.locator('#kfBlok').innerText(), /ovqatni rasm yoki ovoz bilan yozing/); assert.match(await p.locator('#btnKalkiFit').innerText(), /KalkiFit'da davom etish/);
+  assert.equal(kt, "Kunlik me'yoringiz: " + Number(nb).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' kkal.', kt); assert.match(await p.locator('#kfBlok').innerText(), /ovqatni rasm yoki ovoz bilan yozing/); assert.match(await p.locator('#btnKalkiFit').innerText(), /KalkiFood'da davom etish/);
   const im = await p.locator('#kfBlok .kf-sh').evaluate((e) => [e.getAttribute('width'), e.getAttribute('height'), e.getAttribute('src')]); assert.deepEqual(im, ['64', '128', '/assets/kalkifit-mini.webp'], 'skrinshot o\'lchami oldindan (CLS yo\'q)');
   const bx = await p.locator('#kfBlok').boundingBox(); assert.ok(bx.width <= 360 && bx.height < 330, 'mobil 360 px da ixcham: ' + JSON.stringify(bx));
   await kut(() => p.sb.length, (x) => x >= 1); assert.deepEqual(p.sb, ['kaloriya.k'], 'ko\'rsatildi — bir marta');
@@ -48,7 +48,7 @@ try {
   await p.waitForSelector('#rzOnb:not([hidden])'); await p.waitForSelector('#obImp');
   assert.match(await p.locator('#obImp').innerText(), /Kalkulyatordagi ma'lumotlaringiz olindi — qolganini to'ldiring/, 'yosh/bo\'y taxminiy edi — qolgani so\'raladi');
   assert.equal(await imp(p), null, 'import o\'qilgan zahoti o\'chdi (bir marta)'); assert.deepEqual(p.errs, []); await p.context().close();
-  log('Kaloriya: natijagacha blok yo\'q; hisobdan keyin «Kunlik me\'yoringiz: N kkal» + «KalkiFit\'da davom etish» + skrinshot (64×128, ixcham); ko\'rsatildi 1 marta; URL\'da faqat utm; qolgani so\'raladi');
+  log('Kaloriya: natijagacha blok yo\'q; hisobdan keyin «Kunlik me\'yoringiz: N kkal» + «KalkiFood\'da davom etish» + skrinshot (64×128, ixcham); ko\'rsatildi 1 marta; URL\'da faqat utm; qolgani so\'raladi');
 
   /* 2. to'liq ma'lumot (aniqroq rejim) → onboarding natija ekrani: «kalkulyatordan olindi — tekshiring» + bitta tasdiq → Bugun + «Birinchi ovqat» */
   p = await open('/kaloriya-kalkulyator'); await p.click('#gF'); await p.fill('#weight', '64'); await p.click('#detailToggle'); await p.fill('#age', '41'); await p.fill('#height', '168'); await p.click('[data-g=lose]'); await p.click('#calcBtn'); await p.waitForSelector('#btnKalkiFit');
@@ -76,9 +76,9 @@ try {
   log('Mavjud foydalanuvchi: kalkulyator qiymatlari ustidan yozilmaydi (profil aynan o\'sha), import o\'chiriladi');
 
   /* 5. 18 yoshgacha — blok yo'q */
-  p = await open('/kaloriya-kalkulyator'); await p.fill('#weight', '55'); await p.click('#detailToggle'); await p.fill('#age', '15'); await p.fill('#height', '165'); await p.click('#calcBtn'); await p.waitForTimeout(400); assert.equal(await p.locator('#kfBlok').isVisible(), false, '18 yoshgacha KalkiFit taklifi yo\'q'); await p.context().close();
+  p = await open('/kaloriya-kalkulyator'); await p.fill('#weight', '55'); await p.click('#detailToggle'); await p.fill('#age', '15'); await p.fill('#height', '165'); await p.click('#calcBtn'); await p.waitForTimeout(400); assert.equal(await p.locator('#kfBlok').isVisible(), false, '18 yoshgacha KalkiFood taklifi yo\'q'); await p.context().close();
   /* RU */
-  p = await open('/ru/kaloriya-kalkulyator'); await p.fill('#weight', '80'); await p.click('#calcBtn'); await p.waitForSelector('#btnKalkiFit'); assert.match(await p.locator('#kfT').innerText(), /^Ваша дневная норма: [\d\s ]+ ккал\.$/); assert.match(await p.locator('#btnKalkiFit').innerText(), /Продолжить в KalkiFit/);
+  p = await open('/ru/kaloriya-kalkulyator'); await p.fill('#weight', '80'); await p.click('#calcBtn'); await p.waitForSelector('#btnKalkiFit'); assert.match(await p.locator('#kfT').innerText(), /^Ваша дневная норма: [\d\s ]+ ккал\.$/); assert.match(await p.locator('#btnKalkiFit').innerText(), /Продолжить в KalkiFood/);
   await shot(p, 'keyin-v90-2-kaloriya-ru-light.png', '#normBanner');
   await Promise.all([p.waitForURL(/\/ru\/kalkifit\?utm_source=sayt-kaloriya#boshlash$/), p.click('#btnKalkiFit')]); await p.context().close();
   log('18 yoshgacha — blok yo\'q; RU matn va /ru/kalkifit');
@@ -124,7 +124,7 @@ try {
   const t = D.today(), sb0 = await API.saytBloklar(db, D.addDays(t, -2), D.addDays(t, 1)), sb = sb0.joylar, kal = sb.find((x) => x.joy === 'kaloriya');
   assert.deepEqual([kal.korsatildi, kal.bosildi, kal.yangi, kal.ob, kal.ovqat], [2, 1, 2, 2, 1], JSON.stringify(kal)); assert.equal(sb.length, 10); void k1;
   const adm = fs.readFileSync(KFR.kf('admin/kalkifit-statistika.html'), 'utf8'); assert.match(adm, /function saytHtml\(r\)/); assert.match(adm, /manHtml\(r\)\+saytHtml\(r\)/);
-  log('Server: {sb,h} → stat_kun (joy whitelist, DNT — yozilmaydi); voronka: kaloriya — ko\'rsatildi 2 → bosildi 1 → onboarding 2 → birinchi ovqat 1; admin «kalki.uz → KalkiFit» jadvali');
+  log('Server: {sb,h} → stat_kun (joy whitelist, DNT — yozilmaydi); voronka: kaloriya — ko\'rsatildi 2 → bosildi 1 → onboarding 2 → birinchi ovqat 1; admin «kalki.uz → KalkiFood» jadvali');
 
   /* 10. sinonimlar */
   const DB = S.normFoods(JSON.parse(fs.readFileSync(KFR.kf('kalkifit/data/ovqatlar.json'), 'utf8')).foods); S.buildIndex(DB); const top = (s) => S.search(DB, s, { limit: 3 }).map((f) => f.id);

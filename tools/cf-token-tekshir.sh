@@ -34,4 +34,4 @@ fi
 if [ -z "$SABAB" ]; then echo "$(date -u '+%F %T') OK" >> "$LOG"; rm -f "$STAMP"; exit 0; fi          # sog'lom — keyingi muammo yana ogohlantiradi
 BUGUN=$(date +%F); echo "$(date -u '+%F %T') MUAMMO: $SABAB" >> "$LOG"
 [ "$(cat "$STAMP" 2>/dev/null)" = "$BUGUN" ] && exit 0          # bugun allaqachon ogohlantirilgan
-yubor "⚠️ KalkiFit: Cloudflare token muammosi — $SABAB. Push eslatmalari, zaxira muddati va haftalik xulosa shu tokenga bog'liq. Yangilang: ~/.cf-token (Account API token: D1 Edit, Pages Edit, KV Edit)." && echo "$BUGUN" > "$STAMP"
+yubor "⚠️ KalkiFood: Cloudflare token muammosi — $SABAB. Push eslatmalari, zaxira muddati va haftalik xulosa shu tokenga bog'liq. Yangilang: ~/.cf-token (Account API token: D1 Edit, Pages Edit, KV Edit)." && echo "$BUGUN" > "$STAMP"

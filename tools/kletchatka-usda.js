@@ -1,4 +1,4 @@
-/* kalki.uz — KalkiFit kletchatka (v102): manbasida fdc_id yozilmagan ODDIY mahsulotlar uchun kletchatka manbasi — mahsulotning o'zi bilan bir xil USDA SR Legacy yozuvi.
+/* kalki.uz — KalkiFood kletchatka (v102): manbasida fdc_id yozilmagan ODDIY mahsulotlar uchun kletchatka manbasi — mahsulotning o'zi bilan bir xil USDA SR Legacy yozuvi.
  * Faqat kletchatka (fib) shu yozuvdan olinadi; kkal/oqsil/yog'/uglevod O'ZGARMAYDI. Retseptli/aralash taomlar bu yerga kiritilmaydi (ular masalliqdan hisoblanadi).
  * USDA da kletchatka qiymati yo'q bo'lsa (masalan, qora smorodina, chilonjiyda, kokos suti) — kiritilmagan: taom «noma'lum» bo'lib qoladi.
  * Yangi id: python3 tools/usda-qoshimcha.py <zip>  →  python3 tools/usda-kletchatka.py <zip>. */

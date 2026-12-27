@@ -224,7 +224,7 @@ await T('dev kod ishonchliligi (preview xatosi): ketma-ket ikki so\'rovda OXIRGI
 });
 
 /* ================= B bosqich: gibrid (konvert) ================= */
-const { createRequire: cr } = await import('node:module'); const BK = cr(import.meta.url)(cr(import.meta.url)('../kalkifit-repo.cjs').kf('kalkifit/assets/app-backup.js'));          /* ilova kodi — KalkiFit repo'sida */ const KONV = await imp('functions/_lib/akkaunt-konvert.js');
+const { createRequire: cr } = await import('node:module'); const BK = cr(import.meta.url)(cr(import.meta.url)('../kalkifit-repo.cjs').kf('kalkifit/assets/app-backup.js'));          /* ilova kodi — KalkiFood repo'sida */ const KONV = await imp('functions/_lib/akkaunt-konvert.js');
 const ZAX = await imp('functions/api/zaxira.js'); const ZSQL = fs.readFileSync(path.join(ROOT, 'migrations/zaxira.sql'), 'utf8');
 const KOD = BK.genCode('kalkifit'), KOD2 = BK.genCode('kalkifit'), RZKOD = BK.genCode('rozgor');
 const ulash = (env, cookie, body) => call(env, 'ulash', { cookie, body });

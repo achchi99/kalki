@@ -2,7 +2,7 @@
 // node tools/dizayn/test-zaxira-api.mjs
 import assert from 'node:assert/strict'; import path from 'node:path'; import fs from 'node:fs'; import { createRequire } from 'node:module'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'); const require = createRequire(import.meta.url);
-const KFR = require('../kalkifit-repo.cjs'); const BK = require(KFR.kf('kalkifit/assets/app-backup.js'));          /* ilova kodi — KalkiFit repo'sida */
+const KFR = require('../kalkifit-repo.cjs'); const BK = require(KFR.kf('kalkifit/assets/app-backup.js'));          /* ilova kodi — KalkiFood repo'sida */
 const API = await import(pathToFileURL(path.join(ROOT, 'functions/api/zaxira.js')).href); const STORE = await import(pathToFileURL(path.join(ROOT, 'functions/_lib/zaxira-store.js')).href);
 const { makeD1 } = await import('./d1-shim.mjs'); const SCHEMA = fs.readFileSync(path.join(ROOT, 'migrations/zaxira.sql'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'migrations/zaxira-tarix.sql'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'migrations/zaxira-yozuv.sql'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'migrations/zaxira-hisob.sql'), 'utf8');
 let n = 0; const T = async (name, fn) => { try { await fn(); n++; } catch (e) { console.log('XATO ' + name + ': ' + (e && e.stack || e)); process.exit(1); } };

@@ -1,4 +1,4 @@
-/* kalki.uz — admin kirishi (KalkiFit statistika, takliflar, hisob, qidiruv, push holati): BITTA joy.
+/* kalki.uz — admin kirishi (KalkiFood statistika, takliflar, hisob, qidiruv, push holati): BITTA joy.
  *   Parol: Cloudflare secret KALKIFIT_ADMIN_PASSWORD (repoda/logda yo'q). Brauzer: POST /api/admin/kirish → HttpOnly cookie (12 soat, imzo — paroldan HMAC: parol almashsa eski sessiyalar darhol bekor).
  *   CLI (tools/*-hisobot.js): X-Admin-Password sarlavhasi — xuddi shu cheklov bilan.
  *   Cheklov: bir manzildan 5 ta noto'g'ri urinish → 15 daqiqa blok (KV, kalit — IP'ning tuzli xeshi; IP o'zi saqlanmaydi).

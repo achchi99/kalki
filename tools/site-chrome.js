@@ -87,7 +87,7 @@ const XNAV_LINKS = [
   ['oila-byudjet-kalkulyator', 'Oila byudjeti / Семейный бюджет'],
   ['naqd-nasiya-kredit-kalkulyator', 'Naqd, nasiya yoki kredit / Наличные, рассрочка или кредит'],
   ['kredit-kalkulyator', 'Kredit / Кредит'],
-  ['kalkifit', 'KalkiFit'],
+  ['kalkifit', 'KalkiFood'],
   ['kredit-limit-kalkulyator', 'Kredit limit / Кредитный лимит'],
   ['ipoteka-kalkulyator', 'Ipoteka / Ипотека'],
   ['ipoteka-yoki-ijara-kalkulyator', "Ipoteka yoki ijara / Ипотека или аренда"],
@@ -163,7 +163,7 @@ const V2_LINKS = [
   ['hujjatlar', 'Hujjatlar', 'Документы', [
     ['hujjatlar', 'Hujjat generatorlari', 'Генератор документов'], ['shablonlar', 'Shablonlar', 'Шаблоны']]],
   ['blog', 'Maqolalar', 'Статьи', null],
-  ['kalkifit', 'KalkiFit', 'KalkiFit', null],          // kalki.uz → KalkiFit (data-kf="menyu": utm faqat bosilganda — assets/nav.js)
+  ['kalkifit', 'KalkiFood', 'KalkiFood', null],          // kalki.uz → KalkiFood (data-kf="menyu": utm faqat bosilganda — assets/nav.js)
 ];
 const CHEV = '<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-chevron-down"></use></svg>';
 function v2A(href, uz, ru, active) {
@@ -255,7 +255,7 @@ const PWA_HEAD = '<link rel="manifest" href="/manifest.webmanifest" id="pwamf"><
 // Alohida PWA ilovalar (o'z manifesti, nomi, ikonkasi: bosh ekrandan ochilganda umumiy Kalki sayti emas, aynan ilova ochilsin).
 // RU variant (data-ru-*) — tools/prerender.js RU chiqishda manifest va nomni almashtiradi.
 const PWA_APPS = {
-  // Ro'zg'or 2026-12-11 da olib tashlandi (/rozgor → oila-byudjet, _redirects). KalkiFit — alohida repo (kalkifit), sahifasi proksi orqali (functions/_middleware.js)
+  // Ro'zg'or 2026-12-11 da olib tashlandi (/rozgor → oila-byudjet, _redirects). KalkiFood — alohida repo (kalkifit), sahifasi proksi orqali (functions/_middleware.js)
 };
 function pwaHeadFor(f) {
   const a = PWA_APPS[f]; if (!a) return PWA_HEAD;

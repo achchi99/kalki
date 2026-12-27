@@ -1,11 +1,11 @@
-// KalkiFit proksisi — JONLI tekshiruv (kalki.uz yoki preview): kalki.uz/kalkifit alohida «kalkifit» Pages loyihasidan proksi orqali keladi, origin o'zgarmagan.
+// KalkiFood proksisi — JONLI tekshiruv (kalki.uz yoki preview): kalki.uz/kalkifit alohida «kalkifit» Pages loyihasidan proksi orqali keladi, origin o'zgarmagan.
 //   BASE=https://kalki.uz node tools/dizayn/test-proksi-jonli.mjs            (production; ma'lumot yozmaydi, statistika so'rovlari to'xtatiladi)
 //   BASE=https://ajratish.kalki-10y.pages.dev DEV_LOGIN=1 node tools/dizayn/test-proksi-jonli.mjs   (preview: + dev kod bilan akkaunt sessiyasi)
 //   DVIGATEL=chromium (faqat bittasi) — standart: chromium + webkit.
 // Tekshiradi: 1) HTTP — sahifalar/aktivlar/SW/eski yo'llar/API proksidan (x-kalkifit), akkaunt va sayt — kalki.uz'ning o'zi;
-// 2) brauzer (Chromium + WebKit × UZ/RU): avvaldan bor localStorage ma'lumoti bilan ochiladi — joyida; KalkiFit SW scope /kalkifit, keyingi ochilishda boshqaradi,
-//    kesh kalkifit-static-<versiya> = serverdagi SW versiyasi; oflayn — ilova ochiladi, ma'lumot joyida; sayt SW'si (/) KalkiFit'ni keshlamaydi;
-// 3) kaloriya kalkulyatoridan KalkiFit'ga uzatish (localStorage kalki_fit_import — bir origin); 4) DEV_LOGIN: akkaunt sessiyasi KalkiFit sahifasidan ko'rinadi.
+// 2) brauzer (Chromium + WebKit × UZ/RU): avvaldan bor localStorage ma'lumoti bilan ochiladi — joyida; KalkiFood SW scope /kalkifit, keyingi ochilishda boshqaradi,
+//    kesh kalkifit-static-<versiya> = serverdagi SW versiyasi; oflayn — ilova ochiladi, ma'lumot joyida; sayt SW'si (/) KalkiFood'ni keshlamaydi;
+// 3) kaloriya kalkulyatoridan KalkiFood'ga uzatish (localStorage kalki_fit_import — bir origin); 4) DEV_LOGIN: akkaunt sessiyasi KalkiFood sahifasidan ko'rinadi.
 import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { chromium, webkit } from 'playwright'; import { createRequire } from 'node:module'; import { track } from '../test-cleanup.cjs'; import { wkEnv } from './wk-env.mjs';
 const BASE = (process.env.BASE || 'https://kalki.uz').replace(/\/$/, ''), DEV = process.env.DEV_LOGIN === '1';
@@ -16,7 +16,7 @@ const KF = (r) => r.h.get('x-kalkifit') === '1';
 
 /* ---- 1. HTTP ---- */
 {
-  let r = await get('/kalkifit'); T(r.s === 200 && KF(r) && /kalkifit-sozlama\.js/.test(r.t), '/kalkifit — 200, KalkiFit loyihasidan (x-kalkifit)', r.s + ' ' + KF(r));
+  let r = await get('/kalkifit'); T(r.s === 200 && KF(r) && /kalkifit-sozlama\.js/.test(r.t), '/kalkifit — 200, KalkiFood loyihasidan (x-kalkifit)', r.s + ' ' + KF(r));
   r = await get('/ru/kalkifit'); T(r.s === 200 && KF(r) && /<html[^>]+lang="ru"/.test(r.t), '/ru/kalkifit — 200, RU', r.s);
   const sw = await get('/kalkifit-sw.js'); const swv = (/SW_VERSION\s*=\s*'([0-9a-f]+)'/.exec(sw.t) || [])[1];
   T(sw.s === 200 && KF(sw) && /javascript/.test(sw.h.get('content-type') || '') && !!swv, '/kalkifit-sw.js — 200, JS, versiya ' + swv, sw.s);
@@ -24,13 +24,13 @@ const KF = (r) => r.h.get('x-kalkifit') === '1';
   for (const p of ['/kalkifit/assets/kalkifit-app.js', '/kalkifit/assets/css/kalkifit.css', '/kalkifit/assets/fonts/manrope-latin.woff2', '/kalkifit/data/ovqatlar.json', '/kalkifit.webmanifest', '/ilova/versiya.json']) {
     r = await get(p); T(r.s === 200 && KF(r), p + ' — 200 (proksi)', r.s + ' ' + KF(r)); }
   r = await get('/assets/kalkifit-app.js'); T(r.s === 200 && KF(r), 'eski yo\'l /assets/kalkifit-app.js — 200 (eski keshdagi sahifa uchun)', r.s);
-  r = await get('/ilova'); T((r.s === 200 || r.s === 301 || r.s === 302 || r.s === 308) && KF(r), '/ilova — KalkiFit loyihasidan', r.s);
-  r = await get('/api/push/kalit'); T(r.s === 200 && KF(r) && /"yoqilgan"/.test(r.t), '/api/push/kalit — KalkiFit API (proksi)', r.s + ' ' + r.t.slice(0, 80));
+  r = await get('/ilova'); T((r.s === 200 || r.s === 301 || r.s === 302 || r.s === 308) && KF(r), '/ilova — KalkiFood loyihasidan', r.s);
+  r = await get('/api/push/kalit'); T(r.s === 200 && KF(r) && /"yoqilgan"/.test(r.t), '/api/push/kalit — KalkiFood API (proksi)', r.s + ' ' + r.t.slice(0, 80));
   r = await get('/api/akkaunt/sessiya', { headers: { Origin: BASE } });
   T(r.s === 200 && !KF(r) && /"yoqilgan"/.test(r.t), '/api/akkaunt/sessiya — kalki.uz\'ning o\'zi (proksisiz, umumiy akkaunt)', r.s + ' ' + KF(r));
   r = await get('/'); T(r.s === 200 && !KF(r), 'bosh sahifa — kalki.uz (proksisiz)', r.s);
-  r = await get('/sw.js'); T(r.s === 200 && !KF(r) && !/'\/kalkifit\/assets\//.test(r.t) && /kalkifit-/.test(r.t), 'sayt sw.js — KalkiFit fayllarini precache qilmaydi, kalkifit-* keshlariga tegmaydi', r.s);
-  r = await get('/kaloriya-kalkulyator'); T(r.s === 200 && !KF(r) && /btnKalkiFit/.test(r.t), 'kaloriya kalkulyatori — kalki.uz, KalkiFit tugmasi bor', r.s);
+  r = await get('/sw.js'); T(r.s === 200 && !KF(r) && !/'\/kalkifit\/assets\//.test(r.t) && /kalkifit-/.test(r.t), 'sayt sw.js — KalkiFood fayllarini precache qilmaydi, kalkifit-* keshlariga tegmaydi', r.s);
+  r = await get('/kaloriya-kalkulyator'); T(r.s === 200 && !KF(r) && /btnKalkiFit/.test(r.t), 'kaloriya kalkulyatori — kalki.uz, KalkiFood tugmasi bor', r.s);
 }
 
 /* ---- 4 (tayyorlov). DEV_LOGIN: dev kod bilan sessiya cookie (faqat preview: AKKAUNT_DEV) ---- */
@@ -47,7 +47,7 @@ if (DEV) {
 
 /* ---- 2. brauzer ---- */
 const D = new Date(), TODAY = D.getFullYear() + '-' + String(D.getMonth() + 1).padStart(2, '0') + '-' + String(D.getDate()).padStart(2, '0');
-const KFR = createRequire(import.meta.url)('../kalkifit-repo.cjs'); const S = createRequire(import.meta.url)(KFR.kf('kalkifit/assets/kalkifit-core.js'));          /* namunaviy holat — KalkiFit yadrosi bilan */
+const KFR = createRequire(import.meta.url)('../kalkifit-repo.cjs'); const S = createRequire(import.meta.url)(KFR.kf('kalkifit/assets/kalkifit-core.js'));          /* namunaviy holat — KalkiFood yadrosi bilan */
 const ST = (() => { const st = S.emptyState(); st.setup = true; st.created = Date.now() - 30 * 864e5; st.prefs = { fc: { done: 1 }, tipsDone: true, jokes: false }; st.profile = { sex: 'm', age: 34, height: 178, weight: 80, act: 3, goal: 'keep' }; S.addWeight(st, TODAY, 80); S.addFood(st, TODAY, { fid: 'osh', meal: 'l', unit: 'g100', qty: 100, g: 100, kcal: 180, p: 5, f: 8, c: 22, ts: 1 }); return st; })();
 const BLOK = /googlesyndication|googletagmanager|google-analytics|yandex|\/api\/(stat|qidiruv|kalkifit-stat)\b/;
 const host = new URL(BASE).hostname;
@@ -71,12 +71,12 @@ for (const en of ENG) {
       if (!hasSW) { console.log('     ' + tag + ': bu dvigatelda service worker yo\'q (Playwright WebKit) — SW/oflayn bandlari o\'tkazildi'); }
       else {
         const reg = await p.evaluate(async (s) => { for (let i = 0; i < 100; i++) { const r = await navigator.serviceWorker.getRegistration(s); if (r && new URL(r.scope).pathname === s && r.active && /\/kalkifit-sw\.js$/.test(r.active.scriptURL)) return true; await new Promise((o) => setTimeout(o, 300)); } return false; }, sahifa);          // waitForFunction async predikatni kutmaydi
-        T(reg, tag + ': KalkiFit SW — /kalkifit-sw.js, scope ' + sahifa + ', faol');
+        T(reg, tag + ': KalkiFood SW — /kalkifit-sw.js, scope ' + sahifa + ', faol');
         const root = await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration('/'); return r ? new URL(r.scope).pathname + ' ' + (r.active || r.waiting || r.installing || {}).scriptURL : ''; });
         T(/^\/ .*\/sw\.js$/.test(root), tag + ': sayt SW (/) alohida turadi', root);
         await p.reload({ waitUntil: 'load' });
         const ctl = await p.waitForFunction(() => navigator.serviceWorker.controller && navigator.serviceWorker.controller.scriptURL, null, { timeout: 15000 }).then((h) => h.jsonValue(), () => '');
-        T(/\/kalkifit-sw\.js$/.test(ctl), tag + ': qayta ochilganda sahifani KalkiFit SW boshqaradi', ctl);
+        T(/\/kalkifit-sw\.js$/.test(ctl), tag + ': qayta ochilganda sahifani KalkiFood SW boshqaradi', ctl);
         await p.evaluate(async (v) => { for (let i = 0; i < 60; i++) { if ((await caches.keys()).includes('kalkifit-static-' + v)) return; await new Promise((o) => setTimeout(o, 500)); } }, globalThis.SWV);
         const ks = await p.evaluate(() => caches.keys());
         const swv = ks.find((k) => /^kalkifit-static-/.test(k)); T(ks.includes('kalkifit-static-' + globalThis.SWV), tag + ': kesh versiyasi = serverdagi SW versiyasi (yangilanish yetib keldi)', swv);
@@ -87,11 +87,11 @@ for (const en of ENG) {
         T(off && await dat(), tag + ': oflayn — ilova ochiladi, ma\'lumot joyida');
         await c.setOffline(false);
       }
-      if (cookie) { const s = await p.evaluate(async () => (await (await fetch('/api/akkaunt/sessiya', { credentials: 'same-origin' })).json())); T(s.kirgan === true, tag + ': akkaunt sessiyasi KalkiFit sahifasidan ko\'rinadi (cookie bir origin)', JSON.stringify(s).slice(0, 100)); }
+      if (cookie) { const s = await p.evaluate(async () => (await (await fetch('/api/akkaunt/sessiya', { credentials: 'same-origin' })).json())); T(s.kirgan === true, tag + ': akkaunt sessiyasi KalkiFood sahifasidan ko\'rinadi (cookie bir origin)', JSON.stringify(s).slice(0, 100)); }
       T(errs.length === 0, tag + ': sahifa xatosiz', errs.join(' | '));
       await c.close();
     }
-    /* ---- 3. kalkulyator → KalkiFit ---- */
+    /* ---- 3. kalkulyator → KalkiFood ---- */
     { const c = await b.newContext({ viewport: { width: 390, height: 844 } }); await c.route(BLOK, (r) => r.abort());
       await c.addInitScript(() => { try { if (!sessionStorage.getItem('__t')) { sessionStorage.setItem('__t', '1'); localStorage.setItem('kalki_intro_v2', '1'); localStorage.setItem('kalki_lang', 'uz'); } } catch (e) {} });          // til/tanishtiruv ekranlarisiz — uzatilgan ma'lumot ko'rinadigan qadamga
       const p = await c.newPage(); await p.goto(BASE + '/kaloriya-kalkulyator', { waitUntil: 'load' });
@@ -99,7 +99,7 @@ for (const en of ENG) {
       await Promise.all([p.waitForURL(/\/kalkifit\?utm_source=sayt-kaloriya#boshlash$/, { timeout: 30000 }), p.click('#btnKalkiFit')]);
       const ob = await p.waitForSelector('#obImp', { timeout: 30000 }).then(() => true, () => false);
       const txt = ob ? await p.locator('#obImp').innerText() : ''; const imp = await p.evaluate(() => localStorage.getItem('kalki_fit_import'));
-      T(ob && /Kalkulyatordagi ma'lumotlaringiz olindi/.test(txt) && imp === null, en + ': kalkulyator → KalkiFit — ma\'lumot uzatildi (bir origin localStorage), tanishtiruvda «olindi», import bir marta o\'qildi', txt.slice(0, 80) + ' / ' + imp);
+      T(ob && /Kalkulyatordagi ma'lumotlaringiz olindi/.test(txt) && imp === null, en + ': kalkulyator → KalkiFood — ma\'lumot uzatildi (bir origin localStorage), tanishtiruvda «olindi», import bir marta o\'qildi', txt.slice(0, 80) + ' / ' + imp);
       await c.close(); }
   } finally { await b.close(); }
 }

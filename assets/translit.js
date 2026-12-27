@@ -47,7 +47,7 @@ var DEFAULT_ABBR = [
   'PDF', 'CSV', 'Word', 'Excel', 'AI',
   'Anthropic', 'Google', 'Analytics', 'AdSense', 'Cloudflare', 'localStorage',
   '@achchi90', '@kalki_uz', 'achchi90', 'kalki_uz',
-  'iPhone', 'iPad', 'iOS', 'Safari', 'Android', 'Chrome', 'Samsung', 'Kalki', 'JSON', 'KalkiFit', 'NIH', 'USDA', 'Harvard', 'EFSA', 'FDA', 'Nutrition', 'Source',
+  'iPhone', 'iPad', 'iOS', 'Safari', 'Android', 'Chrome', 'Samsung', 'Kalki', 'JSON', 'KalkiFood', 'KalkiFit', 'NIH', 'USDA', 'Harvard', 'EFSA', 'FDA', 'Nutrition', 'Source',
   /* texnik qisqartma va brendlar — lotincha qoladi (kirillda «ИД», «УРЛ», «ҲТМЛ», «ПWА» emas) */
   'ID', 'URL', 'API', 'HTML', 'HTTP', 'HTTPS', 'PWA', 'USD', 'OTP', 'LED', 'Wi-Fi', 'Claude', 'Apple', 'WhatsApp', 'cookie', 'Cookie', 'HIIT', 'MET',          // v117: mashg'ulot turi va MET birligi (kirillda «ҲИИТ» emas)
   'Open Food Facts', 'ODbL',          // v118: ochiq ma'lumot manbasi va uning litsenziyasi — brend/format, kirillda ham lotincha (Опен Фоод Фактс / ОДбЛ emas)
@@ -55,7 +55,7 @@ var DEFAULT_ABBR = [
 ];
 /* Qo'shimchasi APOSTROF bilan kelganda apostrof SAQLANADI: iPhone'da -> iPhone'да, Safari'da -> Safari'да
  * (boshqa qisqartmalarda eski qoida: AI'ning -> AI-нинг). */
-var APOS_KEEP = { 'iPhone': 1, 'iPad': 1, 'iOS': 1, 'Safari': 1, 'Android': 1, 'Chrome': 1, 'Samsung': 1, 'Kalki': 1, 'KalkiFit': 1 };
+var APOS_KEEP = { 'iPhone': 1, 'iPad': 1, 'iOS': 1, 'Safari': 1, 'Android': 1, 'Chrome': 1, 'Samsung': 1, 'Kalki': 1, 'KalkiFood': 1, 'KalkiFit': 1 };
 
 /* Rus tilidan o'zlashgan so'zlarda lotincha "s" kirillda "ц" bo'ladi (sement -> цемент),
  * lekin pensiya/versiya/sessiya/konsalting/sentyabr/sertifikat "с" bilan qoladi.

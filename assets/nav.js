@@ -70,7 +70,7 @@
   w.addEventListener('resize', function () { if (w.innerWidth >= 900 && b.classList.contains('nav-open')) setNav(false); });
 })(window, document);
 
-/* kalki.uz → KalkiFit (sayt trafigi ilovaga): [data-kf="<joy>"] havolalar va bloklar. HTML'da utm YO'Q (SEO toza, ichki havolada utm yo'q) —
+/* kalki.uz → KalkiFood (sayt trafigi ilovaga): [data-kf="<joy>"] havolalar va bloklar. HTML'da utm YO'Q (SEO toza, ichki havolada utm yo'q) —
    faqat bosilganda ?utm_source=sayt-<joy> qo'shiladi (ilova manbani shundan oladi) va anonim «bosildi» sanaladi. [data-kf-k] — ko'rinsa (≥ 50 %),
    sessiyada bir marta «ko'rsatildi». Yuboriladi FAQAT: joy kodi + k|b (POST /api/stat {sb, h}); id, URL, shaxsiy ma'lumot YO'Q.
    DNT / GPC, bot / headless, localhost, preview (*.pages.dev) — hech narsa yuborilmaydi. Joylar: kaloriya, alkogol, bosh, kategoriya, menyu, maqola, tvi, ideal-vazn, suv, taom-<id> (/kaloriya/<taom> sahifalari). */

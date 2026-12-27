@@ -1,4 +1,4 @@
-/* kalki.uz — KalkiFit bazasi: v78 «Baza tekshirildi» tuzatishlari (tools/ovqatlar-build.js chaqiradi).
+/* kalki.uz — KalkiFood bazasi: v78 «Baza tekshirildi» tuzatishlari (tools/ovqatlar-build.js chaqiradi).
  * pre(out)  — baza-v2 DAN OLDIN: nomlar («A / B» birlashtirilganlar ajratildi), birliklar (bir toifada bir xil), eski id'larni yashirish (id'lar tarix uchun saqlanadi).
  * post(foods) — baza-v2 DAN KEYIN: ustuvor ro'yxat (data/baza-ustuvor.json) bo'yicha «tekshirilgan: true» va «manba» (qisqa) belgilari — FAQAT avtomatik tekshiruvdan o'tganlarga.
  * Foydalanuvchining eski yozuvlariga TEGILMAYDI (id'lar va birlik kalitlari lug'atda qoladi). Hisob va natija: docs/baza-tekshiruv-v78.md */
