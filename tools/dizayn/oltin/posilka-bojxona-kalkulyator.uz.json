@@ -1,0 +1,31 @@
+{
+ "odatiy": {
+  "text": "Tovar qanday kelishini tanlang. Narxi, yetkazish haqi va vaznini yozing. Bojxonaga qancha to'lash chiqadi. Tovar qanday keladi? Kuryer Pochta Samolyot Poyezd, daryo Avto, piyoda Bojsiz norma: bir oyda jami $200. Tovar narxi USD Vazni kg Yetkazish haqi (ixtiyoriy) USD Bojxona yo'l haqini ham tovar qiymatiga qo'shadi. Shu oyda kelgan boshqa posilkalar (ixtiyoriy) USD $200 norma bir oydagi hamma kuryer posilkalariga bitta. Chet elda 2 kundan kam bo'ldim yoki shu oyda 3 va undan ko'p marta chiqdim Bunday holda bojsiz norma berilmaydi, to'lov tovarning to'liq qiymatidan olinadi. Dollar kursi so'm Taxminiy kurs. Markaziy bankning bugungi kursini yozsangiz, hisob aniqroq bo'ladi. Hisoblash Avtomobil olib kirish uchun: avto bojxona kalkulyatori Posilka hisobi 230 000 so'm Bojxonaga to'lanadi (taxminan) Bojxona qiymati$250 Bojsiz norma$200 Normadan oshgan qism$50 Yagona bojxona to'lovi120 000 so'm$10 = $50 ning 20% Rasmiylashtirish yig'imi110 000 so'mBHMning 25% Jami to'lov230 000 so'm Tovar va to'lovlar birga3 230 000 so'm Ulashish PDF Kuryer kompaniyasidan ham yig'im olinadi: 7 040 so'm (1 kg uchun). U jamiga kirmagan, yetkazish narxiga qo'shilgan bo'lishi mumkin. ManbalarVMQ-244, 19.04.2025: normalar va safar shartiPQ-4508, 07.11.2019: to'lov pochta va kuryerga ham tegishliPF-174, 27.08.2026: 20%, $2 va 1-iyundagi yengillikVMQ-55, 31.01.2025: bojxona yig'imlariGazeta.uz, 14.10.2026: kuryer yig'imi 1,6%Gazeta.uz, 29.07.2025: Bojxona qo'mitasi bilan suhbat",
+  "inputs": [
+   "narx=250",
+   "vazn=1",
+   "yetkazish=0",
+   "oldin=0",
+   "kurs=12 000"
+  ]
+ },
+ "chegara": {
+  "text": "Tovar qanday kelishini tanlang. Narxi, yetkazish haqi va vaznini yozing. Bojxonaga qancha to'lash chiqadi. Tovar qanday keladi? Kuryer Pochta Samolyot Poyezd, daryo Avto, piyoda Bojsiz norma: bir oyda jami $200. Tovar narxi USD Vazni kg Yetkazish haqi (ixtiyoriy) USD Bojxona yo'l haqini ham tovar qiymatiga qo'shadi. Shu oyda kelgan boshqa posilkalar (ixtiyoriy) USD $200 norma bir oydagi hamma kuryer posilkalariga bitta. Chet elda 2 kundan kam bo'ldim yoki shu oyda 3 va undan ko'p marta chiqdim Bunday holda bojsiz norma berilmaydi, to'lov tovarning to'liq qiymatidan olinadi. Dollar kursi so'm Taxminiy kurs. Markaziy bankning bugungi kursini yozsangiz, hisob aniqroq bo'ladi. HisoblashIltimos, barcha maydonlarni to'g'ri to'ldiring. Avtomobil olib kirish uchun: avto bojxona kalkulyatori Posilka hisobi — Bojxonaga to'lanadi (taxminan) Bojxona qiymati— Bojsiz norma— Normadan oshgan qism— Yagona bojxona to'lovi— Rasmiylashtirish yig'imi— Jami to'lov— Tovar va to'lovlar birga— Ulashish PDF ManbalarVMQ-244, 19.04.2025: normalar va safar shartiPQ-4508, 07.11.2019: to'lov pochta va kuryerga ham tegishliPF-174, 27.08.2026: 20%, $2 va 1-iyundagi yengillikVMQ-55, 31.01.2025: bojxona yig'imlariGazeta.uz, 14.10.2026: kuryer yig'imi 1,6%Gazeta.uz, 29.07.2025: Bojxona qo'mitasi bilan suhbat",
+  "inputs": [
+   "narx=0",
+   "vazn=0",
+   "yetkazish=0",
+   "oldin=0",
+   "kurs=0"
+  ]
+ },
+ "katta": {
+  "text": "Tovar qanday kelishini tanlang. Narxi, yetkazish haqi va vaznini yozing. Bojxonaga qancha to'lash chiqadi. Tovar qanday keladi? Kuryer Pochta Samolyot Poyezd, daryo Avto, piyoda O'zingiz olib kelsangiz, bojsiz norma $300. Tovar narxi USD Vazni kg Yetkazish haqi (ixtiyoriy) USD Bojxona yo'l haqini ham tovar qiymatiga qo'shadi. Shu oyda kelgan boshqa posilkalar (ixtiyoriy) USD $200 norma bir oydagi hamma kuryer posilkalariga bitta. Chet elda 2 kundan kam bo'ldim yoki shu oyda 3 va undan ko'p marta chiqdim Bunday holda bojsiz norma berilmaydi, to'lov tovarning to'liq qiymatidan olinadi. Dollar kursi so'm Taxminiy kurs. Markaziy bankning bugungi kursini yozsangiz, hisob aniqroq bo'ladi. Hisoblash Avtomobil olib kirish uchun: avto bojxona kalkulyatori Posilka hisobi 52 910 000 so'm Bojxonaga to'lanadi (taxminan) Bojxona qiymati$2 500 Bojsiz norma$300 Normadan oshgan qism$2 200 Yagona bojxona to'lovi52 800 000 so'm$440 = $2 200 ning 20% Rasmiylashtirish yig'imi110 000 so'mBHMning 25% Jami to'lov52 910 000 so'm Tovar va to'lovlar birga352 910 000 so'm Ulashish PDF ManbalarVMQ-244, 19.04.2025: normalar va safar shartiPQ-4508, 07.11.2019: to'lov pochta va kuryerga ham tegishliPF-174, 27.08.2026: 20%, $2 va 1-iyundagi yengillikVMQ-55, 31.01.2025: bojxona yig'imlariGazeta.uz, 14.10.2026: kuryer yig'imi 1,6%Gazeta.uz, 29.07.2025: Bojxona qo'mitasi bilan suhbat",
+  "inputs": [
+   "narx=2 500",
+   "vazn=10",
+   "kurs=120 000"
+  ]
+ },
+ "xato": []
+}
