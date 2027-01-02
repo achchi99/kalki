@@ -314,7 +314,7 @@ img,svg{height:auto}
       sQoldi:"oydagi {n} dan qolgani",
       sYoq:"qo'llanmaydi",
       sFoiz:"{n} ning {p}%",
-      sVazn:"{v} kg × {k}",
+      sVazn:"{v} kg × {k}",
       sOrder:"BHMning {p}%",
       sOrder0:"to'lov kam, yig'im olinmaydi",
       okNote:"Norma oshmadi, bojxona to'lovi yo'q.",
@@ -376,7 +376,7 @@ img,svg{height:auto}
       sQoldi:"остаток от {n} за месяц",
       sYoq:"не действует",
       sFoiz:"{p}% от {n}",
-      sVazn:"{v} кг × {k}",
+      sVazn:"{v} кг × {k}",
       sOrder:"{p}% БРВ",
       sOrder0:"платёж мал, сбор не берут",
       okNote:"Норма не превышена, таможенного платежа нет.",
@@ -407,14 +407,13 @@ img,svg{height:auto}
   }
   function usd(v){ // sentlar faqat kerak bo'lsa: $10, $10,50
     var c=Math.round(v*100),b=Math.floor(c/100),q=c%100;
-    return '$'+guruh(b)+(q?','+(q<10?'0':'')+q:'');
+    return '$'+guruh(b).split(' ').join(NB)+(q?','+(q<10?'0':'')+q:'');
   }
-  function som(v){return guruh(v)+' '+t('uSom')}
+  function som(v){return guruh(v).split(' ').join(NB)+NB+t('uSom')}
   function kgf(v){return String(Math.round(v*1000)/1000).replace('.',',')}
   function foiz(v){return String(Math.round(v*1000)/10).replace('.',',')}
   function num(id){return parseFloat(String($(id).value).replace(/[^\d.,]/g,'').replace(',','.'))||0}
   function f(k,o){var s=t(k);for(var x in o)s=s.split('{'+x+'}').join(o[x]);return s}
-  function par(k,o){return f(k,o).split(' so\'m').join(NB+'so\'m')}
 
   var LEGAL=(function(){try{return JSON.parse($('legalconst-data').textContent)}catch(e){return {}}})();
   var TAXMIN=(function(){try{return JSON.parse($('taxminconst-data').textContent)}catch(e){return {}}})();
@@ -456,9 +455,9 @@ img,svg{height:auto}
     }else{
       if(d.normasiz)p('result-warn',t('nNormasiz'));
       if(!d.vazn)p('result-warn',f('nVaznYoq',{k:usd(K.kg)}));
-      else if(d.asos==='vazn')p('result-warn',d.jamiKamSom<d.jamiSom?par('nVaznAsos',{k:usd(K.kg),x:som(d.jamiKamSom)}):f('nVaznTeng',{k:usd(K.kg)}));
+      else if(d.asos==='vazn')p('result-warn',d.jamiKamSom<d.jamiSom?f('nVaznAsos',{k:usd(K.kg),x:som(d.jamiKamSom)}):f('nVaznTeng',{k:usd(K.kg)}));
     }
-    if(d.kuryerYigimSom)p('hint',par('nKuryer',{x:som(d.kuryerYigimSom),v:kgf(d.vazn)}));
+    if(d.kuryerYigimSom)p('hint',f('nKuryer',{x:som(d.kuryerYigimSom),v:kgf(d.vazn)}));
     $('rStatus').innerHTML=h;
   }
 
