@@ -51,6 +51,7 @@ var DEFAULT_ABBR = [
   /* texnik qisqartma va brendlar — lotincha qoladi (kirillda «ИД», «УРЛ», «ҲТМЛ», «ПWА» emas) */
   'ID', 'URL', 'API', 'HTML', 'HTTP', 'HTTPS', 'PWA', 'USD', 'OTP', 'LED', 'Wi-Fi', 'Claude', 'Apple', 'WhatsApp', 'cookie', 'Cookie', 'HIIT', 'MET',          // v117: mashg'ulot turi va MET birligi (kirillda «ҲИИТ» emas)
   'Open Food Facts', 'ODbL',          // v118: ochiq ma'lumot manbasi va uning litsenziyasi — brend/format, kirillda ham lotincha (Опен Фоод Фактс / ОДбЛ emas)
+  'Gazeta.uz', 'UzIMEI',          // manba sayti va telefon ro'yxati tizimi nomi (kirillda «Газета.уз», «УзИМЕИ» emas)
   'Sync with Health Connect', 'Health Connect', 'Google Fit', 'Samsung Health', 'Mi Fitness', 'Play Market', 'Honor Health', 'Huawei Health', 'Fitbit', 'Zepp', 'Garmin Connect'
 ];
 /* Qo'shimchasi APOSTROF bilan kelganda apostrof SAQLANADI: iPhone'da -> iPhone'да, Safari'da -> Safari'да
