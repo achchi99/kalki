@@ -96,6 +96,7 @@ const XNAV_LINKS = [
   ['oylik-soliq-kalkulyator', 'Ish haqi / Зарплата'],
   ['qqs-kalkulyator', 'QQS / НДС'],
   ['bojxona-kalkulyator', 'Bojxona / Растаможка'],
+  ['posilka-bojxona-kalkulyator', 'Posilka bojxonasi / Пошлина на посылку'],
   ['uy-qurish-kalkulyator', 'Uy qurish / Стройка дома'],
   ['gisht-kalkulyator', 'G\'isht / Кирпич'],
   ['beton-kalkulyator', 'Beton / Бетон'],
@@ -200,7 +201,7 @@ function headerV2Html(f) {
    Havolalar soni XNAV_LINKS bilan bir xil (SEO uchun hech biri kamaymaydi); UZ/RU yorliqlar aralash emas —
    har havolada data-lf-uz/ru (matnni assets/footer-lang.js joriy tilga qo'yadi). */
 const XN_GROUPS = [
-  ['Moliya', 'Финансы', 'var(--cat-moliya)', ['oila-byudjet-kalkulyator', 'kredit-kalkulyator', 'naqd-nasiya-kredit-kalkulyator', 'kredit-limit-kalkulyator', 'ipoteka-kalkulyator', 'ipoteka-yoki-ijara-kalkulyator', 'ijara-stavkalari', 'omonat-kalkulyator', 'oylik-soliq-kalkulyator', 'qqs-kalkulyator', 'bojxona-kalkulyator']],
+  ['Moliya', 'Финансы', 'var(--cat-moliya)', ['oila-byudjet-kalkulyator', 'kredit-kalkulyator', 'naqd-nasiya-kredit-kalkulyator', 'kredit-limit-kalkulyator', 'ipoteka-kalkulyator', 'ipoteka-yoki-ijara-kalkulyator', 'ijara-stavkalari', 'omonat-kalkulyator', 'oylik-soliq-kalkulyator', 'qqs-kalkulyator', 'bojxona-kalkulyator', 'posilka-bojxona-kalkulyator']],
   ['Qurilish va yer', 'Стройка и земля', 'var(--cat-qurilish)', ['uy-qurish-kalkulyator', 'gisht-kalkulyator', 'beton-kalkulyator', 'tom-kalkulyator', 'remont-kalkulyator', 'yer-konvertor', 'chorva-kalkulyator']],
   ['Kommunal va avto', 'Коммуналка и авто', 'var(--cat-kommunal)', ['konditsioner-kalkulyator', 'yoqilgi-kalkulyator', 'quyosh-panel-kalkulyator', 'avto-xarajat-kalkulyator', 'elektr-xarajat-kalkulyator', 'gaz-xarajat-kalkulyator', 'avto-rasmiylashtirish']],
   ['Kundalik hayot', 'Повседневная жизнь', 'var(--cat-hayot)', ['kalkifit', 'dtm-kalkulyator', 'universitet-kontrakt-kalkulyator', 'grant-ololmadim', 'bola-puli-kalkulyator', 'kaloriya-kalkulyator', 'tvi-kalkulyator', 'ideal-vazn-kalkulyator', 'suv-meyori-kalkulyator', 'homiladorlik-kalkulyator', 'pensiya-kalkulyator', 'staj-kalkulyator', 'zakot-qurbonlik-kalkulyator', 'toy-kalkulyator', 'marosim-kalkulyator', 'maktab-kalkulyator', 'alkogol-kalkulyator']],

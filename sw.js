@@ -5,7 +5,7 @@
  * Qo'lda oshiriladigan raqam ertami-kechmi unutiladi va shunda foydalanuvchi
  * brauzerida eski kod muzlab qoladi.
  */
-const SW_VERSION = '71e4edce';   /* sw-version:auto */
+const SW_VERSION = 'dd6950f6';   /* sw-version:auto */
 
 const STATIC = 'kalki-static-' + SW_VERSION;    // HTML qobiq + assets
 const RUNTIME = 'kalki-runtime-' + SW_VERSION;  // rasm, og, boshqa
@@ -42,6 +42,7 @@ const ASSETS = [
   '/assets/tier-bar.js',
   '/assets/prognoz.js',
   '/assets/nasiya-hisob.js',
+  '/assets/posilka-hisob.js',
   '/assets/meyor-core.js',
   '/assets/kf-blok.js',
   '/assets/fonts/manrope-latin.woff2',
@@ -85,6 +86,8 @@ const ASSETS = [
   '/blog',
   '/bojxona-kalkulyator',
   '/ru/bojxona-kalkulyator',
+  '/posilka-bojxona-kalkulyator',
+  '/ru/posilka-bojxona-kalkulyator',
   '/bola-puli-kalkulyator',
   '/ru/bola-puli-kalkulyator',
   '/bolalar-nafaqasi-2026',

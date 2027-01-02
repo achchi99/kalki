@@ -84,6 +84,20 @@
     "ru": "Увидите пошлину, сборы, НДС и итог."
    }
   ],
+  "posilka-bojxona-kalkulyator": [
+   {
+    "uz": "Tovar qanday kelishini tanlang.",
+    "ru": "Выберите, как придёт товар."
+   },
+   {
+    "uz": "Narxi, yetkazish haqi va vaznini yozing.",
+    "ru": "Введите цену, доставку и вес."
+   },
+   {
+    "uz": "Bojxonaga qancha to'lash chiqadi.",
+    "ru": "Увидите, сколько платить таможне."
+   }
+  ],
   "bola-puli-kalkulyator": [
    {
     "uz": "Oila a'zolari va jami daromadni yozing.",

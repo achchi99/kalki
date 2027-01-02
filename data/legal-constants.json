@@ -1645,6 +1645,110 @@
       "manba_url": null,
       "manba_nomi": "Real misol (Qashqadaryo, 23.10.2026)",
       "tekshirildi": "2026-10-24"
+    },
+    {
+      "id": "posilka_bojsiz_norma",
+      "sahifa": "posilka-bojxona-kalkulyator",
+      "tur": "jadval",
+      "izoh": "Jismoniy shaxslar shaxsiy ehtiyoj uchun olib kiradigan tovarlarning bojsiz normasi (AQSH dollari), olib kirish yo'li bo'yicha. Kuryer normasi bir kalendar oyga; pochta uchun davr qarorda yozilmagan.",
+      "bandlar": [
+        {
+          "yol": "kuryer",
+          "usd": 200,
+          "davr": "kalendar oy"
+        },
+        {
+          "yol": "pochta",
+          "usd": 100,
+          "davr": null
+        },
+        {
+          "yol": "havo",
+          "usd": 1000,
+          "davr": null
+        },
+        {
+          "yol": "temir",
+          "usd": 500,
+          "davr": null
+        },
+        {
+          "yol": "avto",
+          "usd": 300,
+          "davr": null
+        }
+      ],
+      "amal_qiladi": "2025-05-01",
+      "izoh_uz": "2025-yil 1-maydan amal qiladi; kuryer normasi — bir kalendar oy uchun",
+      "izoh_ru": "Действует с 1 мая 2025 года; норма для курьерских посылок — на один календарный месяц",
+      "holat": "TASDIQLANGAN",
+      "manba_url": "https://lex.uz/docs/7484114",
+      "manba_nomi": "Vazirlar Mahkamasi qarori 244-son, 19.04.2025 (2- va 3-bandlar)"
+    },
+    {
+      "id": "posilka_yagona_stavka",
+      "sahifa": "posilka-bojxona-kalkulyator",
+      "tur": "son",
+      "izoh": "Yagona bojxona to'lovi stavkasi (bojxona qiymatidan ulush), normadan oshgan qismga. Pochta va kuryer jo'natmalariga ham tegishli (PQ-4508, 1-band).",
+      "qiymat": 0.2,
+      "amal_qiladi": "2027-01-01",
+      "izoh_uz": "2027-yil 1-yanvardan 20% (avval 30%)",
+      "izoh_ru": "С 1 января 2027 года 20% (ранее 30%)",
+      "holat": "TASDIQLANGAN",
+      "manba_url": "https://lex.uz/ru/docs/4585744",
+      "manba_nomi": "PQ-4508, 07.11.2019 (3-band, PF-174 tahririda); PF-174, 27.08.2026 (8-band)"
+    },
+    {
+      "id": "posilka_yagona_kg_min_usd",
+      "sahifa": "posilka-bojxona-kalkulyator",
+      "tur": "son",
+      "izoh": "Yagona bojxona to'lovining 1 kg uchun eng kam miqdori, AQSH dollari. Qaysi vazndan (butun tovar yoki faqat normadan oshgan qism) olinishi qaror matnida ochiq yozilmagan — docs/posilka-bojxona.md.",
+      "qiymat": 2,
+      "amal_qiladi": "2027-01-01",
+      "izoh_uz": "2027-yil 1-yanvardan har kg uchun kamida 2 dollar (avval 3 dollar)",
+      "izoh_ru": "С 1 января 2027 года не менее 2 долларов за кг (ранее 3 доллара)",
+      "holat": "TASDIQLANGAN",
+      "manba_url": "https://lex.uz/docs/-8444993",
+      "manba_nomi": "PF-174, 27.08.2026 (8-band)"
+    },
+    {
+      "id": "posilka_kirim_order_yigimi",
+      "sahifa": "posilka-bojxona-kalkulyator",
+      "tur": "son",
+      "izoh": "Umumiy shakldagi bojxona kirim orderi uchun yig'im (BHM ulushi, bir dona order uchun). Norma oshib, yagona to'lov undirilganda olinadi.",
+      "qiymat": 0.25,
+      "amal_qiladi": "2025-05-04",
+      "izoh_uz": "Qarorda order uchun belgilangan; posilkaga qo'llanishini yetkazib berish xizmatlari yozgan, alohida rasmiy izoh topilmadi",
+      "izoh_ru": "В постановлении установлен за ордер; применение к посылкам указывают службы доставки, отдельного официального разъяснения не найдено",
+      "holat": "NORMATIV_TALQIN",
+      "manba_url": "https://lex.uz/docs/-7357270",
+      "manba_nomi": "Vazirlar Mahkamasi qarori 55-son, 31.01.2025 (1-pozitsiya, \"g\")"
+    },
+    {
+      "id": "posilka_kuryer_yigimi_kg",
+      "sahifa": "posilka-bojxona-kalkulyator",
+      "tur": "son",
+      "izoh": "Xalqaro kuryerlik jo'natmalari uchun bojxona yig'imi (BHM ulushi, 1 kg brutto uchun). Kuryer tashkiloti murojaatiga asosan undiriladi — jamiga qo'shilmaydi, faqat ma'lumot.",
+      "qiymat": 0.016,
+      "amal_qiladi": "2026-11-01",
+      "izoh_uz": "2026-yil 1-noyabrdan 1,6% (avval 2%); matbuot orqali tekshirilgan, lex.uz matni topilmadi",
+      "izoh_ru": "С 1 ноября 2026 года 1,6% (ранее 2%); проверено по прессе, текст на lex.uz не найден",
+      "holat": "NORMATIV_TALQIN",
+      "manba_url": "https://www.gazeta.uz/oz/2026/10/14/custom/",
+      "manba_nomi": "PQ-368, 2026-yil oktabr (gazeta.uz, 14.10.2026)"
+    },
+    {
+      "id": "posilka_yigim_imtiyoz_sana",
+      "sahifa": "posilka-bojxona-kalkulyator",
+      "tur": "sana",
+      "izoh": "Shu sanadan yagona bojxona to'lovi bojxona yig'imidan kam bo'lsa, yig'im undirilmaydi (jismoniy shaxslar, notijorat tovar).",
+      "qiymat": "2027-06-01",
+      "amal_qiladi": "2027-06-01",
+      "izoh_uz": "2027-yil 1-iyundan amal qiladi",
+      "izoh_ru": "Действует с 1 июня 2027 года",
+      "holat": "TASDIQLANGAN",
+      "manba_url": "https://lex.uz/docs/-8444993",
+      "manba_nomi": "PF-174, 27.08.2026 (3-band \"g\")"
     }
   ]
 }

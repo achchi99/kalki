@@ -123,6 +123,7 @@ const RU_PAGES = [
   'omonat-kalkulyator.html',
   'pensiya-kalkulyator.html',
   'bojxona-kalkulyator.html',
+  'posilka-bojxona-kalkulyator.html',
   // 2-bosqichdan keyin shoshilinch qo'shildi: ariza-namunasi va
   // ishonchnoma-namunasi'ning RU breadcrumb'i /ru/hujjatlar'ga ishora
   // qilardi, bu sahifa hali RU_PAGES'da yo'q edi (404).

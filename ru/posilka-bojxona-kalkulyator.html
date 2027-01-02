@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="ru" data-lang="ru" data-ru-page="1"><head>
+<meta charset="UTF-8">
+<script id="langboot">
+(function(){try{
+  var s=localStorage.getItem('kalki_lang')||localStorage.getItem('lang')||localStorage.getItem('siteLang');
+  var l=(s==='ru'||s==='uz'||s==='cyr')?s:'uz';
+  if(/^\/ru\//.test(location.pathname))l='ru';
+  var q=/[?&]lang=(uz|ru|cyr)\b/.exec(location.search||'');
+  if(q)l=q[1];
+  var h=document.documentElement;
+  if(l==='cyr'){h.setAttribute('data-lang','uz');h.setAttribute('data-script','cyr');h.lang='uz';}
+  else{h.setAttribute('data-lang',l);h.lang=l;}
+}catch(e){}
+try{if(localStorage.getItem('kalki_fs')==='big')document.documentElement.classList.add('fs-big');}catch(e){}})();
+</script>
+<style id="langcss">html[data-lang="ru"] body,html[data-script="cyr"] body{visibility:hidden;animation:kalkiLangReveal 0s linear .9s forwards}
+html[data-lang="ru"][data-lang-ready] body,html[data-script="cyr"][data-lang-ready] body{visibility:visible;animation:none}
+@keyframes kalkiLangReveal{to{visibility:visible}}
+</style>
+<script src="/assets/lang.js" defer=""></script>
+<script src="/assets/footer-lang.js" defer=""></script>
+<script src="/assets/sw-boot.js" defer=""></script>
+<script src="/assets/datanote.js" defer=""></script>
+<script src="/assets/answerbox.js" defer=""></script>
+<script src="/assets/calc-v2.js" defer=""></script>
+<script src="/assets/tgcta.js" defer=""></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Калькулятор пошлины на посылку 2027 — ставка 20%, норма $200</title>
+<link rel="canonical" href="https://kalki.uz/ru/posilka-bojxona-kalkulyator">
+<meta name="description" content="Таможенный платёж за посылку и личные вещи: норма $200 курьером, $100 почтой, с 2027 года 20% и не менее $2 за кг. Бесплатный расчёт.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body[data-cat="moliya"]{--cat:#0E3B2E;--cat-deep:#092A21;--accent:#D99A2B;--cat-soft:#EAF3EE;--cat-text:#BFD9CC}
+:root{--wrap-max:560px;--paper:#F7F8F6;--card:#FFFFFF;--ink:#16211C;--muted:#5C6B63;--line:#DDE5E0;--radius:14px;--warn:#B3261E;--warn-soft:#FBEAE8;--ok:#1E6B45;--ok-soft:#E7F3EC}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;min-height:100vh}
+.wrap{max-width:var(--wrap-max);margin:0 auto;padding:0 16px 48px}
+.cat-badge{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-xs,14px);font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.13);color:#fff;padding:5px 11px;border-radius:99px;margin-bottom:12px}
+.cat-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h1{font-size:1.625rem;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.sub{margin-top:8px;font-size:0.9063rem;color:var(--cat-text);max-width:42ch}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px 22px;margin-top:-44px;box-shadow:0 6px 24px rgba(0,0,0,.10);position:relative}
+.field{margin-bottom:18px}
+label{display:block;font-size:var(--t-xs,14px);font-weight:700;color:var(--muted);margin-bottom:7px;letter-spacing:.02em}
+.input-shell{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:#FBFCFB;transition:border-color .15s;overflow:hidden}
+.input-shell:focus-within{border-color:var(--cat)}
+input[type=text]{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:1.0625rem;font-weight:700;color:var(--ink);padding:12px 13px;min-width:0}
+.unit{font-size:var(--t-xs,14px);font-weight:700;color:var(--muted);padding:0 11px;white-space:nowrap;border-left:1px solid var(--line);align-self:stretch;display:flex;align-items:center;background:#F2F5F3}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:380px){.row2{grid-template-columns:1fr}}
+.seg{display:flex;background:#EEF2EF;border-radius:10px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{flex:1;border:0;background:transparent;font:inherit;font-size:var(--t-xs,14px);font-weight:700;color:var(--muted);padding:10px 6px;border-radius:8px;cursor:pointer;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent;min-width:80px}
+.seg button.on{background:var(--cat);color:#fff}
+.hint{font-size:var(--t-xs,14px);color:var(--muted);margin-top:6px}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0}
+.toggle-row .tl{font-size:0.875rem;font-weight:700;flex:1}
+.switch{position:relative;width:52px;height:30px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#D8DFDA;border-radius:99px;transition:.2s;cursor:pointer}
+.slider::before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked + .slider{background:var(--cat)}
+.switch input:checked + .slider::before{transform:translateX(22px)}
+.calc-btn{width:100%;margin-top:22px;background:var(--cat);color:#fff;border:0;border-radius:12px;font:inherit;font-size:1.0625rem;font-weight:800;padding:16px;cursor:pointer;transition:background .15s,transform .05s;-webkit-tap-highlight-color:transparent}
+.calc-btn:active{transform:scale(.985);background:var(--cat-deep)}
+.receipt{margin-top:26px;display:none;filter:drop-shadow(0 10px 24px rgba(0,0,0,.14))}
+.receipt.show{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.receipt.show{animation:none}}
+.receipt-body{background:var(--card);border-radius:var(--radius) var(--radius) 0 0;padding:22px 20px 18px}
+.receipt-tag{font-size:var(--t-xs,14px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px}
+.receipt-tag::after{content:"";flex:1;height:1px;background:var(--line)}
+.big-figure{margin-top:12px}
+.big-figure .num{font-size:1.875rem;font-weight:800;letter-spacing:-.02em;color:var(--cat);line-height:1.2;word-break:break-word}
+.big-figure .lbl{font-size:var(--t-xs,14px);color:var(--muted);font-weight:600;margin-top:3px}
+.receipt-rows{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.rrow{display:flex;justify-content:space-between;gap:12px;font-size:0.875rem;padding:5px 0}
+.rrow .k{color:var(--muted);font-weight:600}
+.rrow .v{font-weight:800;text-align:right;white-space:nowrap}
+.rrow .v.accent{color:var(--accent)}
+.rrow .v small{display:block;font-size:var(--t-xs,14px);font-weight:700;color:var(--muted);white-space:normal}
+.rrow.sep{border-top:1px dashed var(--line);margin-top:6px;padding-top:11px}
+.status-ok{margin-top:14px;background:var(--ok-soft);border-radius:10px;padding:11px 13px;font-size:var(--t-xs,14px);font-weight:700;color:var(--ok)}
+.result-warn{margin-top:14px;background:var(--warn-soft);border-radius:10px;padding:11px 13px;font-size:var(--t-xs,14px);font-weight:700;color:var(--warn)}
+.receipt-edge{height:10px;background:radial-gradient(circle at 11px 10px, transparent 7.5px, var(--card) 8px);background-size:22px 10px;background-position:center bottom;background-repeat:repeat-x}
+.receipt-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.receipt-actions button{flex:1;min-width:104px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-size:0.875rem;font-weight:700;color:var(--cat);padding:12px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.receipt-actions button:active{background:var(--cat-soft)}
+.seo{margin-top:36px;font-size:0.9375rem;color:#33403A}
+.seo h2{font-size:1.125rem;font-weight:800;color:var(--ink);margin:22px 0 8px}
+.seo p{margin-bottom:10px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:var(--t-xs,14px);color:var(--muted)}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px 22px;margin-top:20px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+h2.sect{font-size:1.0625rem;font-weight:800;margin-bottom:4px}
+.sect-sub{font-size:var(--t-xs,14px);color:var(--muted);margin-bottom:14px}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+summary{list-style:none;cursor:pointer;font-size:0.875rem;font-weight:800;color:var(--cat);display:flex;align-items:center;justify-content:space-between;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.1875rem;font-weight:700;color:var(--cat);flex:none;margin-left:10px}
+details[open] summary::after{content:"−"}
+.sec-body{margin-top:14px}
+.local-verdict{margin-top:12px;padding:12px 14px;background:var(--cat-soft);border-radius:10px;font-size:0.875rem;font-weight:800;color:var(--cat);text-align:center}
+</style>
+
+<style id="printcss">@media print{body *{visibility:hidden!important}
+#pdfhead,#pdfhead *{visibility:visible!important}
+.receipt.show,.receipt.show *{visibility:visible!important}
+.receipt.show{position:absolute;top:90px;left:0;right:0;filter:none!important;display:block!important}
+.receipt-actions{display:none!important}
+.noprint,.noprint *{display:none!important;visibility:hidden!important}
+#pdfhead{display:block!important;position:absolute;top:10px;left:0;right:0}
+#topmenu,header,nav{display:none!important}
+}
+</style>
+<style id="clsfix">/* CLS barqarorlashtirish — elementlar sakramasligi uchun */
+header{min-height:150px}
+h1{min-height:1.2em}
+[data-i]:empty{display:inline-block;min-height:1em;min-width:1px}
+.sub[data-i]{min-height:1.4em;display:block}
+.brand,.cat-badge{min-height:1em}
+img,svg{height:auto}
+.form-card,.card2{contain:layout}
+</style>
+<script src="/ga.js"></script>
+<meta property="og:title" content="Калькулятор пошлины на посылку 2027 — ставка 20%, норма $200">
+<meta property="og:description" content="Таможенный платёж за посылку и личные вещи: норма $200 курьером, $100 почтой, с 2027 года 20% и не менее $2 за кг. Бесплатный расчёт.">
+<meta property="og:url" content="https://kalki.uz/ru/posilka-bojxona-kalkulyator">
+<meta property="og:image" content="https://kalki.uz/assets/og/posilka-bojxona-kalkulyator.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Posilka bojxona kalkulyatori">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kalki.uz/assets/og/posilka-bojxona-kalkulyator.png?v=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kalki.uz">
+<meta name="twitter:title" content="Калькулятор пошлины на посылку 2027 — ставка 20%, норма $200">
+<meta name="twitter:description" content="Таможенный платёж за посылку и личные вещи: норма $200 курьером, $100 почтой, с 2027 года 20% и не менее $2 за кг. Бесплатный расчёт.">
+<style id="bccss">#breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:var(--t-xs,14px);font-weight:600;color:var(--t-muted,#3F4F46);margin:14px 0 2px;line-height:1.5}
+#breadcrumb a{color:#33403A;text-decoration:none;padding:3px 2px}
+#breadcrumb a:hover{text-decoration:underline}
+#breadcrumb .sep{color:#B9C2BC;font-weight:700}
+#breadcrumb .cur{color:var(--t-muted,#3F4F46)}
+</style>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9398566611367796" crossorigin="anonymous"></script>
+
+<script type="application/json" id="answerbox-data">{"uz":{"text":"Posilka yoki shaxsiy tovar bojsiz normadan oshsa, 2027-yil 1-yanvardan oshgan qismning 20 foizi to'lanadi, lekin kilosiga kamida 2 dollar. Norma: kuryer orqali oyiga $200, pochta orqali $100, samolyotda $1 000.","sources":[{"name":"PF-174 (27.08.2026)","url":"https://lex.uz/docs/-8444993"},{"name":"VMQ-244 (19.04.2025)","url":"https://lex.uz/docs/7484114"}]},"ru":{"text":"Если посылка или личные вещи дороже беспошлинной нормы, с 1 января 2027 года платят 20% от превышения, но не менее 2 долларов за кг. Норма: курьером $200 в месяц, почтой $100, самолётом $1 000.","sources":[{"name":"УП-174 (27.08.2026)","url":"https://lex.uz/docs/-8444993"},{"name":"ПКМ-244 (19.04.2025)","url":"https://lex.uz/docs/7484114"}]},"updated":null}</script><script type="application/json" id="legalconst-data">{"bhm_qiymati":{"id":"bhm_qiymati","sahifa":"umumiy","tur":"son","izoh":"Joriy bazaviy hisoblash miqdori (BHM), so'mda — yhxx jarimalari hisobida ishlatiladi","qiymat":440000,"amal_qiladi":"2026-09-01","izoh_uz":"2026-yil 1-sentyabrdan amal qiladi","izoh_ru":"Действует с 1 сентября 2026 года","holat":"TASDIQLANGAN","manba_url":"https://lex.uz/bhm","manba_nomi":"Prezident farmoni PF-115, 23.06.2026"},"posilka_bojsiz_norma":{"id":"posilka_bojsiz_norma","sahifa":"posilka-bojxona-kalkulyator","tur":"jadval","izoh":"Jismoniy shaxslar shaxsiy ehtiyoj uchun olib kiradigan tovarlarning bojsiz normasi (AQSH dollari), olib kirish yo'li bo'yicha. Kuryer normasi bir kalendar oyga; pochta uchun davr qarorda yozilmagan.","bandlar":[{"yol":"kuryer","usd":200,"davr":"kalendar oy"},{"yol":"pochta","usd":100,"davr":null},{"yol":"havo","usd":1000,"davr":null},{"yol":"temir","usd":500,"davr":null},{"yol":"avto","usd":300,"davr":null}],"amal_qiladi":"2025-05-01","izoh_uz":"2025-yil 1-maydan amal qiladi; kuryer normasi — bir kalendar oy uchun","izoh_ru":"Действует с 1 мая 2025 года; норма для курьерских посылок — на один календарный месяц","holat":"TASDIQLANGAN","manba_url":"https://lex.uz/docs/7484114","manba_nomi":"Vazirlar Mahkamasi qarori 244-son, 19.04.2025 (2- va 3-bandlar)"},"posilka_yagona_stavka":{"id":"posilka_yagona_stavka","sahifa":"posilka-bojxona-kalkulyator","tur":"son","izoh":"Yagona bojxona to'lovi stavkasi (bojxona qiymatidan ulush), normadan oshgan qismga. Pochta va kuryer jo'natmalariga ham tegishli (PQ-4508, 1-band).","qiymat":0.2,"amal_qiladi":"2027-01-01","izoh_uz":"2027-yil 1-yanvardan 20% (avval 30%)","izoh_ru":"С 1 января 2027 года 20% (ранее 30%)","holat":"TASDIQLANGAN","manba_url":"https://lex.uz/ru/docs/4585744","manba_nomi":"PQ-4508, 07.11.2019 (3-band, PF-174 tahririda); PF-174, 27.08.2026 (8-band)"},"posilka_yagona_kg_min_usd":{"id":"posilka_yagona_kg_min_usd","sahifa":"posilka-bojxona-kalkulyator","tur":"son","izoh":"Yagona bojxona to'lovining 1 kg uchun eng kam miqdori, AQSH dollari. Qaysi vazndan (butun tovar yoki faqat normadan oshgan qism) olinishi qaror matnida ochiq yozilmagan — docs/posilka-bojxona.md.","qiymat":2,"amal_qiladi":"2027-01-01","izoh_uz":"2027-yil 1-yanvardan har kg uchun kamida 2 dollar (avval 3 dollar)","izoh_ru":"С 1 января 2027 года не менее 2 долларов за кг (ранее 3 доллара)","holat":"TASDIQLANGAN","manba_url":"https://lex.uz/docs/-8444993","manba_nomi":"PF-174, 27.08.2026 (8-band)"},"posilka_kirim_order_yigimi":{"id":"posilka_kirim_order_yigimi","sahifa":"posilka-bojxona-kalkulyator","tur":"son","izoh":"Umumiy shakldagi bojxona kirim orderi uchun yig'im (BHM ulushi, bir dona order uchun). Norma oshib, yagona to'lov undirilganda olinadi.","qiymat":0.25,"amal_qiladi":"2025-05-04","izoh_uz":"Qarorda order uchun belgilangan; posilkaga qo'llanishini yetkazib berish xizmatlari yozgan, alohida rasmiy izoh topilmadi","izoh_ru":"В постановлении установлен за ордер; применение к посылкам указывают службы доставки, отдельного официального разъяснения не найдено","holat":"NORMATIV_TALQIN","manba_url":"https://lex.uz/docs/-7357270","manba_nomi":"Vazirlar Mahkamasi qarori 55-son, 31.01.2025 (1-pozitsiya, \"g\")"},"posilka_kuryer_yigimi_kg":{"id":"posilka_kuryer_yigimi_kg","sahifa":"posilka-bojxona-kalkulyator","tur":"son","izoh":"Xalqaro kuryerlik jo'natmalari uchun bojxona yig'imi (BHM ulushi, 1 kg brutto uchun). Kuryer tashkiloti murojaatiga asosan undiriladi — jamiga qo'shilmaydi, faqat ma'lumot.","qiymat":0.016,"amal_qiladi":"2026-11-01","izoh_uz":"2026-yil 1-noyabrdan 1,6% (avval 2%); matbuot orqali tekshirilgan, lex.uz matni topilmadi","izoh_ru":"С 1 ноября 2026 года 1,6% (ранее 2%); проверено по прессе, текст на lex.uz не найден","holat":"NORMATIV_TALQIN","manba_url":"https://www.gazeta.uz/oz/2026/10/14/custom/","manba_nomi":"PQ-368, 2026-yil oktabr (gazeta.uz, 14.10.2026)"},"posilka_yigim_imtiyoz_sana":{"id":"posilka_yigim_imtiyoz_sana","sahifa":"posilka-bojxona-kalkulyator","tur":"sana","izoh":"Shu sanadan yagona bojxona to'lovi bojxona yig'imidan kam bo'lsa, yig'im undirilmaydi (jismoniy shaxslar, notijorat tovar).","qiymat":"2027-06-01","amal_qiladi":"2027-06-01","izoh_uz":"2027-yil 1-iyundan amal qiladi","izoh_ru":"Действует с 1 июня 2027 года","holat":"TASDIQLANGAN","manba_url":"https://lex.uz/docs/-8444993","manba_nomi":"PF-174, 27.08.2026 (3-band \"g\")"}}</script><script type="application/json" id="taxminconst-data">{"usd_kurs_bojxona":{"id":"usd_kurs_bojxona","sahifa":"bojxona-kalkulyator","tur":"taxmin","izoh":"AQSh dollari kursi (so'mda), bojxona hisob-kitobi uchun boshlang'ich qiymat. Foydalanuvchi har doim o'zgartirishi mumkin va kerak — kurs har kuni o'zgaradi.","standart_taxmin":12000,"izoh_uz":"Bu — TAXMIN, fakt emas, va kunlik yangilanadigan qiymat. Markaziy bankning rasmiy kursi 2026-yil iyul holatiga 12 019 so'm atrofida bo'lgan — 12 000 shunga yaqin, yaxlitlangan boshlang'ich nuqta sifatida tanlangan. Bu qiymat bir necha kundan keyin eskiradi, shuning uchun foydalanuvchi ALBATTA joriy kursni tekshirib, maydonni o'zgartirishi kerak.","izoh_ru":"Это ПРЕДПОЛОЖЕНИЕ, не факт, и ежедневно меняющееся значение. Официальный курс ЦБ на июль 2026 года составлял около 12 019 сум — 12 000 выбрано как округлённая отправная точка. Значение устареет уже через несколько дней, поэтому пользователю следует проверить актуальный курс и изменить поле.","manba_url":"https://cbu.uz/uz/arkhiv-kursov-valyut/","manba_nomi":"MB rasmiy valyuta kursi arxivi, 2026-yil iyul holatiga"}}</script><style id="answerboxcss">.answerbox{margin:0 0 16px;padding:14px 16px;background:#F1F7F3;border:1.5px solid #C9DDD1;border-left:4px solid #0E3B2E;border-radius:10px;max-width:100%;box-sizing:border-box}.answerbox .ab-text{font-size:0.9063rem;line-height:1.55;color:#16211C;font-weight:600;margin:0;word-wrap:break-word}.answerbox .ab-meta{margin-top:8px;font-size:var(--t-xs,14px);color:var(--t-muted,#3F4F46);font-weight:600}.answerbox .ab-sources{margin-top:3px;font-size:var(--t-xs,14px);color:var(--t-muted,#3F4F46);word-wrap:break-word}.answerbox .ab-sources a{color:#155E63;text-decoration:underline}.answerbox + .form-card{margin-top:16px}#modeSegField + .form-card{margin-top:16px}@media print{.answerbox{display:none}}</style>
+<link rel="manifest" href="/manifest.webmanifest" id="pwamf"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png" id="pwaicon"><meta name="apple-mobile-web-app-title" content="Kalki" id="pwatitle"><script src="/assets/pwa-install.js" defer="" id="pwainst"></script>
+<link rel="stylesheet" href="/assets/css/tokens.css" id="v2tokens"><link rel="stylesheet" href="/assets/css/site.css" id="v2site"><script src="/assets/nav.js" defer="" id="v2nav"></script><link rel="stylesheet" href="/assets/css/typo.css" id="typocss">
+<script type="application/ld+json" id="faq-ld">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Какая беспошлинная норма на посылку?","acceptedAnswer":{"@type":"Answer","text":"Для курьерских посылок $200 в сумме за календарный месяц, для международной почты $100. Если везёте сами: самолётом $1 000, поездом или речным транспортом $500, на автомобиле или пешком $300. До этой суммы таможенного платежа нет."}},{"@type":"Question","name":"Сколько платить при превышении нормы?","acceptedAnswer":{"@type":"Answer","text":"С 1 января 2027 года 20% от суммы превышения, но не менее 2 долларов за каждый килограмм. Раньше было 30% и 3 доллара. Например, посылка за $250 весом 1 кг превышает норму на $50: платёж $10 плюс сбор за оформление."}},{"@type":"Question","name":"Входит ли доставка в расчёт?","acceptedAnswer":{"@type":"Answer","text":"Да. Представитель Таможенного комитета в июле 2025 года сказал, что транспортные расходы добавляются к таможенной стоимости. Поэтому товар за $190 с доставкой $20 считается как $210 и превышает норму."}},{"@type":"Question","name":"Что если за месяц пришло несколько посылок?","acceptedAnswer":{"@type":"Answer","text":"Курьерская норма даётся не на каждую посылку, а на все за календарный месяц: $200. Если раньше пришла посылка на $150, в этом месяце остаётся ещё $50. Впишите сумму предыдущих посылок в калькулятор."}},{"@type":"Question","name":"Что за сбор 110 000 сум?","acceptedAnswer":{"@type":"Answer","text":"При превышении нормы оформляется таможенный приходный ордер, сбор за него 25% БРВ, сейчас 110 000 сум. С 1 июня 2027 года, если единый таможенный платёж меньше этого сбора, сбор не берут. Калькулятор учтёт это с этой даты сам."}},{"@type":"Question","name":"Когда норма не даётся при возвращении из поездки?","acceptedAnswer":{"@type":"Answer","text":"Если вы были за границей меньше 3 дней при поездке самолётом или меньше 2 дней другим транспортом, либо выезжали 3 и более раз за календарный месяц. Тогда платёж берут с полной стоимости товара."}},{"@type":"Question","name":"Для каких товаров другие правила?","acceptedAnswer":{"@type":"Answer","text":"Если товар признан ввезённым для продажи, действуют общие таможенные правила. Алкоголь и табак запрещено ввозить почтой и курьером. Для духов (3 штуки) и БАД (10 наименований, всего 3 кг) есть ещё и лимит по количеству. Регистрация телефона в UzIMEI оплачивается отдельно."}},{"@type":"Question","name":"Что в расчёте официально не до конца ясно?","acceptedAnswer":{"@type":"Answer","text":"Три момента. Первый: в тексте решения прямо не сказано, берут ли 2 доллара за кг со всего веса или только с превышения; калькулятор берёт весь вес и при разнице показывает обе суммы. Второй: о том, что сбор 110 000 сум берут и с посылок, пишут службы доставки, отдельного официального разъяснения мы не нашли. Третий: для почты в постановлении не указано, на какой период даётся норма $100. Окончательную сумму определяет таможня, вопросы можно задать по номеру 1108."}}]}</script><script type="application/ld+json" id="bc-ld">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://kalki.uz/ru/"},{"@type":"ListItem","position":2,"name":"Финансы","item":"https://kalki.uz/ru/#cat-moliya"},{"@type":"ListItem","position":3,"name":"Калькулятор пошлины на посылку","item":"https://kalki.uz/ru/posilka-bojxona-kalkulyator"}]}</script><script type="application/ld+json" id="app-ld">{"@context":"https://schema.org","@type":"WebApplication","name":"Калькулятор пошлины на посылку","description":"Таможенный платёж за посылку и личные вещи: норма $200 курьером, $100 почтой, с 2027 года 20% и не менее $2 за кг. Бесплатный расчёт.","url":"https://kalki.uz/ru/posilka-bojxona-kalkulyator","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["uz","ru"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"},"publisher":{"@type":"Organization","name":"Kalki.uz","url":"https://kalki.uz/"},"dateModified":null}</script><link rel="alternate" hreflang="uz" href="https://kalki.uz/posilka-bojxona-kalkulyator" data-hreflang-gen="1"><link rel="alternate" hreflang="ru" href="https://kalki.uz/ru/posilka-bojxona-kalkulyator" data-hreflang-gen="1"><link rel="alternate" hreflang="x-default" href="https://kalki.uz/posilka-bojxona-kalkulyator" data-hreflang-gen="1"></head>
+<body class="v2 typo2" data-cat="moliya">
+<div id="sitebar" class="sb2"><div class="sb2-in"><a class="logo" href="/ru/" data-cyr="skip">Kalki<span class="dot">.uz</span></a><nav id="topmenu" aria-label="Bo'limlar"><ul class="tm2"><li class="has-sub"><a href="/ru/#kategoriyalar" class="tm-on" aria-current="page" data-tm-uz="Kalkulyatorlar" data-tm-ru="Калькуляторы">Калькуляторы</a><button type="button" class="tm2-chev" aria-expanded="false" aria-label="Kalkulyatorlar"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-chevron-down"></use></svg></button><ul class="tm2-sub"><li><a href="/ru/#cat-moliya" data-tm-uz="Moliya" data-tm-ru="Финансы">Финансы</a></li><li><a href="/ru/#cat-qurilish" data-tm-uz="Qurilish" data-tm-ru="Стройка">Стройка</a></li><li><a href="/ru/#cat-kommunal" data-tm-uz="Kommunal" data-tm-ru="Коммуналка">Коммуналка</a></li><li><a href="/ru/#cat-hayot" data-tm-uz="Kundalik hayot" data-tm-ru="Повседневная жизнь">Повседневная жизнь</a></li><li><a href="/ru/#cat-huquqiy" data-tm-uz="Huquqiy" data-tm-ru="Юридические">Юридические</a></li></ul></li><li class="has-sub"><a href="/ru/hujjatlar" data-tm-uz="Hujjatlar" data-tm-ru="Документы">Документы</a><button type="button" class="tm2-chev" aria-expanded="false" aria-label="Hujjatlar"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-chevron-down"></use></svg></button><ul class="tm2-sub"><li><a href="/ru/hujjatlar" data-tm-uz="Hujjat generatorlari" data-tm-ru="Генератор документов">Генератор документов</a></li><li><a href="/ru/shablonlar" data-tm-uz="Shablonlar" data-tm-ru="Шаблоны">Шаблоны</a></li></ul></li><li><a href="/ru/blog" data-tm-uz="Maqolalar" data-tm-ru="Статьи">Статьи</a></li><li><a href="/ru/kalkifit" data-kf="menyu" data-tm-uz="KalkiFood" data-tm-ru="KalkiFood">KalkiFood</a></li><li class="tm2-fs"><span class="fs-l" data-lf-uz="Shrift o'lchami" data-lf-ru="Размер шрифта">Размер шрифта</span><div class="fs-seg" role="group" aria-label="Shrift o'lchami / Размер шрифта"><button type="button" data-fs="normal" aria-pressed="true" data-lf-uz="Oddiy" data-lf-ru="Обычный">Обычный</button><button type="button" data-fs="big" aria-pressed="false" data-lf-uz="Katta" data-lf-ru="Крупный">Крупный</button></div></li></ul></nav><div class="lang-seg lang-seg-3" role="group" aria-label="Til / Язык" data-cyr="skip"><button type="button" id="langUz" class="">UZ</button><button type="button" id="langCyr" lang="uz-Cyrl">ЎЗ</button><button type="button" id="langRu" class="on">RU</button></div><button type="button" class="sb2-burger" aria-expanded="false" aria-controls="topmenu" aria-label="Menyu"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-menu"></use></svg></button></div></div>
+
+<div class="wrap"><nav id="breadcrumb" aria-label="Breadcrumb"><a href="/ru/">Главная</a><span class="sep">›</span><a href="/ru/#cat-moliya">Финансы</a><span class="sep">›</span><span class="cur">Калькулятор пошлины на посылку</span></nav></div>
+<header class="pagehead band">
+  <div class="wrap ct-in">
+    <div class="ct-l">
+      <span class="cat-badge" data-i="cat">Финансы</span>
+      <h1 data-i="h1">Калькулятор пошлины на посылку</h1>
+      <p class="sub" data-i="sub">Сколько платить таможне за посылку из-за границы или личные вещи, которые вы везёте сами, по правилам 2027 года.</p>
+    </div>
+    <div class="ab-card"><div class="ab-over"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-info"></use></svg><span data-lf-uz="Qisqacha" data-lf-ru="Кратко">Кратко</span></div><div class="answerbox noprint" id="answerbox"><p class="ab-text">Если посылка или личные вещи дороже беспошлинной нормы, с 1 января 2027 года платят 20% от превышения, но не менее 2 долларов за кг. Норма: курьером $200 в месяц, почтой $100, самолётом $1 000.</p><div class="ab-sources">Источник: <a href="https://lex.uz/docs/-8444993" target="_blank" rel="noopener">УП-174 (27.08.2026)</a>, <a href="https://lex.uz/docs/7484114" target="_blank" rel="noopener">ПКМ-244 (19.04.2025)</a></div></div></div>
+  </div>
+</header>
+
+
+<main class="wrap calc-main">
+<div class="calc-grid">
+<div class="calc-form">
+<ol class="qadamlar" aria-label="3 qadamda">
+<li data-lf-uz="Tovar qanday kelishini tanlang." data-lf-ru="Выберите, как придёт товар.">Выберите, как придёт товар.</li>
+<li data-lf-uz="Narxi, yetkazish haqi va vaznini yozing." data-lf-ru="Введите цену, доставку и вес.">Введите цену, доставку и вес.</li>
+<li data-lf-uz="Bojxonaga qancha to'lash chiqadi." data-lf-ru="Увидите, сколько платить таможне.">Увидите, сколько платить таможне.</li>
+</ol>
+<section class="form-card">
+    <div class="field">
+      <label data-i="lYol">Как придёт товар?</label>
+      <div class="seg" id="yolSeg">
+        <button type="button" data-yol="kuryer" class="on" aria-pressed="true" data-i="yKuryer">Курьером</button>
+        <button type="button" data-yol="pochta" aria-pressed="false" data-i="yPochta">Почтой</button>
+        <button type="button" data-yol="havo" aria-pressed="false" data-i="yHavo">Самолётом</button>
+        <button type="button" data-yol="temir" aria-pressed="false" data-i="yTemir">Поезд, река</button>
+        <button type="button" data-yol="avto" aria-pressed="false" data-i="yAvto">Авто, пешком</button>
+      </div>
+      <p class="hint" id="yolHint">Беспошлинная норма: $200 в сумме за месяц.</p>
+    </div>
+
+    <div class="field">
+      <div class="row2">
+        <div>
+          <label for="narx" data-i="lNarx">Цена товара</label>
+          <div class="input-shell"><input type="text" id="narx" inputmode="decimal" autocomplete="off" value="250"><span class="unit">USD</span></div>
+        </div>
+        <div>
+          <label for="vazn" data-i="lVazn">Вес</label>
+          <div class="input-shell"><input type="text" id="vazn" inputmode="decimal" autocomplete="off" value="1"><span class="unit" data-i="uKg">кг</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field" id="yetField">
+      <label for="yetkazish" data-i="lYet">Доставка (необязательно)</label>
+      <div class="input-shell"><input type="text" id="yetkazish" inputmode="decimal" autocomplete="off" value="0"><span class="unit">USD</span></div>
+      <p class="hint" data-i="hYet">Таможня прибавляет доставку к стоимости товара.</p>
+    </div>
+
+    <div class="field" id="oldinField">
+      <label for="oldin" data-i="lOldin">Другие посылки за этот месяц (необязательно)</label>
+      <div class="input-shell"><input type="text" id="oldin" inputmode="decimal" autocomplete="off" value="0"><span class="unit">USD</span></div>
+      <p class="hint" data-i="hOldin">Норма $200 одна на все курьерские посылки за месяц.</p>
+    </div>
+
+    <div class="field" id="safarField" style="display:none">
+      <div class="toggle-row">
+        <span class="tl" id="safarLbl">Был(а) за границей меньше 2 дней или выезжал(а) 3 и более раз за месяц</span>
+        <label class="switch"><input type="checkbox" id="normasiz" aria-labelledby="safarLbl"><span class="slider"></span></label>
+      </div>
+      <p class="hint" data-i="hSafar">В этом случае беспошлинной нормы нет, платёж берут с полной стоимости товара.</p>
+    </div>
+
+    <div class="field" style="margin-bottom:0">
+      <label for="kurs" data-i="lKurs">Курс доллара</label>
+      <div class="input-shell"><input type="text" id="kurs" inputmode="numeric" autocomplete="off" value="12 000"><span class="unit" data-i="uSom">сум</span></div>
+      <p class="hint" data-i="hKurs">Примерный курс. Впишите сегодняшний курс ЦБ, и расчёт будет точнее.</p>
+    </div>
+
+    <button type="button" class="calc-btn" id="calcBtn" data-i="btnCalc">Рассчитать</button>
+    <p class="hint" style="margin-top:12px"><span data-lf-uz="Avtomobil olib kirish uchun:" data-lf-ru="Для ввоза автомобиля:">Для ввоза автомобиля:</span> <a href="/ru/bojxona-kalkulyator" data-lf-uz="avto bojxona kalkulyatori" data-lf-ru="калькулятор растаможки авто">калькулятор растаможки авто</a></p>
+  </section>
+</div>
+<aside class="res-col" aria-label="Natija"><section class="receipt" id="receipt" aria-live="polite">
+    <div class="receipt-body">
+<div class="receipt-tag" data-i="rTag">Расчёт посылки</div>
+<div class="big-figure">
+        <div class="num" id="mainNum">—</div>
+        <div class="lbl" data-i="lblMain">К оплате на таможне (примерно)</div>
+      </div>
+<div class="receipt-rows">
+        <div class="rrow"><span class="k" data-i="kQiymat">Таможенная стоимость</span><span class="v" id="rQiymat">—</span></div>
+        <div class="rrow"><span class="k" data-i="kNorma">Беспошлинная норма</span><span class="v" id="rNorma">—</span></div>
+        <div class="rrow"><span class="k" data-i="kOrtiq">Превышение нормы</span><span class="v" id="rOrtiq">—</span></div>
+        <div class="rrow sep"><span class="k" data-i="kTolov">Единый таможенный платёж</span><span class="v" id="rTolov">—</span></div>
+        <div class="rrow"><span class="k" data-i="kOrder">Сбор за оформление</span><span class="v" id="rOrder">—</span></div>
+        <div class="rrow sep"><span class="k" data-i="kJami">Итого к оплате</span><span class="v accent" id="rJami">—</span></div>
+        <div class="rrow"><span class="k" data-i="kHamma">Товар вместе с платежами</span><span class="v" id="rHamma">—</span></div>
+        </div>
+<div class="receipt-actions">
+        <button type="button" id="shareBtn" data-i="btnShare">Поделиться</button>
+      <button type="button" class="pdfbtn">PDF</button></div>
+</div>
+    <div class="receipt-edge"></div>
+  </section><div class="res-skel" aria-label="Natija"><div class="receipt-body"><div class="receipt-tag" data-i="rTag">Расчёт посылки</div><div class="skel-hint" data-lf-uz="Ma'lumot kiriting — natija darhol hisoblanadi" data-lf-ru="Введите данные — результат посчитается сразу">Введите данные — результат посчитается сразу</div><div class="big-figure"><div class="num" data-lf-uz="0 so'm" data-lf-ru="0 сум">0 сум</div><div class="lbl" data-i="lblMain">К оплате на таможне (примерно)</div></div><div class="receipt-rows"><div class="rrow"><span class="k" data-i="kQiymat">Таможенная стоимость</span><span class="v">—</span></div><div class="rrow"><span class="k" data-i="kNorma">Беспошлинная норма</span><span class="v">—</span></div><div class="rrow"><span class="k" data-i="kOrtiq">Превышение нормы</span><span class="v">—</span></div><div class="rrow"><span class="k" data-i="kTolov">Единый таможенный платёж</span><span class="v">—</span></div><div class="rrow"><span class="k" data-i="kOrder">Сбор за оформление</span><span class="v">—</span></div></div></div></div></aside>
+</div>
+<div class="res-extras">
+<div id="rStatus" aria-live="polite"></div>
+</div>
+
+<div id="datanote" class="datanote noprint" data-note-uz="Qoida 2027-yil 1-yanvardan, tekshirilgan sana: 2027-01-02" data-note-ru="Правила с 1 января 2027 года, дата проверки: 2027-01-02" style="margin-top:10px;font-size:var(--t-xs,14px);line-height:1.45;color:var(--t-muted,#3F4F46);font-weight:600">Правила с 1 января 2027 года, дата проверки: 2027-01-02</div>
+  
+<section class="seo" id="seoBlock"><h2>Какая беспошлинная норма на посылку?</h2><p>Для курьерских посылок $200 в сумме за календарный месяц, для международной почты $100. Если везёте сами: самолётом $1 000, поездом или речным транспортом $500, на автомобиле или пешком $300. До этой суммы таможенного платежа нет.</p><h2>Сколько платить при превышении нормы?</h2><p>С 1 января 2027 года 20% от суммы превышения, но не менее 2 долларов за каждый килограмм. Раньше было 30% и 3 доллара. Например, посылка за $250 весом 1 кг превышает норму на $50: платёж $10 плюс сбор за оформление.</p><h2>Входит ли доставка в расчёт?</h2><p>Да. Представитель Таможенного комитета в июле 2025 года сказал, что транспортные расходы добавляются к таможенной стоимости. Поэтому товар за $190 с доставкой $20 считается как $210 и превышает норму.</p><h2>Что если за месяц пришло несколько посылок?</h2><p>Курьерская норма даётся не на каждую посылку, а на все за календарный месяц: $200. Если раньше пришла посылка на $150, в этом месяце остаётся ещё $50. Впишите сумму предыдущих посылок в калькулятор.</p><h2>Что за сбор 110 000 сум?</h2><p>При превышении нормы оформляется таможенный приходный ордер, сбор за него 25% БРВ, сейчас 110 000 сум. С 1 июня 2027 года, если единый таможенный платёж меньше этого сбора, сбор не берут. Калькулятор учтёт это с этой даты сам.</p><h2>Когда норма не даётся при возвращении из поездки?</h2><p>Если вы были за границей меньше 3 дней при поездке самолётом или меньше 2 дней другим транспортом, либо выезжали 3 и более раз за календарный месяц. Тогда платёж берут с полной стоимости товара.</p><h2>Для каких товаров другие правила?</h2><p>Если товар признан ввезённым для продажи, действуют общие таможенные правила. Алкоголь и табак запрещено ввозить почтой и курьером. Для духов (3 штуки) и БАД (10 наименований, всего 3 кг) есть ещё и лимит по количеству. Регистрация телефона в UzIMEI оплачивается отдельно.</p><h2>Что в расчёте официально не до конца ясно?</h2><p>Три момента. Первый: в тексте решения прямо не сказано, берут ли 2 доллара за кг со всего веса или только с превышения; калькулятор берёт весь вес и при разнице показывает обе суммы. Второй: о том, что сбор 110 000 сум берут и с посылок, пишут службы доставки, отдельного официального разъяснения мы не нашли. Третий: для почты в постановлении не указано, на какой период даётся норма $100. Окончательную сумму определяет таможня, вопросы можно задать по номеру 1108.</p></section><section class="card2" id="srcBlock"><h2 class="sect">Источники</h2><ul style="margin:8px 0 0 18px"><li style="margin-bottom:6px"><a href="https://lex.uz/docs/7484114" target="_blank" rel="noopener">ПКМ-244, 19.04.2025: нормы и условие о поездке</a></li><li style="margin-bottom:6px"><a href="https://lex.uz/ru/docs/4585744" target="_blank" rel="noopener">ПП-4508, 07.11.2019: платёж касается почты и курьеров</a></li><li style="margin-bottom:6px"><a href="https://lex.uz/docs/-8444993" target="_blank" rel="noopener">УП-174, 27.08.2026: 20%, $2 и послабление с 1 июня</a></li><li style="margin-bottom:6px"><a href="https://lex.uz/docs/-7357270" target="_blank" rel="noopener">ПКМ-55, 31.01.2025: таможенные сборы</a></li><li style="margin-bottom:6px"><a href="https://www.gazeta.uz/oz/2026/10/14/custom/" target="_blank" rel="noopener">Gazeta.uz, 14.10.2026: курьерский сбор 1,6%</a></li><li style="margin-bottom:6px"><a href="https://www.gazeta.uz/oz/2025/07/29/kuryerlik/" target="_blank" rel="noopener">Gazeta.uz, 29.07.2025: интервью с Таможенным комитетом</a></li></ul></section><section class="section" id="articleLink"><div class="section-h"><h2 data-artt-uz="Foydali maqolalar" data-artt-ru="Полезные статьи">Полезные статьи</h2><a href="/ru/blog" data-arta-uz="Barcha maqolalar →" data-arta-ru="Все статьи →">Все статьи →</a></div><div class="grid g3"><a class="k-card plain" href="/avto-bojxona-2026"><span class="k-ico"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-newspaper"></use></svg></span><span class="k-body"><span class="k-name" style="flex:1;min-width:0;font-size:var(--t-xs,14px);font-weight:700;line-height:1.35" data-art-uz="Avto import: 2026 bojxona to'lovlari" data-art-ru="Импорт авто: растаможка 2026">Импорт авто: растаможка 2026</span></span></a><a class="k-card plain" href="/qqs-2026"><span class="k-ico"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-newspaper"></use></svg></span><span class="k-body"><span class="k-name" style="flex:1;min-width:0;font-size:var(--t-xs,14px);font-weight:700;line-height:1.35" data-art-uz="QQS 2026: qanday hisoblanadi va kim to'laydi" data-art-ru="НДС 2026: как считается и кто платит">НДС 2026: как считается и кто платит</span></span></a></div></section><section class="section" id="related"><div class="section-h"><div><span class="over" data-lf-uz="Shu kategoriyadan" data-lf-ru="Из этой категории">Из этой категории</span><h2 id="relTitle">Похожие калькуляторы</h2></div></div><div class="grid g3"><a class="k-card" href="/ru/bojxona-kalkulyator"><span class="k-ico"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-car"></use></svg></span><span class="k-body"><span class="k-name" data-lf-uz="Avto bojxona kalkulyatori" data-lf-ru="Калькулятор растаможки авто">Калькулятор растаможки авто</span><span class="k-desc" data-lf-uz="Avtomobil uchun boj, utilizatsiya va QQS" data-lf-ru="Пошлина, утильсбор и НДС за автомобиль">Пошлина, утильсбор и НДС за автомобиль</span></span></a><a class="k-card" href="/ru/oila-byudjet-kalkulyator"><span class="k-ico"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-wallet"></use></svg></span><span class="k-body"><span class="k-name" data-lf-uz="Oilaviy byudjet" data-lf-ru="Семейный бюджет">Семейный бюджет</span><span class="k-desc" data-lf-uz="Daromad, bolalar, oziq-ovqat savati va jamg'arma" data-lf-ru="Доходы, дети, продуктовая корзина и накопления">Доходы, дети, продуктовая корзина и накопления</span></span></a><a class="k-card" href="/ru/kredit-kalkulyator"><span class="k-ico"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-credit-card"></use></svg></span><span class="k-body"><span class="k-name" data-lf-uz="Kredit kalkulyatori" data-lf-ru="Кредитный калькулятор">Кредитный калькулятор</span><span class="k-desc" data-lf-uz="Oylik to'lov, annuitet va differensial jadval" data-lf-ru="Ежемесячный платёж, аннуитет и график">Ежемесячный платёж, аннуитет и график</span></span></a><a class="k-card" href="/ru/qqs-kalkulyator"><span class="k-ico"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-receipt"></use></svg></span><span class="k-body"><span class="k-name" data-lf-uz="QQS kalkulyatori" data-lf-ru="Калькулятор НДС">Калькулятор НДС</span><span class="k-desc" data-lf-uz="12% QQSni qo'shish va ajratish" data-lf-ru="Начислить и выделить 12% НДС">Начислить и выделить 12% НДС</span></span></a><a class="k-card" href="/ru/ipoteka-kalkulyator"><span class="k-ico"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-home"></use></svg></span><span class="k-body"><span class="k-name" data-lf-uz="Ipoteka kalkulyatori" data-lf-ru="Ипотечный калькулятор">Ипотечный калькулятор</span><span class="k-desc" data-lf-uz="Boshlang'ich to'lov, oylik to'lov, tavsiya daromad" data-lf-ru="Взнос, платёж, рекомендуемый доход">Взнос, платёж, рекомендуемый доход</span></span></a><a class="k-card" href="/ru/omonat-kalkulyator"><span class="k-ico"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-landmark"></use></svg></span><span class="k-body"><span class="k-name" data-lf-uz="Omonat kalkulyatori" data-lf-ru="Депозитный калькулятор">Депозитный калькулятор</span><span class="k-desc" data-lf-uz="Depozit daromadi, kapitalizatsiya, to'ldirish" data-lf-ru="Доход, капитализация, пополнение">Доход, капитализация, пополнение</span></span></a></div></section><details id="xnav" class="allcalc"><summary><span data-lf-uz="Barcha kalkulyatorlar" data-lf-ru="Все калькуляторы">Все калькуляторы</span></summary><div class="ac-body"><div class="xn-groups"><div style="--cc:var(--cat-moliya)"><div class="xn-t" data-lf-uz="Moliya" data-lf-ru="Финансы">Финансы</div><ul><li><a href="/ru/oila-byudjet-kalkulyator" data-lf-uz="Oila byudjeti" data-lf-ru="Семейный бюджет">Семейный бюджет</a></li><li><a href="/ru/kredit-kalkulyator" data-lf-uz="Kredit" data-lf-ru="Кредит">Кредит</a></li><li><a href="/ru/naqd-nasiya-kredit-kalkulyator" data-lf-uz="Naqd, nasiya yoki kredit" data-lf-ru="Наличные, рассрочка или кредит">Наличные, рассрочка или кредит</a></li><li><a href="/ru/kredit-limit-kalkulyator" data-lf-uz="Kredit limit" data-lf-ru="Кредитный лимит">Кредитный лимит</a></li><li><a href="/ru/ipoteka-kalkulyator" data-lf-uz="Ipoteka" data-lf-ru="Ипотека">Ипотека</a></li><li><a href="/ru/ipoteka-yoki-ijara-kalkulyator" data-lf-uz="Ipoteka yoki ijara" data-lf-ru="Ипотека или аренда">Ипотека или аренда</a></li><li><a href="/ru/ijara-stavkalari" data-lf-uz="Ijara stavkalari" data-lf-ru="Ставки аренды">Ставки аренды</a></li><li><a href="/ru/omonat-kalkulyator" data-lf-uz="Omonat" data-lf-ru="Депозит">Депозит</a></li><li><a href="/ru/oylik-soliq-kalkulyator" data-lf-uz="Ish haqi" data-lf-ru="Зарплата">Зарплата</a></li><li><a href="/ru/qqs-kalkulyator" data-lf-uz="QQS" data-lf-ru="НДС">НДС</a></li><li><a href="/ru/bojxona-kalkulyator" data-lf-uz="Bojxona" data-lf-ru="Растаможка">Растаможка</a></li></ul></div><div style="--cc:var(--cat-qurilish)"><div class="xn-t" data-lf-uz="Qurilish va yer" data-lf-ru="Стройка и земля">Стройка и земля</div><ul><li><a href="/ru/uy-qurish-kalkulyator" data-lf-uz="Uy qurish" data-lf-ru="Стройка дома">Стройка дома</a></li><li><a href="/ru/gisht-kalkulyator" data-lf-uz="G'isht" data-lf-ru="Кирпич">Кирпич</a></li><li><a href="/ru/beton-kalkulyator" data-lf-uz="Beton" data-lf-ru="Бетон">Бетон</a></li><li><a href="/ru/tom-kalkulyator" data-lf-uz="Tom materiali" data-lf-ru="Кровля">Кровля</a></li><li><a href="/ru/remont-kalkulyator" data-lf-uz="Remont" data-lf-ru="Ремонт">Ремонт</a></li><li><a href="/ru/yer-konvertor" data-lf-uz="Yer" data-lf-ru="Земля">Земля</a></li><li><a href="/ru/chorva-kalkulyator" data-lf-uz="Chorvachilik" data-lf-ru="Откорм скота">Откорм скота</a></li></ul></div><div style="--cc:var(--cat-kommunal)"><div class="xn-t" data-lf-uz="Kommunal va avto" data-lf-ru="Коммуналка и авто">Коммуналка и авто</div><ul><li><a href="/ru/konditsioner-kalkulyator" data-lf-uz="Konditsioner" data-lf-ru="Кондиционер">Кондиционер</a></li><li><a href="/ru/yoqilgi-kalkulyator" data-lf-uz="Yoqilg'i" data-lf-ru="Топливо">Топливо</a></li><li><a href="/ru/quyosh-panel-kalkulyator" data-lf-uz="Quyosh paneli" data-lf-ru="Солнечные панели">Солнечные панели</a></li><li><a href="/ru/avto-xarajat-kalkulyator" data-lf-uz="Avto saqlash" data-lf-ru="Содержание авто">Содержание авто</a></li><li><a href="/ru/elektr-xarajat-kalkulyator" data-lf-uz="Elektr xarajati" data-lf-ru="Электроэнергия">Электроэнергия</a></li><li><a href="/ru/gaz-xarajat-kalkulyator" data-lf-uz="Gaz xarajati" data-lf-ru="Расход газа">Расход газа</a></li><li><a href="/ru/avto-rasmiylashtirish" data-lf-uz="Avtomobil rasmiylashtirish" data-lf-ru="Avtomobil rasmiylashtirish">Avtomobil rasmiylashtirish</a></li></ul></div><div style="--cc:var(--cat-hayot)"><div class="xn-t" data-lf-uz="Kundalik hayot" data-lf-ru="Повседневная жизнь">Повседневная жизнь</div><ul><li><a href="/ru/kalkifit" data-lf-uz="KalkiFood" data-lf-ru="KalkiFood">KalkiFood</a></li><li><a href="/ru/dtm-kalkulyator" data-lf-uz="DTM ball" data-lf-ru="Балл ДТМ">Балл ДТМ</a></li><li><a href="/ru/universitet-kontrakt-kalkulyator" data-lf-uz="Universitet kontrakti" data-lf-ru="Контракт вуза">Контракт вуза</a></li><li><a href="/ru/grant-ololmadim" data-lf-uz="Grant ololmadim" data-lf-ru="Не прошёл на грант">Не прошёл на грант</a></li><li><a href="/ru/bola-puli-kalkulyator" data-lf-uz="Bola puli" data-lf-ru="Детское пособие">Детское пособие</a></li><li><a href="/ru/kaloriya-kalkulyator" data-lf-uz="Kaloriya" data-lf-ru="Калории">Калории</a></li><li><a href="/ru/tvi-kalkulyator" data-lf-uz="TVI" data-lf-ru="ИМТ">ИМТ</a></li><li><a href="/ru/ideal-vazn-kalkulyator" data-lf-uz="Ideal vazn" data-lf-ru="Идеальный вес">Идеальный вес</a></li><li><a href="/ru/suv-meyori-kalkulyator" data-lf-uz="Suv me'yori" data-lf-ru="Норма воды">Норма воды</a></li><li><a href="/ru/homiladorlik-kalkulyator" data-lf-uz="Homiladorlik" data-lf-ru="Беременность">Беременность</a></li><li><a href="/ru/pensiya-kalkulyator" data-lf-uz="Pensiya" data-lf-ru="Пенсия">Пенсия</a></li><li><a href="/ru/staj-kalkulyator" data-lf-uz="Mehnat staji" data-lf-ru="Трудовой стаж">Трудовой стаж</a></li><li><a href="/ru/zakot-qurbonlik-kalkulyator" data-lf-uz="Zakot va Qurbonlik" data-lf-ru="Закят и Курбан">Закят и Курбан</a></li><li><a href="/ru/toy-kalkulyator" data-lf-uz="To'y" data-lf-ru="Свадьба">Свадьба</a></li><li><a href="/ru/marosim-kalkulyator" data-lf-uz="Marosim" data-lf-ru="Мероприятие">Мероприятие</a></li><li><a href="/ru/maktab-kalkulyator" data-lf-uz="Maktab" data-lf-ru="Школа">Школа</a></li><li><a href="/ru/alkogol-kalkulyator" data-lf-uz="Alkogol" data-lf-ru="Алкоголь">Алкоголь</a></li></ul></div><div style="--cc:var(--cat-huquqiy)"><div class="xn-t" data-lf-uz="Huquqiy" data-lf-ru="Юридические">Юридические</div><ul><li><a href="/ru/tatil-puli-kalkulyator" data-lf-uz="Ta'til puli" data-lf-ru="Компенсация за отпуск">Компенсация за отпуск</a></li><li><a href="/ru/kasallik-varaqasi-kalkulyator" data-lf-uz="Kasallik varaqasi" data-lf-ru="Больничный лист">Больничный лист</a></li><li><a href="/ru/dekret-puli-kalkulyator" data-lf-uz="Dekret puli" data-lf-ru="Декретные выплаты">Декретные выплаты</a></li><li><a href="/ru/ishdan-boshatish-kompensatsiyasi-kalkulyator" data-lf-uz="Ishdan bo'shatish komp." data-lf-ru="Компенсация при увольнении">Компенсация при увольнении</a></li><li><a href="/ru/aliment-kalkulyator" data-lf-uz="Aliment" data-lf-ru="Алименты">Алименты</a></li><li><a href="/ru/yhxx-jarima-kalkulyator" data-lf-uz="YHXX jarimalari" data-lf-ru="Штрафы ПДД">Штрафы ПДД</a></li></ul></div><div style="--cc:var(--muted)"><div class="xn-t" data-lf-uz="Hujjatlar va maqolalar" data-lf-ru="Документы и статьи">Документы и статьи</div><ul><li><a href="/ru/" data-lf-uz="Bosh sahifa" data-lf-ru="Главная">Главная</a></li><li><a href="/ru/hisob-siyosati-generatori" data-lf-uz="Hisob siyosati" data-lf-ru="Учётная политика">Учётная политика</a></li><li><a href="/ru/tatil-arizasi-namunasi" data-lf-uz="Ta'til arizasi" data-lf-ru="Заявление на отпуск">Заявление на отпуск</a></li><li><a href="/ru/moddiy-yordam-arizasi-namunasi" data-lf-uz="Moddiy yordam arizasi" data-lf-ru="Заявление на матпомощь">Заявление на матпомощь</a></li><li><a href="/ru/oquv-tatili-arizasi-namunasi" data-lf-uz="O'quv ta'tili arizasi" data-lf-ru="Заявление на учебный отпуск">Заявление на учебный отпуск</a></li><li><a href="/ru/tolov-hisobi-namunasi" data-lf-uz="To'lov uchun hisob" data-lf-ru="Счёт на оплату">Счёт на оплату</a></li><li><a href="/ru/hujjatlar" data-lf-uz="Hujjatlar generatori" data-lf-ru="Генератор документов">Генератор документов</a></li><li><a href="/ru/shablonlar" data-lf-uz="Shablonlar" data-lf-ru="Shablonlar">Shablonlar</a></li><li><a href="/ru/blog" data-lf-uz="Maqolalar" data-lf-ru="Статьи">Статьи</a></li></ul></div></div></div></details><div id="fbcall" class="cta-tg"><div class="cta-tx"><div class="cta-h" data-lf-uz="Kalkulyator yoki shablon kerakmi?" data-lf-ru="Нужен калькулятор или шаблон?">Нужен калькулятор или шаблон?</div><div class="cta-d" data-lf-uz="Yangi kalkulyator, hujjat shabloni yoki xato — yozing, tez tayyorlaymiz." data-lf-ru="Нужен новый калькулятор, шаблон или нашли ошибку — напишите, быстро сделаем.">Нужен новый калькулятор, шаблон или нашли ошибку — напишите, быстро сделаем.</div></div><a class="btn btn-gold" href="https://t.me/achchi90">Telegram</a></div>
+<p class="foot-note" data-i="foot">Ориентировочный расчёт. Стоимость и платёж окончательно определяет таможенник.</p></main><footer id="sf2"><div class="sf2-in"><div class="sf2-brand" data-cyr="skip">Kalki<span class="dot">.uz</span></div><p data-lf-uz="O'zbekiston uchun bepul kalkulyatorlar va hujjat namunalari." data-lf-ru="Бесплатные калькуляторы и образцы документов для Узбекистана.">Бесплатные калькуляторы и образцы документов для Узбекистана.</p><div class="sf2-cols" style="margin-top:32px"><div><div class="sf2-t" data-lf-uz="Kategoriyalar" data-lf-ru="Категории">Категории</div><ul><li><a href="/ru/#cat-moliya" data-lf-uz="Moliya" data-lf-ru="Финансы">Финансы</a></li><li><a href="/ru/#cat-qurilish" data-lf-uz="Qurilish va yer" data-lf-ru="Стройка и земля">Стройка и земля</a></li><li><a href="/ru/#cat-kommunal" data-lf-uz="Kommunal va avto" data-lf-ru="Коммуналка и авто">Коммуналка и авто</a></li><li><a href="/ru/#cat-hayot" data-lf-uz="Kundalik hayot" data-lf-ru="Повседневная жизнь">Повседневная жизнь</a></li><li><a href="/ru/#cat-huquqiy" data-lf-uz="Huquqiy" data-lf-ru="Юридические">Юридические</a></li></ul></div><div><div class="sf2-t" data-lf-uz="Hujjatlar" data-lf-ru="Документы">Документы</div><ul><li><a href="/ru/hujjatlar" data-lf-uz="Hujjat generatorlari" data-lf-ru="Генератор документов">Генератор документов</a></li><li><a href="/ru/shablonlar" data-lf-uz="Shablonlar" data-lf-ru="Шаблоны">Шаблоны</a></li><li><a href="/ru/ariza-namunasi" data-lf-uz="Ariza yozish" data-lf-ru="Написать заявление">Написать заявление</a></li><li><a href="/ru/blog" data-lf-uz="Maqolalar" data-lf-ru="Статьи">Статьи</a></li></ul></div><div><div class="sf2-t" data-lf-uz="Aloqa" data-lf-ru="Связь">Связь</div><ul><li><a href="https://t.me/kalki_uz" data-lf-uz="Telegram kanali" data-lf-ru="Telegram-канал">Telegram-канал</a></li><li><a href="https://t.me/achchi90" data-lf-uz="Aloqa: @achchi90" data-lf-ru="Связь: @achchi90">Связь: @achchi90</a></li><li><a href="/ru/hamkorlik" data-lf-uz="Hamkorlik" data-lf-ru="Партнёрство">Партнёрство</a></li></ul></div></div><p class="sf2-note" data-lf-uz="Hisob-kitoblar ma'lumot uchun. Rasmiy qaror uchun mutaxassisga murojaat qiling." data-lf-ru="Расчёты носят справочный характер. Для официального решения обратитесь к специалисту.">Расчёты носят справочный характер. Для официального решения обратитесь к специалисту.</p><div id="legal-links" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><a href="/ru/blog" style="color:#33403A;font-size:0.875rem;font-weight:700;text-decoration:none;padding:8px 12px;background:#EEF2EF;border-radius:8px;display:inline-block;white-space:nowrap" data-lf-uz="Maqolalar" data-lf-ru="Статьи">Статьи</a><a href="/ru/biz-haqimizda" style="color:#33403A;font-size:0.875rem;font-weight:700;text-decoration:none;padding:8px 12px;background:#EEF2EF;border-radius:8px;display:inline-block;white-space:nowrap" data-lf-uz="Biz haqimizda" data-lf-ru="О нас">О нас</a><a href="/ru/maxfiylik" style="color:#33403A;font-size:0.875rem;font-weight:700;text-decoration:none;padding:8px 12px;background:#EEF2EF;border-radius:8px;display:inline-block;white-space:nowrap" data-lf-uz="Maxfiylik" data-lf-ru="Конфиденциальность">Конфиденциальность</a><a href="/ru/shartlar" style="color:#33403A;font-size:0.875rem;font-weight:700;text-decoration:none;padding:8px 12px;background:#EEF2EF;border-radius:8px;display:inline-block;white-space:nowrap" data-lf-uz="Foydalanish shartlari" data-lf-ru="Условия использования">Условия использования</a><a href="/ru/hamkorlik" style="color:#33403A;font-size:0.875rem;font-weight:700;text-decoration:none;padding:8px 12px;background:#EEF2EF;border-radius:8px;display:inline-block;white-space:nowrap" data-lf-uz="Hamkorlik" data-lf-ru="Партнёрство">Партнёрство</a><a href="https://t.me/achchi90" target="_blank" rel="noopener" style="color:#33403A;font-size:0.875rem;font-weight:700;text-decoration:none;padding:8px 12px;background:#EEF2EF;border-radius:8px;display:inline-block;white-space:normal;overflow-wrap:break-word;max-width:100%" data-lf-uz="Aloqa uchun: Telegram @achchi90" data-lf-ru="Связь: Telegram @achchi90">Связь: Telegram @achchi90</a></div><div id="copyline" style="margin-top:12px;font-size:var(--t-xs,14px);color:var(--t-muted,#3F4F46);font-weight:600"><span data-lf-uz="© 2026 Kalki.uz — Yaratuvchi: Asror Jumaqulov. Barcha huquqlar himoyalangan." data-lf-ru="© 2026 Kalki.uz — Создатель: Асрор Жумакулов. Все права защищены.">© 2026 Kalki.uz — Создатель: Асрор Жумакулов. Все права защищены.</span></div></div></footer>
+
+<script src="/assets/posilka-hisob.js" id="posilkahisob"></script>
+<script>
+(function(){
+  // Hisob mantig'i — assets/posilka-hisob.js (sinov: tools/test-posilka.js); qonuniy raqamlar — legalconst-data.
+  var I={
+    uz:{
+      brand:"Kalki.uz",
+      cat:"Moliya",
+      h1:"Posilka bojxona kalkulyatori",
+      sub:"Chetdan kelgan posilka yoki o'zingiz olib kelgan shaxsiy tovar uchun qancha to'lashni 2027-yil qoidalari bo'yicha hisoblang.",
+      lYol:"Tovar qanday keladi?",
+      yKuryer:"Kuryer",
+      yPochta:"Pochta",
+      yHavo:"Samolyotda",
+      yTemir:"Poyezd, daryo",
+      yAvto:"Avto, piyoda",
+      hKuryer:"Bojsiz norma: bir oyda jami {n}.",
+      hPochta:"Bojsiz norma: {n}.",
+      hHavo:"O'zingiz olib kelsangiz, bojsiz norma {n}.",
+      hTemir:"O'zingiz olib kelsangiz, bojsiz norma {n}.",
+      hAvto:"O'zingiz olib kelsangiz, bojsiz norma {n}.",
+      lNarx:"Tovar narxi",
+      lVazn:"Vazni",
+      uKg:"kg",
+      lYet:"Yetkazish haqi (ixtiyoriy)",
+      hYet:"Bojxona yo'l haqini ham tovar qiymatiga qo'shadi.",
+      lOldin:"Shu oyda kelgan boshqa posilkalar (ixtiyoriy)",
+      hOldin:"$200 norma bir oydagi hamma kuryer posilkalariga bitta.",
+      lSafarHavo:"Chet elda 3 kundan kam bo'ldim yoki shu oyda 3 va undan ko'p marta chiqdim",
+      lSafar:"Chet elda 2 kundan kam bo'ldim yoki shu oyda 3 va undan ko'p marta chiqdim",
+      hSafar:"Bunday holda bojsiz norma berilmaydi, to'lov tovarning to'liq qiymatidan olinadi.",
+      lKurs:"Dollar kursi",
+      uSom:"so'm",
+      hKurs:"Taxminiy kurs. Markaziy bankning bugungi kursini yozsangiz, hisob aniqroq bo'ladi.",
+      btnCalc:"Hisoblash",
+      rTag:"Posilka hisobi",
+      lblMain:"Bojxonaga to'lanadi (taxminan)",
+      kQiymat:"Bojxona qiymati",
+      kNorma:"Bojsiz norma",
+      kOrtiq:"Normadan oshgan qism",
+      kTolov:"Yagona bojxona to'lovi",
+      kOrder:"Rasmiylashtirish yig'imi",
+      kJami:"Jami to'lov",
+      kHamma:"Tovar va to'lovlar birga",
+      sQiymat:"narx {a} + yetkazish {b}",
+      sQoldi:"oydagi {n} dan qolgani",
+      sYoq:"qo'llanmaydi",
+      sFoiz:"{n} ning {p}%",
+      sVazn:"{v} kg × {k}",
+      sOrder:"BHMning {p}%",
+      sOrder0:"to'lov kam, yig'im olinmaydi",
+      okNote:"Norma oshmadi, bojxona to'lovi yo'q.",
+      okQoldi:"Yana {n} gacha bojsiz olish mumkin.",
+      okQoldiOy:"Shu oyda yana {n} gacha bojsiz olish mumkin.",
+      nNormasiz:"Norma qo'llanmadi: to'lov to'liq qiymatdan hisoblandi.",
+      nVaznYoq:"Vazn yozilmagan. Og'ir tovarda to'lov ko'proq chiqadi, chunki kilosiga kamida {k} olinadi.",
+      nVaznAsos:"Kilosiga {k} qoidasi 20% dan ko'p chiqdi. Bu yerda butun vazn olindi. Bojxona faqat oshgan qism vaznini olsa, jami {x} bo'ladi: qaror matnida bu ochiq yozilmagan.",
+      nVaznTeng:"Kilosiga {k} qoidasi 20% dan ko'p chiqdi, shuning uchun to'lov vazndan hisoblandi.",
+      nKuryer:"Kuryer kompaniyasidan ham yig'im olinadi: {x} ({v} kg uchun). U jamiga kirmagan, yetkazish narxiga qo'shilgan bo'lishi mumkin.",
+      yoq:"0",
+      konstYoq:"Ma'lumot yangilanmoqda",
+      btnShare:"Ulashish",
+      copied:"Nusxalandi ✓",
+      foot:"Taxminiy hisob. Yakuniy qiymat va to'lovni bojxona xodimi belgilaydi.",
+      seo:"<h2>Posilka uchun bojsiz norma qancha?</h2><p>Kuryer orqali kelgan posilkalar uchun bir kalendar oyda jami $200, xalqaro pochta orqali $100. O'zingiz olib kelsangiz: samolyotda $1 000, poyezd yoki daryo transportida $500, avtomobilda yoki piyoda $300. Shu summagacha bojxona to'lovi yo'q.</p><h2>Normadan oshsa qancha to'lanadi?</h2><p>2027-yil 1-yanvardan normadan oshgan qismning 20 foizi, lekin har kilogramm uchun kamida 2 dollar. Avval 30 foiz va 3 dollar edi. Masalan, $250 lik 1 kg posilkada $50 oshadi: to'lov $10, ustiga rasmiylashtirish yig'imi qo'shiladi.</p><h2>Yetkazish haqi ham hisobga kiradimi?</h2><p>Ha. Bojxona qo'mitasi vakili 2025-yil iyulda yo'l xarajati bojxona qiymatiga qo'shilishini aytgan. Shuning uchun $190 lik tovarga $20 yetkazish haqi qo'shilsa, qiymat $210 bo'ladi va norma oshadi.</p><h2>Bir oyda bir nechta posilka kelsa-chi?</h2><p>Kuryer normasi har posilkaga alohida emas, bir kalendar oydagi hammasiga bitta: $200. Oldin $150 lik posilka olgan bo'lsangiz, shu oyda yana $50 qoladi. Oldingi posilkalar summasini kalkulyatorga yozing.</p><h2>110 000 so'm yig'im nima?</h2><p>Norma oshganda bojxona kirim orderi yoziladi, uning yig'imi BHMning 25 foizi, hozir 110 000 so'm. 2027-yil 1-iyundan yagona bojxona to'lovi shu yig'imdan kam bo'lsa, yig'im olinmaydi. Kalkulyator buni o'sha sanadan o'zi hisobga oladi.</p><h2>Safardan qaytganda norma qachon berilmaydi?</h2><p>Chet elda samolyot bilan borib 3 kundan kam, boshqa transportda 2 kundan kam bo'lsangiz yoki bir kalendar oyda 3 va undan ko'p marta chiqsangiz. Bunda to'lov tovarning to'liq qiymatidan olinadi.</p><h2>Qaysi tovarlarga boshqa qoida bor?</h2><p>Sotish uchun olib kirilgan deb topilgan tovarga umumiy bojxona qoidalari qo'llanadi. Alkogol va tamakini pochta yoki kuryer orqali olib kirish taqiqlangan. Atir (3 dona) va biologik faol qo'shimchalar (10 xil, jami 3 kg) uchun miqdor chegarasi ham bor. Telefonni UzIMEI tizimida ro'yxatdan o'tkazish alohida to'lanadi.</p><h2>Hisobning qaysi joyi rasman aniq emas?</h2><p>Uchta joyi. Birinchisi: kilosiga 2 dollar butun vaznga yoki faqat oshgan qismga olinishi qaror matnida ochiq yozilmagan, kalkulyator butun vaznni oladi va farq bo'lsa ikkala summani ko'rsatadi. Ikkinchisi: 110 000 so'm yig'im posilkaga ham olinishini yetkazib berish xizmatlari yozgan, alohida rasmiy izoh topilmadi. Uchinchisi: pochta uchun $100 norma qaysi davrga berilishi qarorda yozilmagan. Yakuniy summani bojxona belgilaydi, savol bo'lsa 1108 raqamiga qo'ng'iroq qiling.</p>",
+      src:"<h2 class=\"sect\">Manbalar</h2><ul style=\"margin:8px 0 0 18px\"><li style=\"margin-bottom:6px\"><a href=\"https://lex.uz/docs/7484114\" target=\"_blank\" rel=\"noopener\">VMQ-244, 19.04.2025: normalar va safar sharti</a></li><li style=\"margin-bottom:6px\"><a href=\"https://lex.uz/ru/docs/4585744\" target=\"_blank\" rel=\"noopener\">PQ-4508, 07.11.2019: to'lov pochta va kuryerga ham tegishli</a></li><li style=\"margin-bottom:6px\"><a href=\"https://lex.uz/docs/-8444993\" target=\"_blank\" rel=\"noopener\">PF-174, 27.08.2026: 20%, $2 va 1-iyundagi yengillik</a></li><li style=\"margin-bottom:6px\"><a href=\"https://lex.uz/docs/-7357270\" target=\"_blank\" rel=\"noopener\">VMQ-55, 31.01.2025: bojxona yig'imlari</a></li><li style=\"margin-bottom:6px\"><a href=\"https://www.gazeta.uz/oz/2026/10/14/custom/\" target=\"_blank\" rel=\"noopener\">Gazeta.uz, 14.10.2026: kuryer yig'imi 1,6%</a></li><li style=\"margin-bottom:6px\"><a href=\"https://www.gazeta.uz/oz/2025/07/29/kuryerlik/\" target=\"_blank\" rel=\"noopener\">Gazeta.uz, 29.07.2025: Bojxona qo'mitasi bilan suhbat</a></li></ul>"
+    },
+    ru:{
+      brand:"Kalki.uz",
+      cat:"Финансы",
+      h1:"Калькулятор пошлины на посылку",
+      sub:"Сколько платить таможне за посылку из-за границы или личные вещи, которые вы везёте сами, по правилам 2027 года.",
+      lYol:"Как придёт товар?",
+      yKuryer:"Курьером",
+      yPochta:"Почтой",
+      yHavo:"Самолётом",
+      yTemir:"Поезд, река",
+      yAvto:"Авто, пешком",
+      hKuryer:"Беспошлинная норма: {n} в сумме за месяц.",
+      hPochta:"Беспошлинная норма: {n}.",
+      hHavo:"Если везёте сами, беспошлинная норма {n}.",
+      hTemir:"Если везёте сами, беспошлинная норма {n}.",
+      hAvto:"Если везёте сами, беспошлинная норма {n}.",
+      lNarx:"Цена товара",
+      lVazn:"Вес",
+      uKg:"кг",
+      lYet:"Доставка (необязательно)",
+      hYet:"Таможня прибавляет доставку к стоимости товара.",
+      lOldin:"Другие посылки за этот месяц (необязательно)",
+      hOldin:"Норма $200 одна на все курьерские посылки за месяц.",
+      lSafarHavo:"Был(а) за границей меньше 3 дней или выезжал(а) 3 и более раз за месяц",
+      lSafar:"Был(а) за границей меньше 2 дней или выезжал(а) 3 и более раз за месяц",
+      hSafar:"В этом случае беспошлинной нормы нет, платёж берут с полной стоимости товара.",
+      lKurs:"Курс доллара",
+      uSom:"сум",
+      hKurs:"Примерный курс. Впишите сегодняшний курс ЦБ, и расчёт будет точнее.",
+      btnCalc:"Рассчитать",
+      rTag:"Расчёт посылки",
+      lblMain:"К оплате на таможне (примерно)",
+      kQiymat:"Таможенная стоимость",
+      kNorma:"Беспошлинная норма",
+      kOrtiq:"Превышение нормы",
+      kTolov:"Единый таможенный платёж",
+      kOrder:"Сбор за оформление",
+      kJami:"Итого к оплате",
+      kHamma:"Товар вместе с платежами",
+      sQiymat:"цена {a} + доставка {b}",
+      sQoldi:"остаток от {n} за месяц",
+      sYoq:"не действует",
+      sFoiz:"{p}% от {n}",
+      sVazn:"{v} кг × {k}",
+      sOrder:"{p}% БРВ",
+      sOrder0:"платёж мал, сбор не берут",
+      okNote:"Норма не превышена, таможенного платежа нет.",
+      okQoldi:"Без платежа можно ввезти ещё на {n}.",
+      okQoldiOy:"В этом месяце без платежа можно получить ещё на {n}.",
+      nNormasiz:"Норма не применена: платёж посчитан с полной стоимости.",
+      nVaznYoq:"Вес не указан. Для тяжёлого товара платёж будет больше: берут не менее {k} за кг.",
+      nVaznAsos:"Правило {k} за кг дало больше, чем 20%. Здесь взят весь вес. Если таможня возьмёт только вес превышения, итог будет {x}: в тексте решения это прямо не указано.",
+      nVaznTeng:"Правило {k} за кг дало больше, чем 20%, поэтому платёж посчитан по весу.",
+      nKuryer:"С курьерской компании тоже берут сбор: {x} (за {v} кг). Он не входит в итог и может быть уже в цене доставки.",
+      yoq:"0",
+      konstYoq:"Данные обновляются",
+      btnShare:"Поделиться",
+      copied:"Скопировано ✓",
+      foot:"Ориентировочный расчёт. Стоимость и платёж окончательно определяет таможенник.",
+      seo:"<h2>Какая беспошлинная норма на посылку?</h2><p>Для курьерских посылок $200 в сумме за календарный месяц, для международной почты $100. Если везёте сами: самолётом $1 000, поездом или речным транспортом $500, на автомобиле или пешком $300. До этой суммы таможенного платежа нет.</p><h2>Сколько платить при превышении нормы?</h2><p>С 1 января 2027 года 20% от суммы превышения, но не менее 2 долларов за каждый килограмм. Раньше было 30% и 3 доллара. Например, посылка за $250 весом 1 кг превышает норму на $50: платёж $10 плюс сбор за оформление.</p><h2>Входит ли доставка в расчёт?</h2><p>Да. Представитель Таможенного комитета в июле 2025 года сказал, что транспортные расходы добавляются к таможенной стоимости. Поэтому товар за $190 с доставкой $20 считается как $210 и превышает норму.</p><h2>Что если за месяц пришло несколько посылок?</h2><p>Курьерская норма даётся не на каждую посылку, а на все за календарный месяц: $200. Если раньше пришла посылка на $150, в этом месяце остаётся ещё $50. Впишите сумму предыдущих посылок в калькулятор.</p><h2>Что за сбор 110 000 сум?</h2><p>При превышении нормы оформляется таможенный приходный ордер, сбор за него 25% БРВ, сейчас 110 000 сум. С 1 июня 2027 года, если единый таможенный платёж меньше этого сбора, сбор не берут. Калькулятор учтёт это с этой даты сам.</p><h2>Когда норма не даётся при возвращении из поездки?</h2><p>Если вы были за границей меньше 3 дней при поездке самолётом или меньше 2 дней другим транспортом, либо выезжали 3 и более раз за календарный месяц. Тогда платёж берут с полной стоимости товара.</p><h2>Для каких товаров другие правила?</h2><p>Если товар признан ввезённым для продажи, действуют общие таможенные правила. Алкоголь и табак запрещено ввозить почтой и курьером. Для духов (3 штуки) и БАД (10 наименований, всего 3 кг) есть ещё и лимит по количеству. Регистрация телефона в UzIMEI оплачивается отдельно.</p><h2>Что в расчёте официально не до конца ясно?</h2><p>Три момента. Первый: в тексте решения прямо не сказано, берут ли 2 доллара за кг со всего веса или только с превышения; калькулятор берёт весь вес и при разнице показывает обе суммы. Второй: о том, что сбор 110 000 сум берут и с посылок, пишут службы доставки, отдельного официального разъяснения мы не нашли. Третий: для почты в постановлении не указано, на какой период даётся норма $100. Окончательную сумму определяет таможня, вопросы можно задать по номеру 1108.</p>",
+      src:"<h2 class=\"sect\">Источники</h2><ul style=\"margin:8px 0 0 18px\"><li style=\"margin-bottom:6px\"><a href=\"https://lex.uz/docs/7484114\" target=\"_blank\" rel=\"noopener\">ПКМ-244, 19.04.2025: нормы и условие о поездке</a></li><li style=\"margin-bottom:6px\"><a href=\"https://lex.uz/ru/docs/4585744\" target=\"_blank\" rel=\"noopener\">ПП-4508, 07.11.2019: платёж касается почты и курьеров</a></li><li style=\"margin-bottom:6px\"><a href=\"https://lex.uz/docs/-8444993\" target=\"_blank\" rel=\"noopener\">УП-174, 27.08.2026: 20%, $2 и послабление с 1 июня</a></li><li style=\"margin-bottom:6px\"><a href=\"https://lex.uz/docs/-7357270\" target=\"_blank\" rel=\"noopener\">ПКМ-55, 31.01.2025: таможенные сборы</a></li><li style=\"margin-bottom:6px\"><a href=\"https://www.gazeta.uz/oz/2026/10/14/custom/\" target=\"_blank\" rel=\"noopener\">Gazeta.uz, 14.10.2026: курьерский сбор 1,6%</a></li><li style=\"margin-bottom:6px\"><a href=\"https://www.gazeta.uz/oz/2025/07/29/kuryerlik/\" target=\"_blank\" rel=\"noopener\">Gazeta.uz, 29.07.2025: интервью с Таможенным комитетом</a></li></ul>"
+    }
+  };
+  var lang=document.documentElement.lang==='ru'?'ru':'uz', yol='kuryer', last=null;
+  var $=function(id){return document.getElementById(id)};
+  var t=function(k){return I[lang][k]};
+  var NB=String.fromCharCode(160);
+  function guruh(n){ // 1234567 -> "1 234 567" (regexsiz)
+    var s=String(Math.round(n)),o='';
+    for(var i=0;i<s.length;i++){if(i&&(s.length-i)%3===0)o+=' ';o+=s.charAt(i)}
+    return o;
+  }
+  function usd(v){ // sentlar faqat kerak bo'lsa: $10, $10,50
+    var c=Math.round(v*100),b=Math.floor(c/100),q=c%100;
+    return '$'+guruh(b)+(q?','+(q<10?'0':'')+q:'');
+  }
+  function som(v){return guruh(v)+' '+t('uSom')}
+  function kgf(v){return String(Math.round(v*1000)/1000).replace('.',',')}
+  function foiz(v){return String(Math.round(v*1000)/10).replace('.',',')}
+  function num(id){return parseFloat(String($(id).value).replace(/[^\d.,]/g,'').replace(',','.'))||0}
+  function f(k,o){var s=t(k);for(var x in o)s=s.split('{'+x+'}').join(o[x]);return s}
+  function par(k,o){return f(k,o).split(' so\'m').join(NB+'so\'m')}
+
+  var LEGAL=(function(){try{return JSON.parse($('legalconst-data').textContent)}catch(e){return {}}})();
+  var TAXMIN=(function(){try{return JSON.parse($('taxminconst-data').textContent)}catch(e){return {}}})();
+  var K=KalkiPosilka.konst(LEGAL);
+  (function(){var u=TAXMIN.usd_kurs_bojxona;if(u&&u.standart_taxmin!=null)$('kurs').value=guruh(u.standart_taxmin)})();
+  function bugun(){var d=new Date(),m=d.getMonth()+1,k=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(k<10?'0':'')+k}
+
+  function yolChiz(){
+    var j=yol==='kuryer'||yol==='pochta';
+    $('yetField').style.display=j?'':'none';
+    $('oldinField').style.display=yol==='kuryer'?'':'none';
+    $('safarField').style.display=j?'none':'';
+    $('safarLbl').textContent=t(yol==='havo'?'lSafarHavo':'lSafar');
+    $('yolHint').textContent=K?f('h'+yol.charAt(0).toUpperCase()+yol.slice(1),{n:usd(K.norma[yol])}):t('konstYoq');
+  }
+  function calc(){
+    last=null;
+    var narx=num('narx'),kurs=num('kurs');
+    if(!K||!narx||!kurs){$('receipt').classList.remove('show');$('rStatus').innerHTML='';return}
+    last=KalkiPosilka.hisobla({yol:yol,narx:narx,yetkazish:num('yetkazish'),vazn:num('vazn'),oldin:num('oldin'),normasiz:$('normasiz').checked,kurs:kurs,sana:bugun()},K);
+    chiz();
+    $('receipt').classList.add('show');
+  }
+  function put(id,v,small){var e=$(id);e.textContent=v;if(small){var s=document.createElement('small');s.textContent=small;e.appendChild(s)}}
+  function chiz(){
+    var d=last,bor=d.ortiq>0;
+    $('mainNum').textContent=som(d.jamiSom);
+    put('rQiymat',usd(d.qiymat),d.yetkazish?f('sQiymat',{a:usd(d.narx),b:usd(d.yetkazish)}):'');
+    if(d.normasiz)put('rNorma',t('sYoq'));else put('rNorma',usd(d.qolganNorma),d.oldin?f('sQoldi',{n:usd(d.norma)}):'');
+    put('rOrtiq',usd(d.ortiq));
+    if(bor)put('rTolov',som(d.tolovSom),usd(d.tolovUsd)+' = '+(d.asos==='vazn'?f('sVazn',{v:kgf(d.vazn),k:usd(K.kg)}):f('sFoiz',{n:usd(d.ortiq),p:foiz(K.stavka)})));else put('rTolov',t('yoq'));
+    if(bor)put('rOrder',d.orderSom?som(d.orderSom):t('yoq'),d.orderSom?f('sOrder',{p:foiz(K.orderBhm)}):t('sOrder0'));else put('rOrder',t('yoq'));
+    put('rJami',som(d.jamiSom));
+    put('rHamma',som(d.tovarSom+d.jamiSom));
+    var h='',p=function(c,x){h+='<'+(c==='hint'?'p':'div')+' class="'+c+'"'+(c==='hint'?' style="margin-top:8px"':'')+'>'+x+'</'+(c==='hint'?'p':'div')+'>'};
+    if(!bor){
+      var q=Math.round((d.qolganNorma-d.qiymat)*100)/100;
+      p('status-ok',t('okNote')+(q>0?' '+f(yol==='kuryer'?'okQoldiOy':'okQoldi',{n:usd(q)}):''));
+    }else{
+      if(d.normasiz)p('result-warn',t('nNormasiz'));
+      if(!d.vazn)p('result-warn',f('nVaznYoq',{k:usd(K.kg)}));
+      else if(d.asos==='vazn')p('result-warn',d.jamiKamSom<d.jamiSom?par('nVaznAsos',{k:usd(K.kg),x:som(d.jamiKamSom)}):f('nVaznTeng',{k:usd(K.kg)}));
+    }
+    if(d.kuryerYigimSom)p('hint',par('nKuryer',{x:som(d.kuryerYigimSom),v:kgf(d.vazn)}));
+    $('rStatus').innerHTML=h;
+  }
+
+  function applyLang(){
+    document.documentElement.lang=lang;
+    document.title=lang==='ru'?"Калькулятор пошлины на посылку 2027 — ставка 20%, норма $200":"Posilka bojxona kalkulyatori 2027 — 20% stavka, $200 norma";
+    var metaDesc=lang==='ru'?"Таможенный платёж за посылку и личные вещи: норма $200 курьером, $100 почтой, с 2027 года 20% и не менее $2 за кг. Бесплатный расчёт.":"Chetdan posilka yoki shaxsiy tovar uchun bojxona to'lovi: kuryer $200, pochta $100 norma, 2027-yildan 20% va kilosiga kamida $2. Bepul hisoblang.";
+    ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'].forEach(function(sel){var m=document.querySelector(sel);if(m)m.setAttribute('content',metaDesc)});
+    ['meta[property="og:title"]','meta[name="twitter:title"]'].forEach(function(sel){var m=document.querySelector(sel);if(m)m.setAttribute('content',document.title)});
+    var els=document.querySelectorAll('[data-i]');
+    for(var i=0;i<els.length;i++)els[i].textContent=t(els[i].getAttribute('data-i'));
+    $('seoBlock').innerHTML=t('seo');
+    $('srcBlock').innerHTML=t('src');
+    $('langUz').classList.toggle('on',lang==='uz');
+    $('langRu').classList.toggle('on',lang==='ru');
+    var rt=$('relTitle');if(rt)rt.textContent=lang==='ru'?'Похожие калькуляторы':'Tegishli kalkulyatorlar';
+    yolChiz();
+    if(last)chiz();
+  }
+  $('langUz').onclick=function(){lang='uz';applyLang()};
+  $('langRu').onclick=function(){lang='ru';applyLang()};
+
+  var yb=document.querySelectorAll('[data-yol]');
+  for(var b=0;b<yb.length;b++)yb[b].onclick=function(){
+    yol=this.getAttribute('data-yol');
+    for(var j=0;j<yb.length;j++){var on=yb[j]===this;yb[j].classList.toggle('on',on);yb[j].setAttribute('aria-pressed',on?'true':'false')}
+    yolChiz();
+    if($('receipt').classList.contains('show'))calc();
+  };
+  // yozilayotganda: faqat raqam va bitta vergul/nuqta; natija darhol yangilanadi
+  ['narx','yetkazish','vazn','oldin','kurs'].forEach(function(id){
+    var el=$(id);
+    el.addEventListener('input',function(){
+      var v=this.value.replace(/[^\d.,]/g,'').replace(/\./g,','),i=v.indexOf(',');
+      var butun=(i<0?v:v.slice(0,i)).replace(/^0+(?=\d)/,'').slice(0,9),kasr=i<0?'':','+v.slice(i+1).replace(/,/g,'').slice(0,id==='vazn'?3:2);
+      this.value=(butun?guruh(butun):'')+kasr;
+      calc();
+    });
+    el.addEventListener('focus',function(){var x=this;if(x.value==='0')x.value='';else setTimeout(function(){try{x.select()}catch(e){}},0)});
+    el.addEventListener('blur',function(){if(this.value===''&&(id==='yetkazish'||id==='oldin'))this.value='0'});
+  });
+  $('normasiz').addEventListener('change',calc);
+  $('calcBtn').onclick=calc;
+  $('shareBtn').onclick=function(){
+    if(!last)return;
+    var txt=t('h1')+': '+t('lblMain')+' '+som(last.jamiSom),b=this,url=window.__buildShareUrl?window.__buildShareUrl():location.href;
+    if(navigator.share)navigator.share({title:t('h1'),text:txt,url:url}).catch(function(){});
+    else if(navigator.clipboard){navigator.clipboard.writeText(txt+String.fromCharCode(10)+url);b.textContent=t('copied');setTimeout(function(){b.textContent=t('btnShare')},1500)}
+  };
+  applyLang();
+})();
+</script>
+<div id="pdfhead" style="display:none;font-family:Manrope,Arial,sans-serif;padding:0 16px">
+  <div style="font-size:1.25rem;font-weight:800;color:#0E3B2E">Kalki<span style="color:#D99A2B">.uz</span></div>
+  <div style="font-size:var(--t-xs,14px);color:var(--t-muted,#3F4F46);font-weight:600" id="pdfdate">2.1.2027</div>
+</div>
+<script>
+(function(){
+  var d=new Date();
+  var pd=document.getElementById('pdfdate');
+  if(pd)pd.textContent=d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();
+  // PDF button in every receipt-actions
+  function kLoadJs(src){
+    return new Promise(function(res,rej){
+      var s=document.createElement('script');
+      s.src=src;s.async=true;
+      s.onload=function(){res()};
+      s.onerror=function(){rej(new Error(src))};
+      document.head.appendChild(s);
+    });
+  }
+  function kPdfName(){
+    var p=(location.pathname||'').replace(/^\//,'').replace(/\.html$/,'');
+    return 'kalki-'+(p||'hisob')+'.pdf';
+  }
+  function kFindReceipt(el){
+    if(el.closest){var c=el.closest('.receipt');if(c)return c}
+    var r=document.querySelector('.receipt.show');
+    return r||document.querySelector('main');
+  }
+  function kSkip(node){
+    var id=node.id||'', cls=String(node.className||'');
+    if(id==='breadcrumb'||id==='seoBlock'||id==='related'||id==='fbcall'||id==='xnav'
+       ||id==='legal-links'||id==='articleLink'||id==='topmenu'||id==='printhint'||id==='answerbox')return true;
+    return cls.indexOf('receipt-actions')>-1;
+  }
+  function kMakePdf(btn){
+    var card=kFindReceipt(btn);
+    if(!card)return;
+    var ru=document.documentElement.lang==='ru';
+    var orig=btn.textContent;
+    btn.textContent=ru?'Готовим...':'Tayyorlanmoqda...';
+    btn.disabled=true;
+    var done=function(){btn.textContent=orig;btn.disabled=false};
+    var chain=Promise.resolve();
+    if(!window.html2canvas)chain=chain.then(function(){return kLoadJs('/html2canvas.min.js')});
+    if(!window.jspdf)chain=chain.then(function(){return kLoadJs('/jspdf.umd.min.js')});
+    chain.then(function(){
+      var pf=card.style.filter;card.style.filter='none';card.classList.add('pdf-light');
+      return window.html2canvas(card,{scale:2,backgroundColor:'#ffffff',logging:false,ignoreElements:kSkip}).then(function(cv){
+        card.style.filter=pf;card.classList.remove('pdf-light');
+        var img=cv.toDataURL('image/jpeg',0.94);
+        var pdf=new window.jspdf.jsPDF('p','mm','a4');
+        var pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
+        var m=10,iw=pw-m*2,ih=cv.height*iw/cv.width;
+        if(ih>ph-32){ih=ph-32;iw=cv.width*ih/cv.height}
+        var d=new Date();
+        pdf.setFontSize(15);pdf.text('Kalki.uz',m,14);
+        pdf.setFontSize(9);
+        pdf.text(d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear(),pw-m,14,{align:'right'});
+        pdf.addImage(img,'JPEG',m,20,iw,ih);
+        pdf.save(kPdfName());
+        done();
+      });
+    })['catch'](function(){done();try{window.print()}catch(e){}});
+  }
+  var acts=document.querySelectorAll('.receipt-actions');
+  for(var i=0;i<acts.length;i++){
+    var ex=acts[i].querySelector('.pdfbtn');
+    var b=ex||document.createElement('button');
+    if(!ex){
+      b.type='button';b.textContent='PDF';b.className='pdfbtn';
+      acts[i].appendChild(b);
+    }
+    b.onclick=function(){kMakePdf(this)};
+  }
+  // Validation: red message if calc pressed but no result appeared
+  var btns=document.querySelectorAll('.calc-btn');
+  for(var j=0;j<btns.length;j++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        setTimeout(function(){
+          var shown=document.querySelector('.receipt.show, .norm-banner.show');
+          if(!shown){
+            if(!btn._err){
+              var e=document.createElement('div');
+              e.style.cssText='margin-top:10px;background:#FBEAE8;color:#B3261E;font-weight:700;font-size:var(--t-xs,14px);border-radius:10px;padding:11px 13px';
+              btn.parentNode.insertBefore(e,btn.nextSibling);
+              btn._err=e;
+            }
+            btn._err.textContent=(document.documentElement.lang==='ru')?'Пожалуйста, заполните все поля корректно.':"Iltimos, barcha maydonlarni to'g'ri to'ldiring.";
+            btn._err.style.display='block';
+          }else if(btn._err){btn._err.style.display='none'}
+        },80);
+      });
+    })(btns[j]);
+  }
+})();
+</script>
+
+<script id="urlshare">
+(function(){
+  // Sahifa yuklanganda URL'dan holatni tiklash
+  function restoreFromUrl(){
+    try{
+      var qs=new URLSearchParams(location.search);
+      var p=qs.get('p');
+      if(!p)return false;
+      var data=JSON.parse(decodeURIComponent(escape(atob(p.replace(/-/g,'+').replace(/_/g,'/')))));
+      var restored=false;
+      // text input'lar
+      if(data.i){
+        for(var id in data.i){
+          var el=document.getElementById(id);
+          if(el&&el.tagName==='INPUT'){el.value=data.i[id];restored=true;}
+        }
+      }
+      // active tugmalar (seg/toggle) — data-* atributlari bo'yicha
+      if(data.b){
+        for(var k=0;k<data.b.length;k++){
+          var sel=data.b[k];
+          try{
+            var btn=document.querySelector(sel);
+            if(btn&&btn.click){btn.click();restored=true;}
+          }catch(e){}
+        }
+      }
+      // checkbox'lar
+      if(data.c){
+        for(var cid in data.c){
+          var ce=document.getElementById(cid);
+          if(ce&&ce.type==='checkbox'){ce.checked=data.c[cid];
+            var ev=document.createEvent('HTMLEvents');ev.initEvent('change',true,false);ce.dispatchEvent(ev);
+            restored=true;}
+        }
+      }
+      return restored;
+    }catch(e){return false;}
+  }
+  // Joriy holatni URL'ga kodlash
+  window.__buildShareUrl=function(){
+    var data={i:{},b:[],c:{}};
+    var inputs=document.querySelectorAll('input[type="text"]');
+    for(var i=0;i<inputs.length;i++){
+      if(inputs[i].id)data.i[inputs[i].id]=inputs[i].value;
+    }
+    // active seg/toggle tugmalari (on class + data-* atribut)
+    var actives=document.querySelectorAll('.seg button.on[data-mat],.seg button.on[data-roof],.seg button.on[data-region],.seg button.on[data-loc],.seg button.on[data-yol],.seg button.on[data-an],.seg button.on[data-slope],[data-loc].on');
+    for(var a=0;a<actives.length;a++){
+      var el=actives[a], attrs=el.attributes, sel=el.tagName.toLowerCase();
+      for(var x=0;x<attrs.length;x++){
+        if(attrs[x].name.indexOf('data-')===0){sel+='['+attrs[x].name+'="'+attrs[x].value+'"]';}
+      }
+      data.b.push(sel);
+    }
+    // checkbox'lar
+    var checks=document.querySelectorAll('input[type="checkbox"]');
+    for(var c=0;c<checks.length;c++){
+      if(checks[c].id)data.c[checks[c].id]=checks[c].checked;
+    }
+    var json=JSON.stringify(data);
+    var b64=btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    return location.origin+location.pathname+'?p='+b64;
+  };
+  // Sahifa tayyor bo'lganda tiklash (kalkulyator skriptidan keyin ishlashi uchun kechiktiramiz)
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',function(){setTimeout(restoreFromUrl,100);});
+  }else{setTimeout(restoreFromUrl,100);}
+})();
+</script>
+
+
+<script id="faqschema">
+(function(){
+  function buildFaqSchema(){
+    var seo=document.getElementById('seoBlock');
+    if(!seo)return;
+    var h2s=seo.querySelectorAll('h2');
+    if(!h2s.length)return;
+    var faqs=[];
+    for(var i=0;i<h2s.length;i++){
+      var q=h2s[i].textContent.trim();
+      var a='';
+      var el=h2s[i].nextElementSibling;
+      while(el&&el.tagName!=='H2'){
+        if(el.textContent)a+=(a?' ':'')+el.textContent.trim();
+        el=el.nextElementSibling;
+      }
+      if(q&&a)faqs.push({q:q,a:a});
+    }
+    if(!faqs.length)return;
+    var old=document.getElementById('faq-ld');var __kalkiPos_faq_ld=old?old.nextSibling:null;if(old)old.remove();
+    var schema={
+      "@context":"https://schema.org",
+      "@type":"FAQPage",
+      "mainEntity":faqs.map(function(f){return{
+        "@type":"Question","name":f.q,
+        "acceptedAnswer":{"@type":"Answer","text":f.a}
+      };})
+    };
+    var sc=document.createElement('script');
+    sc.type='application/ld+json';
+    sc.id='faq-ld';
+    sc.textContent=JSON.stringify(schema);
+    if(__kalkiPos_faq_ld)document.head.insertBefore(sc,__kalkiPos_faq_ld);else document.head.appendChild(sc);
+  }
+  // SEO bloki applyLang'da to'ladi, shuning uchun kechiktiramiz + til almashganda qayta
+  function initSchema(){setTimeout(buildFaqSchema,120);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSchema);
+  else initSchema();
+  // til almashsa qayta yasash
+  setTimeout(function(){
+    ['langUz','langRu'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el)el.addEventListener('click',function(){setTimeout(buildFaqSchema,120)});
+    });
+  },200);
+})();
+</script>
+
+<script id="bcjs">
+(function(){
+  var CAT='moliya';
+  var NAMES={
+    uz:{home:'Asosiy',moliya:'Moliya',qurilish:'Qurilish va yer',kommunal:'Kommunal va avto',hayot:'Kundalik hayot',blog:'Maqolalar'},
+    ru:{home:'Главная',moliya:'Финансы',qurilish:'Стройка и земля',kommunal:'Коммуналка и авто',hayot:'Повседневная жизнь',blog:'Статьи'}
+  };
+  function curLang(){return document.documentElement.lang==='ru'?'ru':'uz';}
+  function pageName(){
+    var h=document.querySelector('h1');
+    return h&&h.textContent?h.textContent.trim():'';
+  }
+  function catHref(){
+    return CAT==='blog' ? 'blog' : './#cat-'+CAT;
+  }
+  function build(){
+    var el=document.getElementById('breadcrumb');
+    if(!el)return;
+    var L=NAMES[curLang()], name=pageName();
+    if(!name)return;
+    el.innerHTML='<a href="./">'+L.home+'</a>'
+      +'<span class="sep">›</span>'
+      +'<a href="'+catHref()+'">'+L[CAT]+'</a>'
+      +'<span class="sep">›</span>'
+      +'<span class="cur">'+name+'</span>';
+    var old=document.getElementById('bc-ld');var __kalkiPos_bc_ld=old?old.nextSibling:null;if(old)old.remove();
+    var isRu=/^\/ru(\/|$)/.test(location.pathname);
+    var base=isRu?'https://kalki.uz/ru/':'https://kalki.uz/';
+    var page=location.pathname.replace(/^\/(ru\/)?/,'').replace(/\.html$/,'');
+    var sc=document.createElement('script');
+    sc.type='application/ld+json';
+    sc.id='bc-ld';
+    sc.textContent=JSON.stringify({
+      "@context":"https://schema.org","@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":L.home,"item":base},
+        {"@type":"ListItem","position":2,"name":L[CAT],"item":base+(CAT==='blog'?'blog':'#cat-'+CAT)},
+        {"@type":"ListItem","position":3,"name":name,"item":base+page}
+      ]
+    });
+    if(__kalkiPos_bc_ld)document.head.insertBefore(sc,__kalkiPos_bc_ld);else document.head.appendChild(sc);
+  }
+  function init(){setTimeout(build,140);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+  else init();
+  setTimeout(function(){
+    ['langUz','langRu'].forEach(function(id){
+      var b=document.getElementById(id);
+      if(b)b.addEventListener('click',function(){setTimeout(build,140);});
+    });
+  },220);
+})();
+</script>
+<script id="appschema">
+(function(){
+  var CATEGORY='FinanceApplication';
+  function build(){
+    var h=document.querySelector('h1');
+    var name=h&&h.textContent?h.textContent.trim():'';
+    if(!name)return;
+    var d=document.querySelector('meta[name="description"]');
+    var desc=d?d.getAttribute('content'):'';
+    var lang=document.documentElement.lang==='ru'?'ru':'uz';
+    var old=document.getElementById('app-ld');var __kalkiPos_app_ld=old?old.nextSibling:null;if(old)old.remove();
+    var page=location.pathname.replace(/^\/(ru\/)?/,'').replace(/\.html$/,'');
+    var sc=document.createElement('script');
+    sc.type='application/ld+json';
+    sc.id='app-ld';
+    sc.textContent=JSON.stringify({
+      "@context":"https://schema.org",
+      "@type":"WebApplication",
+      "name":name,
+      "description":desc,
+      "url":"https://kalki.uz/"+page,
+      "applicationCategory":CATEGORY,
+      "operatingSystem":"Any",
+      "browserRequirements":"Requires JavaScript",
+      "inLanguage":["uz","ru"],
+      "isAccessibleForFree":true,
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"},
+      "publisher":{"@type":"Organization","name":"Kalki.uz","url":"https://kalki.uz/"}
+    });
+    if(__kalkiPos_app_ld)document.head.insertBefore(sc,__kalkiPos_app_ld);else document.head.appendChild(sc);
+  }
+  function init(){setTimeout(build,150);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+  else init();
+  setTimeout(function(){
+    ['langUz','langRu'].forEach(function(id){
+      var b=document.getElementById(id);
+      if(b)b.addEventListener('click',function(){setTimeout(build,150);});
+    });
+  },230);
+})();
+</script>
+
+
+<script id="artlang">
+(function(){
+  function apply(){
+    var ru=document.documentElement.lang==='ru';
+    var sets=[['data-art-uz','data-art-ru'],['data-artt-uz','data-artt-ru'],['data-arta-uz','data-arta-ru']];
+    for(var s=0;s<sets.length;s++){
+      var els=document.querySelectorAll('['+sets[s][0]+']');
+      for(var i=0;i<els.length;i++){
+        var v=els[i].getAttribute(ru?sets[s][1]:sets[s][0]);
+        if(v)els[i].textContent=v;
+      }
+    }
+  }
+  function init(){setTimeout(apply,160);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+  else init();
+  setTimeout(function(){
+    ['langUz','langRu'].forEach(function(id){
+      var b=document.getElementById(id);
+      if(b)b.addEventListener('click',function(){setTimeout(apply,160);});
+    });
+  },240);
+})();
+</script>
+
+
+
+
+
+
+<script id="tmlang">
+(function(){
+  function apply(){
+    var ru=document.documentElement.lang==='ru';
+    var els=document.querySelectorAll('#topmenu a[data-tm-uz]');
+    for(var i=0;i<els.length;i++){
+      var v=els[i].getAttribute(ru?'data-tm-ru':'data-tm-uz');
+      if(v)els[i].textContent=v;
+    }
+  }
+  function init(){setTimeout(apply,160);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+  else init();
+  setTimeout(function(){
+    ['langUz','langRu'].forEach(function(id){
+      var b=document.getElementById(id);
+      if(b)b.addEventListener('click',function(){setTimeout(apply,160);});
+    });
+  },240);
+})();
+</script></body></html>
